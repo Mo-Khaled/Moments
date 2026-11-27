@@ -51,8 +51,19 @@
         otherwise the neutral "All perfumes" instead of whichever collection happens to be first on the product.
       {%- endcomment -%}
       <li class="breadcrumb-item">
-        {%- if collection != blank -%}
-          <a href="{{ collection.url }}" class="breadcrumb-link">{{ collection.title }}</a>
+        {%- liquid
+          comment
+            Opened from a collection (moment, brand, Home rows): that collection. Opened directly (Google, a shared link, search):
+            the product's brand collection, then "All perfumes" if the brand has none.
+          endcomment
+          assign crumb_col = collection
+          if crumb_col == blank
+            assign vendor_handle = closest.product.vendor | handleize
+            assign crumb_col = collections[vendor_handle]
+          endif
+        -%}
+        {%- if crumb_col != blank and crumb_col.handle != blank -%}
+          <a href="{{ crumb_col.url }}" class="breadcrumb-link">{{ crumb_col.title }}</a>
         {%- else -%}
           <a href="{{ routes.all_products_collection_url }}" class="breadcrumb-link">{{ 'breadcrumb.all_perfumes' | t }}</a>
         {%- endif -%}

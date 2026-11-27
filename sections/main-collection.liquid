@@ -130,7 +130,7 @@
               ref="cards[]"
             >
               {% # theme-check-disable %}
-              {% content_for 'block', type: '_product-card', id: 'product-card', closest.product: product %}
+              {% content_for 'block', type: '_product-card', id: 'product-card', closest.product: product, from_collection: collection %}
               {% # theme-check-enable %}
             </li>
             {%- if shown == 1 and pin_on -%}
@@ -146,7 +146,7 @@
                     ref="cards[]"
                   >
                     {% # theme-check-disable %}
-                    {% content_for 'block', type: '_product-card', id: 'product-card', closest.product: pp %}
+                    {% content_for 'block', type: '_product-card', id: 'product-card', closest.product: pp, from_collection: collection %}
                     {% # theme-check-enable %}
                   </li>
                 {%- endif -%}
@@ -163,7 +163,7 @@
             ref="cards[]"
           >
             {% # theme-check-disable %}
-            {% content_for 'block', type: '_product-card', id: 'product-card', closest.product: product %}
+            {% content_for 'block', type: '_product-card', id: 'product-card', closest.product: product, from_collection: collection %}
             {% # theme-check-enable %}
           </li>
         {% endfor %}
