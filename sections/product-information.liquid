@@ -58,7 +58,8 @@
           endcomment
           assign crumb_col = collection
           if crumb_col == blank
-            assign vendor_handle = closest.product.vendor | handleize
+            assign crumb_product = closest.product | default: product
+            assign vendor_handle = crumb_product.vendor | handleize
             assign crumb_col = collections[vendor_handle]
           endif
         -%}
