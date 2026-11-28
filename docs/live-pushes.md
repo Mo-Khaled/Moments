@@ -371,3 +371,8 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - Checked live, EN + AR, iPhone SE, Pixel 7 and desktop, one page load per 9 s: bundle cards with prices (drawer closed and open), no tax line, delivery timeline (after the 15:00 cut-off: shipped Mon 30 Nov, delivered Tue 1 - Sat 5 Dec), no Judge.me widget, layout shift 0 to 0.002, accordion heading held to 0.5 px (the first press right after load moved 2 to 18 px while pictures above settle), keyboard, reduced motion, sold-out sticky bar disabled. The add-on stays hidden (setting empty on live).
 - Rollback, newest first (each restores that commit's files; new block files stay unused):
   for c in 3ac745e 0179910 29f8f5c e87eb5f 9c5a997 9892b36 786cbb8 98833ac; do git revert --no-edit $c && bash scripts/push-commit.sh HEAD; done
+
+### 2026-11-28 Arabic pass to live (owner yes)
+- Store content (scripts/apply-arabic.py --apply): 42 Arabic fields and the English shipping page; backups data/backups/arabic-before-20261128-1804.json and page-en-before-*.json. Footer menu: the Returns & Exchange page link removed, "Refund policy" renamed "Returns policy" (data/backups/footer-menu-before-20261128-1801.json).
+- Theme: 0e479e3 (footer policies accordion, MSA strings, Arabic location buttons and sticky bar). Live pulled before and after: only those files changed; all equal the repo; embeds kept. index.json editor edit synced.
+- Rollback: python scripts/apply-arabic.py --rollback data/backups/arabic-before-20261128-1804.json; python scripts/apply-footer-returns.py --rollback data/backups/footer-menu-before-20261128-1801.json; git revert --no-edit 0e479e3 && bash scripts/push-commit.sh HEAD

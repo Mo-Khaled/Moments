@@ -99,7 +99,7 @@ ROWS = [
     ('gid://shopify/Page/142989328575', 'title', 'سياسة الاسترجاع', 'Returns page title: glossary name (the page body stays frozen)'),
     ('gid://shopify/Page/144852746431', 'title', 'النوتات', 'Notes page title: no Arabic'),
     # menu links
-    ('gid://shopify/Link/645255397567', 'title', 'سياسة الاسترجاع', 'Footer link "Returns & Exchange Policy": glossary'),
+    ('gid://shopify/Link/654711521471', 'title', 'سياسة الاسترجاع', 'Footer link to the refund policy, now "Returns policy" (owner decision 2026-11-28; the other returns link was removed)'),
     ('gid://shopify/Link/654711554239', 'title', 'الشروط والأحكام', 'Footer link "Terms of service": glossary'),
     # filters
     ('gid://shopify/OnlineStoreFilterSetting/77643153599', 'label', 'نوع المنتج', 'Filter label: no Arabic'),

@@ -11,7 +11,7 @@
 | 3 | Page/142989361343 | body_html | Shipping page: follows the English policy (LE 118 not 80, free over 3,000 not 2,500, no same day), MSA; returns paragraph frozen | سياسة الشحن نشكرك على التسوق من MOMENTS. إليك كل ما تحتاج إلى معرفته عن كيفية توصيل طلبك. كيفية التوصيل تأكيد الطلب — ستتلقى رسالة تأكيد عبر واتساب بعد وقت قصير… | سياسة الشحن شكرًا لتسوقك من MOMENTS. إليك كل ما تحتاج إلى معرفته عن توصيل طلبك. كيف نوصّل طلبك تأكيد الطلب : تصلك رسالة تأكيد عبر واتساب بعد وقت قصير من تقديم ط… |
 | 4 | Page/142989328575 | title | Returns page title: glossary name (the page body stays frozen) | الإرجاع والاستبدال | سياسة الاسترجاع |
 | 5 | Page/144852746431 | title | Notes page title: no Arabic | (none) | النوتات |
-| 6 | Link/645255397567 | title | Footer link "Returns & Exchange Policy": glossary | سياسة الإرجاع والاستبدال | سياسة الاسترجاع |
+| 6 | Link/654711521471 | title | Footer link to the refund policy, now "Returns policy" (owner decision 2026-11-28; the other returns link was removed) | سياسة استرداد الأموال | سياسة الاسترجاع |
 | 7 | Link/654711554239 | title | Footer link "Terms of service": glossary | شروط الخدمة | الشروط والأحكام |
 | 8 | OnlineStoreFilterSetting/77643153599 | label | Filter label: no Arabic | (none) | نوع المنتج |
 | 9 | OnlineStoreFilterSetting/77643350207 | label | Filter label: no Arabic | (none) | طابع العطر |
