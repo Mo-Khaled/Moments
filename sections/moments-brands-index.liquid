@@ -2,12 +2,12 @@
   Used by templates/page.page.json, the template of the pages whose template suffix is "page" (the Brands page and a placeholder Home Page page). It renders the grid only on /pages/brands; other pages show their normal page content.
   The Brands page: every brand collection as a rounded card in an A to Z grid. Each card shows the brand's logo (plum, from assets/brand-<handle>.png when the file
   exists) or the brand name in the display type, the number of bottles, and an arrow. Same card edge, radius and 4px hover lift as the product cards.
-  The brands are the collections picked in the section settings (the same list the old page used); nothing here edits store data.
+  The brands are the theme setting "Brands" (one list, shared with the About page); nothing here edits store data.
 {%- endcomment -%}
 
 {%- liquid
   assign logo_handles = 'afnan,khadlaj,lattafa,faan,assaf,rasasi-perfumes,laverne,nabeel-perfumes,ibraq,le-falcone,lattafa-pride,armaf,zimaya,dkhoon-emirates' | split: ','
-  assign brands = section.settings.collection_list | sort: 'title'
+  assign brands = settings.moments_brands | sort: 'title'
 -%}
 
 {%- if page.handle == 'brands' or request.design_mode -%}
@@ -209,8 +209,7 @@
   "name": "MOMENTS brands index",
   "limit": 1,
   "settings": [
-    { "type": "textarea", "id": "text", "label": "Intro line", "info": "Leave empty to use the default line." },
-    { "type": "collection_list", "id": "collection_list", "label": "Brands", "info": "The brand collections shown, sorted A to Z.", "limit": 40 }
+    { "type": "textarea", "id": "text", "label": "Intro line", "info": "Leave empty to use the default line." }
   ],
   "presets": [{ "name": "MOMENTS brands index" }]
 }

@@ -1,42 +1,31 @@
 {%- comment -%}
-  About v2, part 2: "Original bottles from N fragrance houses." N is counted, not typed: the "counted" list (every brand the store carries), or else the logo blocks below.
-  A calm, static row of logos, each linking to its brand collection. ASDAF and ASSAF stay separate brands (add both as blocks when both have a
-  collection). No awards, no distributor claims. Logos are the derived pearl files (assets/brand-<handle>.png), shown here in plum.
+  About v2, part 2: "Original bottles from N fragrance houses." The brands and N come from the theme setting "Brands", the
+  same list as the Brands page, A to Z. A calm, static row of logos (or the name where there is no logo file), each linking to
+  its brand collection. No awards, no distributor claims. Logos are the derived pearl files (assets/brand-<handle>.png),
+  shown here in plum.
 {%- endcomment -%}
 
 {%- liquid
   assign known = 'afnan,khadlaj,lattafa,faan,assaf,rasasi-perfumes,laverne,nabeel-perfumes,ibraq,le-falcone,lattafa-pride,armaf,zimaya,dkhoon-emirates' | split: ','
-  assign n = 0
-  for block in section.blocks
-    if block.settings.collection != blank
-      assign n = n | plus: 1
-    endif
-  endfor
-  assign counted = n
-  if section.settings.counted.size > 0
-    assign counted = section.settings.counted.size
-  endif
+  assign brands = settings.moments_brands | sort: 'title'
 -%}
 
-{%- if n > 0 -%}
+{%- if brands.size > 0 -%}
   <section class="m-brow" aria-labelledby="m-brow-title-{{ section.id }}">
     <div class="m-wrap">
-      <h2 class="m-brow__title" id="m-brow-title-{{ section.id }}">{{ 'about2.brands' | t: count: counted }}</h2>
+      <h2 class="m-brow__title" id="m-brow-title-{{ section.id }}">{{ 'about2.brands' | t: count: brands.size }}</h2>
       <ul class="m-brow__list">
-        {%- for block in section.blocks -%}
-          {%- assign c = block.settings.collection -%}
-          {%- if c != blank -%}
-            <li {{ block.shopify_attributes }}>
-              <a href="{{ c.url }}">
-                {%- if known contains c.handle -%}
-                  {%- assign logo = 'brand-' | append: c.handle | append: '.png' -%}
-                  <img src="{{ logo | asset_url }}" alt="{{ c.title | escape }}" width="120" height="24" loading="lazy" decoding="async">
-                {%- else -%}
-                  <span>{{ c.title }}</span>
-                {%- endif -%}
-              </a>
-            </li>
-          {%- endif -%}
+        {%- for c in brands -%}
+          <li>
+            <a href="{{ c.url }}">
+              {%- if known contains c.handle -%}
+                {%- assign logo = 'brand-' | append: c.handle | append: '.png' -%}
+                <img src="{{ logo | asset_url }}" alt="{{ c.title | escape }}" width="120" height="24" loading="lazy" decoding="async">
+              {%- else -%}
+                <span>{{ c.title }}</span>
+              {%- endif -%}
+            </a>
+          </li>
         {%- endfor -%}
       </ul>
     </div>
@@ -95,16 +84,7 @@
 {
   "name": "MOMENTS brands row",
   "limit": 1,
-  "settings": [
-    { "type": "collection_list", "id": "counted", "label": "Brands counted in the heading", "limit": 50, "info": "The same list as the Brands page. Left empty, the logos below are counted." }
-  ],
-  "blocks": [
-    {
-      "type": "brand",
-      "name": "Brand",
-      "settings": [{ "type": "collection", "id": "collection", "label": "Brand collection" }]
-    }
-  ],
+  "settings": [],
   "presets": [{ "name": "MOMENTS brands row" }]
 }
 {% endschema %}

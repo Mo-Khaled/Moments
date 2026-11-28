@@ -1,5 +1,5 @@
 """Registers a prepared list of Arabic translations (data/translations/brands-latin.json or alt-ar.json). DRY RUN unless
---apply (only after the owner's yes). Reads each field first, saves what it replaces, and skips a field whose Arabic is
+--apply (only after the owner's yes). Run without --apply, it counts what is already registered. Reads each field first, saves what it replaces, and skips a field whose Arabic is
 no longer the one the dry run showed. usage: python scripts/apply-rows.py <rows.json> [--apply]
        python scripts/apply-rows.py --rollback <backup.json>"""
 import datetime
@@ -28,17 +28,21 @@ by_id = {}
 for r in rows:
     by_id.setdefault(r['id'], []).append(r)
 ids = list(by_id)
-ready, skipped = [], []
+ready, skipped, applied = [], [], 0
 for i in range(0, len(ids), 25):
     for node in gql(READ, {'ids': ids[i:i + 25]})['translatableResourcesByIds']['nodes']:
         digest = {c['key']: c['digest'] for c in node['translatableContent']}
         current = {t['key']: t['value'] for t in node['translations']}
         for r in by_id[node['resourceId']]:
-            if r['key'] not in digest or current.get(r['key'], '') != r.get('old', ''):
+            if current.get(r['key'], '') == r['new']:
+                applied += 1
+            elif r['key'] not in digest or current.get(r['key'], '') != r.get('old', ''):
                 skipped.append(r)
             else:
                 ready.append({'id': r['id'], 'key': r['key'], 'old': current.get(r['key'], ''), 'new': r['new'], 'digest': digest[r['key']]})
-print(len(ready), 'ready,', len(skipped), 'changed since the dry run (left alone)')
+print(applied, 'already applied,', len(ready), 'ready,', len(skipped), 'changed since the dry run (left alone), of', len(rows))
+for r in skipped[:20]:
+    print('  left', r['id'], r['key'])
 if '--apply' not in sys.argv:
     print('DRY RUN: nothing written.')
     sys.exit()

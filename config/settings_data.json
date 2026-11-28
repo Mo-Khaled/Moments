@@ -33,6 +33,7 @@
     "page_transition_enabled": false,
     "transition_to_main_product": false,
     "badge_position": "top-left",
+    "moments_brands": ["afnan", "armaf", "asdaf", "assaf", "banafa-for-oud", "dkhoon-emirates", "faan", "ibraq", "khadlaj", "lattafa", "lattafa-pride", "laverne", "le-bonheur", "le-falcone", "nabeel-perfumes", "rasasi-perfumes", "zimaya", "amarah-perfumes", "french-avenue", "almas-perfumes", "arabiyat-sugar"],
     "badge_corner_radius": 40,
     "badge_sale_color_scheme": "scheme-3",
     "badge_sold_out_color_scheme": "scheme-4",

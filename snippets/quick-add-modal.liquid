@@ -38,6 +38,11 @@
     }
   }
 
+  /* closed means gone: on phones the rule above would otherwise draw it, empty, below the screen */
+  .quick-add-modal:not([open]) {
+    display: none;
+  }
+
   .quick-add-modal[open] {
     @media screen and (min-width: 750px) {
       display: flex;

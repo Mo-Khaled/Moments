@@ -2300,6 +2300,13 @@
         "default": 3000
       },
       {
+        "type": "collection_list",
+        "id": "moments_brands",
+        "label": "Brands",
+        "info": "Every brand collection the store carries. The Brands page and the About page show this list, A to Z.",
+        "limit": 50
+      },
+      {
         "type": "text",
         "id": "moments_primary_nav",
         "label": "Primary navigation items",

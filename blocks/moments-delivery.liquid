@@ -43,9 +43,6 @@
     <div class="m-delivery__ship" data-m-ship role="status">
       {%- if cart.item_count == 0 -%}
         {%- assign amount = threshold | money_without_trailing_zeros -%}
-        {%- if request.locale.iso_code == 'ar' -%}
-          {%- assign amount = amount | strip_html | remove: 'LE' | strip | replace: ',', '٬' | append: ' ج.م' -%}
-        {%- endif -%}
         <p class="m-delivery__offer">{{ 'moments_pdp.ship_empty' | t: amount: amount }}</p>
       {%- else -%}
       <p>
@@ -139,7 +136,7 @@
     inline-size: 100%;
     padding: 14px;
     border: 1px solid var(--m-hairline, #E6DDE3);
-    border-radius: 4px;
+    border-radius: var(--m-radius-box, 12px);
     font-size: 0.875rem;
     line-height: 1.45;
   }

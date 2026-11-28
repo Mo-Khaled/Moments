@@ -48,6 +48,8 @@
   {{ block.shopify_attributes }}
   data-product-id="{{ product.id }}"
 >
+  {%- comment -%} Owner 2026-11-28: the line shows only the real count, and only when it is low. {%- endcomment -%}
+  {%- if status == 'low' -%}
   <span
     class="product-inventory__status"
   >
@@ -62,16 +64,15 @@
       role="status"
       aria-label="{{ 'accessibility.inventory_status' | t }}"
     >
-      {%- if status == 'low' -%}
-        {{- 'moments_pdp.only_left' | t: count: inventory_quantity -}}
-      {%- else -%}
-        {{- translation_key | t -}}
-      {%- endif -%}
+      {{- 'moments_pdp.only_left' | t: count: inventory_quantity -}}
     </span>
   </span>
+  {%- endif -%}
 </product-inventory>
 
 {% stylesheet %}
+  product-inventory:not(:has(.product-inventory__status)) { display: none; }
+
   .product-inventory__status {
     display: flex;
     align-items: center;
