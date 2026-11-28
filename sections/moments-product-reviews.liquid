@@ -1,0 +1,49 @@
+{%- comment -%}
+  Product reviews. Nothing at all is rendered while the product has no reviews. Once it has some, this shows the reviews
+  app's block when one was added here in the theme editor, otherwise Judge.me's own widget markup (its app embed must be
+  on). Source of the markup: judge.me help, "Adding the Review Widget in a tab on the product page".
+{%- endcomment -%}
+
+{%- liquid
+  assign count = product.metafields.reviews.rating_count.value | plus: 0
+-%}
+
+{%- if count > 0 -%}
+  <section class="m-reviews page-width" id="moments-reviews" aria-labelledby="MomentsReviews-{{ section.id }}">
+    <h2 id="MomentsReviews-{{ section.id }}">{{ 'moments_pdp.reviews' | t }}</h2>
+    {%- if section.blocks.size > 0 -%}
+      {% content_for 'blocks' %}
+    {%- else -%}
+      <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget"
+        data-product-title="{{ product.title | escape }}" data-id="{{ product.id }}" data-product-id="{{ product.id }}"
+        data-widget="review" data-auto-install="false"
+        data-shop-reviews-count="{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}"
+        data-entry-point="review_widget.js" data-entry-key="review-widget/main.js">
+        {%- if product.metafields.judgeme.widget.size > 20 -%}
+          <div class="jdgm-legacy-widget-content">{{ product.metafields.judgeme.widget }}</div>
+        {%- endif -%}
+      </div>
+      {%- if product.metafields.judgeme.review_widget_data -%}
+        <script>
+          window.jdgm = window.jdgm || {};
+          jdgm.data = jdgm.data || {};
+          jdgm.data.reviewWidget = jdgm.data.reviewWidget || {};
+          jdgm.data.reviewWidget[{{ product.id }}] = {{ product.metafields.judgeme.review_widget_data }};
+        </script>
+      {%- endif -%}
+    {%- endif -%}
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .m-reviews { padding-block: 32px; scroll-margin-block-start: 96px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments product reviews",
+  "blocks": [{ "type": "@app" }],
+  "settings": [],
+  "presets": [{ "name": "Moments product reviews" }]
+}
+{% endschema %}
