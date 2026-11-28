@@ -2204,3 +2204,7 @@ html:root body {
     color-scheme: only light;
   }
 }
+
+/* Product page size and gender lines in the text face: the title face draws "1" and "0" like "I" and "O", so "100ml"
+   read as "IOOml" (owner 2026-11-28). Arabic lines keep their own face and digits. */
+html[lang='en'] .product-details .text-block :is(h5, h6, p) { font-family: var(--font-body--family); }
