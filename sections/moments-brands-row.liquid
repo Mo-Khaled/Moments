@@ -1,5 +1,5 @@
 {%- comment -%}
-  About v2, part 2: "Original bottles from N fragrance houses." N is counted from the brand blocks below (the brands the store carries), not typed.
+  About v2, part 2: "Original bottles from N fragrance houses." N is counted, not typed: the "counted" list (every brand the store carries), or else the logo blocks below.
   A calm, static row of logos, each linking to its brand collection. ASDAF and ASSAF stay separate brands (add both as blocks when both have a
   collection). No awards, no distributor claims. Logos are the derived pearl files (assets/brand-<handle>.png), shown here in plum.
 {%- endcomment -%}
@@ -12,12 +12,16 @@
       assign n = n | plus: 1
     endif
   endfor
+  assign counted = n
+  if section.settings.counted.size > 0
+    assign counted = section.settings.counted.size
+  endif
 -%}
 
 {%- if n > 0 -%}
   <section class="m-brow" aria-labelledby="m-brow-title-{{ section.id }}">
     <div class="m-wrap">
-      <h2 class="m-brow__title" id="m-brow-title-{{ section.id }}">{{ 'about2.brands' | t: count: n }}</h2>
+      <h2 class="m-brow__title" id="m-brow-title-{{ section.id }}">{{ 'about2.brands' | t: count: counted }}</h2>
       <ul class="m-brow__list">
         {%- for block in section.blocks -%}
           {%- assign c = block.settings.collection -%}
@@ -91,7 +95,9 @@
 {
   "name": "MOMENTS brands row",
   "limit": 1,
-  "settings": [],
+  "settings": [
+    { "type": "collection_list", "id": "counted", "label": "Brands counted in the heading", "limit": 50, "info": "The same list as the Brands page. Left empty, the logos below are counted." }
+  ],
   "blocks": [
     {
       "type": "brand",

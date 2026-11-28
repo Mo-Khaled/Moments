@@ -62,7 +62,11 @@
       role="status"
       aria-label="{{ 'accessibility.inventory_status' | t }}"
     >
-      {{- translation_key | t -}}
+      {%- if status == 'low' -%}
+        {{- 'moments_pdp.only_left' | t: count: inventory_quantity -}}
+      {%- else -%}
+        {{- translation_key | t -}}
+      {%- endif -%}
     </span>
   </span>
 </product-inventory>

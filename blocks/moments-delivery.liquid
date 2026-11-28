@@ -1,6 +1,6 @@
 {%- doc -%}
   Product page, under Add to cart: a three-step timeline (ordered today, shipped the next business day, delivered in the
-  date range), then free shipping progress for the current cart (threshold: theme setting moments_free_shipping), cash
+  date range), then free shipping (the offer for an empty cart, otherwise progress for the current cart) (threshold: theme setting moments_free_shipping), cash
   on delivery (theme setting moments_show_cod) and the returns policy. Dates follow the theme's delivery range in
   business days from today in Cairo; Fridays and the listed holidays are not business days, and orders from the cut-off
   time count from the next business day. The progress redraws when the cart changes.
@@ -16,7 +16,7 @@
   if threshold > 0 and remaining > 0
     assign percent = cart.total_price | times: 100 | divided_by: threshold
   endif
-  assign returns_url = routes.root_url | append: '/pages/returns-exchange-policy' | replace: '//', '/'
+  assign returns_url = routes.root_url | append: '/policies/refund-policy' | replace: '//', '/'
 -%}
 
 <div class="m-delivery" data-m-delivery data-section="{{ section.id }}" {{ block.shopify_attributes }}>
@@ -41,6 +41,13 @@
   {%- endif -%}
   {%- if threshold > 0 -%}
     <div class="m-delivery__ship" data-m-ship role="status">
+      {%- if cart.item_count == 0 -%}
+        {%- assign amount = threshold | money_without_trailing_zeros -%}
+        {%- if request.locale.iso_code == 'ar' -%}
+          {%- assign amount = amount | strip_html | remove: 'LE' | strip | replace: ',', '٬' | append: ' ج.م' -%}
+        {%- endif -%}
+        <p class="m-delivery__offer">{{ 'moments_pdp.ship_empty' | t: amount: amount }}</p>
+      {%- else -%}
       <p>
         {%- if remaining > 0 -%}
           {%- assign amount = remaining | money_without_trailing_zeros -%}
@@ -50,6 +57,7 @@
         {%- endif -%}
       </p>
       <span class="m-delivery__track" aria-hidden="true"><span style="inline-size: {{ percent }}%"></span></span>
+      {%- endif -%}
     </div>
   {%- endif -%}
   <ul role="list">
@@ -164,6 +172,7 @@
   .m-steps span { display: grid; font-size: 0.75rem; line-height: 1.5; color: var(--m-text-muted); }
 
   .m-delivery p { margin: 0 0 8px; font-weight: 600; color: var(--m-plum); }
+  .m-delivery p.m-delivery__offer { margin: 0; }
 
   .m-delivery__track {
     display: block;

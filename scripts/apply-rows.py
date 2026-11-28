@@ -42,7 +42,7 @@ print(len(ready), 'ready,', len(skipped), 'changed since the dry run (left alone
 if '--apply' not in sys.argv:
     print('DRY RUN: nothing written.')
     sys.exit()
-backup = os.path.join(ROOT, 'data', 'backups', f"rows-before-{datetime.datetime.now():%Y%m%d-%H%M}.json")
+backup = os.path.join(ROOT, 'data', 'backups', f"rows-before-{os.path.splitext(os.path.basename(sys.argv[1]))[0]}-{datetime.datetime.now():%Y%m%d-%H%M%S}.json")
 json.dump(ready, open(backup, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 grouped = {}
 for r in ready:

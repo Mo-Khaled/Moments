@@ -3,7 +3,7 @@
   packshot contained and uncropped with a remove control) and a summary card (count, subtotal, free-shipping progress, Checkout).
   Below it: filter chips (All, the six moments, For Her, For Him), a search field, and the product grid. The grid uses the REAL product
   cards (fetched from the collection and search pages), so the card, the moment label, the brand and the contained image are the same
-  everywhere; each card gets a full-width "Add to bundle" button (disabled "Sold out" when nothing is available). "Load more" fetches the
+  everywhere; each card gets a full-width "Add to bundle" button. Sold-out bottles are left out (owner 2026-11-28). "Load more" fetches the
   next page. No ratings or reviews: none exist.
 
   Tiers (setting, default OFF): when off there is no discount wording anywhere, only the real subtotal and free-shipping progress.
@@ -671,12 +671,11 @@
         const link = li.querySelector('a[href*="/products/"]');
         if (!link) return null;
         const card = li.querySelector('product-card');
-        if (card && card.dataset.bundleEligible === 'false') return null;
+        if (card && (card.dataset.bundleEligible === 'false' || card.dataset.available === 'false')) return null;
         const handle = (link.getAttribute('href').split('/products/')[1] || '').split('?')[0];
-        const sold = /sold out/i.test(li.textContent);
         const btn = document.createElement('button');
         btn.type = 'button'; btn.className = 'm-add'; btn.dataset.handle = handle;
-        btn.textContent = sold ? labels.sold : labels.add; btn.disabled = sold;
+        btn.textContent = labels.add;
         li.appendChild(btn);
         return li;
       };
@@ -684,6 +683,8 @@
         if (loading) return; loading = true;
         const moreBtn = $('[data-m-more]'); moreBtn.disabled = true;
         if (reset) { page = 1; gridEl.textContent = ''; $('[data-m-none]').hidden = true; }
+        const before = gridEl.children.length;
+        let empty = false;
         try {
           const res = await fetch(buildUrl(page));
           const html = await res.text();
@@ -692,9 +693,12 @@
           const cards = [...doc.querySelectorAll('product-card')].map((c) => c.closest('li') || c);
           cards.forEach((li) => { const node = document.importNode(li, true); const el = node.tagName === 'LI' ? node : (() => { const w = document.createElement('li'); w.appendChild(node); return w; })(); if (decorate(el)) gridEl.appendChild(el); });
           more = cards.length >= 12 && !!doc.querySelector('a[href*="page=' + (page + 1) + '"]');
-          if (!gridEl.children.length) $('[data-m-none]').hidden = false;
+          empty = more && gridEl.children.length === before;
+          if (!gridEl.children.length && !more) $('[data-m-none]').hidden = false;
         } catch (e) { showError(labels.error); }
         loading = false; moreBtn.disabled = false; moreBtn.hidden = !more;
+        // a page with nothing to show (all sold out or outside the bundle) moves on to the next one
+        if (empty) { page += 1; await load(false); }
       };
       $('[data-m-more]').addEventListener('click', () => { page += 1; load(false); });
 
