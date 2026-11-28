@@ -109,6 +109,8 @@
     document.addEventListener('quantity-selector:update', later);
     document.addEventListener('cart:update', () => setTimeout(apply, 900));
     document.addEventListener('variant:update', (e) => {
+      // only this product's own picker: other products on the page (cards, quick add) send the same event
+      if (!scope()?.contains(e.target)) return;
       const next = e.detail?.data?.html?.querySelector('[data-m-choice]');
       const el = box();
       if (el && next) {
