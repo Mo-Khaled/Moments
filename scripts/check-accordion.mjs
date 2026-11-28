@@ -5,7 +5,7 @@
 // usage: node scripts/check-accordion.mjs [theme id]
 import { chromium, devices } from 'playwright-core';
 const THEME = process.argv[2] || '162401091775';
-const OUT = 'Claude outputs/step1';
+const OUT = process.env.OUT || 'Claude outputs/step1';
 const b = await chromium.launch({ channel: 'chrome', headless: true });
 
 async function visit(opts, lang, handle) {
@@ -52,8 +52,11 @@ const press = (p, index, at, how = 'click') => p.evaluate(async ([index, at, how
   return { tab: index, at: Math.round(before), moved: +worst.toFixed(1), open, expanded: button.getAttribute('aria-expanded'), end: heights.at(-1), between: heights.filter((h) => h > 0 && h < heights.at(-1)).length };
 }, [index, at, how]);
 
+// ONLY=phone-en runs one size and language (and skips the reduced-motion and sold-out passes)
+const ONLY = process.env.ONLY;
 for (const [size, opts] of [['phone', devices['iPhone SE']], ['desktop', { viewport: { width: 1440, height: 900 } }], ['android', devices['Pixel 7']]]) {
   for (const lang of ['en', 'ar']) {
+    if (ONLY && ONLY !== `${size}-${lang}`) continue;
     const { ctx, p, errors } = await visit(opts, lang, '9-pm-night-out');
     const facts = await p.evaluate(() => ({
       theme: window.Shopify.theme.id,
@@ -120,12 +123,12 @@ for (const [size, opts] of [['phone', devices['iPhone SE']], ['desktop', { viewp
   }
 }
 
-{
+if (!ONLY) {
   const { ctx, p } = await visit({ ...devices['iPhone SE'], reducedMotion: 'reduce' }, 'en', '9-pm-night-out');
   for (const i of [2, 0]) console.log('reduced motion', JSON.stringify(await press(p, i, 300)));
   await ctx.close();
 }
-for (const lang of ['en', 'ar']) {
+for (const lang of ONLY ? [] : ['en', 'ar']) {
   const { ctx, p } = await visit(devices['iPhone SE'], lang, 'afeef');
   await p.evaluate(() => scrollTo({ top: 2200, behavior: 'instant' }));
   await p.waitForTimeout(1500);

@@ -363,3 +363,11 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 ### 2026-11-28 theme-editor edits pulled into the repo (nothing pushed)
 - Live pulled after the push: Judge.me app embed (config/settings_data.json), Judge.me review widget block on the product template (review_data "sample_data"), collection template "Collection heading" section enabled. Repo synced (c6d9696); unpushed offer template change re-applied on top (9892b36).
 - Rule (owner): never push settings_data.json or template JSON to live without pulling and merging; push.sh now refuses JSON files, push-commit.sh compares with the live copy.
+
+### 2026-11-28 product page offer, accordion, review widget and tax line removed, size line font (live #162553200831, owner yes)
+- Live pulled first: settings_data.json (Judge.me, Wishlist Guru x2 embeds), product.json and collection.json equal the last sync c6d9696; nothing to merge, settings_data.json not pushed.
+- Pushed with scripts/push-commit.sh, in order: 98833ac (without templates/product.json: its parent predates the editor edits), 786cbb8, 9892b36 (product.json on top of the editor edits), 9c5a997, e87eb5f, 29f8f5c, 0179910, 3ac745e. c6d9696 skipped (already live).
+- Full live theme pulled after: all 843 files equal the repo; the three app embeds remain.
+- Checked live, EN + AR, iPhone SE, Pixel 7 and desktop, one page load per 9 s: bundle cards with prices (drawer closed and open), no tax line, delivery timeline (after the 15:00 cut-off: shipped Mon 30 Nov, delivered Tue 1 - Sat 5 Dec), no Judge.me widget, layout shift 0 to 0.002, accordion heading held to 0.5 px (the first press right after load moved 2 to 18 px while pictures above settle), keyboard, reduced motion, sold-out sticky bar disabled. The add-on stays hidden (setting empty on live).
+- Rollback, newest first (each restores that commit's files; new block files stay unused):
+  for c in 3ac745e 0179910 29f8f5c e87eb5f 9c5a997 9892b36 786cbb8 98833ac; do git revert --no-edit $c && bash scripts/push-commit.sh HEAD; done
