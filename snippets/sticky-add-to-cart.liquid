@@ -56,12 +56,15 @@
       class="button sticky-atc__button"
       data-sticky-atc-add
       data-product-url="{{ product.url | append: '.js' }}"
+      {%- unless current_variant.available %} disabled{% endunless %}
     >
-      {%- if is_arabic -%}
+      {%- unless current_variant.available -%}
+        {{ 'content.product_badge_sold_out' | t }}
+      {%- elsif is_arabic -%}
         أضف للسلة
       {%- else -%}
         Add to cart
-      {%- endif -%}
+      {%- endunless -%}
     </button>
   </div>
 

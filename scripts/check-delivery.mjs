@@ -24,7 +24,7 @@ for (const lang of ['en', 'ar']) {
     await p.waitForTimeout(2500);
     const got = await p.evaluate(() => ({
       theme: window.Shopify.theme.id,
-      eta: [...document.querySelector('[data-m-step="delivered"]').children].map((n) => n.textContent).join(' '),
+      eta: [...document.querySelector('[data-m-step="delivered"]').children].map((n) => n.textContent).join(' ').replace(/ /g, ' '),
       returns: document.querySelector('[data-m-delivery] li a').textContent.trim(),
       tab: document.querySelector('.m-tabs > [data-m-tab]:last-child .rte p').textContent,
       card: document.querySelectorAll('.m-hint').length, pill: document.querySelectorAll('.m-hintpill').length,

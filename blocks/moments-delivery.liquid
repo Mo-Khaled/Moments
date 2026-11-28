@@ -92,7 +92,8 @@
       const format = new Intl.DateTimeFormat(ar ? 'ar-EG' : 'en-GB', { timeZone: 'UTC', weekday: ar ? 'long' : 'short', day: 'numeric', month: ar ? 'long' : 'short' });
       const words = (d) => {
         const get = Object.fromEntries(format.formatToParts(d).map((p) => [p.type, p.value]));
-        return `${get.weekday} ${get.day} ${get.month}`;
+        // the day and month stay together: a narrow column breaks only after the weekday
+        return `${get.weekday} ${get.day} ${get.month}`;
       };
       const put = (name, ...lines) => {
         eta.querySelector(`[data-m-step="${name}"]`).replaceChildren(...lines.map((text) => Object.assign(document.createElement('bdi'), { textContent: text })));
@@ -145,7 +146,7 @@
     text-align: center;
   }
 
-  .m-steps li { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; padding-inline: 2px; }
+  .m-steps li { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; padding-inline: 6px; }
 
   /* the line from one step to the next */
   .m-steps li + li::before {
