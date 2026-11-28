@@ -381,3 +381,13 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - The default page template has its text block switched off, so a new template, templates/page.policy.json (the page's own text only), was pushed (f5aa7da) and /pages/delivery-policy moved from "returns-exchange-policy" to "policy".
 - Checked live, EN + AR phone: shipping heading and text, no sideways scroll (scripts/check-shipping-page.mjs).
 - Rollback: python scripts/set-page-template.py delivery-policy returns-exchange-policy
+
+### 2026-11-29 corners, stock line, gift card unticked, one brands list, scent story, arrows (live #162553200831, owner asked)
+- Before: full live pull equalled the repo as of the parent of 3799498 (no theme-editor drift); settings_data.json had the Judge.me and two Wishlist Guru embeds. Staging (#162401091775) theme code equalled the repo; its settings, collection.json and index.json carry their own editor edits (not pushed).
+- Pushed with scripts/push-commit.sh, in order: 3799498, 8f2d196, f0bf29b, c7bc694, ce0ccdb, 4b66220. Merge of settings_data.json: live had nothing the repo lacked; the push added only current.moments_brands (21 brands).
+- After: full live pull equals the repo at 4b66220 for every theme file; the three app embeds remain.
+- Checked staging, then live, EN + AR, phone and desktop, one page load per 8-10 s: "Only 4 left" / «باقي ٤ فقط» at 4 in stock, no stock line above 5, cards 12px and tags/buttons 40px on the new components, quick-add window hidden, returns links to the Refund policy, Arabic shipping lines without a thousands separator (٣٠٠٠, ١٦٥٠), About with 21 brands and no old occasion names, home descriptions name the six moments, 21 brand cards, bundle picker without sold-out bottles, no sideways scroll, no missing translations, no script errors. Test carts cleared.
+- Gift card: checked on staging (unticked on load and after Back, window rounded). On live it stays hidden: theme setting moments_addon_products is empty, so the live gift bag test was not run.
+- Not part of this push, seen on staging: the three tags in the About "about our collection" card are square (sections/moments-about-explore.liquid, .m-aex__badges li, older code); related product cards use their own 16px corner.
+- Rollback, newest first (new snippet files stay unused):
+  for c in 4b66220 ce0ccdb c7bc694 f0bf29b 8f2d196 3799498; do git revert --no-edit $c && bash scripts/push-commit.sh HEAD; done
