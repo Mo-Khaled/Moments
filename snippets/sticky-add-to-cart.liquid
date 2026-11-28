@@ -10,10 +10,6 @@
   assign product = product | default: closest.product
   assign current_variant = product.selected_or_first_available_variant
 
-  assign is_arabic = false
-  if request.locale.iso_code == 'ar'
-    assign is_arabic = true
-  endif
 -%}
 
 {%- if product != blank -%}
@@ -38,16 +34,13 @@
             assign show_stock = true
           endif
         -%}
+        {%- capture count_html -%}<span data-sticky-atc-stock-count>{{ current_variant.inventory_quantity }}</span>{%- endcapture -%}
         <span
           class="sticky-atc__stock"
           data-sticky-atc-stock
           {%- unless show_stock %} hidden{% endunless %}
         >
-          {%- if is_arabic -%}
-            باقي <span data-sticky-atc-stock-count>{{ current_variant.inventory_quantity }}</span> بس
-          {%- else -%}
-            Only <span data-sticky-atc-stock-count>{{ current_variant.inventory_quantity }}</span> left
-          {%- endif -%}
+          {{- 'moments_pdp.only_left' | t: count: '__N__' | replace: '__N__', count_html -}}
         </span>
       </span>
     </a>
@@ -60,10 +53,8 @@
     >
       {%- unless current_variant.available -%}
         {{ 'content.product_badge_sold_out' | t }}
-      {%- elsif is_arabic -%}
-        أضف للسلة
       {%- else -%}
-        Add to cart
+        {{ 'products.product.add_to_cart' | t }}
       {%- endunless -%}
     </button>
   </div>

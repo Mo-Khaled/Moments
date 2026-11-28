@@ -64,7 +64,7 @@ for (const url of urls) {
   const data = await grab();
   fs.writeFileSync(file, JSON.stringify({ url, status: r.status(), final: p.url(), ...data }));
   console.log(++done, r.status(), url, data.items.length);
-  await p.waitForTimeout(3500);
+  await p.waitForTimeout(6000);
 }
 await b.close();
 console.log('finished', done);

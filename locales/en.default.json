@@ -1519,7 +1519,17 @@
     "breadcrumb_home": "Home"
   },
   "home_bakhoor": {"title": "Home & Bakhoor", "type_bakhoor": "Bakhoor", "type_air": "Air fresheners"},
+  "moments_policies": {
+    "privacy-policy": "Privacy policy",
+    "refund-policy": "Returns policy",
+    "terms-of-service": "Terms of service",
+    "shipping-policy": "Shipping policy",
+    "contact-information": "Contact us"
+  },
   "moments_pdp": {
+    "whatsapp": "WhatsApp",
+    "open_maps": "Open in Maps",
+    "only_left": "Only {{ count }} left",
     "choice_legend": "How to buy",
     "choice_single": "This bottle",
     "choice_bundle": "In a 3-bottle bundle",

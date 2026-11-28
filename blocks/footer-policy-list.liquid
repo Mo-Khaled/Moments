@@ -1,7 +1,28 @@
 
+{%- comment -%}
+  Terms and policies. Phones: an accordion like the other footer groups (no white pop-up); desktop: the small menu.
+  Names from the locale files (moments_policies, the glossary), by the policy's own address.
+{%- endcomment -%}
 {% if shop.policies.size > 0 %}
+  {%- capture policy_links -%}
+    {%- for policy in shop.policies -%}
+      {%- if policy != blank -%}
+        {%- assign policy_key = policy.url | split: '/' | last -%}
+        {%- capture policy_name -%}{{ 'moments_policies.' | append: policy_key | t }}{%- endcapture -%}
+        {%- if policy_name contains 'translation missing' -%}{%- assign policy_name = policy.title -%}{%- endif -%}
+        <li><a href="{{ policy.url }}" class="footer-utilities__text">{{ policy_name | escape }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  <details class="m-policies footer-utilities__text" {{ block.shopify_attributes }}>
+    <summary style="{% render 'typography-style', preset: 'custom', settings: block.settings %}">
+      <span>{{ 'content.terms_and_policies' | t }}</span>
+      <span class="m-policies__icon svg-wrapper icon-caret" aria-hidden="true">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+    </summary>
+    <ul class="list-unstyled m-policies__list">{{ policy_links }}</ul>
+  </details>
   <anchored-popover-component
-    class="footer-utilities__policy-list footer-utilities__text"
+    class="footer-utilities__policy-list footer-utilities__text m-policies-desktop"
     data-hover-triggered="true"
   >
     <button
@@ -10,7 +31,6 @@
       popovertargetaction="toggle"
       ref="trigger"
       style="{% render 'typography-style', preset: 'custom', settings: block.settings %}"
-      {{ block.shopify_attributes }}
     >
       {{ 'content.terms_and_policies' | t }}
     </button>
@@ -27,24 +47,32 @@
           {% if block.settings.font_size != "" %}custom-font-size{% endif %}
         "
       >
-        {%- for policy in shop.policies -%}
-          {%- if policy != blank -%}
-            <li>
-              <a
-                href="{{ policy.url }}"
-                class="footer-utilities__text"
-              >
-                {{- policy.title | escape -}}
-              </a>
-            </li>
-          {%- endif -%}
-        {%- endfor -%}
+        {{ policy_links }}
       </ul>
     </div>
   </anchored-popover-component>
 {% endif %}
 
 {% stylesheet %}
+  /* phones: an accordion row like the footer's menu groups; desktop: the small menu */
+  .m-policies { inline-size: 100%; }
+  .m-policies summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: 44px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .m-policies summary::-webkit-details-marker { display: none; }
+  .m-policies__icon { inline-size: 12px; transition: rotate 200ms ease-out; }
+  .m-policies[open] .m-policies__icon { rotate: 180deg; }
+  .m-policies__list { display: grid; gap: 12px; padding-block: 4px 12px; }
+  .m-policies__list a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { .m-policies__icon { transition: none; } }
+  @media screen and (min-width: 750px) { .m-policies { display: none; } }
+  @media screen and (max-width: 749px) { .m-policies-desktop { display: none; } }
+
   .policy-list-trigger {
     anchor-name: --terms-policies-trigger;
     cursor: pointer;
