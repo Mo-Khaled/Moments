@@ -17,6 +17,8 @@ for f in $files; do
   mkdir -p "$T/$(dirname "$f")"; git show "$c:$f" > "$T/$f"
   if git cat-file -e "$c^:$f" 2>/dev/null; then
     if ! cmp -s <(git show "$c^:$f" | tr -d '\r') <(tr -d '\r' < "$L/$f" 2>/dev/null); then echo "refusing: live $f is not the parent version"; exit 1; fi
+  elif [ -f "$L/$f" ] && ! cmp -s <(tr -d '\r' < "$T/$f") <(tr -d '\r' < "$L/$f"); then
+    echo "refusing: live already has a different $f (made in the editor?)"; exit 1
   fi
 done
 shopify theme push --path "$T" --theme "$expected" --allow-live $only 2>&1 | grep -iE "success|error" | head -1
