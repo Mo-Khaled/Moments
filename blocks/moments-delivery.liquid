@@ -152,6 +152,8 @@
   }
 
   .m-steps li { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; padding-inline: 6px; }
+  /* the Arabic list style aligns text to the right: each step's words and dates sit centred under its circle */
+  .m-delivery .m-steps li { text-align: center; }
 
   /* the line from one step to the next */
   .m-steps li + li::before {

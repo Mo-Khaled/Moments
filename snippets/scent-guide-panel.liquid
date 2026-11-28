@@ -296,7 +296,7 @@
     {%- if seasons != blank -%}
       <div class="m-block">
         <h3>{{ 'moments_scent.best_season' | t }}</h3>
-        <ul class="m-tiles" role="list">
+        <ul class="m-picks" role="list">
           {%- assign season_keys = 'spring,summer,autumn,winter' | split: ',' -%}
           {%- for season in season_keys -%}
             {%- liquid
@@ -306,7 +306,7 @@
               endif
               assign label_key = 'moments_scent.' | append: season
             -%}
-            <li class="m-tile{% if on %} m-tile--on{% endif %}">
+            <li class="m-pick{% if on %} m-pick--on{% endif %}">
               {% render 'moments-season-icon', name: season %}
               <span>{{ label_key | t }}</span>
               {%- if on -%}<span class="visually-hidden">{{ 'moments_scent.yes' | t }}</span>{%- else -%}<span class="visually-hidden">{{ 'moments_scent.no' | t }}</span>{%- endif -%}
@@ -318,7 +318,7 @@
     {%- if times != blank -%}
       <div class="m-block">
         <h3>{{ 'moments_scent.best_time' | t }}</h3>
-        <ul class="m-tiles m-tiles--two" role="list">
+        <ul class="m-picks m-picks--two" role="list">
           {%- assign time_keys = 'day,night' | split: ',' -%}
           {%- for time in time_keys -%}
             {%- liquid
@@ -328,7 +328,7 @@
               endif
               assign label_key = 'moments_scent.' | append: time
             -%}
-            <li class="m-tile{% if on %} m-tile--on{% endif %}">
+            <li class="m-pick{% if on %} m-pick--on{% endif %}">
               {% render 'moments-season-icon', name: time %}
               <span>{{ label_key | t }}</span>
               {%- if on -%}<span class="visually-hidden">{{ 'moments_scent.yes' | t }}</span>{%- else -%}<span class="visually-hidden">{{ 'moments_scent.no' | t }}</span>{%- endif -%}
