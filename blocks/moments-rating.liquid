@@ -1,0 +1,58 @@
+{%- doc -%}
+  Product page rating line: stars and count, linked to the reviews section. Rendered only when the product has 3 or more
+  real reviews (Shopify's standard review metafields, which the reviews app fills). Otherwise nothing at all.
+{%- enddoc -%}
+
+{%- liquid
+  assign count = closest.product.metafields.reviews.rating_count.value | plus: 0
+  assign score = closest.product.metafields.reviews.rating.value.rating | plus: 0.0
+  assign top = closest.product.metafields.reviews.rating.value.scale_max | default: 5
+-%}
+
+{%- if count >= 3 and score > 0 -%}
+  {%- liquid
+    assign shown = score | round: 1
+    assign percent = score | times: 100 | divided_by: top
+    capture label
+      echo 'moments_pdp.rating_label' | t: rating: shown, count: count
+    endcapture
+  -%}
+  <a class="m-rating" href="#moments-reviews" aria-label="{{ label | strip | escape }}" {{ block.shopify_attributes }}>
+    <span class="m-rating__stars" aria-hidden="true" style="--m-rating: {{ percent }}%">★★★★★</span>
+    <span aria-hidden="true"><bdi>{{ shown }}</bdi> (<bdi>{{ count }}</bdi>)</span>
+  </a>
+{%- endif -%}
+
+{% stylesheet %}
+  .m-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    min-block-size: 32px;
+    font-size: 0.875rem;
+    color: var(--m-text-muted);
+    text-decoration: none;
+  }
+
+  .m-rating__stars {
+    letter-spacing: 2px;
+    color: transparent;
+    background: linear-gradient(90deg, var(--m-plum) var(--m-rating), color-mix(in srgb, var(--m-plum) 22%, transparent) var(--m-rating));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  html[dir='rtl'] .m-rating__stars {
+    background-image: linear-gradient(270deg, var(--m-plum) var(--m-rating), color-mix(in srgb, var(--m-plum) 22%, transparent) var(--m-rating));
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments rating line",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Moments rating line" }]
+}
+{% endschema %}

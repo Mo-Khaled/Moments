@@ -1,0 +1,70 @@
+{%- doc -%}
+  Product page: "Brand · Moment" above the name. The brand links to its collection; the moment is the product's first
+  moment collection in the same order the product cards use (theme setting moments_handles).
+{%- enddoc -%}
+
+{%- liquid
+  assign item = closest.product
+  assign brand_col = item.vendor | handleize
+  assign brand_col = collections[brand_col]
+  assign moment_col = nil
+  assign moment_label = ''
+  assign handles = settings.moments_handles | split: ','
+  for handle in handles
+    assign handle = handle | strip
+    assign hit = item.collections | where: 'handle', handle | first
+    if hit != blank
+      assign key = handle | remove: '-moment' | replace: '-', '_'
+      assign label_key = 'moments.' | append: key
+      assign moment_label = label_key | t
+      if moment_label contains 'ranslation missing'
+        assign moment_label = hit.title
+      endif
+      assign moment_col = hit
+      break
+    endif
+  endfor
+-%}
+
+<p class="m-brandline" {{ block.shopify_attributes }}>
+  {%- if brand_col.handle != blank -%}
+    <a href="{{ brand_col.url }}">{% render 'vendor-name', vendor: item.vendor %}</a>
+  {%- else -%}
+    <span>{% render 'vendor-name', vendor: item.vendor %}</span>
+  {%- endif -%}
+  {%- if moment_col != nil -%}
+    <span aria-hidden="true">&middot;</span><a href="{{ moment_col.url }}">{{ moment_label }}</a>
+  {%- endif -%}
+</p>
+
+{% stylesheet %}
+  .m-brandline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+    inline-size: 100%;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--m-text-muted);
+  }
+
+  .m-brandline a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 32px;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments brand and moment",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Moments brand and moment" }]
+}
+{% endschema %}

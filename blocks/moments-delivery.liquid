@@ -1,0 +1,155 @@
+{%- doc -%}
+  Product page, under Add to cart: free shipping progress for the current cart (threshold: the one theme setting
+  moments_free_shipping), the delivery dates (today plus 2 to 5 business days in Cairo, Fridays not counted), cash on
+  delivery (theme setting moments_show_cod) and the returns policy. The progress redraws when the cart changes.
+{%- enddoc -%}
+
+{%- liquid
+  assign threshold = settings.moments_free_shipping | times: 100
+  assign remaining = threshold | minus: cart.total_price
+  assign percent = 100
+  if threshold > 0 and remaining > 0
+    assign percent = cart.total_price | times: 100 | divided_by: threshold
+  endif
+  assign returns_url = routes.root_url | append: '/pages/returns-exchange-policy' | replace: '//', '/'
+-%}
+
+<div class="m-delivery" data-m-delivery data-section="{{ section.id }}" {{ block.shopify_attributes }}>
+  {%- if threshold > 0 -%}
+    <div class="m-delivery__ship" data-m-ship role="status">
+      <p>
+        {%- if remaining > 0 -%}
+          {%- assign amount = remaining | money_without_trailing_zeros -%}
+          {{ 'moments_pdp.ship_more' | t: amount: amount }}
+        {%- else -%}
+          {{ 'moments_pdp.ship_done' | t }}
+        {%- endif -%}
+      </p>
+      <span class="m-delivery__track" aria-hidden="true"><span style="inline-size: {{ percent }}%"></span></span>
+    </div>
+  {%- endif -%}
+  <ul role="list">
+    {%- if closest.product.available -%}
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3.2v2.8h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+        <span data-m-eta data-template="{{ 'moments_pdp.eta' | t | escape }}">{{ 'moments_pdp.eta_plain' | t }}</span>
+      </li>
+    {%- endif -%}
+    {%- if settings.moments_show_cod -%}
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="1.5"/><circle cx="12" cy="12" r="2.6"/></svg>
+        <span>{{ 'moments_pdp.cod' | t }}</span>
+      </li>
+    {%- endif -%}
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.5 7"/><path d="M4 4.5V10h5.5"/></svg>
+      <a href="{{ returns_url }}">{{ 'moments_pdp.returns' | t }}</a>
+    </li>
+  </ul>
+</div>
+
+<script>
+  (() => {
+    const box = document.currentScript.previousElementSibling;
+    const eta = box.querySelector('[data-m-eta]');
+    if (eta) {
+      // Today in Cairo, then count business days: every day except Friday, so neither date is ever a Friday.
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number);
+      const after = (days) => {
+        const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+        for (let left = days; left > 0;) {
+          d.setUTCDate(d.getUTCDate() + 1);
+          if (d.getUTCDay() !== 5) left -= 1;
+        }
+        return d;
+      };
+      const ar = document.documentElement.lang.startsWith('ar');
+      const format = new Intl.DateTimeFormat(ar ? 'ar-EG' : 'en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
+      const words = (d) => {
+        const get = Object.fromEntries(format.formatToParts(d).map((p) => [p.type, p.value]));
+        return `${get.weekday} ${get.day} ${get.month}`;
+      };
+      eta.textContent = eta.dataset.template.replace('__FROM__', words(after(2))).replace('__TO__', words(after(5)));
+    }
+    if (window.__mDelivery) return;
+    window.__mDelivery = true;
+    let timer;
+    document.addEventListener('cart:update', () => {
+      clearTimeout(timer);
+      timer = setTimeout(async () => {
+        const target = document.querySelector('[data-m-delivery]');
+        if (!target) return;
+        try {
+          const res = await fetch(`${location.pathname}?section_id=${target.dataset.section}`);
+          if (!res.ok) return;
+          const next = new DOMParser().parseFromString(await res.text(), 'text/html').querySelector('[data-m-ship]');
+          const now = target.querySelector('[data-m-ship]');
+          if (next && now) now.innerHTML = next.innerHTML;
+        } catch (err) { /* the old figure stays until the next page load */ }
+      }, 250);
+    });
+  })();
+</script>
+
+{% stylesheet %}
+  .m-delivery {
+    display: grid;
+    gap: 12px;
+    inline-size: 100%;
+    padding: 14px;
+    border: 1px solid var(--m-hairline, #E6DDE3);
+    border-radius: 4px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .m-delivery p { margin: 0 0 8px; font-weight: 600; color: var(--m-plum); }
+
+  .m-delivery__track {
+    display: block;
+    block-size: 6px;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--m-plum) 14%, transparent);
+  }
+
+  .m-delivery__track span {
+    display: block;
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--m-berry);
+  }
+
+  .m-delivery ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .m-delivery li { display: flex; align-items: flex-start; gap: 10px; }
+
+  .m-delivery li a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+  .m-delivery svg {
+    flex: none;
+    inline-size: 18px;
+    block-size: 18px;
+    margin-block-start: 1px;
+    fill: none;
+    stroke: var(--m-plum);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments delivery",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Moments delivery" }]
+}
+{% endschema %}

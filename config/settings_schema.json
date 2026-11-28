@@ -2355,6 +2355,13 @@
         "label": "FAQ page"
       },
       {
+        "type": "checkbox",
+        "id": "moments_show_cod",
+        "label": "Product page: say cash on delivery is available",
+        "info": "Turn off if checkout does not offer cash on delivery.",
+        "default": true
+      },
+      {
         "type": "page",
         "id": "moments_page_bundle",
         "label": "Bundle page"

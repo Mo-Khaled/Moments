@@ -1,0 +1,102 @@
+{%- doc -%}
+  Product page tabs (an accordion with one row open at a time, the first one open): Scent story & notes, Understanding
+  this scent, Description, Shipping & returns. A row with nothing to show is left out.
+{%- enddoc -%}
+
+{%- liquid
+  assign item = closest.product
+  assign group = 'm-pdp-' | append: block.id
+-%}
+{%- capture story -%}{%- render 'moments-scent-panels', product: item, part: 'story' -%}{%- endcapture -%}
+{%- capture explain -%}{%- render 'moments-scent-panels', product: item, part: 'explain' -%}{%- endcapture -%}
+{%- liquid
+  assign first = 'description'
+  if explain != blank
+    assign first = 'explain'
+  endif
+  if story != blank
+    assign first = 'story'
+  elsif item.description == blank and explain == blank
+    assign first = 'shipping'
+  endif
+-%}
+
+<div class="m-tabs" data-m-tabs {{ block.shopify_attributes }}>
+  {%- if story != blank -%}
+    <details class="m-tabs__row" name="{{ group }}"{% if first == 'story' %} open{% endif %}>
+      <summary><h2>{{ 'moments_pdp.tab_story' | t }}</h2></summary>
+      <section class="m-guide" id="ScentGuide-{{ section.id }}">{{ story }}</section>
+    </details>
+  {%- endif -%}
+  {%- if explain != blank -%}
+    <details class="m-tabs__row" name="{{ group }}"{% if first == 'explain' %} open{% endif %}>
+      <summary><h2>{{ 'moments_pdp.tab_explain' | t }}</h2></summary>
+      <div class="m-guide"><p class="m-guide__intro">{{ 'scent.explain_intro' | t }}</p>{{ explain }}</div>
+    </details>
+  {%- endif -%}
+  {%- if item.description != blank -%}
+    <details class="m-tabs__row" name="{{ group }}"{% if first == 'description' %} open{% endif %}>
+      <summary><h2>{{ 'moments_pdp.tab_description' | t }}</h2></summary>
+      <div class="rte">{{ item.description }}</div>
+    </details>
+  {%- endif -%}
+  <details class="m-tabs__row" name="{{ group }}"{% if first == 'shipping' %} open{% endif %}>
+    <summary><h2>{{ 'moments_pdp.tab_shipping' | t }}</h2></summary>
+    <div class="rte">
+      <p>{{ 'moments_shipping.delivery_html' | t }}</p>
+      <p>{{ 'moments_shipping.returns_html' | t }}</p>
+    </div>
+  </details>
+</div>
+
+<script>
+  (() => {
+    // One row at a time also in browsers that do not yet honour <details name>.
+    const tabs = document.currentScript.previousElementSibling;
+    tabs.querySelectorAll(':scope > details').forEach((row) => row.addEventListener('toggle', () => {
+      if (row.open) tabs.querySelectorAll(':scope > details[open]').forEach((other) => { if (other !== row) other.open = false; });
+    }));
+  })();
+</script>
+{%- if story != blank -%}
+  {%- if story contains 'data-note-open' -%}
+    {% render 'note-card' %}
+  {%- endif -%}
+  {% render 'moments-scent-hint', anchor: section.id %}
+{%- endif -%}
+
+{% stylesheet %}
+  .m-tabs { inline-size: 100%; border-block-start: 1px solid var(--m-hairline, #E6DDE3); }
+  .m-tabs__row { border-block-end: 1px solid var(--m-hairline, #E6DDE3); }
+
+  .m-tabs__row > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-block-size: 56px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .m-tabs__row > summary::-webkit-details-marker { display: none; }
+  .m-tabs__row > summary::after { content: '+'; font-size: 1.375rem; line-height: 1; color: var(--m-plum); }
+  .m-tabs__row[open] > summary::after { content: '−'; }
+  .m-tabs__row > summary h2 { margin: 0; font-size: 1.0625rem; line-height: 1.35; }
+  .m-tabs__row > :not(summary) { padding-block-end: 20px; }
+
+  /* The scent cards were drawn for a full-width section: here they stack in the product column. */
+  .m-tabs .m-guide { inline-size: 100%; max-inline-size: none; margin: 0; padding-inline: 0; padding-block-start: 0; scroll-margin-block-start: 96px; }
+  .m-tabs .m-guide__intro { margin-block: 0 16px; }
+  .m-tabs .m-guide__grid { grid-template-columns: minmax(0, 1fr); }
+  .m-tabs .m-guide__list--notes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments product tabs",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Moments product tabs" }]
+}
+{% endschema %}

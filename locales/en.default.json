@@ -1518,5 +1518,28 @@
     "product_description": "{{ title }} by {{ vendor }}: 100% original and sealed at MOMENTS Egypt. Cash on delivery and free shipping on orders over LE 3,000.",
     "breadcrumb_home": "Home"
   },
-  "home_bakhoor": {"title": "Home & Bakhoor", "type_bakhoor": "Bakhoor", "type_air": "Air fresheners"}
+  "home_bakhoor": {"title": "Home & Bakhoor", "type_bakhoor": "Bakhoor", "type_air": "Air fresheners"},
+  "moments_pdp": {
+    "rating_label": "Rated {{ rating }} out of 5 from {{ count }} reviews",
+    "longevity": "Lasts",
+    "best_for": "Best for",
+    "family": "Scent family",
+    "original": "100% original",
+    "this_bottle": "This bottle",
+    "build_bundle": "Build a 3-bottle bundle",
+    "pick_more": "This one goes in first, pick 2 more",
+    "save": "Save 10%",
+    "ship_more": "{{ amount }} away from free shipping",
+    "ship_done": "Free shipping unlocked",
+    "eta": "Arrives between __FROM__ and __TO__",
+    "eta_plain": "Delivery in 2 to 5 business days",
+    "cod": "Cash on delivery available",
+    "returns": "Easy returns",
+    "tab_story": "Scent story & notes",
+    "tab_explain": "Understanding this scent",
+    "tab_description": "Description",
+    "tab_shipping": "Shipping & returns",
+    "reviews": "Reviews",
+    "videos": "Seen on you"
+  }
 }

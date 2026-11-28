@@ -5755,5 +5755,28 @@
     "product_description": "{{ title }} من {{ vendor }}: أصلي ١٠٠٪ ومغلق من لحظات مصر. الدفع عند الاستلام وشحن مجاني للطلبات فوق ٣٠٠٠ جنيه.",
     "breadcrumb_home": "الرئيسية"
   },
-  "home_bakhoor": {"title": "البيت والبخور", "type_bakhoor": "بخور", "type_air": "معطرات جو"}
+  "home_bakhoor": {"title": "البيت والبخور", "type_bakhoor": "بخور", "type_air": "معطرات جو"},
+  "moments_pdp": {
+    "rating_label": "التقييم {{ rating }} من 5 من {{ count }} مراجعة",
+    "longevity": "الثبات",
+    "best_for": "مناسب لـ",
+    "family": "العائلة العطرية",
+    "original": "أصلي ١٠٠٪",
+    "this_bottle": "الزجاجة دي",
+    "build_bundle": "كوّن باقة من ٣ زجاجات",
+    "pick_more": "دي هتتضاف الأول، اختار ٢ كمان",
+    "save": "وفّر ١٠٪",
+    "ship_more": "باقي {{ amount }} وتاخد شحن مجاني",
+    "ship_done": "الشحن بقى مجاني",
+    "eta": "يصلك بين __FROM__ و__TO__",
+    "eta_plain": "التوصيل خلال ٢ إلى ٥ أيام عمل",
+    "cod": "الدفع عند الاستلام متاح",
+    "returns": "استرجاع سهل",
+    "tab_story": "حكاية العطر ونوتاته",
+    "tab_explain": "افهم العطر ده",
+    "tab_description": "الوصف",
+    "tab_shipping": "الشحن والاسترجاع",
+    "reviews": "التقييمات",
+    "videos": "شوفوه عليكم"
+  }
 }

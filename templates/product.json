@@ -51,7 +51,7 @@
             "height": "fit",
             "details_position": "flex-start",
             "gap": 16,
-            "sticky_details_desktop": true,
+            "sticky_details_desktop": false,
             "inherit_color_scheme": true,
             "color_scheme": "",
             "background_media": "none",
@@ -67,32 +67,6 @@
             "padding-inline-end": 12
           },
           "blocks": {
-            "text_pVAWrr": {
-              "type": "text",
-              "name": "t:names.text",
-              "settings": {
-                "text": "<p>{{ closest.product.vendor }}</p>",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h5",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "color": "var(--color-foreground)",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
             "text_GnyQiN": {
               "type": "text",
               "name": "t:names.title",
@@ -280,124 +254,52 @@
               },
               "blocks": {}
             },
-            "accordion_g8EVVp": {
-              "type": "accordion",
-              "name": "Accordion",
-              "settings": {
-                "icon": "plus",
-                "dividers": true,
-                "type_preset": "h4",
-                "inherit_color_scheme": true,
-                "color_scheme": "",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "accordion_row_aaFerA": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "Description",
-                    "open_by_default": true,
-                    "icon": "none",
-                    "width": 20
-                  },
-                  "blocks": {
-                    "text_DNPAct": {
-                      "type": "text",
-                      "settings": {
-                        "text": "{{ closest.product.description }}",
-                        "width": "100%",
-                        "max_width": "none",
-                        "alignment": "left",
-                        "type_preset": "rte",
-                        "font": "var(--font-primary--family)",
-                        "font_size": "",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "wrap": "pretty",
-                        "color": "",
-                        "background": false,
-                        "background_color": "#00000026",
-                        "corner_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "text_DNPAct"
-                  ]
-                }
-              },
-              "block_order": [
-                "accordion_row_aaFerA"
-              ]
+            "m_brand": {
+              "type": "moments-brand-line",
+              "settings": {},
+              "blocks": {}
             },
-            "accordion_dYDVdq": {
-              "type": "accordion",
-              "name": "Accordion",
-              "settings": {
-                "icon": "plus",
-                "dividers": true,
-                "type_preset": "h4",
-                "inherit_color_scheme": true,
-                "color_scheme": "",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "accordion_row_rXyfPq": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "Shipping & Returns",
-                    "open_by_default": false,
-                    "icon": "none",
-                    "width": 20
-                  },
-                  "blocks": {
-                    "text_ztpMbt": {
-                      "type": "moments-shipping-returns",
-                      "settings": {}
-                    }
-                  },
-                  "block_order": [
-                    "text_ztpMbt"
-                  ]
-                }
-              },
-              "block_order": [
-                "accordion_row_rXyfPq"
-              ]
+            "m_rating": {
+              "type": "moments-rating",
+              "settings": {},
+              "blocks": {}
+            },
+            "m_benefits": {
+              "type": "moments-benefits",
+              "settings": {},
+              "blocks": {}
+            },
+            "m_choice": {
+              "type": "moments-bundle-choice",
+              "settings": {},
+              "blocks": {}
+            },
+            "m_delivery": {
+              "type": "moments-delivery",
+              "settings": {},
+              "blocks": {}
+            },
+            "m_tabs": {
+              "type": "moments-product-tabs",
+              "settings": {},
+              "blocks": {}
             }
           },
           "block_order": [
-            "text_pVAWrr",
+            "m_brand",
             "text_GnyQiN",
             "text_VCDtWh",
+            "text_gLwiAK",
             "price_a7krng",
             "product_inventory_KEAW8A",
+            "m_rating",
+            "m_benefits",
             "variant_picker_R3rGDr",
+            "m_choice",
             "buy_buttons_eYQEYi",
-            "text_gLwiAK",
-            "text_mcge4D",
-            "accordion_g8EVVp",
-            "accordion_dYDVdq"
+            "m_delivery",
+            "m_tabs",
+            "text_mcge4D"
           ]
         }
       },
@@ -702,16 +604,21 @@
         "padding-block-end": 40
       }
     },
-    "scent_guide": {
-      "type": "moments-scent-guide",
+    "moments_reviews": {
+      "type": "moments-product-reviews",
+      "settings": {}
+    },
+    "moments_ugc": {
+      "type": "moments-ugc-videos",
       "settings": {}
     }
   },
   "order": [
     "main",
-    "scent_guide",
+    "moments_reviews",
+    "moments_ugc",
     "1787267660a921450f",
-    "trust_badges_product",
-    "product_recommendations_iJXNp9"
+    "product_recommendations_iJXNp9",
+    "trust_badges_product"
   ]
 }

@@ -1,0 +1,102 @@
+{%- doc -%}
+  Product page, directly above Add to cart: this bottle alone, or start a 3-bottle bundle with it. The second choice
+  opens the bundle page with this bottle in the first slot (?add=handle~variantId); the 10% is the store's existing
+  automatic discount. Shown only for an available bottle of the "Bundle perfumes" collection.
+{%- enddoc -%}
+
+{%- liquid
+  assign item = closest.product
+  assign variant = item.selected_or_first_available_variant
+  assign pool = item.collections | where: 'handle', 'bundle-perfumes' | first
+-%}
+
+<div class="m-choice" data-m-choice {{ block.shopify_attributes }}>
+  {%- if pool != blank and variant.available and settings.moments_page_bundle != blank -%}
+    <div class="m-choice__item m-choice__item--on" aria-current="true">
+      <span class="m-choice__dot" aria-hidden="true"></span>
+      <span class="m-choice__text">{{ 'moments_pdp.this_bottle' | t }}</span>
+      <strong class="m-choice__price"><bdi>{{ variant.price | money }}</bdi></strong>
+    </div>
+    <a class="m-choice__item" href="{{ settings.moments_page_bundle.url }}?add={{ item.handle }}~{{ variant.id }}">
+      <span class="m-choice__dot" aria-hidden="true"></span>
+      <span class="m-choice__text">{{ 'moments_pdp.build_bundle' | t }}<span class="m-choice__note">{{ 'moments_pdp.pick_more' | t }}</span></span>
+      <strong class="m-choice__price">{{ 'moments_pdp.save' | t }}</strong>
+    </a>
+  {%- endif -%}
+</div>
+
+<script>
+  if (!window.__mChoice) {
+    window.__mChoice = true;
+    document.addEventListener('variant:update', (e) => {
+      const html = e.detail && e.detail.data && e.detail.data.html;
+      const box = document.querySelector('[data-m-choice]');
+      const next = html && html.querySelector('[data-m-choice]');
+      if (box && next) box.innerHTML = next.innerHTML;
+    });
+  }
+</script>
+
+{% stylesheet %}
+  .m-choice {
+    display: grid;
+    gap: 8px;
+    inline-size: 100%;
+  }
+
+  .m-choice:empty { display: none; }
+
+  .m-choice__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-block-size: 56px;
+    padding: 10px 14px;
+    border: 1px solid var(--m-hairline, #E6DDE3);
+    border-radius: 4px;
+    color: var(--m-plum);
+    text-decoration: none;
+  }
+
+  .m-choice__item--on {
+    border-color: var(--m-plum);
+    background: #F7F3F5;
+  }
+
+  a.m-choice__item:hover { border-color: var(--m-plum); }
+
+  .m-choice__dot {
+    flex: none;
+    inline-size: 18px;
+    block-size: 18px;
+    border: 1.5px solid var(--m-plum);
+    border-radius: 50%;
+  }
+
+  .m-choice__item--on .m-choice__dot { border-width: 6px; }
+
+  .m-choice__text {
+    display: grid;
+    flex: 1;
+    min-inline-size: 0;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .m-choice__note {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--m-text-muted);
+  }
+
+  .m-choice__price { white-space: nowrap; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments bundle choice",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Moments bundle choice" }]
+}
+{% endschema %}
