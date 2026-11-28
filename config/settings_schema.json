@@ -2355,6 +2355,27 @@
         "label": "FAQ page"
       },
       {
+        "type": "text",
+        "id": "moments_delivery_days",
+        "label": "Delivery time in business days",
+        "info": "Fewest and most, for example 2-5. Used by the product page, FAQ, delivery texts and Google. The checkout rate name and the shipping policy are changed in the admin.",
+        "default": "2-5"
+      },
+      {
+        "type": "text",
+        "id": "moments_cutoff_time",
+        "label": "Order cut-off time (Cairo, 24-hour)",
+        "info": "Orders from this time count from the next business day.",
+        "default": "15:00"
+      },
+      {
+        "type": "textarea",
+        "id": "moments_holidays",
+        "label": "Holidays without delivery",
+        "info": "One date per line as YYYY-MM-DD (a name may follow). Skipped like Fridays. Add Eid and other dates when announced.",
+        "default": "2027-01-07 Coptic Christmas\n2027-01-25 Revolution and Police Day\n2027-04-25 Sinai Liberation Day\n2027-05-01 Labour Day\n2027-05-03 Sham El Nessim\n2027-06-30 June 30 Revolution\n2027-07-23 July 23 Revolution\n2027-10-06 Armed Forces Day"
+      },
+      {
         "type": "checkbox",
         "id": "moments_show_cod",
         "label": "Product page: say cash on delivery is available",
@@ -2402,18 +2423,6 @@
         "label": "Free shipping from (EGP), for Google",
         "info": "Leave empty if there is no free shipping.",
         "default": 3000
-      },
-      {
-        "type": "number",
-        "id": "seo_delivery_min_days",
-        "label": "Transit time, fewest business days (after 0-1 day handling)",
-        "default": 2
-      },
-      {
-        "type": "number",
-        "id": "seo_delivery_max_days",
-        "label": "Transit time, most business days",
-        "default": 4
       },
       {
         "type": "textarea",

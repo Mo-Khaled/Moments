@@ -1,8 +1,12 @@
 {%- doc -%}
   Product page, under Add to cart: free shipping progress for the current cart (threshold: the one theme setting
-  moments_free_shipping), the delivery dates (today plus 2 to 5 business days in Cairo, Fridays not counted), cash on
+  moments_free_shipping), the delivery dates (the theme's delivery range in business days from today in Cairo; Fridays and the listed
+  holidays are not business days, and orders from the cut-off time count from the next business day), cash on
   delivery (theme setting moments_show_cod) and the returns policy. The progress redraws when the cart changes.
 {%- enddoc -%}
+
+{%- capture days_min -%}{%- render 'moments-delivery-days', part: 'min' -%}{%- endcapture -%}
+{%- capture days_max -%}{%- render 'moments-delivery-days', part: 'max' -%}{%- endcapture -%}
 
 {%- liquid
   assign threshold = settings.moments_free_shipping | times: 100
@@ -32,7 +36,7 @@
     {%- if closest.product.available -%}
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3.2v2.8h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
-        <span data-m-eta data-template="{{ 'moments_pdp.eta' | t | escape }}">{{ 'moments_pdp.eta_plain' | t }}</span>
+        <span data-m-eta data-template="{{ 'moments_pdp.eta' | t | escape }}" data-min="{{ days_min }}" data-max="{{ days_max }}" data-cutoff="{{ settings.moments_cutoff_time | escape }}" data-holidays="{{ settings.moments_holidays | escape }}">{{ 'moments_pdp.eta_range' | t: min: days_min, max: days_max }}</span>
       </li>
     {%- endif -%}
     {%- if settings.moments_show_cod -%}
@@ -53,14 +57,21 @@
     const box = document.currentScript.previousElementSibling;
     const eta = box.querySelector('[data-m-eta]');
     if (eta) {
-      // Today in Cairo, then count business days: every day except Friday, so neither date is ever a Friday.
-      const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number);
+      // Cairo date and time now. Business days are every day except Friday and the listed holidays, so neither date is
+      // ever one of those. From the cut-off time (or on a day off) the order counts from the next business day.
+      const now = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((p) => [p.type, Number(p.value)]));
+      const holidays = new Set(eta.dataset.holidays.match(/\d{4}-\d{2}-\d{2}/g) || []);
+      const cut = /^\s*(\d{1,2}):(\d{2})/.exec(eta.dataset.cutoff) || [0, 15, 0];
+      const off = (d) => d.getUTCDay() === 5 || holidays.has(d.toISOString().slice(0, 10));
+      const next = (d) => {
+        do d.setUTCDate(d.getUTCDate() + 1); while (off(d));
+        return d;
+      };
+      const start = new Date(Date.UTC(now.year, now.month - 1, now.day));
+      if (off(start) || now.hour * 60 + now.minute >= Number(cut[1]) * 60 + Number(cut[2])) next(start);
       const after = (days) => {
-        const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
-        for (let left = days; left > 0;) {
-          d.setUTCDate(d.getUTCDate() + 1);
-          if (d.getUTCDay() !== 5) left -= 1;
-        }
+        const d = new Date(start);
+        for (let i = 0; i < days; i += 1) next(d);
         return d;
       };
       const ar = document.documentElement.lang.startsWith('ar');
@@ -69,7 +80,7 @@
         const get = Object.fromEntries(format.formatToParts(d).map((p) => [p.type, p.value]));
         return `${get.weekday} ${get.day} ${get.month}`;
       };
-      eta.textContent = eta.dataset.template.replace('__FROM__', words(after(2))).replace('__TO__', words(after(5)));
+      eta.textContent = eta.dataset.template.replace('__FROM__', words(after(Number(eta.dataset.min)))).replace('__TO__', words(after(Number(eta.dataset.max))));
     }
     if (window.__mDelivery) return;
     window.__mDelivery = true;

@@ -3,9 +3,12 @@
   filters on the client, and FAQPage structured data for the answered questions only.
   Answers are written only from claims the store can stand behind: 100% original and sealed, cash on delivery, the free shipping amount
   (theme setting "Free shipping above"), and a link to the returns and exchange policy page. A question with no answer (a TODO slot) is
-  hidden on the storefront and shown in the theme editor. Nothing here states a return window. The delivery time is the store's own: 2 to 5 business days by governorate (2026-11-26).
+  hidden on the storefront and shown in the theme editor. Nothing here states a return window. The delivery time comes from the theme setting "Delivery time in business days".
   Standard topics have translated question and answer text; "Custom" blocks carry their own.
 {%- endcomment -%}
+
+{%- capture days_min -%}{%- render 'moments-delivery-days', part: 'min' -%}{%- endcapture -%}
+{%- capture days_max -%}{%- render 'moments-delivery-days', part: 'max' -%}{%- endcapture -%}
 
 {%- liquid
   assign threshold = settings.moments_free_shipping | times: 100 | money_without_trailing_zeros
@@ -36,7 +39,7 @@
           assign g = 'returns'
         when 'time'
           assign q = 'faq.topic_time_q' | t
-          assign a = 'faq.topic_time_a' | t
+          assign a = 'faq.topic_time_range_a' | t: min: days_min, max: days_max
           assign g = 'orders'
         when 'gift'
           assign q = 'faq.topic_gift_q' | t
@@ -94,7 +97,7 @@
                 assign link_to_returns = true
               when 'time'
                 assign q = 'faq.topic_time_q' | t
-                assign a = 'faq.topic_time_a' | t
+                assign a = 'faq.topic_time_range_a' | t: min: days_min, max: days_max
                 assign g = 'orders'
               when 'gift'
                 assign q = 'faq.topic_gift_q' | t

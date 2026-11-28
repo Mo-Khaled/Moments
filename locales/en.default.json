@@ -624,8 +624,8 @@
     "toast_view": "View cart"
   },
   "moments_shipping": {
-    "journey_html": "<p><strong>🚚 How We Deliver</strong></p><p>Once you place your order, here's what happens:</p><p><strong>1. Order Confirmed</strong> — You'll receive a WhatsApp confirmation shortly after placing your order.</p><p><strong>2. Prepared &amp; Dispatched</strong> — Your order is carefully packed and handed to our courier within 1 business day.</p><p><strong>3. Out for Delivery</strong> — Our courier will contact you before arrival. Delivery takes <strong>2 to 5 business days</strong> depending on your governorate.</p><p>📍 We deliver to <strong>all governorates across Egypt</strong>.</p><p>🎁 Free shipping on orders over <strong>{{ amount }}</strong>.</p><p><strong>↩️ Returns</strong> — Accepted only for items that arrived damaged or are not as described. Requests must be submitted within a few hours of delivery.</p>",
-    "delivery_html": "Delivery takes <strong>2 to 5 business days</strong> depending on your governorate.",
+    "journey_range_html": "<p><strong>🚚 How We Deliver</strong></p><p>Once you place your order, here's what happens:</p><p><strong>1. Order Confirmed</strong> — You'll receive a WhatsApp confirmation shortly after placing your order.</p><p><strong>2. Prepared &amp; Dispatched</strong> — Your order is carefully packed and handed to our courier within 1 business day.</p><p><strong>3. Out for Delivery</strong> — Our courier will contact you before arrival. Delivery takes <strong>{{ min }} to {{ max }} business days</strong> depending on your governorate.</p><p>📍 We deliver to <strong>all governorates across Egypt</strong>.</p><p>🎁 Free shipping on orders over <strong>{{ amount }}</strong>.</p><p><strong>↩️ Returns</strong> — Accepted only for items that arrived damaged or are not as described. Requests must be submitted within a few hours of delivery.</p>",
+    "delivery_range_html": "Delivery takes <strong>{{ min }} to {{ max }} business days</strong> depending on your governorate.",
     "returns_html": "Returns are accepted only for items that are not as described or arrived damaged. Requests must be submitted <strong>within a few hours of delivery</strong> and will be reviewed by our team promptly."
   },
   "brands_index": {
@@ -661,7 +661,7 @@
     "group_payment": "Payment",
     "group_gifting": "Gifting",
     "topic_time_q": "How long does delivery take?",
-    "topic_time_a": "Delivery takes 2 to 5 business days depending on your governorate.",
+    "topic_time_range_a": "Delivery takes {{ min }} to {{ max }} business days depending on your governorate.",
     "topic_ship_q": "How much is shipping?",
     "topic_ship_a": "Shipping is free on orders over {{ amount }}.",
     "topic_cod_q": "Can I pay on delivery?",
@@ -1532,9 +1532,9 @@
     "ship_more": "{{ amount }} away from free shipping",
     "ship_done": "Free shipping unlocked",
     "eta": "Arrives between __FROM__ and __TO__",
-    "eta_plain": "Delivery in 2 to 5 business days",
+    "eta_range": "Delivery in {{ min }} to {{ max }} business days",
     "cod": "Cash on delivery available",
-    "returns": "Easy returns",
+    "returns": "Returns policy",
     "tab_story": "Scent story & notes",
     "tab_explain": "Understanding this scent",
     "tab_description": "Description",

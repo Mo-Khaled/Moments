@@ -3,12 +3,15 @@
   theme setting "Free shipping above", so the text cannot promise a different threshold from the rest of the site.
 {%- enddoc -%}
 
+{%- capture days_min -%}{%- render 'moments-delivery-days', part: 'min' -%}{%- endcapture -%}
+{%- capture days_max -%}{%- render 'moments-delivery-days', part: 'max' -%}{%- endcapture -%}
+
 {%- liquid
   assign amount = settings.moments_free_shipping | times: 100 | money_without_trailing_zeros
 -%}
 
 <div class="rte moments-shipping" {{ block.shopify_attributes }}>
-  {{ 'moments_shipping.journey_html' | t: amount: amount }}
+  {{ 'moments_shipping.journey_range_html' | t: amount: amount, min: days_min, max: days_max }}
 </div>
 
 {% schema %}

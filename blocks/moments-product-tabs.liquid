@@ -3,6 +3,9 @@
   this scent, Description, Shipping & returns. A row with nothing to show is left out.
 {%- enddoc -%}
 
+{%- capture days_min -%}{%- render 'moments-delivery-days', part: 'min' -%}{%- endcapture -%}
+{%- capture days_max -%}{%- render 'moments-delivery-days', part: 'max' -%}{%- endcapture -%}
+
 {%- liquid
   assign item = closest.product
   assign group = 'm-pdp-' | append: block.id
@@ -43,7 +46,7 @@
   <details class="m-tabs__row" name="{{ group }}"{% if first == 'shipping' %} open{% endif %}>
     <summary><h2>{{ 'moments_pdp.tab_shipping' | t }}</h2></summary>
     <div class="rte">
-      <p>{{ 'moments_shipping.delivery_html' | t }}</p>
+      <p>{{ 'moments_shipping.delivery_range_html' | t: min: days_min, max: days_max }}</p>
       <p>{{ 'moments_shipping.returns_html' | t }}</p>
     </div>
   </details>

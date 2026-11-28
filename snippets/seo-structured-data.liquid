@@ -61,7 +61,9 @@
 {%- endif -%}
 
 {%- if request.page_type == 'product' and product != blank -%}
-  {%- liquid
+  {%- capture days_min -%}{%- render 'moments-delivery-days', part: 'min' -%}{%- endcapture -%}
+{%- capture days_max -%}{%- render 'moments-delivery-days', part: 'max' -%}{%- endcapture -%}
+{%- liquid
     assign p = product
     assign p_url = request.origin | append: p.url
     assign desc = p.description | newline_to_br | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | replace: '&amp;', '&' | strip_newlines | split: ' ' | join: ' ' | strip | truncate: 5000
@@ -150,7 +152,7 @@
               "deliveryTime": {
                 "@type": "ShippingDeliveryTime",
                 "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
-                "transitTime": { "@type": "QuantitativeValue", "minValue": {{ settings.seo_delivery_min_days | default: 2 }}, "maxValue": {{ settings.seo_delivery_max_days | default: 4 }}, "unitCode": "DAY" }
+                "transitTime": { "@type": "QuantitativeValue", "minValue": {{ days_min }}, "maxValue": {{ days_max | plus: 0 | minus: 1 | at_least: days_min }}, "unitCode": "DAY" }
               }
             }
             {%- if shop.refund_policy.body != blank -%}
