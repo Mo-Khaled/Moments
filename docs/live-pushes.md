@@ -359,3 +359,7 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - Full live theme pulled before and after: only the 26 theme files of these commits changed (830 to 841 files).
 - Checked live EN+AR: product page order, accordion, sticky bar, free-shipping progress (test carts cleared), bundle slot 1, sold out, delivery dates for five fixed Cairo times, "Returns policy", FAQ delivery text (/pages/about-us?view=faq; /pages/faq does not exist), Google delivery data. 48 other page captures identical in text and height before and after; 4 collection captures could not be compared (HTTP 429), the winter collection loaded in both languages afterwards.
 - Rollback (restores the changed files; the new, then unused, files stay): git checkout 1045a19 -- $(git diff --name-only --diff-filter=M 1045a19 02dfa6b -- blocks config locales sections snippets templates) && git commit -m "Roll back the product page layout" && bash scripts/push-commit.sh HEAD
+
+### 2026-11-28 theme-editor edits pulled into the repo (nothing pushed)
+- Live pulled after the push: Judge.me app embed (config/settings_data.json), Judge.me review widget block on the product template (review_data "sample_data"), collection template "Collection heading" section enabled. Repo synced (c6d9696); unpushed offer template change re-applied on top (9892b36).
+- Rule (owner): never push settings_data.json or template JSON to live without pulling and merging; push.sh now refuses JSON files, push-commit.sh compares with the live copy.

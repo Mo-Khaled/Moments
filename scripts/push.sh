@@ -13,5 +13,10 @@ if [ -z "$published" ] || [ "$published" != "$expected" ]; then
   echo "refusing: the published theme is #${published:-unknown}, shopify.theme.toml names #$expected"
   exit 1
 fi
+# Template JSON, section group JSON and settings_data.json hold theme-editor work (app embeds such as Judge.me and
+# Wishlist Guru live in settings_data.json). They go live only through push-commit.sh, which refuses when the live copy
+# differs from the commit's parent: pull the live copy, merge, commit, then push that commit (owner 2026-11-28).
+case " $* " in *config/settings_data.json*|*templates/*.json*|*sections/*.json*)
+  echo "refusing: JSON theme files go live only through scripts/push-commit.sh (pull and merge the live copy first)"; exit 1;; esac
 bash scripts/check-traces.sh
 shopify theme push -e live --path . --theme "$expected" --allow-live "$@"
