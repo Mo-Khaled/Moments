@@ -819,18 +819,20 @@
     column-gap: 16px;
   }
   .m-note__row-head .m-note__all-link {
-    gap: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     font-size: 0.9375rem;
     font-weight: 600;
     white-space: nowrap;
     text-decoration: none;
   }
-  .m-note__all-link span { display: inline-block; transition: transform 0.15s ease; }
-  html[dir='rtl'] .m-note__all-link span { transform: scaleX(-1); }
+  .m-link-chev { flex: none; transition: transform 0.15s ease; }
+  html[dir='rtl'] .m-link-chev { transform: scaleX(-1); }
   @media (hover: hover) {
     .m-note__all-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .m-note__all-link:hover span { transform: translateX(3px); }
-    html[dir='rtl'] .m-note__all-link:hover span { transform: scaleX(-1) translateX(3px); }
+    .m-note__all-link:hover .m-link-chev { transform: translateX(2px); }
+    html[dir='rtl'] .m-note__all-link:hover .m-link-chev { transform: translateX(-2px) scaleX(-1); }
   }
   .m-note__all { margin: -8px 0 24px; }
   .m-note__all-btn { inline-size: 100%; min-block-size: 48px; justify-content: center; text-align: center; }

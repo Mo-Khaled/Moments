@@ -125,7 +125,7 @@
 
     // The perfumes part of the card (heading, how-to-read key, perfume row, See all), shared with the note page.
     const perfumesHtml = (n) => `
-      <div class="m-note__row-head"><h3>${esc(L.withNote)} ${esc(name(n))}</h3><a class="m-note__all-link" href="${allUrl(n)}">${esc(L.viewAll)}<span aria-hidden="true">→</span></a></div>
+      <div class="m-note__row-head"><h3>${esc(L.withNote)} ${esc(name(n))}</h3><a class="m-note__all-link" href="${allUrl(n)}">${esc(L.viewAll)}<svg class="m-link-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a></div>
       <p class="m-note__legend">${esc(L.explain)}</p>
       <ul class="m-key" aria-label="${esc(L.keyTitle)}">
         ${['star', 'supporting', 'touch'].map((k) => `<li>${bars(k)}<span><b>${esc(L[k])}</b> ${esc(L[k + 'Desc'])}</span></li>`).join('')}
