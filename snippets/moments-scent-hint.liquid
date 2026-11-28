@@ -32,12 +32,16 @@
         document.body.append(pill);
         // sit above the sticky add-to-cart bar when it is showing (owner 2026-11-22: they overlapped on phone)
         const lift = () => {
+          if (pill.hidden) return;
           const bar = document.querySelector('[data-sticky-atc]');
           const r = bar && !bar.hidden && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect() : null;
           const up = r && r.height && r.top < innerHeight ? innerHeight - r.top + 20 : 0;
-          pill.style.insetBlockEnd = up ? up + 'px' : '';
+          // moved with translate, not its position: a moving position counts as layout shift
+          base ??= parseFloat(getComputedStyle(pill).bottom) || 0;
+          pill.style.translate = up > base ? `0 ${base - up}px` : '';
         };
         let raf = 0;
+        let base;
         const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; lift(); }); };
         addEventListener('scroll', queue, { passive: true });
         addEventListener('resize', queue);
