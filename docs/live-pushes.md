@@ -376,3 +376,8 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - Store content (scripts/apply-arabic.py --apply): 42 Arabic fields and the English shipping page; backups data/backups/arabic-before-20261128-1804.json and page-en-before-*.json. Footer menu: the Returns & Exchange page link removed, "Refund policy" renamed "Returns policy" (data/backups/footer-menu-before-20261128-1801.json).
 - Theme: 0e479e3 (footer policies accordion, MSA strings, Arabic location buttons and sticky bar). Live pulled before and after: only those files changed; all equal the repo; embeds kept. index.json editor edit synced.
 - Rollback: python scripts/apply-arabic.py --rollback data/backups/arabic-before-20261128-1804.json; python scripts/apply-footer-returns.py --rollback data/backups/footer-menu-before-20261128-1801.json; git revert --no-edit 0e479e3 && bash scripts/push-commit.sh HEAD
+
+### 2026-11-28 shipping page shows the shipping text (live #162553200831, owner yes)
+- The default page template has its text block switched off, so a new template, templates/page.policy.json (the page's own text only), was pushed (f5aa7da) and /pages/delivery-policy moved from "returns-exchange-policy" to "policy".
+- Checked live, EN + AR phone: shipping heading and text, no sideways scroll (scripts/check-shipping-page.mjs).
+- Rollback: python scripts/set-page-template.py delivery-policy returns-exchange-policy
