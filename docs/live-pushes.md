@@ -391,3 +391,8 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - Not part of this push, seen on staging: the three tags in the About "about our collection" card are square (sections/moments-about-explore.liquid, .m-aex__badges li, older code); related product cards use their own 16px corner.
 - Rollback, newest first (new snippet files stay unused):
   for c in 4b66220 ce0ccdb c7bc694 f0bf29b 8f2d196 3799498; do git revert --no-edit $c && bash scripts/push-commit.sh HEAD; done
+
+### 2026-11-29 product page: row headings, season/time boxes, delivery dates, price facts (live #162553200831, owner asked)
+- 4ad1688 only (pushed to staging first, then live; later commits of the same day are not part of this push). Causes: moments.css sized the accordion h2 as a 36px section title; the season and time boxes used .m-tile, the home moment tile's class (5:6 shape); the Arabic list rule right-aligned the delivery dates. Price facts now read as in the mobile app.
+- Live files read back equal to 4ad1688. Checked staging, then live, Gaith and Eclaire, AR + EN, desktop and phone: headings 17px, rows 64px, boxes 84px high with centred labels, delivery words centred under their circles (0px off), no sideways scroll, no missing translations.
+- Rollback: git revert --no-edit 4ad1688 && bash scripts/push-commit.sh HEAD (6fad4b8 also edits locales/ar.json: if it is on live by then, the push refuses and the two must be merged).
