@@ -14,6 +14,7 @@
       "blocks": {
         "slide_allday": {
           "type": "slide",
+          "name": "WINTER",
           "settings": {
             "moment": "winter",
             "from_hour": 5,
@@ -35,13 +36,14 @@
         },
         "slide_gift": {
           "type": "slide",
+          "name": "GIFT",
           "settings": {
             "moment": "gift",
             "from_hour": 0,
             "to_hour": 0,
             "poster": "shopify://shop_images/moments-art-of-gifting.png",
             "text_scrim": false,
-            "poster_mobile": "shopify://shop_images/gift_banner_mobile_1170x1920_d729d428-bb30-444a-badc-e8680aff6c77.png",
+            "poster_mobile": "shopify://shop_images/A_Tender_Gift_on_the_Couch.png",
             "subject_side": "right",
             "poster_fit": "fill",
             "packshot_alt": "",
@@ -56,6 +58,7 @@
         },
         "slide_love": {
           "type": "slide",
+          "name": "LOVE",
           "settings": {
             "moment": "love",
             "from_hour": 0,
@@ -77,6 +80,7 @@
         },
         "slide_night": {
           "type": "slide",
+          "name": "NIGHT",
           "settings": {
             "moment": "night",
             "from_hour": 18,
