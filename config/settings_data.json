@@ -56,6 +56,9 @@
       "almas-perfumes",
       "arabiyat-sugar"
     ],
+    "moments_addon_products": [
+      "moments-gift-bag"
+    ],
     "badge_corner_radius": 40,
     "badge_sale_color_scheme": "scheme-3",
     "badge_sold_out_color_scheme": "scheme-4",
