@@ -1,6 +1,6 @@
 # Product page conversion layout (2026-11-28)
 
-On the **staging** theme #162401091775 only. Preview:
+**Live** since 2026-11-28 (see live-pushes.md). Staging preview:
 https://momentseg.com/products/9-pm-night-out?preview_theme_id=162401091775 (Arabic: add `/ar` before `/products`).
 
 ## What is on the page, in order
