@@ -90,3 +90,7 @@ timeline (ordered, shipped, delivered), free shipping, cash on delivery, returns
 
 Checks: `bash scripts/run-pdp-offer.sh` (staging; fills the add-on setting for its test and restores it).
 
+
+### Step 1 (2026-11-28, staging only)
+- Accordion, extra Judge.me widget removed, tax line off, size and gender lines in the text face, sold-out sticky bar, scent pill without layout shift. Checks: scripts/check-accordion.mjs, check-scent-pill.mjs, record-accordion.mjs.
+- Waiting for the owner: live push, gift bag dry run (docs/dry-runs/gift-bag.md). Size typo scan found none (docs/dry-runs/size-typos.md).
