@@ -23,7 +23,7 @@ head = head.group(0) if head else ''
 j = json.loads(s[len(head):])
 current = j['current'] if isinstance(j['current'], dict) else j['presets'][j['current']]
 if action == 'set':
-    current['moments_addon_products'] = ['afnan-gift-bag', 'afnan-orange-gift-bag']
+    current['moments_addon_products'] = ['moments-gift-bag']
 else:
     current.pop('moments_addon_products', None)
 open(p, 'w', encoding='utf-8').write(head + json.dumps(j, ensure_ascii=False, indent=2) + '\n')
