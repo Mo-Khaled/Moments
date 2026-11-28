@@ -396,3 +396,8 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - 4ad1688 only (pushed to staging first, then live; later commits of the same day are not part of this push). Causes: moments.css sized the accordion h2 as a 36px section title; the season and time boxes used .m-tile, the home moment tile's class (5:6 shape); the Arabic list rule right-aligned the delivery dates. Price facts now read as in the mobile app.
 - Live files read back equal to 4ad1688. Checked staging, then live, Gaith and Eclaire, AR + EN, desktop and phone: headings 17px, rows 64px, boxes 84px high with centred labels, delivery words centred under their circles (0px off), no sideways scroll, no missing translations.
 - Rollback: git revert --no-edit 4ad1688 && bash scripts/push-commit.sh HEAD (6fad4b8 also edits locales/ar.json: if it is on live by then, the push refuses and the two must be merged).
+
+### 2026-11-29 bundle cards and Arabic brand names in titles and descriptions (live #162553200831, owner: "push")
+- e9c6fb9 (blocks/moments-bundle-choice.liquid, snippets/meta-tags.liquid) then 6fad4b8 (locales/ar.json), both from the other session, already on staging and equal to it before the push. Live files read back equal. Product pages then checked AR + EN, desktop and phone: no missing translations, no sideways scroll.
+- Theme files only: no store data, settings_data.json or moments_addon_products change. The name translation writes for the store are not applied.
+- Rollback, newest first: git revert --no-edit 6fad4b8 && bash scripts/push-commit.sh HEAD; git revert --no-edit e9c6fb9 && bash scripts/push-commit.sh HEAD
