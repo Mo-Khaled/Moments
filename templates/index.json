@@ -60,9 +60,9 @@
             "moment": "love",
             "from_hour": 0,
             "to_hour": 0,
-            "poster": "shopify://shop_images/rt.png",
+            "poster": "shopify://shop_images/Gemini_Generated_Image_zfrgzbzfrgzbzfrg_3.jpg",
             "text_scrim": true,
-            "poster_mobile": "shopify://shop_images/rtrtty.png",
+            "poster_mobile": "shopify://shop_images/Gemini_Generated_Image_zfrgzbzfrgzbzfrg_3.jpg",
             "subject_side": "right",
             "poster_fit": "fill",
             "packshot_alt": "",
@@ -285,7 +285,8 @@
             "collection": "love-moment",
             "mark": "love",
             "label": "Love Moments",
-            "label_ar": "لحظات حب"
+            "label_ar": "لحظات حب",
+            "packshot": "shopify://shop_images/Gemini_Generated_Image_zfrgzbzfrgzbzfrg_3.jpg"
           }
         },
         "tile_night": {
