@@ -1,63 +1,87 @@
 {%- doc -%}
-  Product page: "Brand · Moment" above the name. The brand links to its collection; the moment is the product's first
-  moment collection in the same order the product cards use (theme setting moments_handles).
+  Product page, the line above the name: only what the breadcrumb does not already say (owner 2026-11-28, reference 18).
+  The breadcrumb shows the collection the visitor came from, else the brand. Breadcrumb = the brand: this line is the
+  product's moment, as a small chip. Breadcrumb = a moment collection: this line is the brand. Anything else: both.
+  The moment is the product's first moment collection in the product cards' order (theme setting moments_handles).
 {%- enddoc -%}
 
 {%- liquid
   assign item = closest.product
-  assign brand_col = item.vendor | handleize
-  assign brand_col = collections[brand_col]
+  assign vendor_handle = item.vendor | handleize
+  assign brand_col = collections[vendor_handle]
+  assign crumb = collection.handle
+  if crumb == blank
+    assign crumb = brand_col.handle
+  endif
+  assign show_brand = true
+  assign show_moment = true
+  if crumb == vendor_handle
+    assign show_brand = false
+  endif
+  if crumb contains '-moment'
+    assign show_moment = false
+  endif
   assign moment_col = nil
   assign moment_label = ''
-  assign handles = settings.moments_handles | split: ','
-  for handle in handles
-    assign handle = handle | strip
-    assign hit = item.collections | where: 'handle', handle | first
-    if hit != blank
-      assign key = handle | remove: '-moment' | replace: '-', '_'
-      assign label_key = 'moments.' | append: key
-      assign moment_label = label_key | t
-      if moment_label contains 'ranslation missing'
-        assign moment_label = hit.title
+  if show_moment
+    assign handles = settings.moments_handles | split: ','
+    for handle in handles
+      assign handle = handle | strip
+      assign hit = item.collections | where: 'handle', handle | first
+      if hit != blank
+        assign key = handle | remove: '-moment' | replace: '-', '_'
+        assign label_key = 'moments.' | append: key
+        assign moment_label = label_key | t
+        if moment_label contains 'ranslation missing'
+          assign moment_label = hit.title
+        endif
+        assign moment_col = hit
+        break
       endif
-      assign moment_col = hit
-      break
-    endif
-  endfor
+    endfor
+  endif
 -%}
 
-<p class="m-brandline" {{ block.shopify_attributes }}>
-  {%- if brand_col.handle != blank -%}
-    <a href="{{ brand_col.url }}">{% render 'vendor-name', vendor: item.vendor %}</a>
-  {%- else -%}
-    <span>{% render 'vendor-name', vendor: item.vendor %}</span>
-  {%- endif -%}
-  {%- if moment_col != nil -%}
-    <span aria-hidden="true">&middot;</span><a href="{{ moment_col.url }}">{{ moment_label }}</a>
-  {%- endif -%}
-</p>
+{%- if show_brand or moment_col != nil -%}
+  <p class="m-brandline" {{ block.shopify_attributes }}>
+    {%- if show_brand -%}
+      {%- if brand_col.handle != blank -%}
+        <a class="m-brandline__brand" href="{{ brand_col.url }}">{% render 'vendor-name', vendor: item.vendor %}</a>
+      {%- else -%}
+        <span class="m-brandline__brand">{% render 'vendor-name', vendor: item.vendor %}</span>
+      {%- endif -%}
+    {%- endif -%}
+    {%- if moment_col != nil -%}
+      <a class="m-brandline__chip" href="{{ moment_col.url }}">{{ moment_label }}</a>
+    {%- endif -%}
+  </p>
+{%- endif -%}
 
 {% stylesheet %}
   .m-brandline {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    column-gap: 8px;
+    gap: 8px 12px;
     inline-size: 100%;
     margin: 0;
     font-size: 0.875rem;
     color: var(--m-text-muted);
   }
 
-  .m-brandline a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 32px;
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  .m-brandline a { display: inline-flex; align-items: center; min-block-size: 32px; color: inherit; }
+
+  .m-brandline__brand { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+
+  .m-brandline a.m-brandline__chip {
+    padding-inline: 14px;
+    border: 1px solid var(--m-nude-deep, #DCB9B0);
+    border-radius: 9999px;
+    color: var(--m-plum);
+    text-decoration: none;
   }
+
+  .m-brandline a.m-brandline__chip:hover { border-color: var(--m-plum); }
 {% endstylesheet %}
 
 {% schema %}

@@ -42,7 +42,7 @@
     <h2><button type="button" id="{{ group }}-explain-tab" aria-controls="{{ group }}-explain" aria-expanded="{% if first == 'explain' %}true{% else %}false{% endif %}"><span>{{ 'moments_pdp.tab_explain' | t }}</span><i class="m-tabs__icon" aria-hidden="true"></i></button></h2>
     <div class="m-tabs__panel" id="{{ group }}-explain" role="region" aria-labelledby="{{ group }}-explain-tab">
       <div class="m-tabs__clip"><div class="m-tabs__body">
-        <div class="m-guide"><p class="m-guide__intro">{{ 'scent.explain_intro' | t }}</p>{{ explain }}</div>
+        <div class="m-guide">{{ explain }}</div>
       </div></div>
     </div>
   </div>
@@ -222,6 +222,36 @@
   @media (prefers-reduced-motion: reduce) {
     .m-tabs__panel, .m-tabs__row[data-open] > .m-tabs__panel, .m-tabs__body, .m-tabs__row[data-open] .m-tabs__body, .m-tabs__icon::before, .m-tabs__icon::after { transition: none; }
   }
+
+  /* the story and understanding panels (owner reference 20) */
+  .m-scent { display: grid; gap: 20px; color: var(--m-plum); }
+  .m-scent__line { margin: 0; line-height: 1.6; }
+  .m-layer h3, .m-block h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: var(--font-body--family); font-size: 0.9375rem; line-height: 1.4; }
+  .m-layer h3 small { font-size: 0.8125rem; font-weight: 400; color: var(--m-text-muted); }
+  .m-layer__dot { inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--m-plum); }
+  .m-layer--top .m-layer__dot { background: #D9B6CC; }
+  .m-layer--heart .m-layer__dot { background: #A85F8C; }
+  .m-block h3 { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--m-text-muted); }
+  html[dir='rtl'] .m-block h3 { letter-spacing: 0; }
+  .m-note-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 14px 8px; margin: 0; padding: 0; list-style: none; }
+  .m-note-tile__in { display: grid; justify-items: center; gap: 6px; inline-size: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 0.8125rem; line-height: 1.35; text-align: center; }
+  button.m-note-tile__in { cursor: pointer; }
+  .m-note-tile__picture { display: grid; place-items: center; flex: none; overflow: hidden; inline-size: 72px; block-size: 72px; border: 1px solid var(--m-hairline, #E6DDE3); border-radius: 50%; background: #fff; font-size: 1.5rem; }
+  .m-note-tile__picture img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  button.m-note-tile__in:hover .m-note-tile__picture { border-color: var(--m-plum); }
+  button.m-note-tile__in:focus-visible { outline: 2px solid var(--m-berry); outline-offset: 2px; }
+  .m-scent__hint { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--m-text-muted); }
+  .m-scent__short { margin: 0; padding: 14px 16px; background: #F4EEF2; line-height: 1.6; }
+  .m-families { display: grid; margin: 0; padding: 0; list-style: none; }
+  .m-family { display: flex; align-items: center; gap: 14px; padding-block: 10px; border-block-end: 1px solid var(--m-hairline, #E6DDE3); }
+  .m-family .m-note-tile__picture { inline-size: 56px; block-size: 56px; }
+  .m-family__text { display: grid; gap: 2px; line-height: 1.45; }
+  .m-family__text span { font-size: 0.8125rem; color: var(--m-text-muted); }
+  .m-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .m-tiles--two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-inline-size: 320px; }
+  .m-tile { display: grid; justify-items: center; gap: 6px; padding: 14px 4px; border: 1px solid var(--m-hairline, #E6DDE3); border-radius: 4px; font-size: 0.8125rem; color: #A9A0A6; }
+  .m-tile--on { border-color: var(--m-plum); background: #F4EEF2; color: var(--m-plum); font-weight: 600; }
+  .m-guide__skin { margin: 0; font-size: 0.8125rem; color: var(--m-text-muted); }
 
   /* The scent cards were drawn for a full-width section: here they stack in the product column. */
   .m-tabs .m-guide { inline-size: 100%; max-inline-size: none; margin: 0; padding-inline: 0; padding-block-start: 0; scroll-margin-block-start: 96px; }

@@ -88,7 +88,8 @@
       const quantity = Math.max(1, Number(section.querySelector('product-form-component input[name="quantity"]')?.value) || 1);
       // from three of this bottle the automatic discount applies to them, so the button says what is charged
       const each = quantity >= 3 && el.dataset.discounted ? Number(el.dataset.discounted) : Number(el.dataset.price);
-      const label = chosen ? el.dataset.build : `${el.dataset.add} · ${money(el.dataset.format, each * quantity)}`;
+      const extra = Number(section.querySelector('[data-m-addon]:checked')?.dataset.price) || 0;
+      const label = chosen ? el.dataset.build : `${el.dataset.add} · ${money(el.dataset.format, each * quantity + extra)}`;
       set(main.querySelector('.add-to-cart-text__content'), label);
       set(document.querySelector('[data-sticky-atc-add]'), chosen ? el.dataset.build : el.dataset.add);
     };

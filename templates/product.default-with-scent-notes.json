@@ -280,8 +280,8 @@
             "m_choice",
             "product_inventory",
             "buy_buttons",
-            "m_addon",
             "m_delivery",
+            "m_addon",
             "m_tabs"
           ]
         }
