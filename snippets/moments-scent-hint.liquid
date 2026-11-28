@@ -1,0 +1,85 @@
+{%- doc -%}
+  "See the scent story": a card under the buy area and a floating pill that lead to the scent notes.
+
+  @param {string} anchor - The section id used in the guide's id (ScentGuide-<anchor>).
+{%- enddoc -%}
+
+  {%- comment -%}
+    Hint near the buy button that the scent story is further down (owner request 2026-11-22; owner chose both): a card under
+    the buy buttons, and a pulsing floating pill shown until the visitor reaches the notes.
+  {%- endcomment -%}
+  <template data-m-hint-tpl>
+    <a class="m-hint" href="#ScentGuide-{{ anchor }}" data-m-hint-card>
+      <span class="m-hint__imgs" data-m-hint-imgs></span>
+      <span class="m-hint__text">
+        <span class="m-hint__cta">{{ 'scent.hint_cta' | t }}</span>
+        <span class="m-hint__notes" data-m-hint-notes></span>
+      </span>
+    </a>
+    <a class="m-hintpill" href="#ScentGuide-{{ anchor }}" data-m-hint-pill hidden>
+      {{- 'scent.hint_pill' | t -}}
+    </a>
+  </template>
+  <script>
+    (() => {
+      const tpl = document.currentScript.previousElementSibling;
+      const guide = document.getElementById('ScentGuide-{{ anchor }}');
+      const buy = document.querySelector('.product-information .buy-buttons-block, .buy-buttons-block');
+      if (!guide || !buy) return;
+      const frag = tpl.content.cloneNode(true);
+      const card = frag.querySelector('[data-m-hint-card]');
+      const pill = frag.querySelector('[data-m-hint-pill]');
+      // scroll to whichever comes first on the page: the Scent Notes chips or this guide
+      const sn = document.querySelector('.sn');
+      const target = sn && sn.compareDocumentPosition(guide) & Node.DOCUMENT_POSITION_FOLLOWING ? sn : guide;
+      const go = (e) => {
+        e.preventDefault();
+        const row = target.closest('details');
+        if (row) row.open = true;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      {
+        // the perfume's own notes (named in the top/heart/base text) first, and only notes with a picture
+        const own = [...guide.querySelectorAll('.m-guide__step-notes')].map((p) => p.textContent.toLowerCase()).join(' ');
+        const notes = [...guide.querySelectorAll('.m-guide__note')].filter((li) => li.querySelector('img'))
+          .map((li, i) => ({ li, i, name: li.querySelector('strong')?.textContent.trim() || '' }))
+          .sort((a, b) => (own.includes(b.name.toLowerCase()) - own.includes(a.name.toLowerCase())) || a.i - b.i)
+          .slice(0, 3);
+        if (notes.length) notes.forEach(({ li }) => { const c = li.querySelector('img').cloneNode(); c.className = 'm-hint__img'; c.loading = 'eager'; card.querySelector('[data-m-hint-imgs]').append(c); });
+        const sep = document.documentElement.lang.startsWith('ar') ? '، ' : ', ';
+        card.querySelector('[data-m-hint-notes]').textContent = notes.map((n) => n.name).join(sep);
+        if (notes.length) { card.addEventListener('click', go); (document.querySelector('[data-m-delivery]') || buy).after(card); }
+      }
+      {
+        // shown until the visitor reaches the notes; gone for good after that
+        pill.addEventListener('click', go);
+        document.body.append(pill);
+        // sit above the sticky add-to-cart bar when it is showing (owner 2026-11-22: they overlapped on phone)
+        const lift = () => {
+          const bar = document.querySelector('[data-sticky-atc]');
+          const r = bar && !bar.hidden && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect() : null;
+          const up = r && r.height && r.top < innerHeight ? innerHeight - r.top + 20 : 0;
+          pill.style.insetBlockEnd = up ? up + 'px' : '';
+        };
+        let raf = 0;
+        const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; lift(); }); };
+        addEventListener('scroll', queue, { passive: true });
+        addEventListener('resize', queue);
+        // the bar slides in: measure again once its animation has finished
+        const later = () => { queue(); setTimeout(queue, 350); setTimeout(queue, 800); };
+        const bar = document.querySelector('[data-sticky-atc]');
+        if (bar) {
+          new MutationObserver(later).observe(bar, { attributes: true });
+          bar.addEventListener('transitionend', queue);
+          bar.addEventListener('animationend', queue);
+        }
+        later();
+        setInterval(queue, 1000);
+        new IntersectionObserver(([e], io) => {
+          const reached = e.isIntersecting || e.boundingClientRect.top < 0;
+          pill.hidden = reached;
+          if (reached) io.disconnect();
+        }).observe(target);
+      }
+    })();
+  </script>

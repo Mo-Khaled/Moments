@@ -15,6 +15,8 @@
   @param {string} [heart_ar] - Arabic heart notes.
   @param {string} [base_ar] - Arabic base notes.
 
+  @param {string} [part] - 'story' (how it unfolds, the notes), 'explain' (family, when to wear); blank for both.
+
   @example
   {% render 'scent-guide-panel', perfume: product %}
 {%- enddoc -%}
@@ -114,14 +116,31 @@
   endfor
 
   assign layers = 'top,heart,base' | split: ','
+  assign show_story = true
+  assign show_explain = true
+  if part == 'story'
+    assign show_explain = false
+  elsif part == 'explain'
+    assign show_story = false
+  endif
 -%}
 
-{%- if families != blank or notes != blank -%}
+{%- liquid
+  assign anything = false
+  if show_story and families != blank or show_story and notes != blank
+    assign anything = true
+  endif
+  if show_explain and families != blank or show_explain and wear != blank
+    assign anything = true
+  endif
+-%}
+{%- if anything -%}
   <div class="m-guide__perfume"{% if name != blank %} data-perfume="{{ name | escape }}"{% endif %}>
     {%- if name != blank -%}
       <h3 class="m-guide__perfume-name">{{ name }}</h3>
     {%- endif -%}
     <div class="m-guide__grid">
+      {%- if show_story -%}
       <div class="m-guide__card m-guide__card--pyramid">
         <h3>{{ 'scent.pyramid_title' | t }}</h3>
         {%- comment -%}
@@ -185,21 +204,23 @@
         </ol>
       </div>
 
-      {%- if families != blank -%}
+      {%- endif -%}
+
+      {%- if show_explain and families != blank -%}
         <div class="m-guide__card">
           <h3>{{ 'scent.family_title' | t }}</h3>
           <ul class="m-guide__list" role="list">{{ families }}</ul>
         </div>
       {%- endif -%}
 
-      {%- if notes != blank -%}
+      {%- if show_story and notes != blank -%}
         <div class="m-guide__card m-guide__card--notes">
           <h3>{{ 'scent.notes_title' | t }}</h3>
           <ul class="m-guide__list m-guide__list--notes" role="list">{{ notes }}</ul>
         </div>
       {%- endif -%}
 
-      {%- if wear != blank -%}
+      {%- if show_explain and wear != blank -%}
         <div class="m-guide__card">
           <h3>{{ 'scent.wear_title' | t }}</h3>
           <ul class="m-guide__list" role="list">{{ wear }}</ul>

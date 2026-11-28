@@ -6,147 +6,21 @@
   product without per-product setup. The top/heart/base notes from the product's own metafields are shown when present.
 {%- endcomment -%}
 
-{%- comment -%}
-  A set (several perfumes in one product, data/descriptions/sets.json) shows one panel per perfume, each from that
-  perfume's own product, with a switcher (owner request 2026-11-06). Without JavaScript every panel is shown, one under another.
-{%- endcomment -%}
-{%- capture set_panels -%}{%- render 'moments-set-guide', product: product -%}{%- endcapture -%}
-{%- if set_panels != blank -%}
-  {%- assign panels = set_panels -%}
-{%- else -%}
-  {%- capture panels -%}{%- render 'scent-guide-panel', perfume: product -%}{%- endcapture -%}
-{%- endif -%}
+{%- capture panels -%}{%- render 'moments-scent-panels', product: product -%}{%- endcapture -%}
 
 {%- if panels != blank -%}
-  <section class="m-guide m-wrap" aria-labelledby="ScentGuide-{{ section.id }}">
+  <section class="m-guide m-wrap" id="ScentGuide-{{ section.id }}" aria-labelledby="ScentGuideTitle-{{ section.id }}">
     <div class="m-guide__head">
-      <h2 class="m-guide__title" id="ScentGuide-{{ section.id }}">{{ 'scent.explain_title' | t }}</h2>
+      <h2 class="m-guide__title" id="ScentGuideTitle-{{ section.id }}">{{ 'scent.explain_title' | t }}</h2>
       <p class="m-guide__intro">{{ 'scent.explain_intro' | t }}</p>
     </div>
-    {%- if set_panels != blank -%}
-      <div class="m-guide__set" data-m-guide-set>{{ panels }}</div>
-      <script>
-        (() => {
-          const set = document.currentScript.previousElementSibling;
-          const panels = [...set.querySelectorAll('.m-guide__perfume[data-perfume]')];
-          if (panels.length < 2) return;
-          const list = document.createElement('div');
-          list.className = 'm-guide__tabs';
-          list.setAttribute('role', 'tablist');
-          const show = (i, focus) => panels.forEach((panel, j) => {
-            panel.hidden = i !== j;
-            const tab = list.children[j];
-            tab.setAttribute('aria-selected', String(i === j));
-            tab.tabIndex = i === j ? 0 : -1;
-            if (focus && i === j) tab.focus();
-          });
-          panels.forEach((panel, i) => {
-            const id = set.closest('section').id + '-perfume-' + i;
-            panel.id = id;
-            panel.setAttribute('role', 'tabpanel');
-            panel.classList.add('m-guide__perfume--tabbed');
-            const tab = document.createElement('button');
-            tab.type = 'button';
-            tab.className = 'm-guide__tab';
-            tab.setAttribute('role', 'tab');
-            tab.setAttribute('aria-controls', id);
-            tab.textContent = panel.dataset.perfume;
-            tab.addEventListener('click', () => show(i, false));
-            tab.addEventListener('keydown', (e) => {
-              const rtl = getComputedStyle(list).direction === 'rtl';
-              const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
-              if (!step) return;
-              e.preventDefault();
-              show((i + step + panels.length) % panels.length, true);
-            });
-            list.appendChild(tab);
-          });
-          set.prepend(list);
-          show(0, false);
-        })();
-      </script>
-    {%- else -%}
-      {{ panels }}
-    {%- endif -%}
+    {{ panels }}
   </section>
   {%- comment -%} notes with a card open the shared note card (snippets/note-card): rendered only when a tile can use it {%- endcomment -%}
   {%- if panels contains 'data-note-open' -%}
     {% render 'note-card' %}
   {%- endif -%}
-  {%- comment -%}
-    Hint near the buy button that the scent story is further down (owner request 2026-11-22; owner chose both): a card under
-    the buy buttons, and a pulsing floating pill shown until the visitor reaches the notes.
-  {%- endcomment -%}
-  <template data-m-hint-tpl>
-    <a class="m-hint" href="#ScentGuide-{{ section.id }}" data-m-hint-card>
-      <span class="m-hint__imgs" data-m-hint-imgs></span>
-      <span class="m-hint__text">
-        <span class="m-hint__cta">{{ 'scent.hint_cta' | t }}</span>
-        <span class="m-hint__notes" data-m-hint-notes></span>
-      </span>
-    </a>
-    <a class="m-hintpill" href="#ScentGuide-{{ section.id }}" data-m-hint-pill hidden>
-      {{- 'scent.hint_pill' | t -}}
-    </a>
-  </template>
-  <script>
-    (() => {
-      const tpl = document.currentScript.previousElementSibling;
-      const guide = tpl.parentElement.querySelector('section.m-guide');
-      const buy = document.querySelector('.product-information .buy-buttons-block, .buy-buttons-block');
-      if (!guide || !buy) return;
-      const frag = tpl.content.cloneNode(true);
-      const card = frag.querySelector('[data-m-hint-card]');
-      const pill = frag.querySelector('[data-m-hint-pill]');
-      // scroll to whichever comes first on the page: the Scent Notes chips or this guide
-      const sn = document.querySelector('.sn');
-      const target = sn && sn.compareDocumentPosition(guide) & Node.DOCUMENT_POSITION_FOLLOWING ? sn : guide;
-      const go = (e) => { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-      {
-        // the perfume's own notes (named in the top/heart/base text) first, and only notes with a picture
-        const own = [...guide.querySelectorAll('.m-guide__step-notes')].map((p) => p.textContent.toLowerCase()).join(' ');
-        const notes = [...guide.querySelectorAll('.m-guide__note')].filter((li) => li.querySelector('img'))
-          .map((li, i) => ({ li, i, name: li.querySelector('strong')?.textContent.trim() || '' }))
-          .sort((a, b) => (own.includes(b.name.toLowerCase()) - own.includes(a.name.toLowerCase())) || a.i - b.i)
-          .slice(0, 3);
-        if (notes.length) notes.forEach(({ li }) => { const c = li.querySelector('img').cloneNode(); c.className = 'm-hint__img'; c.loading = 'eager'; card.querySelector('[data-m-hint-imgs]').append(c); });
-        const sep = document.documentElement.lang.startsWith('ar') ? '، ' : ', ';
-        card.querySelector('[data-m-hint-notes]').textContent = notes.map((n) => n.name).join(sep);
-        if (notes.length) { card.addEventListener('click', go); buy.after(card); }
-      }
-      {
-        // shown until the visitor reaches the notes; gone for good after that
-        pill.addEventListener('click', go);
-        document.body.append(pill);
-        // sit above the sticky add-to-cart bar when it is showing (owner 2026-11-22: they overlapped on phone)
-        const lift = () => {
-          const bar = document.querySelector('[data-sticky-atc]');
-          const r = bar && !bar.hidden && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect() : null;
-          const up = r && r.height && r.top < innerHeight ? innerHeight - r.top + 20 : 0;
-          pill.style.insetBlockEnd = up ? up + 'px' : '';
-        };
-        let raf = 0;
-        const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; lift(); }); };
-        addEventListener('scroll', queue, { passive: true });
-        addEventListener('resize', queue);
-        // the bar slides in: measure again once its animation has finished
-        const later = () => { queue(); setTimeout(queue, 350); setTimeout(queue, 800); };
-        const bar = document.querySelector('[data-sticky-atc]');
-        if (bar) {
-          new MutationObserver(later).observe(bar, { attributes: true });
-          bar.addEventListener('transitionend', queue);
-          bar.addEventListener('animationend', queue);
-        }
-        later();
-        setInterval(queue, 1000);
-        new IntersectionObserver(([e], io) => {
-          const reached = e.isIntersecting || e.boundingClientRect.top < 0;
-          pill.hidden = reached;
-          if (reached) io.disconnect();
-        }).observe(target);
-      }
-    })();
-  </script>
+  {% render 'moments-scent-hint', anchor: section.id %}
 {%- endif -%}
 
 {% stylesheet %}

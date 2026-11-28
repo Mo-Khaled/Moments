@@ -1,0 +1,56 @@
+{%- doc -%}
+  The "Understanding this scent" panels of a product: one for a single perfume, or one per perfume with a switcher for a
+  set. `part` picks the cards: 'story' (how it unfolds, the notes), 'explain' (family, when to wear) or both.
+
+  @param {object} product - The product.
+  @param {string} [part] - story or explain.
+{%- enddoc -%}
+
+{%- capture set_panels -%}{%- render 'moments-set-guide', product: product, part: part -%}{%- endcapture -%}
+{%- if set_panels != blank -%}
+  {%- if set_panels contains 'm-guide__perfume' -%}
+    <div class="m-guide__set" data-m-guide-set data-part="{{ part }}">{{ set_panels }}</div>
+      <script>
+        (() => {
+          const set = document.currentScript.previousElementSibling;
+          const panels = [...set.querySelectorAll('.m-guide__perfume[data-perfume]')];
+          if (panels.length < 2) return;
+          const list = document.createElement('div');
+          list.className = 'm-guide__tabs';
+          list.setAttribute('role', 'tablist');
+          const show = (i, focus) => panels.forEach((panel, j) => {
+            panel.hidden = i !== j;
+            const tab = list.children[j];
+            tab.setAttribute('aria-selected', String(i === j));
+            tab.tabIndex = i === j ? 0 : -1;
+            if (focus && i === j) tab.focus();
+          });
+          panels.forEach((panel, i) => {
+            const id = (set.closest('section')?.id || 'm-guide') + '-' + set.dataset.part + '-perfume-' + i;
+            panel.id = id;
+            panel.setAttribute('role', 'tabpanel');
+            panel.classList.add('m-guide__perfume--tabbed');
+            const tab = document.createElement('button');
+            tab.type = 'button';
+            tab.className = 'm-guide__tab';
+            tab.setAttribute('role', 'tab');
+            tab.setAttribute('aria-controls', id);
+            tab.textContent = panel.dataset.perfume;
+            tab.addEventListener('click', () => show(i, false));
+            tab.addEventListener('keydown', (e) => {
+              const rtl = getComputedStyle(list).direction === 'rtl';
+              const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
+              if (!step) return;
+              e.preventDefault();
+              show((i + step + panels.length) % panels.length, true);
+            });
+            list.appendChild(tab);
+          });
+          set.prepend(list);
+          show(0, false);
+        })();
+      </script>
+  {%- endif -%}
+{%- else -%}
+  {%- render 'scent-guide-panel', perfume: product, part: part -%}
+{%- endif -%}

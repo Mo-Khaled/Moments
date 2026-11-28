@@ -34,6 +34,7 @@ def main():
            "  For a product that holds several perfumes: one scent-guide panel per perfume. Renders nothing for any other product.",
            "",
            "  @param {object} product - The product on the page.",
+           "  @param {string} [part] - Passed to each panel: story, explain or blank.",
            "{%- enddoc -%}",
            "{%- case product.handle -%}"]
     for handle, spec in sets.items():
@@ -45,7 +46,7 @@ def main():
             name = c["name_en"].split(" (")[0]
             name_ar = c["name_ar"].split(" (")[0]
             if "handle" in c:
-                out.append(f"    {{%- render 'scent-guide-panel', perfume: all_products[{q(c['handle'])}], name: {q(name)}, name_ar: {q(name_ar)} -%}}")
+                out.append(f"    {{%- render 'scent-guide-panel', part: part, perfume: all_products[{q(c['handle'])}], name: {q(name)}, name_ar: {q(name_ar)} -%}}")
                 continue
             notes = c["notes"]
             scores = ss.family_scores(notes)
@@ -57,7 +58,7 @@ def main():
             tags += [f"time:{time}"] if time else []
             ar = {layer: "، ".join(note_ar.get(n, n) for n in notes.get(layer, [])) for layer in ("top", "heart", "base")}
             en = {layer: ", ".join(notes.get(layer, [])) for layer in ("top", "heart", "base")}
-            out.append(f"    {{%- render 'scent-guide-panel', name: {q(name)}, name_ar: {q(name_ar)}, tags: {q(','.join(tags))},"
+            out.append(f"    {{%- render 'scent-guide-panel', part: part, name: {q(name)}, name_ar: {q(name_ar)}, tags: {q(','.join(tags))},"
                        f" top: {q(en['top'])}, heart: {q(en['heart'])}, base: {q(en['base'])},"
                        f" top_ar: {q(ar['top'])}, heart_ar: {q(ar['heart'])}, base_ar: {q(ar['base'])} -%}}")
     out.append("{%- endcase -%}")
