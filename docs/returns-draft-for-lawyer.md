@@ -15,6 +15,8 @@ Everything else is the current policy's wording.
    offered, for which items, within how many days, and who pays the return shipping?
 3. May fragrance and skincare be excluded from change-of-mind returns once opened, and may sale items be excluded?
 4. How and when must a refund be paid?
+5. The shipping page's returns paragraph (last section) gives 14 days for manufacturing defects, while the draft below asks
+   for any issue within 24 hours. Which is correct, for defects and for damaged or wrong items?
 
 ## English
 
@@ -86,3 +88,25 @@ No, exchanges are not available on any orders. Please review your selection care
 لا، الاستبدال غير متاح لأي طلب. يرجى مراجعة اختيارك بعناية قبل إتمام الشراء.
 
 </div>
+
+## Shipping page: the returns paragraph
+
+This paragraph is on the live shipping page (`/pages/delivery-policy`). The English is the live text. The Arabic below
+is a proposed Modern Standard Arabic version of it, with the same periods, to replace the live Egyptian colloquial
+Arabic. The live text stays as it is until the lawyer approves the final wording.
+
+| English (live) | العربية (مقترحة) |
+|---|---|
+| **Returns** | **المرتجعات** |
+| If your order arrives damaged or isn't what you ordered, tell us within 24 hours of delivery with clear photos of the outer packaging and the product. | إذا وصل طلبك تالفًا أو مختلفًا عمّا طلبته، فأبلغنا خلال ٢٤ ساعة من الاستلام مع صور واضحة للتغليف الخارجي وللمنتج. |
+| Manufacturing defects can be reported within 14 days. *[Lawyer: see question 5.]* | ويمكنك الإبلاغ عن عيوب التصنيع خلال ١٤ يومًا. |
+| See our Returns & Exchange Policy. | راجع سياسة الاسترجاع. |
+
+Arabic live today:
+
+<div dir="rtl">
+
+لو طلبك وصل تالف أو مش اللي طلبته، بلّغنا خلال ٢٤ ساعة من الاستلام مع صور واضحة للكرتونة من برّه وللمنتج. وعيوب التصنيع تقدر تبلّغ عنها خلال ١٤ يوم . راجع سياسة الاسترجاع.
+
+</div>
+
