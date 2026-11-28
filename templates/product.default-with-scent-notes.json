@@ -258,17 +258,29 @@
               "type": "moments-product-tabs",
               "settings": {},
               "blocks": {}
+            },
+            "m_tagline": {
+              "type": "moments-tagline",
+              "settings": {},
+              "blocks": {}
+            },
+            "m_addon": {
+              "type": "moments-addon",
+              "settings": {},
+              "blocks": {}
             }
           },
           "block_order": [
             "m_brand",
             "text_title",
+            "m_tagline",
             "price_main",
-            "product_inventory",
             "m_rating",
             "m_benefits",
             "m_choice",
+            "product_inventory",
             "buy_buttons",
+            "m_addon",
             "m_delivery",
             "m_tabs"
           ]

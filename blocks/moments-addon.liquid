@@ -1,0 +1,89 @@
+{%- doc -%}
+  Product page, under Add to cart: one optional checkbox for a small extra (theme setting moments_addon_products). The
+  first chosen product that is available and is the same brand as this product, or the store's own (vendor MOMENTS), is
+  offered; with none, nothing is rendered. A ticked box adds one of it after this product reaches the cart.
+{%- enddoc -%}
+
+{%- liquid
+  assign extra_id = 0
+  assign own = closest.product.vendor | downcase
+  for candidate in settings.moments_addon_products
+    assign vendor = candidate.vendor | downcase
+    if candidate.available and candidate.id != closest.product.id
+      if vendor == own or vendor == 'moments'
+        assign extra = candidate
+        assign extra_id = candidate.id
+        break
+      endif
+    endif
+  endfor
+-%}
+
+{%- if extra_id != 0 and closest.product.available -%}
+  <label class="m-addon" data-product="{{ closest.product.id }}" {{ block.shopify_attributes }}>
+    <input type="checkbox" data-m-addon value="{{ extra.selected_or_first_available_variant.id }}">
+    {%- if extra.featured_image -%}
+      {{ extra.featured_image | image_url: width: 120 | image_tag: widths: '60, 120', sizes: '48px', loading: 'lazy', alt: '' }}
+    {%- endif -%}
+    <span class="m-addon__text">{{ 'moments_pdp.addon' | t }} <strong>{% render 'product-name', product: extra, plain: true %}</strong></span>
+    <span class="m-addon__price"><bdi>+ {{ extra.selected_or_first_available_variant.price | money }}</bdi></span>
+  </label>
+  <script>
+    if (!window.__mAddon) {
+      window.__mAddon = true;
+      document.addEventListener('cart:update', async (e) => {
+        const box = document.querySelector('[data-m-addon]:checked');
+        if (!box || box.closest('.m-building')) return;
+        const data = e.detail?.data || {};
+        const fromForm = data.source === 'product-form-component' && !data.didError && data.productId === box.closest('.m-addon').dataset.product;
+        if (!fromForm && e.detail?.sourceId !== 'sticky-atc') return;
+        box.checked = false;
+        const sections = [...document.querySelectorAll('cart-items-component')].map((c) => c.dataset.sectionId).filter(Boolean);
+        try {
+          const res = await fetch('{{ routes.cart_add_url }}.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ items: [{ id: Number(box.value), quantity: 1 }], sections: sections.join(',') }),
+          });
+          if (!res.ok) throw new Error(res.status);
+          const added = await res.json();
+          const { CartAddEvent } = await import('@theme/events');
+          document.dispatchEvent(new CartAddEvent({}, box.value, { source: 'product-form-component', itemCount: 1, productId: 'addon', sections: added.sections }));
+        } catch (error) {
+          box.checked = true;
+        }
+      });
+    }
+  </script>
+{%- endif -%}
+
+{% stylesheet %}
+  .m-addon {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    inline-size: 100%;
+    min-block-size: 56px;
+    padding: 10px 14px;
+    border: 1px solid var(--m-hairline, #E6DDE3);
+    border-radius: 4px;
+    color: var(--m-plum);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+
+  .m-addon input { flex: none; inline-size: 18px; block-size: 18px; margin: 0; accent-color: var(--m-plum); }
+  .m-addon img { flex: none; inline-size: 48px; block-size: 48px; object-fit: contain; }
+  .m-addon__text { flex: 1; min-inline-size: 0; }
+  .m-addon__price { white-space: nowrap; font-weight: 600; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments add-on",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Moments add-on" }]
+}
+{% endschema %}

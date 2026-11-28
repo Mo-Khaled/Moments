@@ -278,18 +278,30 @@
               "type": "moments-product-tabs",
               "settings": {},
               "blocks": {}
+            },
+            "m_tagline": {
+              "type": "moments-tagline",
+              "settings": {},
+              "blocks": {}
+            },
+            "m_addon": {
+              "type": "moments-addon",
+              "settings": {},
+              "blocks": {}
             }
           },
           "block_order": [
             "m_brand",
             "text_GnyQiN",
+            "m_tagline",
             "text_tF8RKa",
             "price_a7krng",
-            "product_inventory_KEAW8A",
             "m_rating",
             "m_benefits",
             "m_choice",
+            "product_inventory_KEAW8A",
             "buy_buttons_eYQEYi",
+            "m_addon",
             "m_delivery",
             "m_tabs",
             "payment_icons_YLR3C8",

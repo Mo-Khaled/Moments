@@ -1,0 +1,22 @@
+{%- doc -%}
+  Product page, under the title: one short line from the product metafield custom.tagline (its Arabic is a translation
+  of that metafield). Nothing is rendered while it is empty.
+{%- enddoc -%}
+
+{%- assign line = closest.product.metafields.custom.tagline.value -%}
+{%- if line != blank -%}
+  <p class="m-tagline" {{ block.shopify_attributes }}>{{ line | escape }}</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .m-tagline { margin: 0; inline-size: 100%; font-size: 1rem; line-height: 1.55; color: var(--m-text-muted); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments tagline",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Moments tagline" }]
+}
+{% endschema %}

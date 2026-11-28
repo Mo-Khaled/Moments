@@ -283,20 +283,32 @@
               "type": "moments-product-tabs",
               "settings": {},
               "blocks": {}
+            },
+            "m_tagline": {
+              "type": "moments-tagline",
+              "settings": {},
+              "blocks": {}
+            },
+            "m_addon": {
+              "type": "moments-addon",
+              "settings": {},
+              "blocks": {}
             }
           },
           "block_order": [
             "m_brand",
             "text_GnyQiN",
+            "m_tagline",
             "text_VCDtWh",
             "text_gLwiAK",
             "price_a7krng",
-            "product_inventory_KEAW8A",
             "m_rating",
             "m_benefits",
             "variant_picker_R3rGDr",
             "m_choice",
+            "product_inventory_KEAW8A",
             "buy_buttons_eYQEYi",
+            "m_addon",
             "m_delivery",
             "m_tabs",
             "text_mcge4D"

@@ -2376,6 +2376,13 @@
         "default": "2027-01-07 Coptic Christmas\n2027-01-25 Revolution and Police Day\n2027-04-25 Sinai Liberation Day\n2027-05-01 Labour Day\n2027-05-03 Sham El Nessim\n2027-06-30 June 30 Revolution\n2027-07-23 July 23 Revolution\n2027-10-06 Armed Forces Day"
       },
       {
+        "type": "product_list",
+        "id": "moments_addon_products",
+        "label": "Product page: small extras to offer",
+        "info": "The first available one of the same brand, or with vendor MOMENTS, is offered as a checkbox under Add to cart. Empty hides it.",
+        "limit": 12
+      },
+      {
         "type": "checkbox",
         "id": "moments_show_cod",
         "label": "Product page: say cash on delivery is available",
