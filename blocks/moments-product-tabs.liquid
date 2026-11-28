@@ -83,13 +83,13 @@
       row.toggleAttribute('data-open', open);
       row.querySelector('button').setAttribute('aria-expanded', String(open));
     };
-    // the lower edge of whatever header is stuck to the top of the screen right now
+    // the lower edge of the header while it sits at the top of the screen (the theme sticks it by its section, so the
+    // position style of the header itself says nothing)
     const headerBottom = () => {
       let bottom = 0;
-      document.querySelectorAll('header-component, .shopify-section-group-header-group > *').forEach((el) => {
-        const style = getComputedStyle(el);
+      document.querySelectorAll('header-component').forEach((el) => {
         const box = el.getBoundingClientRect();
-        if (['sticky', 'fixed'].includes(style.position) && box.height && box.top < 8 && box.bottom > bottom && box.bottom < innerHeight / 2) bottom = box.bottom;
+        if (box.height && box.top < 8 && box.bottom > bottom) bottom = box.bottom;
       });
       return bottom;
     };
