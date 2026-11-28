@@ -18,7 +18,7 @@ for (const lang of ['en', 'ar']) {
   };
   const look = () => p.evaluate(() => {
     const col = document.querySelector('.product-details');
-    const all = ['.m-brandline', 'h1', '.price, product-price', '.m-rating', '.m-benefits', '[data-m-choice] a', '.buy-buttons-block', '[data-m-delivery]', '[data-m-hint-card]', '.m-tabs'];
+    const all = ['.m-brandline', 'h1', '.price, product-price', '.m-rating', '.m-benefits', '[data-m-choice] fieldset', '.buy-buttons-block', '[data-m-delivery]', '[data-m-hint-card]', '.m-tabs'];
     const order = all.map((s) => [s, col.querySelector(s)]).filter(([, e]) => e && e.getClientRects().length).sort(([, a], [, c]) => a.getBoundingClientRect().top - c.getBoundingClientRect().top).map(([s]) => s.split(',')[0]);
     const text = (s) => document.querySelector(s)?.textContent.replace(/\s+/g, ' ').trim() ?? null;
     return {
@@ -50,7 +50,7 @@ for (const lang of ['en', 'ar']) {
   // the bundle choice puts this bottle in slot 1
   await open('/products/9-pm-night-out');
   await p.evaluate(() => localStorage.removeItem('moments-bundle-v1'));
-  const href = await p.locator('[data-m-choice] a').getAttribute('href');
+  const href = await p.locator('[data-m-choice] input[value="bundle"]').getAttribute('data-href');
   await open(href);
   console.log(lang, 'bundle page', await p.evaluate(() => ({ filled: [...document.querySelectorAll('.m-slot--filled img')].map((i) => i.alt), hint: document.querySelector('[data-m-hint]')?.textContent, url: location.search })));
   await p.screenshot({ path: `Claude outputs/pdp-layout/after-small-${lang}-bundle-slot.png` });

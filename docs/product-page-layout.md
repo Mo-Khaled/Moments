@@ -75,3 +75,18 @@ No product has longevity data today, so the line is hidden. To show it: add a pr
 
 The rating line, the reviews section and the video section only render with real data, which does not exist yet; their
 hidden state was checked. No product has more than one variant, so price changes on variant switch were not exercised.
+
+## Offer update (2026-11-28, staging only until the owner says yes)
+
+Order: title, tagline, price, rating, benefits, two bundle cards, stock line, quantity and button, add-on, delivery
+timeline (ordered, shipped, delivered), free shipping, cash on delivery, returns, accordion.
+
+- **Bundle cards** (`moments-bundle-choice`): bundle price = price less 10%, the store's automatic discount. The button
+  reads "Add to cart · price" or "Build my bundle". If that discount's percentage or collection changes, change the block.
+- **Tagline** (`moments-tagline`): product metafield `custom.tagline` (single line text) with an Arabic translation;
+  hidden when empty. Nothing is imported yet; drafts: `Claude outputs/pdp-gap/taglines-draft.csv`.
+- **Add-on** (`moments-addon`): theme setting **Product page: small extras to offer**, empty so hidden. Offers the first
+  available chosen product of the same brand, or with vendor MOMENTS.
+
+Checks: `bash scripts/run-pdp-offer.sh` (staging; fills the add-on setting for its test and restores it).
+

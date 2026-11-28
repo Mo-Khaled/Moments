@@ -5,11 +5,11 @@ const THEME = process.argv[2] || '162401091775';
 const [MIN, MAX] = [process.argv[3] || '2', process.argv[4] || '5'];
 // UTC instants; Cairo is UTC+2 from November to April. Expected dates assume the default range 2-5 and cut-off 15:00.
 const cases = [
-  ['Sat 28 Nov 14:59', '2026-11-28T12:59:00Z', 'Monday 30 November and Thursday 3 December'],
-  ['Sat 28 Nov 15:00', '2026-11-28T13:00:00Z', 'Tuesday 1 December and Saturday 5 December'],
-  ['Fri 4 Dec 10:00', '2026-12-04T08:00:00Z', 'Monday 7 December and Thursday 10 December'],
-  ['Tue 5 Jan 10:00 (7 Jan holiday)', '2027-01-05T08:00:00Z', 'Saturday 9 January and Tuesday 12 January'],
-  ['Thu 7 Jan holiday', '2027-01-07T08:00:00Z', 'Monday 11 January and Thursday 14 January'],
+  ['Sat 28 Nov 14:59', '2026-11-28T12:59:00Z', 'Mon 30 Nov – Thu 3 Dec'],
+  ['Sat 28 Nov 15:00', '2026-11-28T13:00:00Z', 'Tue 1 Dec – Sat 5 Dec'],
+  ['Fri 4 Dec 10:00', '2026-12-04T08:00:00Z', 'Mon 7 Dec – Thu 10 Dec'],
+  ['Tue 5 Jan 10:00 (7 Jan holiday)', '2027-01-05T08:00:00Z', 'Sat 9 Jan – Tue 12 Jan'],
+  ['Thu 7 Jan holiday', '2027-01-07T08:00:00Z', 'Mon 11 Jan – Thu 14 Jan'],
 ];
 const b = await chromium.launch({ channel: 'chrome', headless: true });
 let bad = 0;
@@ -24,7 +24,7 @@ for (const lang of ['en', 'ar']) {
     await p.waitForTimeout(2500);
     const got = await p.evaluate(() => ({
       theme: window.Shopify.theme.id,
-      eta: document.querySelector('[data-m-eta]').textContent,
+      eta: [...document.querySelector('[data-m-step="delivered"]').children].map((n) => n.textContent).join(' '),
       returns: document.querySelector('[data-m-delivery] li a').textContent.trim(),
       tab: document.querySelector('.m-tabs > details:last-child .rte p').textContent,
       card: document.querySelectorAll('.m-hint').length, pill: document.querySelectorAll('.m-hintpill').length,
@@ -32,7 +32,7 @@ for (const lang of ['en', 'ar']) {
       ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent).join('').replace(/\s+/g, '').match(/"handlingTime".{0,200}/)?.[0],
       stale: /Easy returns|استرجاع سهل|translation missing/i.test(document.body.innerText),
     }));
-    const ok = lang === 'ar' || (MIN === '2' && got.eta.includes(want.replace(' and ', ' and ')));
+    const ok = lang === 'ar' || (MIN === '2' && got.eta === want);
     if (!ok) bad += 1;
     if (name === cases[0][0]) console.log(lang, JSON.stringify(got));
     console.log(lang, ok ? 'ok ' : 'BAD', name, '|', got.eta);
