@@ -136,7 +136,9 @@
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    padding: 14px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 16px;
     border: 1px solid var(--m-hairline, #E6DDE3);
     border-radius: var(--m-radius-box, 12px);
     color: var(--m-plum);
@@ -190,7 +192,8 @@
   .m-choice__note { font-size: 0.8125rem; font-weight: 400; color: var(--m-text-muted); }
   .m-choice__save { font-size: 0.8125rem; color: var(--m-berry); }
 
-  .m-choice__price { display: grid; justify-items: end; line-height: 1.45; white-space: nowrap; }
+  /* both cards keep their prices in one column at the end side */
+  .m-choice__price { display: grid; flex: none; justify-items: end; margin-inline-start: auto; text-align: end; line-height: 1.45; white-space: nowrap; }
   .m-choice__price s { font-size: 0.8125rem; color: var(--m-text-muted); }
 
   /* building a bundle: quantity and express payment would buy this bottle alone, so they step aside */

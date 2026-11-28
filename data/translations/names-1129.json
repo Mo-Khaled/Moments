@@ -1,0 +1,690 @@
+[
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491066556607",
+  "key": "title",
+  "old": "لحظات منعشة",
+  "new": "لحظات فريش"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491066589375",
+  "key": "title",
+  "old": "لحظات منعشة للرجال",
+  "new": "لحظات فريش للرجال"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491066622143",
+  "key": "title",
+  "old": "لحظات منعشة للنساء",
+  "new": "لحظات فريش للنساء"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491066654911",
+  "key": "title",
+  "old": "لحظات منعشة للجنسين",
+  "new": "لحظات فريش للجنسين"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491066818751",
+  "key": "title",
+  "old": "لحظات الحب",
+  "new": "لحظات حب"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491066851519",
+  "key": "title",
+  "old": "لحظات الحب للرجال",
+  "new": "لحظات حب للرجال"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491066884287",
+  "key": "title",
+  "old": "لحظات الحب للنساء",
+  "new": "لحظات حب للنساء"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491066917055",
+  "key": "title",
+  "old": "لحظات الحب للجنسين",
+  "new": "لحظات حب للجنسين"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491066949823",
+  "key": "title",
+  "old": "لحظات المساء",
+  "new": "لحظات سهر"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491066982591",
+  "key": "title",
+  "old": "لحظات المساء للرجال",
+  "new": "لحظات سهر للرجال"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491067048127",
+  "key": "title",
+  "old": "لحظات المساء للنساء",
+  "new": "لحظات سهر للنساء"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491067080895",
+  "key": "title",
+  "old": "لحظات المساء للجنسين",
+  "new": "لحظات سهر للجنسين"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491067113663",
+  "key": "title",
+  "old": "لحظات الهدايا",
+  "new": "لحظات تهادي"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491067146431",
+  "key": "title",
+  "old": "لحظات الهدايا للرجال",
+  "new": "لحظات تهادي للرجال"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491067179199",
+  "key": "title",
+  "old": "لحظات الهدايا للنساء",
+  "new": "لحظات تهادي للنساء"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491067211967",
+  "key": "title",
+  "old": "لحظات الهدايا للجنسين",
+  "new": "لحظات تهادي للجنسين"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491067244735",
+  "key": "title",
+  "old": "لحظات العناية بالذات",
+  "new": "لحظات لنفسك"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491067277503",
+  "key": "title",
+  "old": "لحظات العناية بالذات للرجال",
+  "new": "لحظات لنفسك للرجال"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491067310271",
+  "key": "title",
+  "old": "لحظات العناية بالذات للنساء",
+  "new": "لحظات لنفسك للنساء"
+ },
+ {
+  "group": "moment",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/491067343039",
+  "key": "title",
+  "old": "لحظات العناية بالذات للجنسين",
+  "new": "لحظات لنفسك للجنسين"
+ },
+ {
+  "group": "menu",
+  "type": "LINK",
+  "id": "gid://shopify/Link/645254381759",
+  "key": "title",
+  "old": "عطور AFNAN PERFUMES",
+  "new": "AFNAN PERFUMES"
+ },
+ {
+  "group": "menu",
+  "type": "LINK",
+  "id": "gid://shopify/Link/645254774975",
+  "key": "title",
+  "old": "عطور IBRAQ PERFUMES",
+  "new": "IBRAQ PERFUMES"
+ },
+ {
+  "group": "menu",
+  "type": "LINK",
+  "id": "gid://shopify/Link/645255528639",
+  "key": "title",
+  "old": "عطور AFNAN PERFUMES",
+  "new": "AFNAN PERFUMES"
+ },
+ {
+  "group": "menu",
+  "type": "LINK",
+  "id": "gid://shopify/Link/645255594175",
+  "key": "title",
+  "old": "عطور KHADLAJ PERFUMES",
+  "new": "KHADLAJ PERFUMES"
+ },
+ {
+  "group": "menu",
+  "type": "LINK",
+  "id": "gid://shopify/Link/645255626943",
+  "key": "title",
+  "old": "عطور IBRAQ PERFUMES",
+  "new": "IBRAQ PERFUMES"
+ },
+ {
+  "group": "brand",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/488505376959",
+  "key": "title",
+  "old": "أفنان ورصاصي",
+  "new": "AFNAN و RASASI"
+ },
+ {
+  "group": "brand",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/488606171327",
+  "key": "body_html",
+  "old": "<p>بخور وعود ومعمول ومعطرات جو للبيت من نبيل وخدلج والماس وغيرها. أصلية ١٠٠٪ مع الدفع عند الاستلام في كل مصر.</p>",
+  "new": "<p>بخور وعود ومعمول ومعطرات جو للبيت من NABEEL و KHADLAJ و ALMAS وغيرها. أصلية ١٠٠٪ مع الدفع عند الاستلام في كل مصر.</p>"
+ },
+ {
+  "group": "brand",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/488606695615",
+  "key": "title",
+  "old": "إبراق مسك",
+  "new": "IBRAQ مسك"
+ },
+ {
+  "group": "brand",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/488606826687",
+  "key": "title",
+  "old": "أطقم اكتشاف عساف",
+  "new": "أطقم اكتشاف ASSAF"
+ },
+ {
+  "group": "brand",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/488606957759",
+  "key": "title",
+  "old": "مجموعة بخور نبيل",
+  "new": "مجموعة بخور NABEEL"
+ },
+ {
+  "group": "brand",
+  "type": "COLLECTION",
+  "id": "gid://shopify/Collection/488606990527",
+  "key": "title",
+  "old": "مجموعة بخور خدلج",
+  "new": "مجموعة بخور KHADLAJ"
+ },
+ {
+  "group": "brand",
+  "type": "ONLINE_STORE_THEME_JSON_TEMPLATE",
+  "id": "gid://shopify/OnlineStoreThemeJsonTemplate/collection?theme_id=162553200831",
+  "key": "section.collection.asdaf.json.section.text_tqQTNE.text:135iuif0i0jfl",
+  "old": "<h5>عطور أصداف</h5>",
+  "new": "<h5>عطور ASDAF</h5>"
+ },
+ {
+  "group": "brand",
+  "type": "ONLINE_STORE_THEME_JSON_TEMPLATE",
+  "id": "gid://shopify/OnlineStoreThemeJsonTemplate/collection.asdaf?theme_id=162553200831",
+  "key": "section.collection.asdaf.json.section.text_tqQTNE.text:135iuif0i0jfl",
+  "old": "<h5>عطور أصداف</h5>",
+  "new": "<h5>عطور ASDAF</h5>"
+ },
+ {
+  "group": "brand",
+  "type": "ONLINE_STORE_THEME_JSON_TEMPLATE",
+  "id": "gid://shopify/OnlineStoreThemeJsonTemplate/page?theme_id=162553200831",
+  "key": "section.page.incense.json.product_list_8TATgd.static-header__product_list_text_7MxdHE.text:30qntqlv3sd85",
+  "old": "<h3><a href=\"/collections/khadlajs-incense-collection\" title=\"مجموعة بخور خدلج\">{{ section.settings.collection.title }}</a></h3>",
+  "new": "<h3><a href=\"/collections/khadlajs-incense-collection\" title=\"مجموعة بخور KHADLAJ\">{{ section.settings.collection.title }}</a></h3>"
+ },
+ {
+  "group": "brand",
+  "type": "ONLINE_STORE_THEME_JSON_TEMPLATE",
+  "id": "gid://shopify/OnlineStoreThemeJsonTemplate/page?theme_id=162553200831",
+  "key": "section.page.offers.json.product_list_GiAXiY.static-header__product_list_text_GdndQn.text:2dyyjy22iyjl3",
+  "old": "<p>باقات خدلج</p>",
+  "new": "<p>باقات KHADLAJ</p>"
+ },
+ {
+  "group": "brand",
+  "type": "ONLINE_STORE_THEME_JSON_TEMPLATE",
+  "id": "gid://shopify/OnlineStoreThemeJsonTemplate/page.incense?theme_id=162553200831",
+  "key": "section.page.incense.json.product_list_8TATgd.static-header__product_list_text_7MxdHE.text:30qntqlv3sd85",
+  "old": "<h3><a href=\"/collections/khadlajs-incense-collection\" title=\"مجموعة بخور خدلج\">{{ section.settings.collection.title }}</a></h3>",
+  "new": "<h3><a href=\"/collections/khadlajs-incense-collection\" title=\"مجموعة بخور KHADLAJ\">{{ section.settings.collection.title }}</a></h3>"
+ },
+ {
+  "group": "brand",
+  "type": "ONLINE_STORE_THEME_JSON_TEMPLATE",
+  "id": "gid://shopify/OnlineStoreThemeJsonTemplate/page.offers?theme_id=162553200831",
+  "key": "section.page.offers.json.product_list_GiAXiY.static-header__product_list_text_GdndQn.text:2dyyjy22iyjl3",
+  "old": "<p>باقات خدلج</p>",
+  "new": "<p>باقات KHADLAJ</p>"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386436731071",
+  "key": "title",
+  "old": "حقيبة هدايا أفنان أورانج",
+  "new": "حقيبة هدايا AFNAN أورانج"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386436731071",
+  "key": "body_html",
+  "old": "<p class=\"PDq2pG_selectionAnchorContainer\">أكمل هديتك مع <strong>حقيبة الهدايا الفاخرة الرسمية من عطور أفنان</strong>. صُنعت من ورق فاخر ثقيل الوزن مع شعار أنيق مطبوع برقائق الذهب، وملمس بارز، ومقابض حبل متينة، لتكون اللمسة النهائية المثالية لعملية شراء العطور الخاصة بك أو لمناسبة خاصة.<span class=\"PDq2pG_selectionAnchor\"></span></p>\n<p><strong>الميزات الرئيسية:</strong></p>\n<ul>\n\n<li>حقيبة هدايا رسمية من عطور أفنان</li>\n\n<li>ورق فاخر بارز الملمس مع شعار مطبوع برقائق الذهب</li>\n\n<li>مقابض حبل مجدولة قوية</li>\n\n<li>تصميم فاخر أنيق باللونين الأحمر والأسود</li>\n\n<li>مثالية لتقديم العطور ومجموعات العطور كهدايا</li>\n\n\n</ul>",
+  "new": "<p class=\"PDq2pG_selectionAnchorContainer\">أكمل هديتك مع <strong>حقيبة الهدايا الفاخرة الرسمية من عطور AFNAN</strong>. صُنعت من ورق فاخر ثقيل الوزن مع شعار أنيق مطبوع برقائق الذهب، وملمس بارز، ومقابض حبل متينة، لتكون اللمسة النهائية المثالية لعملية شراء العطور الخاصة بك أو لمناسبة خاصة.<span class=\"PDq2pG_selectionAnchor\"></span></p>\n<p><strong>الميزات الرئيسية:</strong></p>\n<ul>\n\n<li>حقيبة هدايا رسمية من عطور AFNAN</li>\n\n<li>ورق فاخر بارز الملمس مع شعار مطبوع برقائق الذهب</li>\n\n<li>مقابض حبل مجدولة قوية</li>\n\n<li>تصميم فاخر أنيق باللونين الأحمر والأسود</li>\n\n<li>مثالية لتقديم العطور ومجموعات العطور كهدايا</li>\n\n\n</ul>"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386436763839",
+  "key": "title",
+  "old": "حقيبة هدايا عساف",
+  "new": "حقيبة هدايا ASSAF"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386436763839",
+  "key": "body_html",
+  "old": "<p class=\"PDq2pG_selectionAnchorContainer\">قدّم عطرك بأناقة مع <strong>حقيبة الهدايا الفاخرة الرسمية من عساف</strong>. صُنعت من ورق فاخر ثقيل الوزن مزيّن برسومات بارزة أنيقة، بلمسة كريمية ناعمة ومقابض حبل متينة، لتضفي لمسة راقية على كل هدية.<span class=\"PDq2pG_selectionAnchor\"></span></p>\n<p><br>صُممت حقيبة الهدايا الفاخرة من عساف لتكمل مجموعة عطور عساف الفاخرة. وتتميز برسومات بارزة حصرية مستوحاة من السافاري، وتصميم كريمي بسيط، ومقابض حبل متينة، مما يجعلها مثالية لتقديم العطور في أي مناسبة خاصة.</p>\n<p><strong>الميزات:</strong></p>\n<ul>\n\n<li>حقيبة هدايا رسمية من عساف</li>\n\n<li>مصنوعة من ورق فاخر ثقيل الوزن</li>\n\n<li>رسومات بارزة أنيقة</li>\n\n<li>مقابض حبل متينة</li>\n\n<li>لمسة نهائية كريمية فاخرة</li>\n\n<li>مثالية للعطور ومجموعات الهدايا</li>\n\n\n</ul>",
+  "new": "<p class=\"PDq2pG_selectionAnchorContainer\">قدّم عطرك بأناقة مع <strong>حقيبة الهدايا الفاخرة الرسمية من ASSAF</strong>. صُنعت من ورق فاخر ثقيل الوزن مزيّن برسومات بارزة أنيقة، بلمسة كريمية ناعمة ومقابض حبل متينة، لتضفي لمسة راقية على كل هدية.<span class=\"PDq2pG_selectionAnchor\"></span></p>\n<p><br>صُممت حقيبة الهدايا الفاخرة من ASSAF لتكمل مجموعة عطور ASSAF الفاخرة. وتتميز برسومات بارزة حصرية مستوحاة من السافاري، وتصميم كريمي بسيط، ومقابض حبل متينة، مما يجعلها مثالية لتقديم العطور في أي مناسبة خاصة.</p>\n<p><strong>الميزات:</strong></p>\n<ul>\n\n<li>حقيبة هدايا رسمية من ASSAF</li>\n\n<li>مصنوعة من ورق فاخر ثقيل الوزن</li>\n\n<li>رسومات بارزة أنيقة</li>\n\n<li>مقابض حبل متينة</li>\n\n<li>لمسة نهائية كريمية فاخرة</li>\n\n<li>مثالية للعطور ومجموعات الهدايا</li>\n\n\n</ul>"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386436796607",
+  "key": "title",
+  "old": "حقيبة هدايا أفنان",
+  "new": "حقيبة هدايا AFNAN"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386436796607",
+  "key": "body_html",
+  "old": "<p class=\"PDq2pG_selectionAnchorContainer\">أكمل هديتك مع <strong>حقيبة الهدايا الفاخرة الرسمية من عطور أفنان</strong>. صُنعت من ورق فاخر ثقيل الوزن مع علامة تجارية أنيقة بلمسة رقائق الذهب، وملمس بارز، ومقابض حبل متينة، لتكون اللمسة النهائية المثالية لعملية شراء العطور الخاصة بك أو لمناسبة خاصة.<span class=\"PDq2pG_selectionAnchor\"></span></p>\n<p><strong>الميزات الرئيسية:</strong></p>\n<ul>\n\n<li>حقيبة هدايا رسمية من عطور أفنان</li>\n\n<li>ورق فاخر بارز الملمس مع شعار برقائق الذهب</li>\n\n<li>مقابض حبل مجدولة قوية</li>\n\n<li>تصميم فاخر أنيق باللونين الأحمر والأسود</li>\n\n<li>مثالية لتقديم العطور ومجموعات العطور كهدايا</li>\n\n\n</ul>",
+  "new": "<p class=\"PDq2pG_selectionAnchorContainer\">أكمل هديتك مع <strong>حقيبة الهدايا الفاخرة الرسمية من عطور AFNAN</strong>. صُنعت من ورق فاخر ثقيل الوزن مع علامة تجارية أنيقة بلمسة رقائق الذهب، وملمس بارز، ومقابض حبل متينة، لتكون اللمسة النهائية المثالية لعملية شراء العطور الخاصة بك أو لمناسبة خاصة.<span class=\"PDq2pG_selectionAnchor\"></span></p>\n<p><strong>الميزات الرئيسية:</strong></p>\n<ul>\n\n<li>حقيبة هدايا رسمية من عطور AFNAN</li>\n\n<li>ورق فاخر بارز الملمس مع شعار برقائق الذهب</li>\n\n<li>مقابض حبل مجدولة قوية</li>\n\n<li>تصميم فاخر أنيق باللونين الأحمر والأسود</li>\n\n<li>مثالية لتقديم العطور ومجموعات العطور كهدايا</li>\n\n\n</ul>"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386436829375",
+  "key": "title",
+  "old": "حقيبة هدايا إبراق بريميوم – كبيرة",
+  "new": "حقيبة هدايا IBRAQ بريميوم – كبيرة"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386436829375",
+  "key": "body_html",
+  "old": "<p class=\"PDq2pG_selectionAnchorContainer\">أكمل هديتك مع <strong>حقيبة الهدايا الفاخرة الرسمية من إبراق</strong> من إبراهيم القرشي. صُنعت هذه الحقيبة من ورق مقوى عالي الجودة بلمسة نهائية بيضاء مطفية أنيقة، وشعار فاخر مطبوع برقائق الذهب، ومقابض متينة من شريط الساتان، لتضفي لمسة راقية على كل عملية شراء للعطور.<span class=\"PDq2pG_selectionAnchor\"></span></p>\n<p>صُممت لتكمل مجموعة إبراق الفاخرة، وهي مثالية لتقديم العطور كهدايا في المناسبات الخاصة أو لعرض مشترياتك بطريقة راقية.</p>\n<p><strong>الميزات:</strong></p>\n<ul>\n\n<li>مصنوعة من ورق مقوى فاخر</li>\n\n<li>لمسة نهائية بيضاء مطفية أنيقة</li>\n\n<li>شعار إبراق مطبوع برقائق الذهب</li>\n\n<li>مقابض قوية من الشريط الأبيض</li>\n\n<li>حقيبة هدايا فاخرة قابلة لإعادة الاستخدام</li>\n\n<li>مثالية لهدايا العطور والمناسبات الخاصة</li>\n\n\n</ul>",
+  "new": "<p class=\"PDq2pG_selectionAnchorContainer\">أكمل هديتك مع <strong>حقيبة الهدايا الفاخرة الرسمية من IBRAQ</strong> من إبراهيم القرشي. صُنعت هذه الحقيبة من ورق مقوى عالي الجودة بلمسة نهائية بيضاء مطفية أنيقة، وشعار فاخر مطبوع برقائق الذهب، ومقابض متينة من شريط الساتان، لتضفي لمسة راقية على كل عملية شراء للعطور.<span class=\"PDq2pG_selectionAnchor\"></span></p>\n<p>صُممت لتكمل مجموعة IBRAQ الفاخرة، وهي مثالية لتقديم العطور كهدايا في المناسبات الخاصة أو لعرض مشترياتك بطريقة راقية.</p>\n<p><strong>الميزات:</strong></p>\n<ul>\n\n<li>مصنوعة من ورق مقوى فاخر</li>\n\n<li>لمسة نهائية بيضاء مطفية أنيقة</li>\n\n<li>شعار IBRAQ مطبوع برقائق الذهب</li>\n\n<li>مقابض قوية من الشريط الأبيض</li>\n\n<li>حقيبة هدايا فاخرة قابلة لإعادة الاستخدام</li>\n\n<li>مثالية لهدايا العطور والمناسبات الخاصة</li>\n\n\n</ul>"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386441220287",
+  "key": "meta_description",
+  "old": "عمر العرب إمبيريوم من لطافة 100 مل — برغموت وحكيم وزنجبيل وجيرانيوم وكشمير وعنبر وصندل. إمبراطوري وآسر. أصلي 100%، توصيل لجميع محافظات مصر.",
+  "new": "عمر العرب إمبيريوم من LATTAFA 100 مل — برغموت وحكيم وزنجبيل وجيرانيوم وكشمير وعنبر وصندل. إمبراطوري وآسر. أصلي 100%، توصيل لجميع محافظات مصر."
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386442301631",
+  "key": "meta_title",
+  "old": "رويال للنساء — عطور رصاصي 50 مل أو دي بارفان",
+  "new": "رويال للنساء — RASASI PERFUMES 50 مل أو دي بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386442334399",
+  "key": "meta_title",
+  "old": "هوس ماليبو — عطور رصاصي أو دي بارفان",
+  "new": "هوس ماليبو — RASASI PERFUMES أو دي بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386442629311",
+  "key": "body_html",
+  "old": "<section id=\"product-1353\" class=\"product-details-main product type-product post-1353 status-publish first instock product_cat-lattafa product_cat-lattafa-perfumes product_cat-perfumes product_cat-uncategorized has-post-thumbnail taxable shipping-taxable purchasable product-type-simple\">\n<div class=\"container\">\n\n<div class=\"row\">\n\n<div class=\"col-md-6\">\n\n<div class=\"product-inner-details-main\">\n\n<div class=\"woocommerce-product-details__short-description\">\n\n<h3>المكونات العطرية:</h3>\n\n<p class=\"\"><strong>المقدمة:<span> </span></strong>البرغموت، اللافندر</p>\n\n<p><strong>القلب:<span> </span></strong>الهيل، إبرة الراعي</p>\n\n<p><strong>القاعدة:<span> </span></strong>الباتشولي، خشب الأرز، الفانيليا</p>\n\n\n</div>\n\n<h3>معلومات المنتج:</h3>\n\n<div id=\"module\">\n\n<p class=\"collapse show\" id=\"collapseExample\" aria-expanded=\"false\">رائد لوكس من عطور لطافة هو عطر عنبري حار للنساء والرجال. أُطلق رائد لوكس في عام 2019. المكونات العليا هي العرعر، الأناناس، البطيخ، الياسمين، الفلفل الوردي وزهر شجرة الحرير؛ المكونات الوسطى هي اللافندر، المريمية، المكونات العشبية والقرفة؛ المكونات الأساسية هي الثلج، الفراولة، العنبر، نجيل الهند، الفانيليا، المسك، حبوب التونكا، خشب الصندل والكستناء.</p>\n\n<div class=\"read-wrap\"><br></div>\n\n\n</div>\n\n\n</div>\n\n\n</div>\n\n\n</div>\n\n\n</div>\n\n</section>",
+  "new": "<section id=\"product-1353\" class=\"product-details-main product type-product post-1353 status-publish first instock product_cat-lattafa product_cat-lattafa-perfumes product_cat-perfumes product_cat-uncategorized has-post-thumbnail taxable shipping-taxable purchasable product-type-simple\">\n<div class=\"container\">\n\n<div class=\"row\">\n\n<div class=\"col-md-6\">\n\n<div class=\"product-inner-details-main\">\n\n<div class=\"woocommerce-product-details__short-description\">\n\n<h3>المكونات العطرية:</h3>\n\n<p class=\"\"><strong>المقدمة:<span> </span></strong>البرغموت، اللافندر</p>\n\n<p><strong>القلب:<span> </span></strong>الهيل، إبرة الراعي</p>\n\n<p><strong>القاعدة:<span> </span></strong>الباتشولي، خشب الأرز، الفانيليا</p>\n\n\n</div>\n\n<h3>معلومات المنتج:</h3>\n\n<div id=\"module\">\n\n<p class=\"collapse show\" id=\"collapseExample\" aria-expanded=\"false\">رائد لوكس من عطور LATTAFA هو عطر عنبري حار للنساء والرجال. أُطلق رائد لوكس في عام 2019. المكونات العليا هي العرعر، الأناناس، البطيخ، الياسمين، الفلفل الوردي وزهر شجرة الحرير؛ المكونات الوسطى هي اللافندر، المريمية، المكونات العشبية والقرفة؛ المكونات الأساسية هي الثلج، الفراولة، العنبر، نجيل الهند، الفانيليا، المسك، حبوب التونكا، خشب الصندل والكستناء.</p>\n\n<div class=\"read-wrap\"><br></div>\n\n\n</div>\n\n\n</div>\n\n\n</div>\n\n\n</div>\n\n\n</div>\n\n</section>"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386444660927",
+  "key": "body_html",
+  "old": "<p>عطر شرقي دافئ من فئة العطور الغورماند، مستوحى من عطر خمرة من لطافة. يبدأ بنفحات من البرغموت والقرفة، ثم ينتقل إلى الكراميل والتمور والبرالين، ليستقر على قاعدة مخملية من الفانيليا والعنبر. غني ويدوم طويلاً.</p>",
+  "new": "<p>عطر شرقي دافئ من فئة العطور الغورماند، مستوحى من عطر خمرة من LATTAFA. يبدأ بنفحات من البرغموت والقرفة، ثم ينتقل إلى الكراميل والتمور والبرالين، ليستقر على قاعدة مخملية من الفانيليا والعنبر. غني ويدوم طويلاً.</p>"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386446921919",
+  "key": "meta_title",
+  "old": "أسرار — عطور رصاصي أو دو بارفان",
+  "new": "أسرار — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447052991",
+  "key": "meta_title",
+  "old": "جاسمين كيس — عطور رصاصي أو دو بارفان",
+  "new": "جاسمين كيس — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447085759",
+  "key": "meta_title",
+  "old": "رصاصي ليجند — عطور رصاصي أو دو بارفان",
+  "new": "RASASI ليجند — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447118527",
+  "key": "meta_title",
+  "old": "تيارا جولد — عطور رصاصي أو دو بارفان",
+  "new": "تيارا جولد — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447151295",
+  "key": "meta_title",
+  "old": "رصاصي فولك — عطور رصاصي أو دو بارفان",
+  "new": "RASASI فولك — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447184063",
+  "key": "meta_title",
+  "old": "رصاصي بوي — عطور رصاصي أو دو بارفان",
+  "new": "RASASI بوي — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447249599",
+  "key": "meta_title",
+  "old": "رصاصي جيرل — عطور رصاصي أو دو بارفان",
+  "new": "RASASI جيرل — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447282367",
+  "key": "meta_title",
+  "old": "وصيت — عطور رصاصي أو دو بارفان",
+  "new": "وصيت — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447347903",
+  "key": "meta_title",
+  "old": "راحة جرين — عطور رصاصي أو دو بارفان",
+  "new": "راحة جرين — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447446207",
+  "key": "meta_title",
+  "old": "فيرداوس الطاهر — عطور رصاصي أو دو بارفان",
+  "new": "فيرداوس الطاهر — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447642815",
+  "key": "meta_title",
+  "old": "ساندال القاضي — عطور رصاصي أو دو بارفان",
+  "new": "ساندال القاضي — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447675583",
+  "key": "meta_title",
+  "old": "ساندال الشريف — عطور رصاصي أو دو بارفان",
+  "new": "ساندال الشريف — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447708351",
+  "key": "meta_title",
+  "old": "مسك الشريف — عطور رصاصي أو دو بارفان",
+  "new": "مسك الشريف — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447741119",
+  "key": "meta_title",
+  "old": "مسك الطاهر — عطور رصاصي أو دو بارفان",
+  "new": "مسك الطاهر — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447773887",
+  "key": "meta_title",
+  "old": "مسك القاضي — عطور رصاصي أو دو بارفان",
+  "new": "مسك القاضي — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447872191",
+  "key": "meta_title",
+  "old": "دهن الليل الشريف — عطور رصاصي أو دو بارفان",
+  "new": "دهن الليل الشريف — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447904959",
+  "key": "meta_title",
+  "old": "دهن شريف — عطور رصاصي أو دو بارفان",
+  "new": "دهن شريف — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447937727",
+  "key": "meta_title",
+  "old": "دهن العود — عطور رصاصي أو دو بارفان",
+  "new": "دهن العود — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386447970495",
+  "key": "meta_title",
+  "old": "مخلط ليل شريف — عطور رصاصي أو دو بارفان",
+  "new": "مخلط ليل شريف — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448003263",
+  "key": "meta_title",
+  "old": "مخلط عود شريف — عطور رصاصي أو دو بارفان",
+  "new": "مخلط عود شريف — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448036031",
+  "key": "meta_title",
+  "old": "معقلات عود ليل — عطور رصاصي أو دو بارفان",
+  "new": "معقلات عود ليل — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448068799",
+  "key": "meta_title",
+  "old": "مخلط قصور — عطور رصاصي أو دو بارفان",
+  "new": "مخلط قصور — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448101567",
+  "key": "meta_title",
+  "old": "مخلط عمار — عطور رصاصي أو دو بارفان",
+  "new": "مخلط عمار — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448134335",
+  "key": "meta_title",
+  "old": "مخلط وارد — عطور رصاصي أو دو بارفان",
+  "new": "مخلط وارد — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448298175",
+  "key": "meta_title",
+  "old": "هوس للرجال — عطور رصاصي أو دو بارفان",
+  "new": "هوس للرجال — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448330943",
+  "key": "meta_title",
+  "old": "إنتيبا للرجال — عطور رصاصي أو دو بارفان",
+  "new": "إنتيبا للرجال — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448396479",
+  "key": "meta_title",
+  "old": "بهرة عطور — عطور رصاصي أو دو بارفان",
+  "new": "بهرة عطور — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448462015",
+  "key": "meta_title",
+  "old": "خاجستان بور فام — عطور رصاصي أو دو بارفان",
+  "new": "خاجستان بور فام — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448560319",
+  "key": "meta_title",
+  "old": "أبيان — عطور رصاصي أو دو بارفان",
+  "new": "أبيان — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448625855",
+  "key": "meta_title",
+  "old": "انتباه للنساء — عطور رصاصي أو دو بارفان",
+  "new": "انتباه للنساء — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448658623",
+  "key": "meta_title",
+  "old": "نفائس الشغف للنساء — عطور رصاصي أو دو بارفان",
+  "new": "نفائس الشغف للنساء — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448691391",
+  "key": "meta_title",
+  "old": "4 فلورز — عطور رصاصي أو دو بارفان",
+  "new": "4 فلورز — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448756927",
+  "key": "meta_title",
+  "old": "فقط للرجال — عطور رصاصي أو دو بارفان",
+  "new": "فقط للرجال — RASASI PERFUMES أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386449051839",
+  "key": "meta_title",
+  "old": "مجد السلطان — عطر أصداف أو دو بارفان",
+  "new": "مجد السلطان — عطر ASDAF أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386449248447",
+  "key": "meta_title",
+  "old": "أميرة العرب — أصداف أو دو بارفان",
+  "new": "أميرة العرب — ASDAF أو دو بارفان"
+ },
+ {
+  "group": "brand",
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386461110463",
+  "key": "body_html",
+  "old": "<p>عطر منعش وفاكهي مستوحى من عطر أمير العود إنتنس من لطافة. يبدأ بنفحات الليمون الصقلي والبرغموت والبرتقال والزنجبيل، ثم ينتقل إلى التفاح الأخضر والشمام والإجاص والقرفة والهيل، ليستقر على قاعدة من المسك الأبيض والعنبر والفانيليا والنوتات الخشبية.</p>",
+  "new": "<p>عطر منعش وفاكهي مستوحى من عطر أمير العود إنتنس من LATTAFA. يبدأ بنفحات الليمون الصقلي والبرغموت والبرتقال والزنجبيل، ثم ينتقل إلى التفاح الأخضر والشمام والإجاص والقرفة والهيل، ليستقر على قاعدة من المسك الأبيض والعنبر والفانيليا والنوتات الخشبية.</p>"
+ }
+]
