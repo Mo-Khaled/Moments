@@ -21,9 +21,10 @@
       const target = sn && sn.compareDocumentPosition(guide) & Node.DOCUMENT_POSITION_FOLLOWING ? sn : guide;
       const go = (e) => {
         e.preventDefault();
-        const row = target.closest('details');
-        if (row) row.open = true;
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // inside a product tab the accordion opens the row and does the scrolling
+        const row = target.closest('[data-m-tab]');
+        if (row) row.dispatchEvent(new CustomEvent('m-tabs:show'));
+        else target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       };
       {
         // shown until the visitor reaches the notes; gone for good after that

@@ -1,6 +1,8 @@
 {%- doc -%}
   Product page tabs (an accordion with one row open at a time, the first one open): Scent story & notes, Understanding
-  this scent, Description, Shipping & returns. A row with nothing to show is left out.
+  this scent, Description, Shipping & returns. A row with nothing to show is left out. Rows open and close with a 250 ms
+  height animation while the pressed heading stays where it is on screen; links into a row (and the "Scent story" pill,
+  through the m-tabs:show event) open it and bring its heading just below the header.
 {%- enddoc -%}
 
 {%- capture days_min -%}{%- render 'moments-delivery-days', part: 'min' -%}{%- endcapture -%}
@@ -26,39 +28,138 @@
 
 <div class="m-tabs" data-m-tabs {{ block.shopify_attributes }}>
   {%- if story != blank -%}
-    <details class="m-tabs__row" name="{{ group }}"{% if first == 'story' %} open{% endif %}>
-      <summary><h2>{{ 'moments_pdp.tab_story' | t }}</h2></summary>
-      <section class="m-guide" id="ScentGuide-{{ section.id }}">{{ story }}</section>
-    </details>
+  <div class="m-tabs__row" data-m-tab{% if first == 'story' %} data-open{% endif %}>
+    <h2><button type="button" id="{{ group }}-story-tab" aria-controls="{{ group }}-story" aria-expanded="{% if first == 'story' %}true{% else %}false{% endif %}"><span>{{ 'moments_pdp.tab_story' | t }}</span><i class="m-tabs__icon" aria-hidden="true"></i></button></h2>
+    <div class="m-tabs__panel" id="{{ group }}-story" role="region" aria-labelledby="{{ group }}-story-tab">
+      <div class="m-tabs__clip"><div class="m-tabs__body">
+        <section class="m-guide" id="ScentGuide-{{ section.id }}">{{ story }}</section>
+      </div></div>
+    </div>
+  </div>
   {%- endif -%}
   {%- if explain != blank -%}
-    <details class="m-tabs__row" name="{{ group }}"{% if first == 'explain' %} open{% endif %}>
-      <summary><h2>{{ 'moments_pdp.tab_explain' | t }}</h2></summary>
-      <div class="m-guide"><p class="m-guide__intro">{{ 'scent.explain_intro' | t }}</p>{{ explain }}</div>
-    </details>
+  <div class="m-tabs__row" data-m-tab{% if first == 'explain' %} data-open{% endif %}>
+    <h2><button type="button" id="{{ group }}-explain-tab" aria-controls="{{ group }}-explain" aria-expanded="{% if first == 'explain' %}true{% else %}false{% endif %}"><span>{{ 'moments_pdp.tab_explain' | t }}</span><i class="m-tabs__icon" aria-hidden="true"></i></button></h2>
+    <div class="m-tabs__panel" id="{{ group }}-explain" role="region" aria-labelledby="{{ group }}-explain-tab">
+      <div class="m-tabs__clip"><div class="m-tabs__body">
+        <div class="m-guide"><p class="m-guide__intro">{{ 'scent.explain_intro' | t }}</p>{{ explain }}</div>
+      </div></div>
+    </div>
+  </div>
   {%- endif -%}
   {%- if item.description != blank -%}
-    <details class="m-tabs__row" name="{{ group }}"{% if first == 'description' %} open{% endif %}>
-      <summary><h2>{{ 'moments_pdp.tab_description' | t }}</h2></summary>
-      <div class="rte">{{ item.description }}</div>
-    </details>
-  {%- endif -%}
-  <details class="m-tabs__row" name="{{ group }}"{% if first == 'shipping' %} open{% endif %}>
-    <summary><h2>{{ 'moments_pdp.tab_shipping' | t }}</h2></summary>
-    <div class="rte">
-      <p>{{ 'moments_shipping.delivery_range_html' | t: min: days_min, max: days_max }}</p>
-      <p>{{ 'moments_shipping.returns_html' | t }}</p>
+  <div class="m-tabs__row" data-m-tab{% if first == 'description' %} data-open{% endif %}>
+    <h2><button type="button" id="{{ group }}-description-tab" aria-controls="{{ group }}-description" aria-expanded="{% if first == 'description' %}true{% else %}false{% endif %}"><span>{{ 'moments_pdp.tab_description' | t }}</span><i class="m-tabs__icon" aria-hidden="true"></i></button></h2>
+    <div class="m-tabs__panel" id="{{ group }}-description" role="region" aria-labelledby="{{ group }}-description-tab">
+      <div class="m-tabs__clip"><div class="m-tabs__body">
+        <div class="rte">{{ item.description }}</div>
+      </div></div>
     </div>
-  </details>
+  </div>
+  {%- endif -%}
+  <div class="m-tabs__row" data-m-tab{% if first == 'shipping' %} data-open{% endif %}>
+    <h2><button type="button" id="{{ group }}-shipping-tab" aria-controls="{{ group }}-shipping" aria-expanded="{% if first == 'shipping' %}true{% else %}false{% endif %}"><span>{{ 'moments_pdp.tab_shipping' | t }}</span><i class="m-tabs__icon" aria-hidden="true"></i></button></h2>
+    <div class="m-tabs__panel" id="{{ group }}-shipping" role="region" aria-labelledby="{{ group }}-shipping-tab">
+      <div class="m-tabs__clip"><div class="m-tabs__body">
+        <div class="rte">
+          <p>{{ 'moments_shipping.delivery_range_html' | t: min: days_min, max: days_max }}</p>
+          <p>{{ 'moments_shipping.returns_html' | t }}</p>
+        </div>
+      </div></div>
+    </div>
+  </div>
 </div>
+<noscript><style>.m-tabs__panel { grid-template-rows: 1fr !important; visibility: visible !important; } .m-tabs__body { opacity: 1 !important; }</style></noscript>
 
 <script>
   (() => {
-    // One row at a time also in browsers that do not yet honour <details name>.
-    const tabs = document.currentScript.previousElementSibling;
-    tabs.querySelectorAll(':scope > details').forEach((row) => row.addEventListener('toggle', () => {
-      if (row.open) tabs.querySelectorAll(':scope > details[open]').forEach((other) => { if (other !== row) other.open = false; });
-    }));
+    const tabs = document.currentScript.previousElementSibling.previousElementSibling;
+    const rows = [...tabs.querySelectorAll(':scope > [data-m-tab]')];
+    const DURATION = 250;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let run = 0;
+
+    const set = (row, open) => {
+      row.toggleAttribute('data-open', open);
+      row.querySelector('button').setAttribute('aria-expanded', String(open));
+    };
+    // the lower edge of whatever header is stuck to the top of the screen right now
+    const headerBottom = () => {
+      let bottom = 0;
+      document.querySelectorAll('header-component, .shopify-section-group-header-group > *').forEach((el) => {
+        const style = getComputedStyle(el);
+        const box = el.getBoundingClientRect();
+        if (['sticky', 'fixed'].includes(style.position) && box.height && box.top < 8 && box.bottom > bottom && box.bottom < innerHeight / 2) bottom = box.bottom;
+      });
+      return bottom;
+    };
+    const scrollBy = (top, behavior = 'instant') => { if (Math.abs(top) >= 0.5) window.scrollBy({ top, behavior }); };
+
+    // Holds the heading at a spot on screen while the panels change height: where it was (a press), or moving to just
+    // under the header (a link into the row). A touch or wheel hands the page back to the visitor.
+    const change = (row, open, bring) => {
+      const button = row.querySelector('button');
+      const from = button.getBoundingClientRect().top;
+      const id = ++run;
+      const root = document.documentElement;
+      root.style.overflowAnchor = 'none';
+      rows.forEach((other) => { if (other !== row && open) set(other, false); });
+      set(row, open);
+      const time = still.matches ? 0 : DURATION;
+      let start;
+      let released = false;
+      const release = () => { released = true; };
+      for (const type of ['wheel', 'touchstart']) addEventListener(type, release, { passive: true, once: true });
+      const end = () => {
+        root.style.overflowAnchor = '';
+        for (const type of ['wheel', 'touchstart']) removeEventListener(type, release);
+        if (released || !open) return;
+        // never leave the opened heading under the header (a header that returns on the way up needs a moment)
+        setTimeout(() => {
+          if (id !== run) return;
+          const under = headerBottom() + 8 - button.getBoundingClientRect().top;
+          if (under > 0.5) scrollBy(-under, still.matches ? 'instant' : 'smooth');
+        }, still.matches ? 0 : 60);
+      };
+      const place = (progress) => {
+        if (released) return;
+        const to = bring ? headerBottom() + 8 : from;
+        const eased = 1 - (1 - progress) ** 3;
+        scrollBy(button.getBoundingClientRect().top - (from + (to - from) * eased));
+      };
+      if (!time) {
+        place(1);
+        requestAnimationFrame(() => { place(1); end(); });
+        return;
+      }
+      const frame = (now) => {
+        if (id !== run) return;
+        start ??= now;
+        const passed = now - start;
+        place(Math.min(1, passed / time));
+        // a few frames past the end, until the heights have settled
+        if (passed < time + 80) requestAnimationFrame(frame);
+        else end();
+      };
+      requestAnimationFrame(frame);
+    };
+
+    rows.forEach((row) => {
+      row.querySelector('button').addEventListener('click', () => change(row, !row.hasAttribute('data-open'), false));
+      row.addEventListener('m-tabs:show', () => change(row, true, true));
+    });
+    const rowOf = (hash) => {
+      const target = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+      return target ? rows.find((row) => row.contains(target)) : undefined;
+    };
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest?.('a[href^="#"]:not([data-m-hint-pill])');
+      const row = link && rowOf(link.getAttribute('href'));
+      if (!row) return;
+      e.preventDefault();
+      change(row, true, true);
+    });
+    addEventListener('load', () => { const row = rowOf(location.hash); if (row) change(row, true, true); });
   })();
 </script>
 {%- if story != blank -%}
@@ -71,22 +172,56 @@
 {% stylesheet %}
   .m-tabs { inline-size: 100%; border-block-start: 1px solid var(--m-hairline, #E6DDE3); }
   .m-tabs__row { border-block-end: 1px solid var(--m-hairline, #E6DDE3); }
+  .m-tabs__row > h2 { margin: 0; font-size: 1.0625rem; line-height: 1.35; }
 
-  .m-tabs__row > summary {
+  .m-tabs__row > h2 > button {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    inline-size: 100%;
     min-block-size: 56px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
     cursor: pointer;
-    list-style: none;
   }
 
-  .m-tabs__row > summary::-webkit-details-marker { display: none; }
-  .m-tabs__row > summary::after { content: '+'; font-size: 1.375rem; line-height: 1; color: var(--m-plum); }
-  .m-tabs__row[open] > summary::after { content: '−'; }
-  .m-tabs__row > summary h2 { margin: 0; font-size: 1.0625rem; line-height: 1.35; }
-  .m-tabs__row > :not(summary) { padding-block-end: 20px; }
+  .m-tabs__row > h2 > button:focus-visible { outline: 2px solid var(--m-berry); outline-offset: 2px; }
+
+  /* plus that turns into a minus: the upright bar rotates onto the flat one */
+  .m-tabs__icon { position: relative; flex: none; inline-size: 14px; block-size: 14px; color: var(--m-plum); }
+  .m-tabs__icon::before, .m-tabs__icon::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 6px;
+    inset-inline: 0;
+    block-size: 1.5px;
+    background: currentColor;
+    transition: transform 250ms ease-out;
+  }
+  .m-tabs__icon::after { transform: rotate(90deg); }
+  .m-tabs__row[data-open] .m-tabs__icon::before { transform: rotate(180deg); }
+  .m-tabs__row[data-open] .m-tabs__icon::after { transform: rotate(180deg); }
+
+  .m-tabs__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 250ms ease-out, visibility 0s 250ms;
+  }
+  .m-tabs__row[data-open] > .m-tabs__panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 250ms ease-out; }
+  .m-tabs__clip { min-block-size: 0; overflow: hidden; }
+  .m-tabs__body { padding-block-end: 20px; opacity: 0; transition: opacity 200ms ease-out; }
+  .m-tabs__row[data-open] .m-tabs__body { opacity: 1; transition: opacity 250ms ease-out; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m-tabs__panel, .m-tabs__row[data-open] > .m-tabs__panel, .m-tabs__body, .m-tabs__row[data-open] .m-tabs__body, .m-tabs__icon::before, .m-tabs__icon::after { transition: none; }
+  }
 
   /* The scent cards were drawn for a full-width section: here they stack in the product column. */
   .m-tabs .m-guide { inline-size: 100%; max-inline-size: none; margin: 0; padding-inline: 0; padding-block-start: 0; scroll-margin-block-start: 96px; }

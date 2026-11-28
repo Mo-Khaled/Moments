@@ -1,5 +1,6 @@
 {%- comment -%}
-  Product reviews. Nothing at all is rendered while the product has no reviews. Once it has some, this shows the reviews
+  Product reviews. Nothing at all is rendered while the product has fewer than 3 reviews (owner 2026-11-28, the same
+  rule as the rating line). From 3 on, this shows the reviews
   app's block when one was added here in the theme editor, otherwise Judge.me's own widget markup (its app embed must be
   on). Source of the markup: judge.me help, "Adding the Review Widget in a tab on the product page".
 {%- endcomment -%}
@@ -8,7 +9,7 @@
   assign count = product.metafields.reviews.rating_count.value | plus: 0
 -%}
 
-{%- if count > 0 -%}
+{%- if count >= 3 -%}
   <section class="m-reviews page-width" id="moments-reviews" aria-labelledby="MomentsReviews-{{ section.id }}">
     <h2 id="MomentsReviews-{{ section.id }}">{{ 'moments_pdp.reviews' | t }}</h2>
     {%- if section.blocks.size > 0 -%}

@@ -25,15 +25,15 @@ for (const lang of ['en', 'ar']) {
       theme: window.Shopify.theme.id, over: document.documentElement.scrollWidth - innerWidth, order,
       brand: text('.m-brandline'), benefits: [...document.querySelectorAll('.m-benefits li')].map((l) => l.textContent.trim()),
       ship: text('[data-m-ship]'), eta: text('[data-m-eta]'), choice: text('[data-m-choice]'),
-      tabs: [...document.querySelectorAll('.m-tabs > details')].map((d) => `${d.querySelector('h2').textContent}${d.open ? ' (open)' : ''}`),
+      tabs: [...document.querySelectorAll('.m-tabs > [data-m-tab]')].map((d) => `${d.querySelector('h2').textContent.trim()}${d.hasAttribute('data-open') ? ' (open)' : ''}`),
       rating: !!document.querySelector('.m-rating'), reviews: !!document.querySelector('#moments-reviews'), ugc: !!document.querySelector('.m-ugc'),
       missing: document.body.innerText.includes('ranslation missing'),
     };
   });
   await open('/products/9-pm-night-out');
   console.log(lang, 'normal', JSON.stringify(await look()));
-  await p.locator('.m-tabs > details > summary').nth(2).click(); await p.waitForTimeout(300);
-  console.log(lang, 'open after 3rd tab', await p.evaluate(() => [...document.querySelectorAll('.m-tabs > details')].map((d) => d.open)));
+  await p.locator('.m-tabs h2 button').nth(2).click(); await p.waitForTimeout(600);
+  console.log(lang, 'open after 3rd tab', await p.evaluate(() => [...document.querySelectorAll('.m-tabs > [data-m-tab]')].map((d) => d.hasAttribute('data-open'))));
   await p.evaluate(() => scrollTo(0, 2200)); await p.waitForTimeout(1200);
   console.log(lang, 'sticky bar shown', await p.evaluate(() => { const s = document.querySelector('[data-sticky-atc]'); return !!s && !s.hidden && getComputedStyle(s).display !== 'none'; }));
   // cart below, then above the threshold, using the page's own Add to cart for the first bottle

@@ -26,9 +26,9 @@ for (const lang of ['en', 'ar']) {
       theme: window.Shopify.theme.id,
       eta: [...document.querySelector('[data-m-step="delivered"]').children].map((n) => n.textContent).join(' '),
       returns: document.querySelector('[data-m-delivery] li a').textContent.trim(),
-      tab: document.querySelector('.m-tabs > details:last-child .rte p').textContent,
+      tab: document.querySelector('.m-tabs > [data-m-tab]:last-child .rte p').textContent,
       card: document.querySelectorAll('.m-hint').length, pill: document.querySelectorAll('.m-hintpill').length,
-      open: [...document.querySelectorAll('.m-tabs > details')].map((d) => d.open),
+      open: [...document.querySelectorAll('.m-tabs > [data-m-tab]')].map((d) => d.hasAttribute('data-open')),
       ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent).join('').replace(/\s+/g, '').match(/"handlingTime".{0,200}/)?.[0],
       stale: /Easy returns|استرجاع سهل|translation missing/i.test(document.body.innerText),
     }));
