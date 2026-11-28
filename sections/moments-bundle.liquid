@@ -784,6 +784,21 @@
       (async () => {
         try {
           const q = new URLSearchParams(location.search);
+          // From a product page: ?add=handle~variantId puts that bottle in the first slot; other saved picks stay.
+          const add = q.get('add');
+          if (add) {
+            const [handle, vid] = add.split('~');
+            const res = await fetch(localeRoot + 'products/' + encodeURIComponent(handle) + '.js');
+            if (!res.ok) return;
+            const pr = await res.json();
+            const v = pr.variants.find((x) => String(x.id) === vid && x.available) || pr.variants.find((x) => x.available);
+            if (!v) return;
+            let img = (v.featured_image && v.featured_image.src) || pr.featured_image || (pr.images && pr.images[0]) || '';
+            if (img) img += (img.includes('?') ? '&' : '?') + 'width=240';
+            items = [{ handle: pr.handle, title: pr.title, vendor: pr.vendor, variantId: v.id, price: v.price, image: img }, ...items.filter((i) => i.variantId !== v.id)].slice(0, max);
+            save(); render(); history.replaceState(null, '', location.pathname);
+            return;
+          }
           const p = q.get('p');
           const again = q.get('again');
           // After a reload only ?edit=<id> is left: stay in edit mode for the picks that were saved for that bundle.
