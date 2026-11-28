@@ -165,7 +165,9 @@
   .m-addgift__see { min-block-size: 32px; padding: 0; border: 0; background: none; color: var(--m-plum); font: inherit; font-size: 0.8125rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .m-addgift__choose { display: grid; justify-items: end; gap: 8px; min-inline-size: 64px; min-block-size: 44px; cursor: pointer; }
   .m-addgift__price { font-weight: 600; white-space: nowrap; }
-  .m-addgift__choose input { inline-size: 24px; block-size: 24px; margin: 0; accent-color: var(--m-plum); cursor: pointer; }
+  .m-addgift__choose input { appearance: none; inline-size: 24px; block-size: 24px; margin: 0; padding: 0; border: 1.5px solid var(--m-plum); border-radius: 8px; background: #fff center / 16px no-repeat; cursor: pointer; }
+  .m-addgift__choose input:checked { background-color: var(--m-plum); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+  .m-addgift__choose input:focus-visible { outline: 2px solid var(--m-berry); outline-offset: 2px; }
 
   .m-addgift__sheet {
     inline-size: min(420px, calc(100vw - 32px));

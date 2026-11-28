@@ -1246,6 +1246,13 @@ html:root:root .cart-page .cart-items__table-row:last-child {
   margin-block-end: 12px;
 }
 
+/* cart drawer and cart page: the packshot has the card corner too (owner 2026-11-28: no sharp corners) */
+html:root:root .cart-items__media-container,
+html:root:root .cart-items__media-image {
+  border-radius: var(--m-radius-box, 12px);
+  overflow: clip;
+}
+
 html:root:root .cart-page .cart-items__media-container {
   border-radius: 12px;
   background: var(--m-card-frame);
