@@ -13,7 +13,7 @@ const p = await ctx.newPage();
 for (const lang of ['en', 'ar']) {
   await p.waitForTimeout(9000);
   const r = await p.goto(`https://momentseg.com${lang === 'ar' ? '/ar' : ''}/pages/notes?pb=0&preview_theme_id=${THEME}`, { waitUntil: 'load', timeout: 60000 });
-  if (r.status() !== 200) { console.log(lang, 'STOP', r.status()); break; }
+  if (r.status() !== 200) { console.log(lang, 'STOP', r.status()); process.exit(2); }
   await p.waitForTimeout(2500);
   await p.evaluate(() => window.MNoteCard.open('milk', {}));
   await p.waitForTimeout(3500);

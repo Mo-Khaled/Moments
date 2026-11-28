@@ -30,32 +30,32 @@
 {%- if extra_id != 0 and closest.product.available -%}
   {%- assign variant = extra.selected_or_first_available_variant -%}
   {%- capture name -%}{% render 'product-name', product: extra, plain: true %}{%- endcapture -%}
-  <div class="m-gift" data-m-gift data-product="{{ closest.product.id }}" {{ block.shopify_attributes }}>
-    <p class="m-gift__label">{{ 'moments_gift.title' | t }}</p>
-    <div class="m-gift__card">
+  <div class="m-addgift" data-m-gift data-product="{{ closest.product.id }}" {{ block.shopify_attributes }}>
+    <p class="m-addgift__label">{{ 'moments_gift.title' | t }}</p>
+    <div class="m-addgift__card">
       {%- if extra.featured_image -%}
-        <button type="button" class="m-gift__picture" data-m-gift-open aria-label="{{ 'moments_gift.see' | t | escape }}">
+        <button type="button" class="m-addgift__picture" data-m-gift-open aria-label="{{ 'moments_gift.see' | t | escape }}">
           {{ extra.featured_image | image_url: width: 240 | image_tag: widths: '120, 240', sizes: '84px', loading: 'lazy', alt: '' }}
         </button>
       {%- endif -%}
-      <div class="m-gift__text">
+      <div class="m-addgift__text">
         <strong>{% if is_bag %}{{ 'moments_gift.add_bag' | t }}{% else %}{{ name }}{% endif %}</strong>
         {%- if is_bag -%}<span>{{ 'moments_gift.line' | t }}</span>{%- endif -%}
-        <button type="button" class="m-gift__see" data-m-gift-open>{{ 'moments_gift.see' | t }}</button>
+        <button type="button" class="m-addgift__see" data-m-gift-open>{{ 'moments_gift.see' | t }}</button>
       </div>
-      <label class="m-gift__choose">
-        <span class="m-gift__price"><bdi>+ {{ variant.price | money }}</bdi></span>
+      <label class="m-addgift__choose">
+        <span class="m-addgift__price"><bdi>+ {{ variant.price | money }}</bdi></span>
         <input type="checkbox" data-m-addon value="{{ variant.id }}" data-price="{{ variant.price }}" aria-label="{{ 'moments_gift.add_bag' | t | escape }}">
       </label>
     </div>
-    <dialog class="m-gift__sheet" data-m-gift-sheet aria-labelledby="MGift-{{ block.id }}">
-      <button type="button" class="m-gift__close" data-m-gift-close aria-label="{{ 'actions.close' | t | escape }}">&times;</button>
+    <dialog class="m-addgift__sheet" data-m-gift-sheet aria-labelledby="MGift-{{ block.id }}">
+      <button type="button" class="m-addgift__close" data-m-gift-close aria-label="{{ 'actions.close' | t | escape }}">&times;</button>
       {%- if extra.featured_image -%}
-        <div class="m-gift__big">{{ extra.featured_image | image_url: width: 900 | image_tag: widths: '450, 900', sizes: '(min-width: 750px) 420px, 100vw', loading: 'lazy', alt: extra.featured_image.alt }}</div>
+        <div class="m-addgift__big">{{ extra.featured_image | image_url: width: 900 | image_tag: widths: '450, 900', sizes: '(min-width: 750px) 420px, 100vw', loading: 'lazy', alt: extra.featured_image.alt }}</div>
       {%- endif -%}
-      <div class="m-gift__body">
+      <div class="m-addgift__body">
         <h2 id="MGift-{{ block.id }}">{{ name }}</h2>
-        <p class="m-gift__big-price"><bdi>{{ variant.price | money }}</bdi></p>
+        <p class="m-addgift__big-price"><bdi>{{ variant.price | money }}</bdi></p>
         {%- if is_bag -%}
           <ul role="list">
             <li>{{ 'moments_gift.fact_1' | t }}</li>
@@ -63,8 +63,8 @@
             <li>{{ 'moments_gift.fact_3' | t }}</li>
           </ul>
         {%- endif -%}
-        <button type="button" class="m-gift__action" data-m-gift-toggle data-add="{{ 'moments_gift.button_add' | t | escape }}" data-remove="{{ 'moments_gift.button_remove' | t | escape }}" data-price="{{ variant.price | money | strip_html | escape }}">{{ 'moments_gift.button_add' | t }}</button>
-        {%- if is_bag -%}<p class="m-gift__note">{{ 'moments_gift.illustration' | t }}</p>{%- endif -%}
+        <button type="button" class="m-addgift__action" data-m-gift-toggle data-add="{{ 'moments_gift.button_add' | t | escape }}" data-remove="{{ 'moments_gift.button_remove' | t | escape }}" data-price="{{ variant.price | money | strip_html | escape }}">{{ 'moments_gift.button_add' | t }}</button>
+        {%- if is_bag -%}<p class="m-addgift__note">{{ 'moments_gift.illustration' | t }}</p>{%- endif -%}
       </div>
     </dialog>
   </div>
@@ -134,11 +134,11 @@
 {%- endif -%}
 
 {% stylesheet %}
-  .m-gift { inline-size: 100%; }
-  .m-gift__label { margin: 0 0 8px; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--m-text-muted); }
-  html[dir='rtl'] .m-gift__label { letter-spacing: 0; }
+  .m-addgift { inline-size: 100%; }
+  .m-addgift__label { margin: 0 0 8px; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--m-text-muted); }
+  html[dir='rtl'] .m-addgift__label { letter-spacing: 0; }
 
-  .m-gift__card {
+  .m-addgift__card {
     display: flex;
     align-items: center;
     gap: 14px;
@@ -148,18 +148,18 @@
     color: var(--m-plum);
   }
 
-  .m-gift__card:has(input:checked) { border-color: var(--m-plum); box-shadow: inset 0 0 0 1px var(--m-plum); background: #F7F3F5; }
+  .m-addgift__card:has(input:checked) { border-color: var(--m-plum); box-shadow: inset 0 0 0 1px var(--m-plum); background: #F7F3F5; }
 
-  .m-gift__picture { flex: none; inline-size: 84px; block-size: 84px; padding: 0; border: 0; background: #F6F2F4; cursor: pointer; }
-  .m-gift__picture img { inline-size: 100%; block-size: 100%; object-fit: contain; }
-  .m-gift__text { display: grid; flex: 1; gap: 2px; min-inline-size: 0; justify-items: start; line-height: 1.45; }
-  .m-gift__text span { font-size: 0.8125rem; color: var(--m-text-muted); }
-  .m-gift__see { min-block-size: 32px; padding: 0; border: 0; background: none; color: var(--m-plum); font: inherit; font-size: 0.8125rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .m-gift__choose { display: grid; justify-items: end; gap: 8px; min-inline-size: 64px; min-block-size: 44px; cursor: pointer; }
-  .m-gift__price { font-weight: 600; white-space: nowrap; }
-  .m-gift__choose input { inline-size: 24px; block-size: 24px; margin: 0; accent-color: var(--m-plum); cursor: pointer; }
+  .m-addgift__picture { flex: none; inline-size: 84px; block-size: 84px; padding: 0; border: 0; background: #F6F2F4; cursor: pointer; }
+  .m-addgift__picture img { inline-size: 100%; block-size: 100%; object-fit: contain; }
+  .m-addgift__text { display: grid; flex: 1; gap: 2px; min-inline-size: 0; justify-items: start; line-height: 1.45; }
+  .m-addgift__text span { font-size: 0.8125rem; color: var(--m-text-muted); }
+  .m-addgift__see { min-block-size: 32px; padding: 0; border: 0; background: none; color: var(--m-plum); font: inherit; font-size: 0.8125rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .m-addgift__choose { display: grid; justify-items: end; gap: 8px; min-inline-size: 64px; min-block-size: 44px; cursor: pointer; }
+  .m-addgift__price { font-weight: 600; white-space: nowrap; }
+  .m-addgift__choose input { inline-size: 24px; block-size: 24px; margin: 0; accent-color: var(--m-plum); cursor: pointer; }
 
-  .m-gift__sheet {
+  .m-addgift__sheet {
     inline-size: min(420px, calc(100vw - 32px));
     max-block-size: calc(100dvh - 32px);
     margin: auto;
@@ -171,9 +171,9 @@
     color: var(--m-plum);
   }
 
-  .m-gift__sheet::backdrop { background: rgb(30 18 29 / 0.5); }
+  .m-addgift__sheet::backdrop { background: rgb(30 18 29 / 0.5); }
 
-  .m-gift__close {
+  .m-addgift__close {
     position: absolute;
     inset-block-start: 10px;
     inset-inline-end: 10px;
@@ -189,16 +189,16 @@
     cursor: pointer;
   }
 
-  .m-gift__big { background: #F6F2F4; }
-  .m-gift__big img { display: block; inline-size: 100%; block-size: auto; }
-  .m-gift__body { display: grid; gap: 12px; padding: 20px; }
-  .m-gift__body h2 { margin: 0; font-size: 1.5rem; line-height: 1.3; }
-  .m-gift__big-price { margin: 0; font-weight: 600; font-size: 1.125rem; }
-  .m-gift__body ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .m-gift__body li { display: flex; gap: 10px; line-height: 1.5; }
-  .m-gift__body li::before { content: '✓'; color: var(--m-plum); }
-  .m-gift__action { min-block-size: 52px; padding: 10px 16px; border: 0; border-radius: 4px; background: var(--m-plum); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-  .m-gift__note { margin: 0; font-size: 0.75rem; text-align: center; color: var(--m-text-muted); }
+  .m-addgift__big { background: #F6F2F4; }
+  .m-addgift__big img { display: block; inline-size: 100%; block-size: auto; }
+  .m-addgift__body { display: grid; gap: 12px; padding: 20px; }
+  .m-addgift__body h2 { margin: 0; font-size: 1.5rem; line-height: 1.3; }
+  .m-addgift__big-price { margin: 0; font-weight: 600; font-size: 1.125rem; }
+  .m-addgift__body ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .m-addgift__body li { display: flex; gap: 10px; line-height: 1.5; }
+  .m-addgift__body li::before { content: '✓'; color: var(--m-plum); }
+  .m-addgift__action { min-block-size: 52px; padding: 10px 16px; border: 0; border-radius: 4px; background: var(--m-plum); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .m-addgift__note { margin: 0; font-size: 0.75rem; text-align: center; color: var(--m-text-muted); }
 {% endstylesheet %}
 
 {% schema %}

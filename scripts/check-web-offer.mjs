@@ -73,17 +73,17 @@ if (MODE === 'videos') {
     // gift card and its window
     const button = () => s.p.evaluate(() => document.querySelector('product-form-component .add-to-cart-button .add-to-cart-text__content')?.textContent.trim());
     console.log(size, lang, 'button before', await button());
-    await s.p.locator('.m-gift__see').scrollIntoViewIfNeeded();
-    await s.p.locator('.m-gift').screenshot({ path: `${OUT}/${size}-${lang}-gift-card.png` });
-    await s.p.locator('.m-gift__see').click();
+    await s.p.locator('.m-addgift__see').scrollIntoViewIfNeeded();
+    await s.p.locator('.m-addgift').screenshot({ path: `${OUT}/${size}-${lang}-gift-card.png` });
+    await s.p.locator('.m-addgift__see').click();
     await s.p.waitForTimeout(900);
     await s.p.screenshot({ path: `${OUT}/${size}-${lang}-gift-window.png` });
     console.log(size, lang, 'window', JSON.stringify(await s.p.evaluate(() => { const d = document.querySelector('[data-m-gift-sheet]'); return { open: d.open, text: d.innerText.replace(/\s+/g, ' ').trim(), picture: d.querySelector('img')?.naturalWidth > 0 }; })));
     await s.p.locator('[data-m-gift-toggle]').click();
     await s.p.waitForTimeout(900);
     console.log(size, lang, 'after Add in window: ticked', await s.p.locator('[data-m-addon]').isChecked(), '| button', await button());
-    await s.p.locator('.m-gift').screenshot({ path: `${OUT}/${size}-${lang}-gift-card-checked.png` });
-    await s.p.locator('.m-gift__see').click();
+    await s.p.locator('.m-addgift').screenshot({ path: `${OUT}/${size}-${lang}-gift-card-checked.png` });
+    await s.p.locator('.m-addgift__see').click();
     await s.p.waitForTimeout(500);
     console.log(size, lang, 'window button now', await s.p.locator('[data-m-gift-toggle]').textContent());
     await s.p.locator('[data-m-gift-toggle]').click();
