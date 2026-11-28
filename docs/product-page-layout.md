@@ -7,7 +7,7 @@ https://momentseg.com/products/9-pm-night-out?preview_theme_id=162401091775 (Ara
 
 Gallery; brand and moment line; name, size, gender; price and saving; stock; rating line (3 or more reviews only);
 benefits; options; this bottle / 3-bottle bundle; quantity and Add to cart (wishlist and payment buttons as before);
-free shipping, delivery dates, cash on delivery, returns; "See the scent story" card; accordion (Scent story & notes,
+free shipping, delivery dates, cash on delivery, returns; accordion (Scent story & notes,
 Understanding this scent, Description, Shipping & returns); then reviews and customer videos (both hidden until there is
 something to show), related products, and the trust strip.
 
@@ -18,6 +18,22 @@ available**, locale keys `moments_pdp`.
 
 Checks: `node scripts/check-pdp.mjs`, `node scripts/shot-pdp.mjs <before|after>`, Lighthouse in
 `docs/performance/perf-pdp-{before,after}.md`. Screenshots in `Claude outputs/pdp-layout/`.
+
+## Delivery settings (theme editor, theme settings)
+
+- **Delivery time in business days** (`moments_delivery_days`, default 2-5): product page dates and Shipping & returns
+  tab, FAQ answer, the delivery text blocks (`snippets/moments-delivery-days.liquid` reads it) and Google's shipping data.
+- **Order cut-off time** (`moments_cutoff_time`, default 15:00 Cairo): from that time, or on a day off, an order counts
+  from the next business day.
+- **Holidays without delivery** (`moments_holidays`): one `YYYY-MM-DD` per line, skipped like Fridays. Pre-filled with
+  the fixed-date occasions and Sham El Nessim for 2027 (timeanddate.com/holidays/egypt/2027; no government list for 2027
+  was found). **Add when announced** (calendar estimates): Eid al-Fitr 10 to 12 March, Arafat Day and Eid al-Adha 16 to
+  19 May, Islamic New Year 7 June, Prophet's Birthday 15 August, and any day the Cabinet moves (calendars show
+  28 January, 1 July and 7 October).
+
+The checkout rate name and the shipping policy are store settings; the theme cannot change them.
+
+The "See the scent story" card was removed (2026-11-28); the floating "Scent story" pill and the open first tab remain.
 
 ## Reviews: Judge.me (owner does these)
 
