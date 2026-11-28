@@ -401,3 +401,8 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - e9c6fb9 (blocks/moments-bundle-choice.liquid, snippets/meta-tags.liquid) then 6fad4b8 (locales/ar.json), both from the other session, already on staging and equal to it before the push. Live files read back equal. Product pages then checked AR + EN, desktop and phone: no missing translations, no sideways scroll.
 - Theme files only: no store data, settings_data.json or moments_addon_products change. The name translation writes for the store are not applied.
 - Rollback, newest first: git revert --no-edit 6fad4b8 && bash scripts/push-commit.sh HEAD; git revert --no-edit e9c6fb9 && bash scripts/push-commit.sh HEAD
+
+### 2026-11-29 price facts as three boxes (live #162553200831, owner chose the design)
+- de772e8 (blocks/moments-benefits.liquid, locales en + ar), staging first, then live. Under the price: one row of up to three equal boxes (Best for, Scent family, 100% original), icon on top, value bold, 12px corners; a box without data is left out. The "Lasts" line (custom.longevity, no definition in the store) is gone; the wording is "Scent family" / «العائلة العطرية» and "100% original" / «أصلي ١٠٠٪» again.
+- Live files read back equal. Checked staging, then live, Gaith and Eclaire, AR + EN, desktop and phone: three equal boxes, nothing cut, bold values, Arabic mirrored, no sideways scroll, no missing translations.
+- Rollback: git revert --no-edit de772e8 && bash scripts/push-commit.sh HEAD
