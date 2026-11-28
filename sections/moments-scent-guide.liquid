@@ -24,46 +24,6 @@
 {%- endif -%}
 
 {% stylesheet %}
-  .m-hint {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-block-start: 16px;
-    padding: 14px 16px;
-    border: 1px solid var(--m-hairline, #E6DDE3);
-    border-radius: 16px;
-    background: #F7F3F5;
-    color: var(--m-plum, #3B1E3A);
-    text-decoration: none;
-  }
-
-  .m-hint:hover { border-color: var(--m-plum, #3B1E3A); }
-
-  .m-hint__imgs { display: flex; flex: none; }
-
-  .m-hint__img {
-    inline-size: 44px;
-    block-size: 44px;
-    border: 2px solid #F7F3F5;
-    border-radius: 50%;
-    background: #fff;
-    object-fit: cover;
-  }
-
-  .m-hint__img + .m-hint__img { margin-inline-start: -12px; }
-
-  .m-hint__text { display: grid; gap: 2px; min-inline-size: 0; }
-
-  .m-hint__notes {
-    overflow: hidden;
-    font-size: 0.8125rem;
-    color: var(--m-text-muted);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .m-hint__cta { font-weight: 600; }
-
   .m-hintpill {
     position: fixed;
     inset-inline: 0;

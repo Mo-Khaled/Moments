@@ -1,21 +1,10 @@
 {%- doc -%}
-  "See the scent story": a card under the buy area and a floating pill that lead to the scent notes.
+  A floating "Scent story" pill that leads to the scent notes. (The card under the buy buttons was removed, owner 2026-11-28.)
 
   @param {string} anchor - The section id used in the guide's id (ScentGuide-<anchor>).
 {%- enddoc -%}
 
-  {%- comment -%}
-    Hint near the buy button that the scent story is further down (owner request 2026-11-22; owner chose both): a card under
-    the buy buttons, and a pulsing floating pill shown until the visitor reaches the notes.
-  {%- endcomment -%}
   <template data-m-hint-tpl>
-    <a class="m-hint" href="#ScentGuide-{{ anchor }}" data-m-hint-card>
-      <span class="m-hint__imgs" data-m-hint-imgs></span>
-      <span class="m-hint__text">
-        <span class="m-hint__cta">{{ 'scent.hint_cta' | t }}</span>
-        <span class="m-hint__notes" data-m-hint-notes></span>
-      </span>
-    </a>
     <a class="m-hintpill" href="#ScentGuide-{{ anchor }}" data-m-hint-pill hidden>
       {{- 'scent.hint_pill' | t -}}
     </a>
@@ -24,10 +13,8 @@
     (() => {
       const tpl = document.currentScript.previousElementSibling;
       const guide = document.getElementById('ScentGuide-{{ anchor }}');
-      const buy = document.querySelector('.product-information .buy-buttons-block, .buy-buttons-block');
-      if (!guide || !buy) return;
+      if (!guide) return;
       const frag = tpl.content.cloneNode(true);
-      const card = frag.querySelector('[data-m-hint-card]');
       const pill = frag.querySelector('[data-m-hint-pill]');
       // scroll to whichever comes first on the page: the Scent Notes chips or this guide
       const sn = document.querySelector('.sn');
@@ -38,18 +25,6 @@
         if (row) row.open = true;
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       };
-      {
-        // the perfume's own notes (named in the top/heart/base text) first, and only notes with a picture
-        const own = [...guide.querySelectorAll('.m-guide__step-notes')].map((p) => p.textContent.toLowerCase()).join(' ');
-        const notes = [...guide.querySelectorAll('.m-guide__note')].filter((li) => li.querySelector('img'))
-          .map((li, i) => ({ li, i, name: li.querySelector('strong')?.textContent.trim() || '' }))
-          .sort((a, b) => (own.includes(b.name.toLowerCase()) - own.includes(a.name.toLowerCase())) || a.i - b.i)
-          .slice(0, 3);
-        if (notes.length) notes.forEach(({ li }) => { const c = li.querySelector('img').cloneNode(); c.className = 'm-hint__img'; c.loading = 'eager'; card.querySelector('[data-m-hint-imgs]').append(c); });
-        const sep = document.documentElement.lang.startsWith('ar') ? '، ' : ', ';
-        card.querySelector('[data-m-hint-notes]').textContent = notes.map((n) => n.name).join(sep);
-        if (notes.length) { card.addEventListener('click', go); (document.querySelector('[data-m-delivery]') || buy).after(card); }
-      }
       {
         // shown until the visitor reaches the notes; gone for good after that
         pill.addEventListener('click', go);
