@@ -46,7 +46,7 @@
 
       comment
         Product title (owner 2026-11-22). EN: "{vendor} {name} {size} | Original Perfume in Egypt – MOMENTS";
-        AR: "{name} {vendor, in Latin letters like everywhere} {size} | عطر أصلي في مصر – MOMENTS". The name and size come from snippets/product-name (the
+        AR: "{name} {vendor} {size} | عطر أصلي في مصر – MOMENTS". The name and size come from snippets/product-name (the
         translated title on /ar, size from the title, the size tag or custom.volume; nothing is invented), the vendor from
         snippets/vendor-name. The vendor is left out when the name already starts with it. "Original Perfume" only for
         perfumes; other products end "in Egypt – MOMENTS". About 60 characters at most: first the "| …" part goes, then the
@@ -83,6 +83,18 @@
         assign t_is_perfume = false
       endif
       if request.locale.iso_code == 'ar'
+        comment
+          the Arabic brand name, the same list snippets/moments-arabic-digits uses on the page
+        endcomment
+        assign t_brands = 'AFNAN:أفنان|AJMAL:أجمل|ALMAS PERFUMES:عطور ألماس|AMARAH PERFUMES:عطور أمارة|ARABIYAT SUGAR:عربيات شوجر|ARABIYAT PRESTIGE:عربيات بريستيج|ARMAF:أرماف|ASDAF:أصداف|ASSAF:عساف|AL EZZ FOR OUD:العز للعود|BANAFA FOR OUD:بنافع للعود|DKHOON EMIRATES:دخون الإمارات|FAAN:فان|FRENCH AVENUE:فرنش أفينيو|GULF ORCHID:جلف أوركيد|IBRAQ:إبراق|JEAN ANTOINE:جان أنطوان|KHADLAJ:خدلج|LATTAFA:لطافة|LATTAFA PRIDE:لطافة برايد|LAVERNE:لافيرن|LE BONHEUR:لو بونور|LE FALCONE:لو فالكون|MAISON ALHAMBRA:ميزون الحمراء|MAISON ASRAR:ميزون أسرار|NABEEL PERFUMES:عطور نبيل|NABEEL:نبيل|NASEEM:نسيم|RASASI PERFUMES:عطور الرصاصي|RASASI:الرصاصي|SAINTE VALERE:سانت فاليري|ZIMAYA:زيمايا' | split: '|'
+        assign t_vendor_up = t_vendor | upcase | append: ':'
+        for pair in t_brands
+          assign pair_start = pair | slice: 0, t_vendor_up.size
+          if pair_start == t_vendor_up
+            assign t_vendor = pair | remove_first: t_vendor_up
+            break
+          endif
+        endfor
         if t_vendor != blank
           assign t_vdc = t_vendor | downcase
           if t_name_dc contains t_vdc

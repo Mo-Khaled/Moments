@@ -1,40 +1,66 @@
 {%- doc -%}
-  Product page, the line above the name: the brand, when the breadcrumb does not already name it (owner 2026-11-28,
-  reference 18; 2026-11-29: no moment chip, and the brand is not underlined). The breadcrumb shows the collection the
-  visitor came from, else the brand, so the line appears only for a visitor who came from another collection.
+  Product page, the line above the name (owner 2026-11-29): the brand, always; plus the product's moment as a chip,
+  unless the breadcrumb already shows that moment collection. The moment is the product's first moment collection in the
+  product cards' order (theme setting moments_handles). The brand is not underlined.
 {%- enddoc -%}
 
 {%- liquid
   assign item = closest.product
   assign vendor_handle = item.vendor | handleize
   assign brand_col = collections[vendor_handle]
-  assign crumb = collection.handle
-  if crumb == blank
-    assign crumb = brand_col.handle
+  assign moment_col = nil
+  assign moment_label = ''
+  assign handles = settings.moments_handles | split: ','
+  for handle in handles
+    assign handle = handle | strip
+    assign hit = item.collections | where: 'handle', handle | first
+    if hit != blank
+      assign key = handle | remove: '-moment' | replace: '-', '_'
+      assign label_key = 'moments.' | append: key
+      assign moment_label = label_key | t
+      if moment_label contains 'ranslation missing'
+        assign moment_label = hit.title
+      endif
+      assign moment_col = hit
+      break
+    endif
+  endfor
+  comment
+    The breadcrumb shows the collection the visitor came from, also its "for him / for her" variants.
+  endcomment
+  if moment_col != nil and collection.handle contains moment_col.handle
+    assign moment_col = nil
   endif
 -%}
 
-{%- if crumb != vendor_handle and item.vendor != blank -%}
+{%- if item.vendor != blank or moment_col != nil -%}
   <p class="m-brandline" {{ block.shopify_attributes }}>
-    {%- if brand_col.handle != blank -%}
-      <a class="m-brandline__brand" href="{{ brand_col.url }}">{% render 'vendor-name', vendor: item.vendor %}</a>
-    {%- else -%}
-      <span class="m-brandline__brand">{% render 'vendor-name', vendor: item.vendor %}</span>
+    {%- if item.vendor != blank -%}
+      {%- if brand_col.handle != blank -%}
+        <a class="m-brandline__brand" href="{{ brand_col.url }}">{% render 'vendor-name', vendor: item.vendor %}</a>
+      {%- else -%}
+        <span class="m-brandline__brand">{% render 'vendor-name', vendor: item.vendor %}</span>
+      {%- endif -%}
+    {%- endif -%}
+    {%- if moment_col != nil -%}
+      <a class="m-brandline__chip" href="{{ moment_col.url }}">{{ moment_label }}</a>
     {%- endif -%}
   </p>
 {%- endif -%}
 
 {% stylesheet %}
-  .m-brandline { inline-size: 100%; margin: 0; font-size: 0.875rem; color: var(--m-text-muted); }
+  .m-brandline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; inline-size: 100%; margin: 0; font-size: 0.875rem; color: var(--m-text-muted); }
   .m-brandline a { display: inline-flex; align-items: center; min-block-size: 32px; color: inherit; text-decoration: none; }
   .m-brandline a:hover { color: var(--m-plum); }
+  .m-brandline a.m-brandline__chip { padding-inline: 14px; border: 1px solid var(--m-nude-deep, #DCB9B0); border-radius: 9999px; color: var(--m-plum); }
+  .m-brandline a.m-brandline__chip:hover { border-color: var(--m-plum); }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "Moments brand",
+  "name": "Moments brand and moment",
   "tag": null,
   "settings": [],
-  "presets": [{ "name": "Moments brand" }]
+  "presets": [{ "name": "Moments brand and moment" }]
 }
 {% endschema %}
