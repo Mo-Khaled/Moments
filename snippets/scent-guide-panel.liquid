@@ -221,41 +221,31 @@
     {%- endfor -%}
 
     {%- liquid
-      assign when_words = ''
-      assign and_word = 'moments_scent.and' | t
+      comment
+        One phrase for the season and the time of day (locales moments_scent.when.<season>_<time>).
+      endcomment
+      assign season_part = 'none'
       if seasons contains 'all-year'
-        assign when_words = 'moments_scent.when_all_year' | t
-      else
-        if seasons contains 'summer'
-          assign when_words = 'moments_scent.when_summer' | t
-        endif
-        if seasons contains 'winter'
-          assign w = 'moments_scent.when_winter' | t
-          if when_words == blank
-            assign when_words = w
-          else
-            assign when_words = when_words | append: and_word | append: w
-          endif
-        endif
+        assign season_part = 'all'
+      elsif seasons contains 'summer' and seasons contains 'winter'
+        assign season_part = 'mixed'
+      elsif seasons contains 'summer'
+        assign season_part = 'warm'
+      elsif seasons contains 'winter'
+        assign season_part = 'cool'
       endif
-      assign time_words = ''
-      if times contains 'day'
-        assign time_words = 'moments_scent.when_day' | t
+      assign time_part = 'none'
+      if times contains 'day' and times contains 'night'
+        assign time_part = 'both'
+      elsif times contains 'day'
+        assign time_part = 'day'
+      elsif times contains 'night'
+        assign time_part = 'night'
       endif
-      if times contains 'night'
-        assign w = 'moments_scent.when_night' | t
-        if time_words == blank
-          assign time_words = w
-        else
-          assign time_words = time_words | append: and_word | append: w
-        endif
-      endif
-      if time_words != blank
-        if when_words == blank
-          assign when_words = time_words
-        else
-          assign when_words = when_words | append: and_word | append: time_words
-        endif
+      assign when_words = ''
+      if season_part != 'none' or time_part != 'none'
+        assign when_key = 'moments_scent.when.' | append: season_part | append: '_' | append: time_part
+        assign when_words = when_key | t
       endif
     -%}
 
@@ -280,8 +270,19 @@
       endif
     -%}
     {%- if family_words != blank -%}
+      {%- liquid
+        comment
+          English: "an amber & oriental scent", "an oud scent"; the Arabic sentence has no article.
+        endcomment
+        assign article = 'a'
+        assign first_letter = family_words | slice: 0, 1 | downcase
+        assign vowels = 'a,e,i,o,u' | split: ','
+        if vowels contains first_letter
+          assign article = 'an'
+        endif
+      -%}
       <p class="m-scent__short"><strong>{{ 'moments_scent.in_short' | t }}</strong>
-        {% if when_words != blank %}{{ 'moments_scent.short_when' | t: families: family_words, when: when_words }}{% else %}{{ 'moments_scent.short' | t: families: family_words }}{% endif %}</p>
+        {% if when_words != blank %}{{ 'moments_scent.short_when' | t: article: article, families: family_words, when: when_words }}{% else %}{{ 'moments_scent.short' | t: article: article, families: family_words }}{% endif %}</p>
     {%- endif -%}
     {%- if family_rows != blank -%}
       <div class="m-block">

@@ -458,3 +458,11 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - e5bc95c: snippets/scent-guide-panel.liquid, snippets/moments-note-lookup.liquid, blocks/moments-product-tabs.liquid, snippets/moments-note-tile.liquid, with scripts/push-families-live.sh.
 - Checked live (scripts/check-families-live.mjs): Supremacy EN + AR phone and desktop, one product per family; 10 family pictures load (zoom 1.25; spicy 1.2, oud 1.15, musky 1.08), the 2 not uploaded show their letter.
 - Rollback: bash scripts/push-families-live.sh e5bc95c --rollback
+
+### 2026-11-29 corrected Arabic note names (store data) and picture lookup (live, owner yes)
+- 153c673: snippets/moments-note-lookup.liquid (13 new Arabic spellings; no earlier match changed). Rollback: git revert --no-edit 153c673 && bash scripts/push-commit.sh HEAD snippets/moments-note-lookup.liquid
+- Store: 192 Arabic note translations (groups A, B, C), read back. Rollback: python scripts/note-arabic-audit.py --rollback data/backups/note-arabic-before-20261129-172027.json
+- scripts/note-arabic-audit.py --check passed (no outdated or missing Arabic note names).
+
+### PREPARED, NOT PUSHED: the "In short" sentence
+- Staging: snippets/scent-guide-panel.liquid, locales/en.default.json, locales/ar.json ("an" before vowel sounds; one season/time phrase).
