@@ -453,3 +453,8 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - Files: snippets/scent-guide-panel.liquid, snippets/moments-note-lookup.liquid, blocks/moments-product-tabs.liquid. Saved live copies: data/backups/live-before-families-1129/ (local).
 - Push: bash scripts/push-families-live.sh <commit>   Rollback: bash scripts/push-families-live.sh <commit> --rollback
 - Staging only, not in this push: snippets/moments-note-tile.liquid (note pictures from Shopify Files).
+
+### 2026-11-29 family pictures, note aliases, zoom, note pictures from Files (live #162401091775, owner yes)
+- e5bc95c: snippets/scent-guide-panel.liquid, snippets/moments-note-lookup.liquid, blocks/moments-product-tabs.liquid, snippets/moments-note-tile.liquid, with scripts/push-families-live.sh.
+- Checked live (scripts/check-families-live.mjs): Supremacy EN + AR phone and desktop, one product per family; 10 family pictures load (zoom 1.25; spicy 1.2, oud 1.15, musky 1.08), the 2 not uploaded show their letter.
+- Rollback: bash scripts/push-families-live.sh e5bc95c --rollback
