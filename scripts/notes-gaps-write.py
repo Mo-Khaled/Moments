@@ -83,6 +83,12 @@ for h in ok:
         parts.append('c: metafieldsDelete(metafields: [%s]) { userErrors { field message } }' % arr)
     if not parts:
         continue
+    # a note field's Arabic belongs to the slot, not to the note: when the English in a slot changes, its old Arabic must
+    # go with it (2026-11-29: this script left 37 slots showing the previous note in Arabic)
+    changed_ids = [i['id'] for i in run('{ productByIdentifier(identifier: {handle: "%s"}) { metafields(first: 30, namespace: "custom") { nodes { id key } } } }' % h)
+                   ['productByIdentifier']['metafields']['nodes'] if i['key'] in {k for k, v in sets if live[h][k]}]
+    for n, mid in enumerate(changed_ids):
+        parts.append('r%d: translationsRemove(resourceId: "%s", translationKeys: ["value"], locales: ["ar"]) { userErrors { message } }' % (n, mid))
     d = run('mutation { ' + ' '.join(parts) + ' }', mutate=True)
     errs = [e for blk in d.values() for e in (blk or {}).get('userErrors', [])]
     (failed if errs else written).append((h, errs))
