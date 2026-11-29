@@ -406,3 +406,10 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - de772e8 (blocks/moments-benefits.liquid, locales en + ar), staging first, then live. Under the price: one row of up to three equal boxes (Best for, Scent family, 100% original), icon on top, value bold, 12px corners; a box without data is left out. The "Lasts" line (custom.longevity, no definition in the store) is gone; the wording is "Scent family" / «العائلة العطرية» and "100% original" / «أصلي ١٠٠٪» again.
 - Live files read back equal. Checked staging, then live, Gaith and Eclaire, AR + EN, desktop and phone: three equal boxes, nothing cut, bold values, Arabic mirrored, no sideways scroll, no missing translations.
 - Rollback: git revert --no-edit de772e8 && bash scripts/push-commit.sh HEAD
+
+### 2026-11-29 gift bag on, no moment chip, Arabic names (live #162553200831, owner)
+- Live pulled first (all 847 files); the editor had changed templates/index.json (slide names, gift poster): synced into the repo, not pushed.
+- config/settings_data.json: 26af306 adds moments_addon_products = moments-gift-bag (merged into the pulled live file; Wishlist Guru x2 and Judge.me embeds read back on). blocks/moments-brand-line.liquid: ff0c533.
+- Store data: 86 Arabic fields (moment collection titles, 5 menu links, brands still in Arabic), verified; backup data/backups/rows-before-names-1129-20261129-014537.json.
+- Live checks: gift bag added with a perfume, removed (perfume stays), cart emptied, EN and AR phone; Gaith AR desktop and 9 PM Night Out EN phone (Latin brand, no chip, no underline, 16px cards); home EN and AR plus the Fresh and Winter pages show the glossary names (the check stopped at a rate limit before Love).
+- Rollback: git revert --no-edit ff0c533 && bash scripts/push-commit.sh HEAD; git revert --no-edit 26af306 && bash scripts/push-commit.sh HEAD config/settings_data.json; python scripts/apply-rows.py --rollback data/backups/rows-before-names-1129-20261129-014537.json
