@@ -444,3 +444,12 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 ### 2026-11-29 small store fixes (store data, owner yes)
 - custom.volume "100ml" (+ Arabic) on 4 drafts; double-written "&" fixed in the English descriptions of odyssey-mega and odyssey-marshmallow (Arabic had none, saved again); old season tags removed from 8 products whose new "season:" tag disagreed. Backup data/backups/small-fixes-before-20261129-160709.json.
 - Staging only (not live): 112 approved note aliases, with the family pictures.
+
+### 2026-11-29 note emojis and Sea Water (store data, owner yes)
+- Emojis removed from 8 Arabic note names on nuha-vanilla-pearl-85ml (backup data/backups/note-emojis-before-20261129-163745.json).
+- dubai-nights-umbra: note "Ea Water" -> "Sea Water" / «ماء بحري» (backup data/backups/sea-water-before-20261129-163850.json).
+
+### PREPARED, NOT PUSHED: family pictures, aliases, Arabic spellings, zoom
+- Files: snippets/scent-guide-panel.liquid, snippets/moments-note-lookup.liquid, blocks/moments-product-tabs.liquid. Saved live copies: data/backups/live-before-families-1129/ (local).
+- Push: bash scripts/push-families-live.sh <commit>   Rollback: bash scripts/push-families-live.sh <commit> --rollback
+- Staging only, not in this push: snippets/moments-note-tile.liquid (note pictures from Shopify Files).

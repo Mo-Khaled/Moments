@@ -124,14 +124,6 @@ Each matches the full note name only ("dark chocolate", never "dark"): scripts/c
 | حبوب التونكا | tonka-bean | 106 |
 | أزهار الكرز | cherry-blossom | 5 |
 | أمبروفيكس | ambroxan | 4 |
-| 🫐 الكشمش الأسود | blackcurrant | 1 |
-| 🌸 فريزيا | freesia | 1 |
-| 🧶 كشمير | cashmeran | 1 |
-| 🍇 توت العليق | raspberry | 1 |
-| 🌺 ماغنوليا | magnolia | 1 |
-| 🍦 فانيليا | vanilla | 1 |
-| 🍮 كراميل | caramel | 1 |
-| 🌿 الطحلب | oakmoss | 1 |
 
 ## Single-product notes (2026-11-29, staging): 34 linked
 
@@ -143,7 +135,7 @@ Each matches the full note name only ("dark chocolate", never "dark"): scripts/c
 | rooibos tea | black-tea |
 | star anise | anise (picture still to be made) |
 | chili | black-pepper |
-| ea water | aquatic-notes |
+| sea water (was typed "ea water") | aquatic-notes |
 | aloe | green-notes |
 | angelica seeds | herbal |
 | arabian moringa | green-notes |

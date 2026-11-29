@@ -5,7 +5,6 @@
  "rooibos tea": "black-tea",
  "star anise": "anise",
  "chili": "black-pepper",
- "ea water": "aquatic-notes",
  "aloe": "green-notes",
  "angelica seeds": "herbal",
  "arabian moringa": "green-notes",
@@ -32,5 +31,6 @@
  "passionflower": "floral-notes",
  "red currant": "red-berries",
  "tomato leaves": "green-notes",
- "turmeric": "spicy-notes"
+ "turmeric": "spicy-notes",
+ "sea water": "aquatic-notes"
 }

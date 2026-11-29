@@ -83,7 +83,9 @@ ALTERNATES.update(json.load(open(os.path.join(ROOT, 'scripts', 'note-aliases-app
 load = lambda name: json.load(open(os.path.join(ROOT, 'scripts', name), encoding='utf-8'))
 ALTERNATES.update(load('note-aliases-singles.json'))
 # pictures the owner is still making: the page keeps the letter until the file is added
-PENDING = {'green-tea', 'anise'}
+# the pictures in docs/note-images-prompts.md: read from Shopify Files (note-<handle>.webp) as soon as they are uploaded
+ALTERNATES.update(load('note-files.json'))
+PENDING = set(load('note-files.json').values())
 
 # every Arabic name the store shows for each note name
 raw = usage.raw

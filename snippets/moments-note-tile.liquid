@@ -1,6 +1,8 @@
 {%- doc -%}
-  One note on the product page: its round picture (first letter when it has none) and name; a button that opens the note
-  card when the note has one. The letter of an Arabic name skips the article «ال».
+  One note on the product page: its round picture and name; a button that opens the note card when the note has one.
+  The picture is the theme's note-<handle>-512.webp, otherwise the store file note-<handle>.webp (Shopify Files; the names
+  are in docs/note-images-prompts.md), so an uploaded picture appears by itself. Without either: the first letter (of an
+  Arabic name, after the article «ال»).
 
   @param {string} name - The name shown.
   @param {string} slug - The note's picture/card handle (already through the aliases), or blank.
@@ -20,6 +22,11 @@
   if slug != blank and card_handles contains probe
     assign clickable = true
   endif
+  assign upload = blank
+  if slug != blank and pictured == false
+    assign upload_name = 'note-' | append: slug | append: '.webp'
+    assign upload = images[upload_name]
+  endif
   assign letter = name | strip | slice: 0, 1
   assign article = name | strip | slice: 0, 2
   if article == 'ال' and name.size > 3
@@ -33,6 +40,8 @@
       {%- if pictured -%}
         {%- assign file = 'note-' | append: slug | append: '-512.webp' -%}
         <img src="{{ file | asset_url }}" alt="" width="72" height="72" loading="lazy" decoding="async">
+      {%- elsif upload != blank -%}
+        <img src="{{ upload | image_url: width: 216 }}" alt="" width="72" height="72" loading="lazy" decoding="async">
       {%- else -%}
         <span>{{ letter | upcase }}</span>
       {%- endif -%}
