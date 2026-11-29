@@ -1,0 +1,48 @@
+MOMENTS: connect the new pictures on the WEBSITE and in the iOS APP.
+Two sessions: give part A to the website session (D:\momentsShopify) and part B to the app session (D:\MomentsApp).
+
+The owner uploads these files to Shopify admin > Content > Files with these exact names (all webp, ~828x828, same watercolor style as the existing notes):
+
+NOTES (43): note-rum, note-citron, note-hazelnut, note-passion-fruit, note-sichuan-pepper, note-coriander,
+note-fir-balsam, note-guava, note-lemon-verbena, note-oak, note-peru-balsam, note-petitgrain, note-biscuit,
+note-blackberry, note-butter, note-carnation, note-frangipani, note-green-tea, note-honeysuckle, note-ice-cream,
+note-lotus, note-palo-santo, note-watermelon, note-champagne-ros, note-chestnut, note-cookie-dough, note-cranberry,
+note-cyclamen, note-everlasting-flower, note-fig-nectar, note-lemongrass, note-licorice, note-melon, note-mimosa,
+note-nuts, note-oregano, note-panna-cotta, note-pimento, note-pine, note-pomegranate, note-water-lily, note-yuzu,
+note-anise   (all .webp)
+
+FAMILIES (the last 2 of 12): family-leather-tobacco.webp, family-fresh-aquatic.webp
+
+MOMENTS (8, NEW): moment-fresh, moment-winter, moment-love, moment-night, moment-gift, moment-self-care,
+moment-luxury, moment-all-day   (all .webp)
+Collections they belong to: fresh-moment, winter-moment, love-moment, night-moment, gift-moment,
+self-care-moment, luxury-moment, all-day-moment (handles). Morning Moments and Work Moments are empty: hide them.
+
+-----------------------------------------------------------------
+A. WEBSITE (theme in D:\momentsShopify). Staging first, live only after my yes.
+1. Confirm with a Files query that all 53 files exist (list any missing; Shopify may add a suffix like
+   _a1b2 to a name if it was uploaded twice: use the newest file, then tell me which duplicates to delete).
+2. Notes: the note tiles already read note-<handle>.webp from Files; check the 43 new ones show on staging in
+   English and Arabic (including the Arabic spellings and aliases that map to them, e.g. white tea / matcha / mate
+   -> green tea, star anise -> anise, champagne rose/rosé -> champagne-ros). Carnation must stop showing the clove picture.
+3. Families: Leather & Tobacco and Fresh & Aquatic should now show their pictures in "Smells like"; same zoom rule
+   as the other families (1.25, lower only if the subject is clipped).
+4. Moments: replace the note pictures currently used on the "Shop by Moment" circles (home page, Moments page,
+   collection headers, mega menu, anywhere a moment is shown with a picture) with moment-<handle>.webp. Keep the
+   gold ring. Hide Morning and Work (0 products). Order: Love, Gift, Night, Winter, Fresh, Self-care, Luxury, All day
+   (tell me if the current order is different and why).
+5. Screenshots (phone + desktop, EN + AR): home moment row, one product per new family, Supremacy Collector's
+   Edition notes, the Notes page. Then one live push with the file list and rollback command, after my yes.
+
+-----------------------------------------------------------------
+B. iOS APP (D:\MomentsApp). Commit locally, don't push until I test.
+1. Note pictures: the app should get note pictures from the same Shopify Files names (note-<handle>.webp) as the
+   website, with the same alias/Arabic-spelling map (reuse the website's note-aliases data; do not keep a separate,
+   older list). Until a file exists: plum-tint circle with the first letter (same as website).
+2. Families: "Smells like" loads family-<handle>.webp; all 12 now exist.
+3. Moments: Home moment circles, the Moments tab and moment collection headers use moment-<handle>.webp instead of
+   note pictures. Same order as the website (Love, Gift, Night, Winter, Fresh, Self-care, Luxury, All day); hide
+   Morning and Work. Gold ring stays. Arabic labels as today (حب، هدايا، سهر، الشتاء، انتعاش، لنفسك، فخامة، طوال اليوم —
+   use the existing Arabic moment names from the store if they differ).
+4. Cache images (expo-image cachePolicy memory-disk), no fade, fixed size so rows don't jump while loading.
+5. Typecheck, lint, tests. Report per item with files touched and what I should check on the phone.
