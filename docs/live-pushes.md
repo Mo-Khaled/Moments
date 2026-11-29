@@ -413,3 +413,8 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - Store data: 86 Arabic fields (moment collection titles, 5 menu links, brands still in Arabic), verified; backup data/backups/rows-before-names-1129-20261129-014537.json.
 - Live checks: gift bag added with a perfume, removed (perfume stays), cart emptied, EN and AR phone; Gaith AR desktop and 9 PM Night Out EN phone (Latin brand, no chip, no underline, 16px cards); home EN and AR plus the Fresh and Winter pages show the glossary names (the check stopped at a rate limit before Love).
 - Rollback: git revert --no-edit ff0c533 && bash scripts/push-commit.sh HEAD; git revert --no-edit 26af306 && bash scripts/push-commit.sh HEAD config/settings_data.json; python scripts/apply-rows.py --rollback data/backups/rows-before-names-1129-20261129-014537.json
+
+### 2026-11-29 phone bottom bars and footer (live #162553200831, owner yes)
+- Live pulled first: equal to the repo except the two files below. Pushed e8c8184: snippets/sticky-add-to-cart.liquid, snippets/moments-tabbar.liquid.
+- Checked on live, 375 and 390 wide, EN + AR: product, cart, collection (scripts/check-bottom-bars.mjs), all passed. Real Safari not tested.
+- Rollback: git revert --no-edit e8c8184 && bash scripts/push-commit.sh HEAD
