@@ -129,7 +129,7 @@
                   <span class="m-bsheet__img">{%- if item.image -%}{{ item.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: item.product.title }}{%- endif -%}</span>
                   <span class="m-bsheet__info">
                     <span class="m-bsheet__name">{%- render 'product-name', product: item.product, plain: true -%}{%- if item.quantity > 1 %} × {{ item.quantity }}{%- endif -%}</span>
-                    <span class="m-bsheet__meta">{% if row_size != blank %}{{ row_size | strip }} &middot; {% endif %}{{ item.product.vendor }}</span>
+                    <span class="m-bsheet__meta">{% if row_size != blank %}{{ row_size | strip }} &middot; {% endif %}<bdi>{% render 'vendor-name', vendor: item.product.vendor %}</bdi></span>
                   </span>
                   <span class="m-bsheet__price">
                     {%- if item.original_line_price != item.final_line_price -%}<s><bdi>{{ item.original_line_price | money }}</bdi></s>{%- endif -%}

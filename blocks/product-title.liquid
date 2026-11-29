@@ -1,19 +1,15 @@
 {%- doc -%}
-  Product title block. On product cards it shows the moment and brand label row, then the two-part name
-  (snippets/product-name.liquid). On the main product page it shows the two-part name only, because the
-  page already carries the brand line.
+  Product title block. On product cards it shows the two-part name (snippets/product-name.liquid), then the brand row.
+  On the main product page it shows the name only, because the page already carries the brand line.
 
-  Block settings: split_name (the two-part name), show_moment and show_brand (card only). All default to true.
+  Block settings: split_name (the two-part name) and show_brand (card only), both default to true. show_moment is no longer
+  used (owner 2026-11-29: no moment on cards); the setting stays so saved templates keep loading.
 {%- enddoc -%}
 
 {%- liquid
   assign split = block.settings.split_name
   if split == null
     assign split = true
-  endif
-  assign card_moment = block.settings.show_moment
-  if card_moment == null
-    assign card_moment = true
   endif
   assign card_brand = block.settings.show_brand
   if card_brand == null
@@ -44,9 +40,9 @@
   >
     {% render 'text', fallback_text: product_title, block: block %}
   </a>
-  {%- comment -%} owner 2026-11-22: the perfume name first, then the moment and brand row {%- endcomment -%}
+  {%- comment -%} owner 2026-11-22: the perfume name first, then the brand row {%- endcomment -%}
   {%- unless is_main_product -%}
-    {% render 'product-card-meta', product: closest.product, show_moment: card_moment, show_brand: card_brand %}
+    {% render 'product-card-meta', product: closest.product, show_brand: card_brand %}
   {%- endunless -%}
 {% endif %}
 
