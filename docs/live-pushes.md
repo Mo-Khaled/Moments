@@ -440,3 +440,7 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - Gap groups A-H: 328 fields, 75 tags, 355 translations, Stardust description. Backup data/backups/gaps-before-20261129-084937.json (scripts/apply-product-gaps.py --rollback).
 - 39 season tags respelled season-x -> season:X (one tag to Shopify; collection counts unchanged). Backup data/backups/season-tags-before-20261129-090034.json.
 - Arabic brand search tags: 97 additions (15 tags). Backups data/backups/brand-tags-added-20261129-090758.json and -092850.json (scripts/apply-brand-tags.py --rollback).
+
+### 2026-11-29 small store fixes (store data, owner yes)
+- custom.volume "100ml" (+ Arabic) on 4 drafts; double-written "&" fixed in the English descriptions of odyssey-mega and odyssey-marshmallow (Arabic had none, saved again); old season tags removed from 8 products whose new "season:" tag disagreed. Backup data/backups/small-fixes-before-20261129-160709.json.
+- Staging only (not live): 112 approved note aliases, with the family pictures.

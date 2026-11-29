@@ -65,7 +65,9 @@
 | basil | thai basil (1) |
 | lily | white lily (1) |
 
-## Proposed, dry run (2026-11-29): 112 more names, NOT in the theme yet
+## Approved 2026-11-29: 112 more names (on staging; they go live with the family pictures)
+
+Each matches the full note name only ("dark chocolate", never "dark"): scripts/check-note-aliases.py.
 
 "White Floral" already uses the white-flowers picture (a closer match than jasmine); "Oak Moss" and "Grey Amber" are linked above.
 

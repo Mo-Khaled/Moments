@@ -1,6 +1,6 @@
 # Note pictures to make (2026-11-29)
 
-81 new ingredients, most used first. 800 × 800 WebP, exactly the file name shown. This list assumes the proposed aliases in note-aliases.md are approved, and replaces note-images-needed.md.
+81 new ingredients, most used first. 800 × 800 WebP, exactly the file name shown. The aliases in note-aliases.md are approved. This list replaces note-images-needed.md.
 
 1. **note-rum.webp** (8 products): Small glass of dark golden rum beside a short stick of sugar cane. Single subject, centered, filling about 60% of the frame, on a plain off-white background (#FCFCFA). Hand-painted gouache and watercolor look, fine pigment grain, muted natural colors, very soft berry-plum shadow (#542747) at low opacity. No text, no labels, no frame, no border. Square 1:1.
 2. **note-citron.webp** (6 products; also cedrat): Large knobbly yellow citron, one whole and one slice. Single subject, centered, filling about 60% of the frame, on a plain off-white background (#FCFCFA). Hand-painted gouache and watercolor look, fine pigment grain, muted natural colors, very soft berry-plum shadow (#542747) at low opacity. No text, no labels, no frame, no border. Square 1:1.

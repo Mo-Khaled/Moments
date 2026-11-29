@@ -92,7 +92,8 @@ lines = [f'## Proposed, dry run (2026-11-29): {len(linked)} more names, NOT in t
          '| Picture | Names (products) | Why |', '|---|---|---|']
 for (slug, why), items in sorted(by.items(), key=lambda x: -sum(c for _, c in x[1])):
     lines.append(f"| {slug} | {', '.join(f'{n} ({c})' for n, c in sorted(items, key=lambda x: (-x[1], x[0])))} | {why} |")
-open(path('docs', 'note-aliases.md'), 'w', encoding='utf-8', newline='\n').write(doc + '\n\n' + '\n'.join(lines) + '\n')
+if linked:  # after approval nothing is left to propose: keep the approved section as it is
+    open(path('docs', 'note-aliases.md'), 'w', encoding='utf-8', newline='\n').write(doc + '\n\n' + '\n'.join(lines) + '\n')
 
 # prompts: what is left
 groups = collections.defaultdict(lambda: {'products': set(), 'names': []})
@@ -107,7 +108,7 @@ order = sorted(groups.items(), key=lambda x: (-len(x[1]['products']), x[0]))
 no_subject = [g for g, _ in order if g not in SUBJECTS]
 with open(path('docs', 'note-images-prompts.md'), 'w', encoding='utf-8', newline='\n') as f:
     f.write(f'# Note pictures to make (2026-11-29)\n\n{len(order)} new ingredients, most used first. 800 × 800 WebP, exactly the file name shown. '
-            'This list assumes the proposed aliases in note-aliases.md are approved, and replaces note-images-needed.md.\n\n')
+            'The aliases in note-aliases.md are approved. This list replaces note-images-needed.md.\n\n')
     for i, (g, v) in enumerate(order, 1):
         slug = re.sub(r'[^a-z0-9]+', '-', g.encode('ascii', 'ignore').decode()).strip('-')
         subject = SUBJECTS.get(g, g)

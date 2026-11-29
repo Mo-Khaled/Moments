@@ -78,6 +78,8 @@ GROUPS = {
     'coconut': 'coconut milk, coconut water, tropical coconut',
 }
 ALTERNATES = {name.strip(): slug for slug, names in GROUPS.items() for name in names.split(',')}
+# the 112 accords, blends, spellings and synonyms the owner approved on 2026-11-29 (full note names only)
+ALTERNATES.update(json.load(open(os.path.join(ROOT, 'scripts', 'note-aliases-approved.json'), encoding='utf-8')))
 
 # every Arabic name the store shows for each note name
 raw = usage.raw
