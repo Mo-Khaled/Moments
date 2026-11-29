@@ -418,3 +418,10 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - Live pulled first: equal to the repo except the two files below. Pushed e8c8184: snippets/sticky-add-to-cart.liquid, snippets/moments-tabbar.liquid.
 - Checked on live, 375 and 390 wide, EN + AR: product, cart, collection (scripts/check-bottom-bars.mjs), all passed. Real Safari not tested.
 - Rollback: git revert --no-edit e8c8184 && bash scripts/push-commit.sh HEAD
+
+### 2026-11-29 brand only; Judge.me restored (live is now #162401091775)
+- Found: the old staging theme #162401091775 "MOMENTS - staging UI" had been published (not by this session). Its code equalled the repo at e7f7e0b (so the Arabic brand maps and the three fact boxes were already live). Compared with the previous live theme #162553200831, its settings lacked the Judge.me app embed, and templates/index.json (hero slide pictures and names, love tile packshot) and templates/collection.json (section disabled) differed. New unpublished staging theme: #162732081343.
+- Pushed a68826b (brand only above the product name and on cards; bundle sheet and gift finder brand) with scripts/push-commit.sh, after staging checks. Then config/settings_data.json: the one change is the Judge.me embed added back (Wishlist Guru x2 unchanged, gift bag and brands list unchanged). templates/*.json NOT changed.
+- Live checks (scripts/check-brand-only.mjs): 14 loads, EN + AR, phone and desktop, all passed.
+- Rollback (brand change): git revert --no-edit a68826b && bash scripts/push-commit.sh HEAD
+- Rollback (reviews embed, not normally wanted): push data/backups/live-162401091775-settings_data-before-judgeme-1129.json as config/settings_data.json.

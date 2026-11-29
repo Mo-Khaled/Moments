@@ -4,9 +4,13 @@
 set -e
 cd "$(dirname "$0")/.."
 base=$1; shift
+# staging since 2026-11-29: the old staging theme #162401091775 was published, so it is the live theme now
+STAGING=162732081343
+role=$(shopify theme info --store dezrva-2z.myshopify.com --theme "$STAGING" --json | grep -o '"role": *"[a-z]*"' | grep -o '[a-z]*"$' | tr -d '"')
+[ "$role" = "unpublished" ] || { echo "refusing: theme #$STAGING is '$role', not an unpublished staging theme"; exit 1; }
 TMP=$(mktemp -d)
 args=(); for f in "$@"; do args+=(--only "$f"); done
-shopify theme pull --store dezrva-2z.myshopify.com --theme 162401091775 --path "$(cygpath -w "$TMP")" --nodelete "${args[@]}" >/dev/null 2>&1
+shopify theme pull --store dezrva-2z.myshopify.com --theme "$STAGING" --path "$(cygpath -w "$TMP")" --nodelete "${args[@]}" >/dev/null 2>&1
 BASE=$base TMPD="$(cygpath -w "$TMP")" python - "$@" <<'PY'
 import json, os, re, subprocess, sys
 bad = []
@@ -24,4 +28,4 @@ for f in sys.argv[1:]:
 if bad:
     sys.exit('staging differs from the repo, nothing pushed: ' + ', '.join(bad))
 PY
-shopify theme push --store dezrva-2z.myshopify.com --theme 162401091775 --nodelete "${args[@]}" 2>&1 | grep -iE "success|error|warning|pushed" | head -8
+shopify theme push --store dezrva-2z.myshopify.com --theme "$STAGING" --nodelete "${args[@]}" 2>&1 | grep -iE "success|error|warning|pushed" | head -8

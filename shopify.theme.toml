@@ -4,6 +4,8 @@
 # Previous live theme: moments-redesign #161294745791 (unpublished, keep). Its copy: #161628979391 "Copy of moments-redesign".
 # Older backups: #161251229887 "MOMENTS - Homepage v2", #161334263999 "MOMENTS - Backup 2026-10-26 11-47" (keep, do not delete).
 # Push specific files only: bash scripts/push.sh --only <files> (it refuses when the published theme is not the one below)
+# LIVE theme (found 2026-11-29): "MOMENTS - staging UI" #162401091775 was published outside this repo.
+# Previous live: #162553200831 "Menu heading spacing" (unpublished, keep). New staging: #162732081343 (scripts/push-staging.sh).
 [environments.live]
 store = "dezrva-2z.myshopify.com"
-theme = "162553200831"
+theme = "162401091775"
