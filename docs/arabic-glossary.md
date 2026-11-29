@@ -12,7 +12,8 @@
 5. Policy text changes go in the dry-run list like every other store content write. **Nothing is written before the
    owner's yes.**
 
-Brand names stay in Latin letters. One digit style on Arabic pages: Arabic-Indic. No Latin digits inside Arabic text
+Brand names are shown in Arabic on Arabic pages (أفنان، خدلج، لطافة) and in Latin letters on English pages (owner,
+2026-11-29; this replaces the earlier "Latin everywhere"). Logos stay as images. One digit style on Arabic pages: Arabic-Indic. No Latin digits inside Arabic text
 and no Arabic digits inside English text; wrap mixed runs with `<bdi>` or `dir="auto"`.
 
 ## Returns wording is frozen (owner, 2026-11-28)
