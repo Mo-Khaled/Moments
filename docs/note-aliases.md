@@ -116,3 +116,60 @@ Each matches the full note name only ("dark chocolate", never "dark"): scripts/c
 | jasmine | hedione (1) | jasmine molecule |
 | coumarin | blue coumarin (1) | coumarin variant |
 | white-flowers | blossom (1) | blossom accord |
+
+## Arabic spellings linked (2026-11-29, staging)
+
+| Arabic name | Picture | Products |
+|---|---|---|
+| حبوب التونكا | tonka-bean | 106 |
+| أزهار الكرز | cherry-blossom | 5 |
+| أمبروفيكس | ambroxan | 4 |
+| 🫐 الكشمش الأسود | blackcurrant | 1 |
+| 🌸 فريزيا | freesia | 1 |
+| 🧶 كشمير | cashmeran | 1 |
+| 🍇 توت العليق | raspberry | 1 |
+| 🌺 ماغنوليا | magnolia | 1 |
+| 🍦 فانيليا | vanilla | 1 |
+| 🍮 كراميل | caramel | 1 |
+| 🌿 الطحلب | oakmoss | 1 |
+
+## Single-product notes (2026-11-29, staging): 34 linked
+
+| Note | Picture |
+|---|---|
+| white tea | green-tea (picture still to be made) |
+| matcha | green-tea (picture still to be made) |
+| mate | green-tea (picture still to be made) |
+| rooibos tea | black-tea |
+| star anise | anise (picture still to be made) |
+| chili | black-pepper |
+| ea water | aquatic-notes |
+| aloe | green-notes |
+| angelica seeds | herbal |
+| arabian moringa | green-notes |
+| bay leaf | herbal |
+| black grape | fruity-notes |
+| bougainvillea | floral-notes |
+| cade | smoke |
+| cannabis | green-notes |
+| caraway | spicy-notes |
+| celery seed | herbal |
+| cotton accord | musk |
+| cumin | spicy-notes |
+| eucalyptus | herbal |
+| frozen rose petals | rose |
+| galbanum | green-notes |
+| golden marshmallow | marshmallow |
+| gooseberry | fruity-notes |
+| kumquat | orange |
+| mahonia | floral-notes |
+| maple syrup | caramel |
+| meringue | sugar |
+| narcissus | white-flowers |
+| nectarine | peach |
+| passionflower | floral-notes |
+| red currant | red-berries |
+| tomato leaves | green-notes |
+| turmeric | spicy-notes |
+
+Kept on the letter circle: accord, stardust, metallic notes, mineral notes. Own picture: anise.

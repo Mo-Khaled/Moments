@@ -80,6 +80,10 @@ GROUPS = {
 ALTERNATES = {name.strip(): slug for slug, names in GROUPS.items() for name in names.split(',')}
 # the 112 accords, blends, spellings and synonyms the owner approved on 2026-11-29 (full note names only)
 ALTERNATES.update(json.load(open(os.path.join(ROOT, 'scripts', 'note-aliases-approved.json'), encoding='utf-8')))
+load = lambda name: json.load(open(os.path.join(ROOT, 'scripts', name), encoding='utf-8'))
+ALTERNATES.update(load('note-aliases-singles.json'))
+# pictures the owner is still making: the page keeps the letter until the file is added
+PENDING = {'green-tea', 'anise'}
 
 # every Arabic name the store shows for each note name
 raw = usage.raw
@@ -100,11 +104,14 @@ for p in raw['products']:
                 owners[a.strip().lower()][ALTERNATES.get(name) or usage.table.get(name) or name] += 1
 out, skipped = {}, []
 for name, slug in sorted(ALTERNATES.items()):
-    assert slug in usage.known, slug
+    assert slug in usage.known or slug in PENDING, slug
     # the Arabic name counts for this note only when most of its uses in the store mean this note
     good = sorted(a for a in arabic.get(name, ()) if owners[a][slug] * 2 > sum(owners[a].values()))
     skipped += [(name, a, dict(owners[a])) for a in arabic.get(name, ()) if a not in good]
     out[name] = {'slug': slug, 'ar': good}
+# Arabic spellings of pictured notes (full names)
+for arabic_name, slug in load('note-aliases-arabic.json').items():
+    out[arabic_name] = {'slug': slug, 'ar': []}
 json.dump(out, open(os.path.join(ROOT, 'scripts', 'note-alternates.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
 
 panel_path = os.path.join(ROOT, 'snippets', 'scent-guide-panel.liquid')

@@ -23,6 +23,12 @@
    "حليب اللوز"
   ]
  },
+ "aloe": {
+  "slug": "green-notes",
+  "ar": [
+   "صبار"
+  ]
+ },
  "amaretto": {
   "slug": "almond",
   "ar": [
@@ -59,6 +65,12 @@
    "أخشاب عتيقة"
   ]
  },
+ "angelica seeds": {
+  "slug": "herbal",
+  "ar": [
+   "بذور الأنجليكا"
+  ]
+ },
  "apple shisha": {
   "slug": "apple",
   "ar": [
@@ -69,6 +81,12 @@
   "slug": "aquatic-notes",
   "ar": [
    "نفحة مائية"
+  ]
+ },
+ "arabian moringa": {
+  "slug": "green-notes",
+  "ar": [
+   "المورينجا العربية"
   ]
  },
  "armoise": {
@@ -105,6 +123,12 @@
   "slug": "saffron",
   "ar": [
    "زعفران اللحاء"
+  ]
+ },
+ "bay leaf": {
+  "slug": "herbal",
+  "ar": [
+   "ورق الغار"
   ]
  },
  "beeswax": {
@@ -155,6 +179,12 @@
    "كرز أسود"
   ]
  },
+ "black grape": {
+  "slug": "fruity-notes",
+  "ar": [
+   "عنب أسود"
+  ]
+ },
  "black raspberry": {
   "slug": "raspberry",
   "ar": [
@@ -183,6 +213,12 @@
   "slug": "coumarin",
   "ar": [
    "كوكومارين أزرق"
+  ]
+ },
+ "bougainvillea": {
+  "slug": "floral-notes",
+  "ar": [
+   "البوغَنْفيلية"
   ]
  },
  "bourbon": {
@@ -227,6 +263,12 @@
    "كريمة الزبدة"
   ]
  },
+ "cade": {
+  "slug": "smoke",
+  "ar": [
+   "كيد"
+  ]
+ },
  "calabrian bergamot": {
   "slug": "bergamot",
   "ar": [
@@ -263,6 +305,12 @@
    "حلوى"
   ]
  },
+ "cannabis": {
+  "slug": "green-notes",
+  "ar": [
+   "القنب"
+  ]
+ },
  "caramel cream": {
   "slug": "caramel",
   "ar": [
@@ -285,6 +333,12 @@
   "slug": "sugar",
   "ar": [
    "سكر مكرمل"
+  ]
+ },
+ "caraway": {
+  "slug": "spicy-notes",
+  "ar": [
+   "كراوية"
   ]
  },
  "cashmere musk": {
@@ -311,6 +365,12 @@
    "أرز"
   ]
  },
+ "celery seed": {
+  "slug": "herbal",
+  "ar": [
+   "بذور الكرفس"
+  ]
+ },
  "ceylon cardamom": {
   "slug": "cardamom",
   "ar": [
@@ -327,6 +387,12 @@
   "slug": "cherry",
   "ar": [
    "ليكير الكرز"
+  ]
+ },
+ "chili": {
+  "slug": "black-pepper",
+  "ar": [
+   "فلفل حار"
   ]
  },
  "chinese cedarwood": {
@@ -395,6 +461,12 @@
    "سكر مطبوخ"
   ]
  },
+ "cotton accord": {
+  "slug": "musk",
+  "ar": [
+   "تناغم قطني"
+  ]
+ },
  "cotton candy": {
   "slug": "sugar",
   "ar": [
@@ -429,6 +501,12 @@
   "slug": "oakmoss",
   "ar": [
    "طحلب كريستالي"
+  ]
+ },
+ "cumin": {
+  "slug": "spicy-notes",
+  "ar": [
+   "كمون"
   ]
  },
  "damascus rose": {
@@ -498,6 +576,10 @@
    "أخشاب جافة"
   ]
  },
+ "ea water": {
+  "slug": "aquatic-notes",
+  "ar": []
+ },
  "earthy notes": {
   "slug": "patchouli",
   "ar": [
@@ -514,6 +596,12 @@
   "slug": "neroli",
   "ar": [
    "نيرولي مصري"
+  ]
+ },
+ "eucalyptus": {
+  "slug": "herbal",
+  "ar": [
+   "أوكالبتوس"
   ]
  },
  "floral": {
@@ -574,6 +662,12 @@
    "تفاح مجمد"
   ]
  },
+ "frozen rose petals": {
+  "slug": "rose",
+  "ar": [
+   "بتلات الورد المجمدة"
+  ]
+ },
  "fruits": {
   "slug": "fruity-notes",
   "ar": [
@@ -598,6 +692,12 @@
    "تآلفات فاكهية"
   ]
  },
+ "galbanum": {
+  "slug": "green-notes",
+  "ar": [
+   "الجلبانوم"
+  ]
+ },
  "georgian wood": {
   "slug": "woody-notes",
   "ar": [
@@ -620,6 +720,18 @@
   "slug": "apple",
   "ar": [
    "التفاح الذهبي"
+  ]
+ },
+ "golden marshmallow": {
+  "slug": "marshmallow",
+  "ar": [
+   "مارشميلو ذهبي"
+  ]
+ },
+ "gooseberry": {
+  "slug": "fruity-notes",
+  "ar": [
+   "عنب الثعلب"
   ]
  },
  "gourmand": {
@@ -758,6 +870,12 @@
    "توت العرعر"
   ]
  },
+ "kumquat": {
+  "slug": "orange",
+  "ar": [
+   "كمكوات"
+  ]
+ },
  "lactones": {
   "slug": "milk",
   "ar": [
@@ -818,10 +936,22 @@
    "فانيليا مدغشقر"
   ]
  },
+ "mahonia": {
+  "slug": "floral-notes",
+  "ar": [
+   "ماهونيا"
+  ]
+ },
  "mandarin orange": {
   "slug": "mandarin",
   "ar": [
    "يوسفي"
+  ]
+ },
+ "maple syrup": {
+  "slug": "caramel",
+  "ar": [
+   "شراب القيقب"
   ]
  },
  "maple wood": {
@@ -854,6 +984,24 @@
    "ماسكربوني"
   ]
  },
+ "matcha": {
+  "slug": "green-tea",
+  "ar": [
+   "ماتشا"
+  ]
+ },
+ "mate": {
+  "slug": "green-tea",
+  "ar": [
+   "متة"
+  ]
+ },
+ "meringue": {
+  "slug": "sugar",
+  "ar": [
+   "مرنغ"
+  ]
+ },
  "mineral amber": {
   "slug": "amber",
   "ar": [
@@ -878,10 +1026,22 @@
    "الشيح"
   ]
  },
+ "narcissus": {
+  "slug": "white-flowers",
+  "ar": [
+   "النرجس"
+  ]
+ },
  "natural oud": {
   "slug": "oud",
   "ar": [
    "عود طبيعي"
+  ]
+ },
+ "nectarine": {
+  "slug": "peach",
+  "ar": [
+   "نكتارين"
   ]
  },
  "nepeta notes": {
@@ -967,6 +1127,12 @@
   "slug": "aquatic-notes",
   "ar": [
    "نفحات أوزونية"
+  ]
+ },
+ "passionflower": {
+  "slug": "floral-notes",
+  "ar": [
+   "زهرة الآلام"
   ]
  },
  "pastry cream": {
@@ -1089,6 +1255,12 @@
    "كرز أحمر"
   ]
  },
+ "red currant": {
+  "slug": "red-berries",
+  "ar": [
+   "الكشمش الأحمر"
+  ]
+ },
  "red fruits": {
   "slug": "red-berries",
   "ar": [
@@ -1123,6 +1295,12 @@
   "slug": "tonka-bean",
   "ar": [
    "تونكا محمصة"
+  ]
+ },
+ "rooibos tea": {
+  "slug": "black-tea",
+  "ar": [
+   "شاي الرويبوس"
   ]
  },
  "rose milk": {
@@ -1233,6 +1411,12 @@
    "حار"
   ]
  },
+ "star anise": {
+  "slug": "anise",
+  "ar": [
+   "اليانسون النجمي"
+  ]
+ },
  "strawberry fizz": {
   "slug": "strawberry",
   "ar": [
@@ -1323,6 +1507,12 @@
    "فستق محمص"
   ]
  },
+ "tomato leaves": {
+  "slug": "green-notes",
+  "ar": [
+   "أوراق الطماطم"
+  ]
+ },
  "tonka": {
   "slug": "tonka-bean",
   "ar": [
@@ -1363,6 +1553,12 @@
   "slug": "rose",
   "ar": [
    "الوردة التركية"
+  ]
+ },
+ "turmeric": {
+  "slug": "spicy-notes",
+  "ar": [
+   "كركم"
   ]
  },
  "tutti frutti": {
@@ -1515,6 +1711,12 @@
    "الوردة البيضاء"
   ]
  },
+ "white tea": {
+  "slug": "green-tea",
+  "ar": [
+   "شاي أبيض"
+  ]
+ },
  "wild berries": {
   "slug": "red-berries",
   "ar": [
@@ -1557,5 +1759,61 @@
   "ar": [
    "الشيح"
   ]
+ },
+ "أمبروفيكس": {
+  "slug": "ambroxan",
+  "ar": []
+ },
+ "أزهار الكرز": {
+  "slug": "cherry-blossom",
+  "ar": []
+ },
+ "حبوب التونكا": {
+  "slug": "tonka-bean",
+  "ar": []
+ },
+ "🫐 الكشمش الأسود": {
+  "slug": "blackcurrant",
+  "ar": []
+ },
+ "🌸 فريزيا": {
+  "slug": "freesia",
+  "ar": []
+ },
+ "🧶 كشمير": {
+  "slug": "cashmeran",
+  "ar": []
+ },
+ "🍇 توت العليق": {
+  "slug": "raspberry",
+  "ar": []
+ },
+ "🌺 ماغنوليا": {
+  "slug": "magnolia",
+  "ar": []
+ },
+ "🍦 فانيليا": {
+  "slug": "vanilla",
+  "ar": []
+ },
+ "🍮 كراميل": {
+  "slug": "caramel",
+  "ar": []
+ },
+ "🌿 الطحلب": {
+  "slug": "oakmoss",
+  "ar": []
+ },
+ "الكشمش الأسود": {
+  "slug": "blackcurrant",
+  "ar": []
+ },
+ "كشمير": {
+  "slug": "cashmeran",
+  "ar": []
+ },
+ "الطحلب": {
+  "slug": "oakmoss",
+  "ar": []
  }
 }
