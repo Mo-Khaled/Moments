@@ -464,5 +464,7 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - Store: 192 Arabic note translations (groups A, B, C), read back. Rollback: python scripts/note-arabic-audit.py --rollback data/backups/note-arabic-before-20261129-172027.json
 - scripts/note-arabic-audit.py --check passed (no outdated or missing Arabic note names).
 
-### PREPARED, NOT PUSHED: the "In short" sentence
-- Staging: snippets/scent-guide-panel.liquid, locales/en.default.json, locales/ar.json ("an" before vowel sounds; one season/time phrase).
+### 2026-11-30 the "In short" sentence (live #162401091775, owner yes)
+- 6014afc: snippets/scent-guide-panel.liquid, locales/en.default.json, locales/ar.json ("an" before vowel sounds; one season and time phrase).
+- Checked live, EN + AR phone: Supremacy Collector's Edition, Bakhoor Amir Al Oud Special Edition.
+- Rollback: git revert --no-edit 6014afc && bash scripts/push-commit.sh HEAD
