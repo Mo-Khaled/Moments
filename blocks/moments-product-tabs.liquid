@@ -1,8 +1,9 @@
 {%- doc -%}
   Product page tabs (an accordion with one row open at a time, the first one open): Scent story & notes, Understanding
   this scent, Description, Shipping & returns. A row with nothing to show is left out. Rows open and close with a 250 ms
-  height animation while the pressed heading stays where it is on screen; links into a row (and the "Scent story" pill,
-  through the m-tabs:show event) open it and bring its heading just below the header.
+  height animation. Opening a row (a press on its heading, a link into it, or the "Scent story" pill through the
+  m-tabs:show event) glides its heading to just below the header, so what opened is on screen without scrolling (owner
+  2026-11-29); closing a row leaves the pressed heading where it is.
 {%- enddoc -%}
 
 {%- capture days_min -%}{%- render 'moments-delivery-days', part: 'min' -%}{%- endcapture -%}
@@ -95,8 +96,8 @@
     };
     const scrollBy = (top, behavior = 'instant') => { if (Math.abs(top) >= 0.5) window.scrollBy({ top, behavior }); };
 
-    // Holds the heading at a spot on screen while the panels change height: where it was (a press), or moving to just
-    // under the header (a link into the row). A touch or wheel hands the page back to the visitor.
+    // Steers the heading while the panels change height: moving to just under the header when the row opens, staying where
+    // it is when the row closes. A touch or wheel hands the page back to the visitor.
     const change = (row, open, bring) => {
       const button = row.querySelector('button');
       const from = button.getBoundingClientRect().top;
@@ -145,7 +146,7 @@
     };
 
     rows.forEach((row) => {
-      row.querySelector('button').addEventListener('click', () => change(row, !row.hasAttribute('data-open'), false));
+      row.querySelector('button').addEventListener('click', () => { const open = !row.hasAttribute('data-open'); change(row, open, open); });
       row.addEventListener('m-tabs:show', () => change(row, true, true));
     });
     const rowOf = (hash) => {
@@ -240,6 +241,9 @@
   button.m-note-tile__in { cursor: pointer; }
   .m-note-tile__picture { display: grid; place-items: center; flex: none; overflow: hidden; inline-size: 72px; block-size: 72px; border: 1px solid var(--m-hairline, #E6DDE3); border-radius: 50%; background: #fff; font-size: 1.5rem; }
   .m-note-tile__picture img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  /* no picture yet: the first letter in the brand font on a plum-tint circle (owner 2026-11-29) */
+  .m-note-tile__picture:has(> span) { border-color: #E3D5DE; background: #F4EEF2; }
+  .m-note-tile__picture > span { color: var(--m-plum); font-family: var(--font-heading--family); font-weight: var(--font-heading--weight); font-size: 1.625rem; line-height: 1; }
   button.m-note-tile__in:hover .m-note-tile__picture { border-color: var(--m-plum); }
   button.m-note-tile__in:focus-visible { outline: 2px solid var(--m-berry); outline-offset: 2px; }
   .m-scent__hint { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--m-text-muted); }

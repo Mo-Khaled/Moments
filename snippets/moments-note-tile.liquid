@@ -1,6 +1,6 @@
 {%- doc -%}
   One note on the product page: its round picture (first letter when it has none) and name; a button that opens the note
-  card when the note has one.
+  card when the note has one. The letter of an Arabic name skips the article «ال».
 
   @param {string} name - The name shown.
   @param {string} slug - The note's picture/card handle (already through the aliases), or blank.
@@ -20,6 +20,11 @@
   if slug != blank and card_handles contains probe
     assign clickable = true
   endif
+  assign letter = name | strip | slice: 0, 1
+  assign article = name | strip | slice: 0, 2
+  if article == 'ال' and name.size > 3
+    assign letter = name | strip | slice: 2, 1
+  endif
 -%}
 
 <li class="m-note-tile">
@@ -29,7 +34,7 @@
         {%- assign file = 'note-' | append: slug | append: '-512.webp' -%}
         <img src="{{ file | asset_url }}" alt="" width="72" height="72" loading="lazy" decoding="async">
       {%- else -%}
-        <span>{{ name | slice: 0, 1 }}</span>
+        <span>{{ letter | upcase }}</span>
       {%- endif -%}
     </span>
     <span class="m-note-tile__name">{{ name }}</span>
