@@ -6,7 +6,8 @@
   2026-11-20 (owner): Cart left the bar (it is in the header); a Language switch with a round flag took its place.
   Look: the page white with one hairline, plum line icons and labels (Readex Pro 11px), the active tab marked in rose (brand guide:
   "Rose marks the active tab"). RTL follows the document direction. It respects the iPhone home indicator (safe-area inset).
-  The product page's sticky add-to-cart bar and the bundle page's summary bar sit just above it (see the stylesheet).
+  The product page's sticky add-to-cart bar, the cart's checkout bar and the bundle page's summary bar sit just above it,
+  slide away while the footer is on screen, and the footer keeps room for them under its last row (owner 2026-11-29).
 
   @example
   {% render 'moments-tabbar' %}
@@ -107,6 +108,33 @@
 </nav>
 
 <script>
+  // Bottom bars and the footer. While the footer is on screen (and the page has been scrolled, so a short page keeps its
+  // button) every bar slides away; the height of the bar is kept in --m-bar-h for the room under the footer.
+  (() => {
+    const start = () => {
+      const bars = () => [...document.querySelectorAll('.sticky-atc, .cart-page .m-cart-bar, .m-bundle__bar')];
+      const footers = [...document.querySelectorAll('.shopify-section-group-footer-group')];
+      if (!footers.length) return;
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const seen = window.scrollY > 4 && footers.some((f) => { const r = f.getBoundingClientRect(); return r.height > 0 && r.top < window.innerHeight; });
+        document.documentElement.classList.toggle('m-footer-seen', seen);
+        const height = Math.max(0, ...bars().map((b) => b.offsetHeight));
+        if (height) document.documentElement.style.setProperty('--m-bar-h', `${height}px`);
+      };
+      const later = () => { if (!frame) frame = requestAnimationFrame(update); };
+      addEventListener('scroll', later, { passive: true });
+      addEventListener('resize', later);
+      document.addEventListener('moments:bar', later);
+      document.addEventListener('cart:update', () => setTimeout(later, 600));
+      new ResizeObserver(later).observe(document.body);
+      update();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+  })();
+
   (() => {
     const bar = document.querySelector('[data-m-tabbar]');
     if (!bar) return;
@@ -368,10 +396,41 @@
 
     /* Bars that were pinned to the bottom of the screen now sit on top of the tab bar. */
     html body .sticky-atc,
-    html body .m-bundle__bar {
+    html body .m-bundle__bar,
+    html body .cart-page .m-cart-bar {
       bottom: var(--m-tabbar-space);
       inset-block-end: var(--m-tabbar-space);
       padding-bottom: 10px;
+    }
+
+    /* room under the footer's last row for the bar, in the footer's own colour (the body already clears the tab bar) */
+    body:has(.sticky-atc, .cart-page .m-cart-bar, .m-bundle__bar:not([hidden])) .shopify-section-group-footer-group:not(:has(~ .shopify-section-group-footer-group)) {
+      padding-block-end: var(--m-bar-h, 84px);
+      background: var(--m-plum);
+    }
+  }
+
+  html .m-bundle__bar,
+  html .cart-page .m-cart-bar {
+    transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s;
+  }
+
+  html.m-footer-seen .sticky-atc,
+  html.m-footer-seen .m-bundle__bar,
+  html.m-footer-seen .cart-page .m-cart-bar {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s 0.2s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html .m-bundle__bar,
+    html .cart-page .m-cart-bar,
+    html.m-footer-seen .sticky-atc,
+    html.m-footer-seen .m-bundle__bar,
+    html.m-footer-seen .cart-page .m-cart-bar {
+      transition: none;
     }
   }
 

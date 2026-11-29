@@ -146,19 +146,18 @@
 
         setInterval(syncVariant, 500);
 
-        var observer = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                bar.setAttribute('hidden', '');
-              } else {
-                bar.removeAttribute('hidden');
-              }
-            });
-          },
-          { threshold: 0, rootMargin: '0px' }
-        );
-        observer.observe(mainAnchor);
+        // Away while the main Add to cart button is on screen (the footer is handled for every bottom bar in
+        // snippets/moments-tabbar); it slides back once the button has left.
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            bar.classList.toggle('is-away', entry.isIntersecting);
+            if (bar.hidden) {
+              bar.hidden = false;
+              document.dispatchEvent(new CustomEvent('moments:bar'));
+            }
+          });
+        });
+        observer.observe(mainAnchor.querySelector('.add-to-cart-button') || mainAnchor);
 
         addButton.addEventListener('click', function () {
           if (addButton.disabled) return;
@@ -214,20 +213,25 @@
       background: var(--m-pearl);
       border-top: 1px solid rgb(59 30 58 / 0.08);
       box-shadow: 0 -6px 16px -12px rgb(59 30 58 / 0.18);
-      animation: sticky-atc-slide-up 0.25s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s;
+    }
+
+    .sticky-atc.is-away {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(100%);
+      transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s 0.2s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sticky-atc,
+      .sticky-atc.is-away {
+        transition: none;
+      }
     }
 
     .sticky-atc[hidden] {
       display: none;
-    }
-
-    @keyframes sticky-atc-slide-up {
-      from {
-        transform: translateY(100%);
-      }
-      to {
-        transform: translateY(0);
-      }
     }
 
     .sticky-atc__product {
