@@ -1,0 +1,880 @@
+{
+ "agarwood": {
+  "slug": "oud",
+  "ar": [
+   "عود"
+  ]
+ },
+ "ambrox": {
+  "slug": "ambroxan",
+  "ar": [
+   "أمبروكس"
+  ]
+ },
+ "ancient woods": {
+  "slug": "woody-notes",
+  "ar": [
+   "أخشاب عتيقة"
+  ]
+ },
+ "aquatic accord": {
+  "slug": "aquatic-notes",
+  "ar": []
+ },
+ "bark saffron": {
+  "slug": "saffron",
+  "ar": [
+   "زعفران اللحاء"
+  ]
+ },
+ "bitter almond": {
+  "slug": "almond",
+  "ar": [
+   "لوز مر"
+  ]
+ },
+ "bitter orange": {
+  "slug": "orange",
+  "ar": [
+   "برتقال مر"
+  ]
+ },
+ "black cherry": {
+  "slug": "cherry",
+  "ar": [
+   "كرز أسود"
+  ]
+ },
+ "black raspberry": {
+  "slug": "raspberry",
+  "ar": [
+   "توت العليق الأسود"
+  ]
+ },
+ "blood orange": {
+  "slug": "orange",
+  "ar": [
+   "برتقال أحمر"
+  ]
+ },
+ "blooming flowers": {
+  "slug": "floral-notes",
+  "ar": [
+   "أزهار مُتفتِّحة"
+  ]
+ },
+ "bourbon vanilla": {
+  "slug": "vanilla",
+  "ar": [
+   "فانيليا البوربون"
+  ]
+ },
+ "bourbon vetiver": {
+  "slug": "vetiver",
+  "ar": [
+   "بوربون نجيل الهند"
+  ]
+ },
+ "brazilian tobacco": {
+  "slug": "tobacco",
+  "ar": [
+   "تبغ برازيلي"
+  ]
+ },
+ "brown sugar": {
+  "slug": "sugar",
+  "ar": [
+   "سكر بني"
+  ]
+ },
+ "bulgarian rose": {
+  "slug": "rose",
+  "ar": [
+   "الوردة البلغارية"
+  ]
+ },
+ "calabrian bergamot": {
+  "slug": "bergamot",
+  "ar": [
+   "برغموت كالابريا"
+  ]
+ },
+ "candied almond": {
+  "slug": "almond",
+  "ar": [
+   "لوز بالسكر"
+  ]
+ },
+ "caramelized sugar": {
+  "slug": "sugar",
+  "ar": [
+   "سكر مكرمل"
+  ]
+ },
+ "cashmere musk": {
+  "slug": "musk",
+  "ar": [
+   "كشمير مسك"
+  ]
+ },
+ "cashmere wood": {
+  "slug": "cashmeran",
+  "ar": [
+   "خشب الكشمير"
+  ]
+ },
+ "cashmirwood": {
+  "slug": "cashmeran",
+  "ar": [
+   "خشب الكشمير"
+  ]
+ },
+ "cedar": {
+  "slug": "cedarwood",
+  "ar": [
+   "أرز"
+  ]
+ },
+ "ceylon cardamom": {
+  "slug": "cardamom",
+  "ar": [
+   "هيل سيلان"
+  ]
+ },
+ "chinese cedarwood": {
+  "slug": "cedarwood",
+  "ar": [
+   "خشب الأرز الصيني"
+  ]
+ },
+ "ciste": {
+  "slug": "labdanum",
+  "ar": [
+   "سيست"
+  ]
+ },
+ "citrus notes": {
+  "slug": "citrus",
+  "ar": [
+   "نفحات حمضية"
+  ]
+ },
+ "citruses": {
+  "slug": "citrus",
+  "ar": [
+   "الحمضيات"
+  ]
+ },
+ "cloves": {
+  "slug": "clove",
+  "ar": [
+   "قرنفل"
+  ]
+ },
+ "coconut milk": {
+  "slug": "coconut",
+  "ar": [
+   "حليب جوز الهند"
+  ]
+ },
+ "coconut water": {
+  "slug": "coconut",
+  "ar": [
+   "ماء جوز الهند"
+  ]
+ },
+ "coffee arabica": {
+  "slug": "coffee",
+  "ar": [
+   "قهوة أرابيكا"
+  ]
+ },
+ "cooked sugar": {
+  "slug": "sugar",
+  "ar": [
+   "سكر مطبوخ"
+  ]
+ },
+ "damascus rose": {
+  "slug": "rose",
+  "ar": []
+ },
+ "damask rose": {
+  "slug": "rose",
+  "ar": [
+   "الوردة الدمشقية"
+  ]
+ },
+ "dark spices": {
+  "slug": "spicy-notes",
+  "ar": [
+   "توابل داكنة"
+  ]
+ },
+ "dates accord": {
+  "slug": "dates",
+  "ar": [
+   "تآلف التمر"
+  ]
+ },
+ "dry woods": {
+  "slug": "woody-notes",
+  "ar": [
+   "أخشاب جافة"
+  ]
+ },
+ "egyptian jasmine": {
+  "slug": "jasmine",
+  "ar": [
+   "ياسمين مصري"
+  ]
+ },
+ "floral": {
+  "slug": "floral-notes",
+  "ar": [
+   "زهري"
+  ]
+ },
+ "frankincense": {
+  "slug": "incense",
+  "ar": [
+   "لُبان"
+  ]
+ },
+ "french clary sage": {
+  "slug": "clary-sage",
+  "ar": [
+   "المريمية الفرنسية"
+  ]
+ },
+ "fresh floral": {
+  "slug": "floral-notes",
+  "ar": [
+   "زهري منعش"
+  ]
+ },
+ "fresh florals": {
+  "slug": "floral-notes",
+  "ar": [
+   "زهور نضرة"
+  ]
+ },
+ "fresh spices": {
+  "slug": "spicy-notes",
+  "ar": [
+   "بهارات طازجة"
+  ]
+ },
+ "fresh spicy": {
+  "slug": "spicy-notes",
+  "ar": [
+   "منعش حار"
+  ]
+ },
+ "fruits": {
+  "slug": "fruity-notes",
+  "ar": [
+   "فواكه"
+  ]
+ },
+ "fruity": {
+  "slug": "fruity-notes",
+  "ar": [
+   "فاكهي"
+  ]
+ },
+ "fruity accord": {
+  "slug": "fruity-notes",
+  "ar": [
+   "تناغم فاكهي"
+  ]
+ },
+ "fruity accords": {
+  "slug": "fruity-notes",
+  "ar": [
+   "تآلفات فاكهية"
+  ]
+ },
+ "geranium accord": {
+  "slug": "geranium",
+  "ar": [
+   "تناغم الجيرانيوم"
+  ]
+ },
+ "golden apple": {
+  "slug": "apple",
+  "ar": [
+   "التفاح الذهبي"
+  ]
+ },
+ "granny smith apple": {
+  "slug": "apple",
+  "ar": [
+   "تفاحة جراني سميث"
+  ]
+ },
+ "green accords": {
+  "slug": "green-notes",
+  "ar": [
+   "نفحات خضراء"
+  ]
+ },
+ "green apple": {
+  "slug": "apple",
+  "ar": [
+   "تفاحة خضراء"
+  ]
+ },
+ "green french tobacco": {
+  "slug": "tobacco",
+  "ar": [
+   "التبغ الفرنسي الأخضر"
+  ]
+ },
+ "green lemon": {
+  "slug": "lemon",
+  "ar": []
+ },
+ "green mandarin": {
+  "slug": "mandarin",
+  "ar": [
+   "ماندرين أخضر"
+  ]
+ },
+ "green pear": {
+  "slug": "pear",
+  "ar": [
+   "الكمثرى الخضراء"
+  ]
+ },
+ "green tangerine": {
+  "slug": "mandarin",
+  "ar": [
+   "اليوسفي الأخضر"
+  ]
+ },
+ "grey amber": {
+  "slug": "ambergris",
+  "ar": [
+   "عنبر رمادي"
+  ]
+ },
+ "haiti vetiver": {
+  "slug": "vetiver",
+  "ar": [
+   "فيتيفير هايتي"
+  ]
+ },
+ "haitian vetiver": {
+  "slug": "vetiver",
+  "ar": [
+   "نجيل الهند الهايتي"
+  ]
+ },
+ "iced marine accord": {
+  "slug": "aquatic-notes",
+  "ar": [
+   "تآلف بحري مثلج"
+  ]
+ },
+ "indian jasmine": {
+  "slug": "jasmine",
+  "ar": [
+   "الياسمين الهندي"
+  ]
+ },
+ "indian jasmine sambac": {
+  "slug": "jasmine",
+  "ar": [
+   "ياسمين سامباك الهندي"
+  ]
+ },
+ "indonesian patchouli": {
+  "slug": "patchouli",
+  "ar": [
+   "الباتشولي الإندونيسي"
+  ]
+ },
+ "italian bergamot": {
+  "slug": "bergamot",
+  "ar": [
+   "برغموت إيطالي"
+  ]
+ },
+ "italian lemon": {
+  "slug": "lemon",
+  "ar": [
+   "ليمون إيطالي"
+  ]
+ },
+ "japanese cherry blossom": {
+  "slug": "cherry-blossom",
+  "ar": [
+   "زهور الكرز اليابانية"
+  ]
+ },
+ "jasmine sambac": {
+  "slug": "jasmine",
+  "ar": [
+   "ياسمين سامباك"
+  ]
+ },
+ "juniper berries": {
+  "slug": "juniper",
+  "ar": [
+   "توت العرعر"
+  ]
+ },
+ "lavandin": {
+  "slug": "lavender",
+  "ar": [
+   "لافاندين"
+  ]
+ },
+ "leather accord": {
+  "slug": "leather",
+  "ar": [
+   "نفحة جلدية"
+  ]
+ },
+ "luban": {
+  "slug": "incense",
+  "ar": [
+   "لبان"
+  ]
+ },
+ "madagascar vanilla": {
+  "slug": "vanilla",
+  "ar": [
+   "فانيليا مدغشقر"
+  ]
+ },
+ "mandarin orange": {
+  "slug": "mandarin",
+  "ar": [
+   "يوسفي"
+  ]
+ },
+ "marine accord": {
+  "slug": "aquatic-notes",
+  "ar": [
+   "نفحة بحرية"
+  ]
+ },
+ "marine lavender": {
+  "slug": "lavender",
+  "ar": [
+   "لافندر بحري"
+  ]
+ },
+ "marine notes": {
+  "slug": "aquatic-notes",
+  "ar": [
+   "نفحات بحرية"
+  ]
+ },
+ "mineral amber": {
+  "slug": "amber",
+  "ar": [
+   "كهرمان معدني"
+  ]
+ },
+ "moroccan jasmine": {
+  "slug": "jasmine",
+  "ar": [
+   "الياسمين المغربي"
+  ]
+ },
+ "natural oud": {
+  "slug": "oud",
+  "ar": [
+   "عود طبيعي"
+  ]
+ },
+ "olibanum": {
+  "slug": "incense",
+  "ar": [
+   "لبان"
+  ]
+ },
+ "orange blossom bud": {
+  "slug": "orange-blossom",
+  "ar": [
+   "برعم زهر البرتقال"
+  ]
+ },
+ "oriental": {
+  "slug": "oriental-notes",
+  "ar": [
+   "شرقي"
+  ]
+ },
+ "oriental spices": {
+  "slug": "spicy-notes",
+  "ar": [
+   "بهارات شرقية"
+  ]
+ },
+ "oud oil": {
+  "slug": "oud",
+  "ar": [
+   "زيت العود"
+  ]
+ },
+ "patchouli leaf": {
+  "slug": "patchouli",
+  "ar": [
+   "ورقة الباتشولي"
+  ]
+ },
+ "pepper": {
+  "slug": "black-pepper",
+  "ar": [
+   "فلفل"
+  ]
+ },
+ "pink grapefruit": {
+  "slug": "grapefruit",
+  "ar": [
+   "جريب فروت وردي"
+  ]
+ },
+ "pink peppercorn": {
+  "slug": "pink-pepper",
+  "ar": [
+   "فلفل وردي"
+  ]
+ },
+ "powdered sugar": {
+  "slug": "sugar",
+  "ar": [
+   "سكر بودرة"
+  ]
+ },
+ "red apple": {
+  "slug": "apple",
+  "ar": [
+   "تفاحة حمراء"
+  ]
+ },
+ "red cherry": {
+  "slug": "cherry",
+  "ar": [
+   "كرز أحمر"
+  ]
+ },
+ "red fruits": {
+  "slug": "red-berries",
+  "ar": [
+   "فواكه حمراء"
+  ]
+ },
+ "red rose": {
+  "slug": "rose",
+  "ar": [
+   "وردة حمراء"
+  ]
+ },
+ "red thyme": {
+  "slug": "thyme",
+  "ar": [
+   "الزعتر الأحمر"
+  ]
+ },
+ "refreshing spices": {
+  "slug": "spicy-notes",
+  "ar": [
+   "توابل منعشة"
+  ]
+ },
+ "roasted tonka": {
+  "slug": "tonka-bean",
+  "ar": [
+   "تونكا محمصة"
+  ]
+ },
+ "saffiano leather": {
+  "slug": "leather",
+  "ar": [
+   "جلد سافيانو"
+  ]
+ },
+ "salt": {
+  "slug": "sea-salt",
+  "ar": [
+   "ملح"
+  ]
+ },
+ "salty notes": {
+  "slug": "sea-salt",
+  "ar": [
+   "نفحات مالحة"
+  ]
+ },
+ "sandalwood milk": {
+  "slug": "sandalwood",
+  "ar": [
+   "حليب خشب الصندل"
+  ]
+ },
+ "sea notes": {
+  "slug": "aquatic-notes",
+  "ar": [
+   "نفحات بحرية"
+  ]
+ },
+ "siam benzoin": {
+  "slug": "benzoin",
+  "ar": [
+   "صمغ البنزوين السيامي"
+  ]
+ },
+ "sicilian lemon": {
+  "slug": "lemon",
+  "ar": [
+   "ليمون صقلي"
+  ]
+ },
+ "soft woods": {
+  "slug": "woody-notes",
+  "ar": [
+   "أخشاب لينة"
+  ]
+ },
+ "softwood": {
+  "slug": "woody-notes",
+  "ar": [
+   "خشب لين"
+  ]
+ },
+ "sour cherry": {
+  "slug": "cherry",
+  "ar": [
+   "كرز حامض"
+  ]
+ },
+ "spanish cedar": {
+  "slug": "cedarwood",
+  "ar": [
+   "خشب الأرز الإسباني"
+  ]
+ },
+ "spanish tobacco": {
+  "slug": "tobacco",
+  "ar": [
+   "التبغ الإسباني"
+  ]
+ },
+ "spices": {
+  "slug": "spicy-notes",
+  "ar": [
+   "توابل"
+  ]
+ },
+ "spicy": {
+  "slug": "spicy-notes",
+  "ar": [
+   "حار"
+  ]
+ },
+ "suede leather": {
+  "slug": "suede",
+  "ar": [
+   "جلد الشمواه"
+  ]
+ },
+ "sweet almond": {
+  "slug": "almond",
+  "ar": [
+   "اللوز الحلو"
+  ]
+ },
+ "sweet amber": {
+  "slug": "amber",
+  "ar": [
+   "العنبر الحلو"
+  ]
+ },
+ "sweet lemon": {
+  "slug": "lemon",
+  "ar": [
+   "ليمون حلو"
+  ]
+ },
+ "sweet orange": {
+  "slug": "orange",
+  "ar": [
+   "برتقال حلو"
+  ]
+ },
+ "tagetes": {
+  "slug": "tagete",
+  "ar": []
+ },
+ "tagetes flower": {
+  "slug": "tagete",
+  "ar": [
+   "زهرة القطيفة"
+  ]
+ },
+ "thai basil": {
+  "slug": "basil",
+  "ar": [
+   "ريحان تايلاندي"
+  ]
+ },
+ "tonka": {
+  "slug": "tonka-bean",
+  "ar": [
+   "تونكا"
+  ]
+ },
+ "tropical coconut": {
+  "slug": "coconut",
+  "ar": [
+   "جوز الهند الاستوائي"
+  ]
+ },
+ "turkish damask rose": {
+  "slug": "rose",
+  "ar": [
+   "الورد الدمشقي التركي"
+  ]
+ },
+ "turkish rose": {
+  "slug": "rose",
+  "ar": [
+   "الوردة التركية"
+  ]
+ },
+ "vanilla absolute": {
+  "slug": "vanilla",
+  "ar": [
+   "الفانيليا المطلقة"
+  ]
+ },
+ "vanilla bean": {
+  "slug": "vanilla",
+  "ar": [
+   "فانيليا"
+  ]
+ },
+ "vanilla bourbon": {
+  "slug": "vanilla",
+  "ar": [
+   "فانيلا بوربون"
+  ]
+ },
+ "vanilla caviar": {
+  "slug": "vanilla",
+  "ar": [
+   "فانيليا كافيار"
+  ]
+ },
+ "violet leaves": {
+  "slug": "violet-leaf",
+  "ar": [
+   "أوراق البنفسج"
+  ]
+ },
+ "virginia cedar": {
+  "slug": "cedarwood",
+  "ar": [
+   "أرز فرجينيا"
+  ]
+ },
+ "virginia cedarwood": {
+  "slug": "cedarwood",
+  "ar": [
+   "خشب الأرز الفيرجيني"
+  ]
+ },
+ "warm spicy": {
+  "slug": "spicy-notes",
+  "ar": [
+   "دافئ حار"
+  ]
+ },
+ "warm woods": {
+  "slug": "woody-notes",
+  "ar": [
+   "أخشاب دافئة"
+  ]
+ },
+ "white amber": {
+  "slug": "amber",
+  "ar": [
+   "كهرمان أبيض"
+  ]
+ },
+ "white blossom": {
+  "slug": "white-flowers",
+  "ar": [
+   "زهرة بيضاء"
+  ]
+ },
+ "white cedarwood": {
+  "slug": "cedarwood",
+  "ar": [
+   "خشب الأرز الأبيض"
+  ]
+ },
+ "white floral": {
+  "slug": "white-flowers",
+  "ar": [
+   "زهور بيضاء"
+  ]
+ },
+ "white lily": {
+  "slug": "lily",
+  "ar": []
+ },
+ "white oud": {
+  "slug": "oud",
+  "ar": [
+   "عود أبيض"
+  ]
+ },
+ "white peach": {
+  "slug": "peach",
+  "ar": [
+   "خوخ أبيض"
+  ]
+ },
+ "white rose": {
+  "slug": "rose",
+  "ar": [
+   "الوردة البيضاء"
+  ]
+ },
+ "wild lavender": {
+  "slug": "lavender",
+  "ar": [
+   "الخزامى البري"
+  ]
+ },
+ "wood": {
+  "slug": "woody-notes",
+  "ar": [
+   "خشب"
+  ]
+ },
+ "woods": {
+  "slug": "woody-notes",
+  "ar": [
+   "أخشاب"
+  ]
+ },
+ "woody": {
+  "slug": "woody-notes",
+  "ar": [
+   "خشبي"
+  ]
+ },
+ "woody accords": {
+  "slug": "woody-notes",
+  "ar": [
+   "نفحات خشبية"
+  ]
+ }
+}

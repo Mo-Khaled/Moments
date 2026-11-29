@@ -30,6 +30,11 @@ for note in load('assets/notes-data.json')['notes']:
 for locale in ('locales/en.default.json', 'locales/ar.json'):
     for slug, entry in load(locale)['scent']['note'].items():
         add(entry.get('name'), slug)
+# alternate spellings of pictured notes (scripts/build-note-alternates.py)
+for name, entry in load('scripts/note-alternates.json').items():
+    add(name, entry['slug'])
+    for arabic_name in entry['ar']:
+        add(arabic_name, entry['slug'])
 pairs = '~' + '~'.join(f'{k}={v}' for k, v in sorted(table.items())) + '~'
 assert "'" not in pairs or True
 pairs = pairs.replace("'", '’')
