@@ -64,3 +64,53 @@
 | benzoin | siam benzoin (1) |
 | basil | thai basil (1) |
 | lily | white lily (1) |
+
+## Proposed, dry run (2026-11-29): 112 more names, NOT in the theme yet
+
+"White Floral" already uses the white-flowers picture (a closer match than jasmine); "Oak Moss" and "Grey Amber" are linked above.
+
+| Picture | Names (products) | Why |
+|---|---|---|
+| milk | cream (2), creamy notes (2), lactones (2), whipped cream (2), buttercream (1), cream accord (1), mascarpone (1), pastry cream (1) | creamy, milky accords |
+| red-berries | berries (4), wild berries (4), berry (2), pink berries (1) | blend of red berries |
+| aquatic-notes | ozonic (2), ozonic accord (2), algae (1), calone (1), dewdrop (1), ozonic florals (1), ozonic notes (1) | watery, airy accords |
+| cocoa | chocolate (4), dark chocolate (3), white chocolate (1) | chocolate is made from cocoa |
+| musk | ambrette (2), ambrette absolute (1), ambrettolide (1), cotton musk (1), pomegranate musk (1), rum musk (1) | musk blends; ambrette is a musk seed |
+| sugar | cotton candy (2), sweet notes (2), candy (1), sweet (1), sweet accord (1) | sugary accords |
+| fruity-notes | candied fruits (1), dried fruits (1), dry fruits (1), sweet fruits (1), tropical fruits (1), tropical notes (1), tutti frutti (1) | fruit blends |
+| lemon | candied lemon (1), caramelized lemon (1), lemon blossom (1), lemon meringue pie (1), lemon zest (1), limoncello (1) | lemon variants |
+| woody-notes | driftwood (2), georgian wood (1), georgywood (1), maple wood (1), velvet wood (1) | wood accords |
+| cognac | bourbon (3), liquor (1), whiskey (1) | closest drink picture |
+| herbal | aromatic (3), aromatic notes (1), nepeta notes (1) | herb accords |
+| caramel | gourmand (2), caramel cream (1), salted caramel (1) | caramel blends |
+| birch | birch wood (2), birch flower (1), dry birch (1) | birch variants |
+| rose | orange rose (1), peony rose (1), pomarose (1), rose milk (1) | rose variants |
+| almond | almond cream (1), almond milk (1), amaretto (1) | almond blends |
+| pistachio | pistachio cream (1), pistachio gelato (1), toasted pistachio (1) | pistachio blends |
+| plum | mirabelle plum (1), plum blossom (1), plum liquor (1) | plum variants |
+| artemisia | armoise (1), mugwort (1), wormwood (1) | the same plant family, other names |
+| iris | powdery notes (3) | powdery accord |
+| benzoin | balsam (1), balsamic (1), resins (1) | balsamic resin accord |
+| floral-notes | flower prism (1), petalia (1), tropical flowers (1) | floral accords |
+| vanilla | vanilla cream (1), vanilla syrup (1) | vanilla blends |
+| orange | orange dew (1), orange essence (1) | orange variants |
+| apple | apple shisha (1), frozen apple (1) | apple accords |
+| cherry | cherry jam (1), cherry liqueur (1) | cherry blends |
+| peach | peach blossom (2) | peach variant |
+| myrrh | opoponax (2) | sweet myrrh |
+| black-pepper | white pepper (2) | pepper variety |
+| black-tea | tea (2) | plain tea |
+| oud | caramel oud (1) | oud blend |
+| citrus | citrus peel (1) | citrus accord |
+| neroli | egyptian neroli (1) | neroli variety |
+| pear | pear blossom (1) | pear variant |
+| strawberry | strawberry fizz (1) | strawberry accord |
+| honey | beeswax (1) | honeycomb |
+| green-notes | fresh (1) | fresh green accord |
+| patchouli | earthy notes (1) | earthy accord |
+| oakmoss | crystal moss (1) | moss accord |
+| incense | incense wood (1) | incense blend |
+| spicy-notes | smoked spices (1) | spice accord |
+| jasmine | hedione (1) | jasmine molecule |
+| coumarin | blue coumarin (1) | coumarin variant |
+| white-flowers | blossom (1) | blossom accord |

@@ -11,7 +11,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from audit_ar import LATIN_TERMS, STARDUST, NOTE_AR_EXTRA, OUTDATED_CHECKED  # noqa: E402
+from audit_ar import LATIN_TERMS, STARDUST, NOTE_AR_EXTRA, OUTDATED_CHECKED, NOTE_FIXES  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 path = lambda *p: os.path.join(ROOT, *p)
@@ -266,7 +266,8 @@ for p in ACTIVE:
                 if said.get(l):
                     for i, note in enumerate(said[l], 1):
                         row(p, 'B notes', 'metafield', f'custom.{l}_notes_{i}', '', note,
-                            STARDUST['notes_source'] if p['handle'] == 'stardust' else f'description, "{l}" line', ar=ar_of('note', note))
+                            STARDUST['notes_source'] if p['handle'] == 'stardust' else f'description, "{l}" line',
+                            ar=(p['handle'] == 'stardust' and STARDUST['ar_names'].get(note)) or ar_of('note', note))
                 else:
                     needs(p, f'Notes ({l})', 'description has no labelled ' + l + ' line' + (' (note list shown instead)' if flat else ''))
     # families, season, time: tags drive the product page
@@ -344,7 +345,10 @@ for p in ACTIVE:
             row(p, 'E Arabic field translations', 'translation', key, v, new_ar, 'the Arabic the store already uses for this value', resource=x['id'])
         else:
             needs(p, f'Arabic for {key}', f'no Arabic yet for "{v}"')
-    if p['handle'] == 'stardust':
+    for (handle, key), (english, correct) in NOTE_FIXES.items():
+        if handle == p['handle'] and value(p, key) == english and arabic(m[key]['id'], 'value') not in ('', correct):
+            row(p, 'E Arabic field translations', 'translation', key, english, correct, f'the Arabic said «{arabic(m[key]["id"], "value")}»', resource=m[key]['id'], old_ar=arabic(m[key]['id'], 'value'))
+    if p['handle'] == 'stardust' and arabic_primary:
         row(p, 'F Stardust description', 'body', 'descriptionHtml', 'Arabic text on the English page', STARDUST['en'], 'English translation of the current Arabic text')
         row(p, 'F Stardust description', 'translation', 'body_html', body_ar, STARDUST['ar'], 'current text; last line written in Arabic', resource=p['id'])
     elif body_ar:
@@ -356,7 +360,7 @@ for p in ACTIVE:
             if n:
                 used.append(f'{html.unescape(latin.replace("re:", ""))} → {replacement}')
         if fixed != body_ar:
-            row(p, 'G Latin words inside Arabic descriptions', 'translation', 'body_html', body_ar, fixed, '; '.join(used), resource=p['id'])
+            row(p, 'G Arabic description corrections', 'translation', 'body_html', body_ar, fixed, '; '.join(used), resource=p['id'])
         rest = [l for l in lines(fixed) if LATIN.search(l)]
         if rest:
             needs(p, 'Latin left in Arabic description', rest[0][:90])
@@ -415,6 +419,7 @@ with open(path('docs', 'dry-runs', 'product-gaps.md'), 'w', encoding='utf-8', ne
     for h, field, why in owner:
         f.write(f'| {h} | {field} | {esc(why)} |\n')
 json.dump(rows, open(path('data', 'products', 'gap-rows.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(owner, open(path('data', 'products', 'gap-needs.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 print('active', len(table), 'complete', complete)
 for c in COLS:
     print(' ', c, dict(counts[c]))

@@ -54,6 +54,14 @@ LATIN_TERMS = {
 for _h in ('ghadeer-silver', 'oud-al-sabah', 'oud-muattar-oud-al-rawda', 'hareem-sultan-75-ml', 'onyx-galaxy-100ml', 'muse-100ml', 'intoxicate-mystique-100ml'):
     LATIN_TERMS.setdefault(_h, []).extend(_SPELLINGS.items())
 
+# the same mistake as Stardust, found in other texts: another wood (or no wood at all) written as «عود» (checked against the English)
+for _h, _pair in (('checkmate-white-knight', ('والعود الأطلسي', 'وخشب الأرز')), ('checkmate-black-knight', ('يفتتح العود اللبان', 'يفتتح العطر باللبان')),
+                  ('odyssey-mega', ('نفحات العود العطرية', 'النفحات الخشبية العطرية')), ('mini-incense-nabeel', ('بغنى العود الشرقي', 'بغنى شرقي خشبي')),
+                  ('crown-of-emirates-deodorant-spray', ('بخور العود والجلد', 'البخور والجلد'))):
+    LATIN_TERMS.setdefault(_h, []).append(_pair)
+# note fields whose Arabic says «عود» for something else: (product, field) -> correct Arabic
+NOTE_FIXES = {('wisal-dhahab', 'custom.base_notes_1'): ('Sandalwood', 'خشب الصندل'), ('ajwad', 'custom.top_notes_1'): ('Fruity Notes', 'نفحات فاكهية')}
+
 OUTDATED_CHECKED = {
     'qasida-queen-100ml': 'same content', 'qasida-purity-100ml': 'same content', 'qasida-bakhour-100ml': 'same content',
     'qasida-al-badr-100ml': 'same content', 'sueno-100ml': 'same content',
@@ -69,19 +77,20 @@ NOTE_AR_EXTRA = {
 }
 
 _STARDUST_EN = ('<p>Stardust by Afnan is a soft, sweet glow that opens with the light citrus of bergamot and mandarin, then settles into '
-                'a warm heart of caramel, cinnamon and cognac. The base is rich and layered: oud, sandalwood, amber, myrrh and tonka, '
+                'a warm heart of caramel, cinnamon and cognac. The base is rich and layered: oak, sandalwood, amber, myrrh and tonka, '
                 'a blend like a trail of stardust on the skin.</p><p><strong>Fragrance Notes:</strong><br>Top: Bergamot, Mandarin, '
                 'Grapefruit, Orange, Aldehydes<br>Heart: Caramel, Cinnamon, Cognac<br>Base: Woody Notes, Amber, Sandalwood, Myrrh, '
-                'Tonka Bean, Oud, Musk</p><p><strong>Size:</strong> 100 ML  |  <strong>Type:</strong> Extrait de Parfum  |  '
+                'Tonka Bean, Oak, Musk</p><p><strong>Size:</strong> 100 ML  |  <strong>Type:</strong> Extrait de Parfum  |  '
                 '<strong>For:</strong> Unisex</p>')
 _STARDUST_AR = ('<p>ستاردست من أفنان، توهّج حلو وناعم يبدأ بحمضيات خفيفة من البرغموت واليوسفي، ثم يستقر على قلب دافئ من الكراميل '
-                'والقرفة والكونياك. القاعدة غنية ومتعددة الطبقات: عود وخشب الصندل وعنبر ومرّ وتونكا، مزيج يشبه أثر النجوم على '
+                'والقرفة والكونياك. القاعدة غنية ومتعددة الطبقات: خشب البلوط وخشب الصندل وعنبر ومرّ وتونكا، مزيج يشبه أثر النجوم على '
                 'البشرة.</p><p><strong>المكونات العطرية:</strong><br>المقدمة: البرغموت، اليوسفي، الجريب فروت، البرتقال، الألدهيدات'
-                '<br>القلب: الكراميل، القرفة، الكونياك<br>القاعدة: النفحات الخشبية، العنبر، خشب الصندل، المر، التونكا، العود، '
+                '<br>القلب: الكراميل، القرفة، الكونياك<br>القاعدة: النفحات الخشبية، العنبر، خشب الصندل، المر، التونكا، البلوط، '
                 'المسك</p><p><strong>١٠٠ مل · إكستريه دو بارفان · للجنسين</strong></p>')
 STARDUST = {
     'notes': {'top': ['Bergamot', 'Mandarin', 'Grapefruit', 'Orange', 'Aldehydes'], 'heart': ['Caramel', 'Cinnamon', 'Cognac'],
-              'base': ['Amber', 'Sandalwood', 'Myrrh', 'Tonka Bean', 'Oud', 'Musk']},
-    'notes_source': 'description "النوتات" list (three parts, in order); «الأوك» read as Oud, as the text above it says «عود»; the page holds six notes per level, so «الخشب» (generic wood) is left out of the base boxes',
+              'base': ['Amber', 'Sandalwood', 'Myrrh', 'Tonka Bean', 'Oak', 'Musk']},
+    'ar_names': {'Oak': 'بلوط'},
+    'notes_source': 'description "النوتات" list (three parts, in order); «الأوك» is oak (owner 2026-11-29), and the sentence above the list that said «عود» now says oak too; the page holds six notes per level, so «الخشب» (generic wood) is left out of the base boxes',
     'en': _STARDUST_EN, 'ar': _STARDUST_AR,
 }

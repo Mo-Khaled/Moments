@@ -425,3 +425,18 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - Live checks (scripts/check-brand-only.mjs): 14 loads, EN + AR, phone and desktop, all passed.
 - Rollback (brand change): git revert --no-edit a68826b && bash scripts/push-commit.sh HEAD
 - Rollback (reviews embed, not normally wanted): push data/backups/live-162401091775-settings_data-before-judgeme-1129.json as config/settings_data.json.
+
+### 2026-11-29 previous theme's pictures and collection heading restored (live #162401091775, owner)
+- templates/index.json (hero slide pictures and names, Love tile picture) and templates/collection.json (heading section on again) taken from #162553200831; read back equal to it. Nothing else changed.
+- The old staging theme was published between 29 Nov 02:16 and 07:44 Cairo time (last staging push without a live prompt; first time seen as live). Store events keep no theme entries.
+- Rollback: push data/backups/live-162401091775-index-before-restore-1129.json and ...-collection-before-restore-1129.json as templates/index.json and templates/collection.json.
+
+### 2026-11-29 accordion glide and letter circle (live #162401091775, owner "push after finish")
+- 57ebaa9: blocks/moments-product-tabs.liquid, snippets/moments-note-tile.liquid. Staging first, then live; measured on live phone and desktop (scripts/investigate-tabs.mjs): the pressed heading ends just under the header (opened content seen: 398 px phone, 536 px desktop, before 133-458).
+- Rollback: git revert --no-edit 57ebaa9 && bash scripts/push-commit.sh HEAD
+- Held on staging: family pictures and note aliases (until the family images are uploaded).
+
+### 2026-11-29 product data and search tags (store data)
+- Gap groups A-H: 328 fields, 75 tags, 355 translations, Stardust description. Backup data/backups/gaps-before-20261129-084937.json (scripts/apply-product-gaps.py --rollback).
+- 39 season tags respelled season-x -> season:X (one tag to Shopify; collection counts unchanged). Backup data/backups/season-tags-before-20261129-090034.json.
+- Arabic brand search tags: 97 additions (15 tags). Backups data/backups/brand-tags-added-20261129-090758.json and -092850.json (scripts/apply-brand-tags.py --rollback).

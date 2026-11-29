@@ -4,7 +4,9 @@
 // usage: node scripts/test-brand-search.mjs   -> data/products/brand-search.json
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
-const OUT = 'data/products/brand-search.json';
+// optional: an output file and the brands to test, e.g. data/products/brand-search-faan.json FAAN
+const OUT = process.argv[2] || 'data/products/brand-search.json';
+const ONLY = process.argv.slice(3);
 export const BRANDS = [
   ['LATTAFA', 'لطافة'], ['LATTAFA PRIDE', 'لطافة برايد'], ['KHADLAJ', 'خدلج'], ['RASASI PERFUMES', 'الرصاصي', 'Rasasi'], ['NABEEL PERFUMES', 'نبيل', 'Nabeel'],
   ['ASSAF', 'عساف'], ['AFNAN', 'أفنان'], ['ARMAF', 'أرماف'], ['ZIMAYA', 'زيمايا'], ['IBRAQ', 'إبراق'], ['LE FALCONE', 'لو فالكون'],
@@ -16,7 +18,7 @@ export const BRANDS = [
 const done = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : [];
 const latin = (b) => b[2] || b[0].replace(/\w\S*/g, (w) => w[0].toUpperCase() + w.slice(1).toLowerCase());
 const searches = [];
-for (const brand of BRANDS) for (const site of ['en', 'ar']) for (const [spelling, term] of [['latin', latin(brand)], ['arabic', brand[1]]]) searches.push({ brand: brand[0], site, spelling, term });
+for (const brand of BRANDS.filter((b) => !ONLY.length || ONLY.includes(b[0]))) for (const site of ['en', 'ar']) for (const [spelling, term] of [['latin', latin(brand)], ['arabic', brand[1]]]) searches.push({ brand: brand[0], site, spelling, term });
 const todo = searches.filter((s) => !done.some((d) => d.brand === s.brand && d.site === s.site && d.spelling === s.spelling));
 console.log('to run', todo.length, 'of', searches.length);
 const b = await chromium.launch({ channel: 'chrome', headless: true });
