@@ -7,7 +7,7 @@ const THEME = process.argv[2] || '162732081343';
 const OUT = `docs/review-shots/moments8-${THEME === 'live' ? 'live' : 'staging'}`;
 fs.mkdirSync(OUT, { recursive: true });
 const SIZES = { phone: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }, desktop: { viewport: { width: 1440, height: 900 } } };
-const PAGES = [['home', '/'], ['moments', '/pages/moments'], ['luxury', '/collections/luxury-moment'], ['allday', '/collections/all-day-moment']];
+const PAGES = [['home', '/'], ['moments', '/pages/moments'], ['luxury', '/collections/luxury-moment'], ['allday', THEME === 'live' ? '/collections/all-day-moment' : '/collections/all-day-moment?view=moment']];
 const b = await chromium.launch({ channel: 'chrome', headless: true });
 let stopped = false;
 for (const [size, opts] of Object.entries(SIZES)) {
@@ -19,21 +19,25 @@ for (const [size, opts] of Object.entries(SIZES)) {
       const errors = [];
       p.on('pageerror', (e) => errors.push(e.message.slice(0, 100)));
       await p.waitForTimeout(8000);
-      const url = `https://momentseg.com${root}${path === '/' && root ? '' : path}?pb=0${THEME === 'live' ? '' : `&preview_theme_id=${THEME}`}`;
+      const url = `https://momentseg.com${root}${path === '/' && root ? '' : path}${path.includes('?') ? '&' : '?'}pb=0${THEME === 'live' ? '' : `&preview_theme_id=${THEME}`}`;
       const r = await p.goto(url, { waitUntil: 'load', timeout: 60000 });
       if (r.status() !== 200) { console.log(size, lang, name, 'STOP', r.status()); stopped = r.status() === 429; await ctx.close(); continue; }
       await p.waitForTimeout(2500);
       const h = await p.evaluate(() => document.documentElement.scrollHeight);
       for (let y = 0; y < Math.min(h, 9000); y += 700) { await p.mouse.wheel(0, 700); await p.waitForTimeout(100); }
+      await p.evaluate(async () => { const all = [...document.querySelectorAll('moment-mark img')]; all.forEach((i) => { i.loading = 'eager'; }); await Promise.race([Promise.all(all.map((i) => i.decode().catch(() => {}))), new Promise((d) => setTimeout(d, 8000))]); });
       const facts = await p.evaluate(() => {
         const t = (e) => e?.textContent.replace(/\s+/g, ' ').trim() ?? '';
         const names = (s) => [...document.querySelectorAll(s)].map(t);
-        const mark = (e) => { const m = e?.querySelector('moment-mark'); return m?.querySelector('img') ? 'picture' : m?.querySelector('svg') ? 'drawing' : 'nothing'; };
+        const mark = (e) => { const m = e?.querySelector('moment-mark'); const i = m?.querySelector('img'); return i ? (i.complete && i.naturalWidth ? i.src.split('/').pop().split('?')[0].replace('.webp', '') : 'NOT LOADED') : m?.querySelector('svg') ? 'drawing' : 'nothing'; };
+        document.querySelectorAll('moment-mark img').forEach((i) => { i.loading = 'eager'; });
         return { theme: window.Shopify.theme.id,
           tiles: names('.m-moments .m-tile__name'), tileArt: [...document.querySelectorAll('.m-moments .m-tile')].map(mark).join(','),
           story: names('.m-story__name'), slides: names('.m-switch__label, .m-switch button, .m-hero [role="tab"]'),
           header: t(document.querySelector('.m-mc__title')) || t(document.querySelector('main h1')), headerArt: document.querySelector('.m-mc__art') ? mark(document.querySelector('.m-mc__art')) : undefined,
           total: t(document.querySelector('.m-moments__total')), intro: t(document.querySelector('.m-moments__text')).slice(0, 60),
+          photos: document.querySelectorAll('.m-tile__packshot').length,
+          chips: [...document.querySelectorAll('.m-hero moment-mark img, .m-story__chip img')].length,
           over: document.documentElement.scrollWidth - innerWidth, problem: /Liquid error|translation missing/i.test(document.body.innerText) };
       });
       console.log(size, lang, name, JSON.stringify(facts), errors.filter((e) => e !== 'Failed to fetch').join(' | '));
