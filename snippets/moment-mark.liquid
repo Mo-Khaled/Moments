@@ -126,7 +126,8 @@
   }
 
   /* a moment's picture: round, with a gold ring, inside the room the drawing had in its box */
-  moment-mark .moment-mark__picture { inline-size: 80%; block-size: 80%; margin: 10%; border-radius: 50%; object-fit: cover; background: #FCFCFA; box-shadow: 0 0 0 2px #C9A45C; }
+  /* overflow: clip, or the drawing rule above (overflow: visible) lets the photograph spill past its round corners */
+  moment-mark .moment-mark__picture { overflow: clip; inline-size: 80%; block-size: 80%; margin: 10%; border-radius: 50%; object-fit: cover; background: #FCFCFA; box-shadow: 0 0 0 2px #C9A45C; }
   moment-mark.moment-mark--sm .moment-mark__picture { inline-size: 100%; block-size: 100%; margin: 0; box-shadow: 0 0 0 1px #C9A45C; }
 
   /* Where each gesture pivots. */
