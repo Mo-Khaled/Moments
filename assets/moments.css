@@ -1811,6 +1811,9 @@ html:root:root cart-drawer-component .cart__total-value { font-size: 1.5rem; }
 .m-sumlines__free { color: #1E7A45; font-weight: 600; }
 .m-sumlines__later { color: var(--m-text-muted); font-size: 0.8125rem; }
 cart-drawer-component .m-sumlines { display: none; }
+/* the drawer has no summary lines, so it shows the shipping line by itself; the cart page shows it among its lines */
+.cart__summary-item.m-shipline { display: none; }
+cart-drawer-component .cart__summary-item.m-shipline { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9375rem; line-height: 1.6; }
 
 /* claims: aligned to the card, one tidy list with a full-width rule */
 html:root:root .cart-page .m-cart-claims {

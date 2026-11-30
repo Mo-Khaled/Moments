@@ -1,0 +1,28 @@
+{%- doc -%}
+  One suggested product in the cart: picture, name, price and a one-tap add (the theme's own product-form-component, so
+  the drawer, the totals and the cart count update as everywhere else).
+
+  @param {object} item - The product.
+  @param {boolean} [bag] - It is the gift bag: its own short name.
+{%- enddoc -%}
+
+{%- assign variant = item.selected_or_first_available_variant -%}
+{%- capture name -%}{%- if bag -%}{{ 'moments_gift.add_bag' | t }}{%- else -%}{% render 'product-name', product: item, plain: true %}{%- endif -%}{%- endcapture -%}
+<div class="m-suggest__row">
+  <a class="m-suggest__picture" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+    {%- if item.featured_image -%}{{ item.featured_image | image_url: width: 160 | image_tag: widths: '104, 160', sizes: '52px', loading: 'lazy', alt: '' }}{%- endif -%}
+  </a>
+  <span class="m-suggest__text">
+    <a href="{{ item.url }}">{{ name }}</a>
+    <span class="m-suggest__price"><bdi>{{ variant.price | money }}</bdi></span>
+  </span>
+  <product-form-component data-section-id="{{ section.id }}" data-product-id="{{ item.id }}" on:submit="/handleSubmit">
+    <div class="visually-hidden" aria-live="assertive" role="status" aria-atomic="true" ref="liveRegion"></div>
+    {%- form 'product', item, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+      <input type="hidden" name="id" ref="variantId" value="{{ variant.id }}">
+      <input type="hidden" name="quantity" value="1">
+      {%- assign add_text = 'moments_cart.suggest_add' | t -%}
+      {% render 'add-to-cart-button', add_to_cart_text: add_text, class: 'm-suggest__add', can_add_to_cart: true, product: item %}
+    {%- endform -%}
+  </product-form-component>
+</div>

@@ -2300,6 +2300,25 @@
         "default": 3000
       },
       {
+        "type": "number",
+        "id": "moments_shipping_fee",
+        "label": "Shipping fee under that amount (LE)",
+        "info": "Shown in the cart and added to the cart total. Keep it in step with the shipping rate in the admin.",
+        "default": 118
+      },
+      {
+        "type": "collection",
+        "id": "moments_suggest_collection",
+        "label": "Cart: Add to your order, from this collection",
+        "info": "Empty: Home & Bakhoor. Only products in stock, with one option, under the price below, and not already in the cart."
+      },
+      {
+        "type": "number",
+        "id": "moments_suggest_max",
+        "label": "Cart: suggest only products under (LE)",
+        "default": 600
+      },
+      {
         "type": "collection_list",
         "id": "moments_brands",
         "label": "Brands",

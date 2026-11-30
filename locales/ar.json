@@ -5707,6 +5707,9 @@
     "slideshow_label": "{{ brand }}: وصل حديثاً والأكثر مبيعاً"
   },
   "moments_cart": {
+    "suggest_title": "أضف إلى طلبك",
+    "suggest_add": "أضف",
+    "tax_note": "الأسعار شاملة الضرائب.",
     "bundle_discount": "خصم ١٠٪ على ٣ زجاجات أو أكثر",
     "pill": "خصم ١٠٪",
     "bundle_title": {

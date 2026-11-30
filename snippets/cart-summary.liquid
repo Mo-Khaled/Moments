@@ -5,7 +5,19 @@
 {%- enddoc -%}
 
 <div class="cart__summary-totals">
+  {%- comment -%} the shipping fee while the cart is under the free-shipping amount (owner 2026-11-30: no surprise at checkout) {%- endcomment -%}
+  {%- liquid
+    assign free_from = settings.moments_free_shipping | times: 100
+    assign ship_due = settings.moments_shipping_fee | times: 100
+    if cart.empty? or free_from > 0 and cart.total_price >= free_from
+      assign ship_due = 0
+    endif
+    assign pay_total = cart.total_price | plus: ship_due
+  -%}
   {% render 'moments-free-shipping-bar' %}
+  {%- if template.name == 'cart' -%}{%- comment -%} in the drawer the suggestions sit under the items {%- endcomment -%}
+    <div class="m-suggest-page">{% render 'moments-cart-suggest' %}</div>
+  {%- endif -%}
 
 {%- unless cart.empty? -%}
   {%- liquid
@@ -67,10 +79,10 @@
     {%- endfor -%}
     <li class="m-sumlines__ship">
       <span>{{ 'moments_cart.shipping' | t }}</span>
-      {%- if ship_cents > 0 and cart.total_price >= ship_cents -%}
+      {%- if ship_due == 0 -%}
         <span class="m-sumlines__free">{{ 'moments_cart.ship_free' | t }}</span>
       {%- else -%}
-        <span class="m-sumlines__later">{{ 'moments_cart.ship_later' | t }}</span>
+        <span><bdi>{{ ship_due | money }}</bdi></span>
       {%- endif -%}
     </li>
   </ul>
@@ -120,11 +132,17 @@
     </div>
   {% endif %}
 
+  {%- unless cart.empty? -%}
+    <div class="cart__summary-item m-shipline">
+      <span>{{ 'moments_cart.shipping' | t }}</span>
+      <span><bdi>{% if ship_due == 0 %}{{ 'moments_cart.ship_free' | t }}{% else %}{{ ship_due | money }}{% endif %}</bdi></span>
+    </div>
+  {%- endunless -%}
   {%- liquid
     if settings.currency_code_enabled_cart_total
-      assign total_price = cart.total_price | money_with_currency
+      assign total_price = pay_total | money_with_currency
     else
-      assign total_price = cart.total_price | money
+      assign total_price = pay_total | money
     endif
   -%}
 
@@ -152,7 +170,7 @@
       </span>
     {% endif %}
     <div class="cart__summary-item tax-note cart-primary-typography">
-      {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
+      {{ 'moments_cart.tax_note' | t }}
     </div>
   </div>
 </div>
@@ -204,7 +222,7 @@
   <div class="m-cart-bar">
     <div class="m-cart-bar__total">
       <span>{{ 'content.cart_estimated_total' | t }}</span>
-      <strong>{{ cart.total_price | money }}</strong>
+      <strong>{{ pay_total | money }}</strong>
     </div>
     <button type="submit" name="checkout" form="cart-form" class="button m-cart-bar__button">{{ 'content.checkout' | t }}</button>
   </div>

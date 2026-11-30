@@ -1,0 +1,82 @@
+{%- doc -%}
+  Cart (drawer and page): the gift bag as a one-tap suggestion, then "Add to your order", up to three small products
+  (conversion plan A4/A5, 2026-11-30). Products come from the theme setting moments_suggest_collection (empty: Home &
+  Bakhoor), cost less than moments_suggest_max, are in stock, have one option, and are not already in the cart. The gift
+  bag is the first available product of moments_addon_products; nothing is ever added without a tap. Nothing renders for
+  an empty cart.
+
+  @example
+  {% render 'moments-cart-suggest' %}
+{%- enddoc -%}
+
+{%- unless cart.empty? -%}
+  {%- liquid
+    assign in_cart = ','
+    for item in cart.items
+      assign in_cart = in_cart | append: item.product_id | append: ','
+    endfor
+    assign pool = settings.moments_suggest_collection
+    if pool == blank
+      assign pool = collections['home-and-ambiance']
+    endif
+    assign limit_cents = settings.moments_suggest_max | times: 100
+    if limit_cents < 1
+      assign limit_cents = 60000
+    endif
+    assign bag = blank
+    for candidate in settings.moments_addon_products
+      assign probe = ',' | append: candidate.id | append: ','
+      if candidate.available
+        unless in_cart contains probe
+          assign bag = candidate
+        endunless
+        break
+      endif
+    endfor
+  -%}
+  {%- capture rows -%}
+    {%- assign shown = 0 -%}
+    {%- for item in pool.products limit: 50 -%}
+      {%- liquid
+        if shown >= 3
+          break
+        endif
+        assign probe = ',' | append: item.id | append: ','
+        assign variant = item.selected_or_first_available_variant
+        if item.available == false or in_cart contains probe or item.variants.size > 1 or variant.price < 1 or variant.price >= limit_cents
+          continue
+        endif
+        assign shown = shown | plus: 1
+      -%}
+      <li class="m-suggest__item">{% render 'moments-cart-suggest-row', item: item %}</li>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign rows = rows | strip -%}
+  {%- if bag != blank or rows != blank -%}
+    <div class="m-suggest">
+      {%- if bag != blank -%}
+        <p class="m-suggest__title">{{ 'moments_gift.title' | t }}</p>
+        <ul class="m-suggest__list" role="list"><li class="m-suggest__item m-suggest__item--bag">{% render 'moments-cart-suggest-row', item: bag, bag: true %}</li></ul>
+      {%- endif -%}
+      {%- if rows != blank -%}
+        <p class="m-suggest__title">{{ 'moments_cart.suggest_title' | t }}</p>
+        <ul class="m-suggest__list" role="list">{{ rows }}</ul>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endunless -%}
+
+{% stylesheet %}
+  .m-suggest { display: grid; gap: 8px; padding-block: 12px; }
+  html .m-suggest__title { margin: 4px 0 0; font-family: var(--font-body--family); font-size: 0.875rem; font-weight: 600; line-height: 1.6; color: var(--m-plum); }
+  .m-suggest__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .m-suggest__row { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--m-card-border); border-radius: var(--m-radius-box, 12px); }
+  .m-suggest__picture { display: block; inline-size: 52px; block-size: 52px; border-radius: 8px; overflow: hidden; background: #F7F3F5; }
+  .m-suggest__picture img { inline-size: 100%; block-size: 100%; object-fit: contain; }
+  .m-suggest__text { display: grid; min-inline-size: 0; line-height: 1.6; font-size: 0.8125rem; color: var(--m-plum); }
+  .m-suggest__text a { color: inherit; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .m-suggest__price { color: var(--m-text-muted); }
+  /* positioned, so the theme's hidden "Added" layer stays inside its own button and never catches taps elsewhere */
+  .m-suggest__row .m-suggest__add { position: relative; overflow: hidden; min-block-size: 44px; min-inline-size: 76px; padding: 0 14px; font-size: 0.8125rem; }
+  .m-suggest__add .add-to-cart-icon { display: none; }
+{% endstylesheet %}

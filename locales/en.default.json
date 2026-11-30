@@ -1473,6 +1473,9 @@
     "slideshow_label": "{{ brand }}: new in and top sellers"
   },
   "moments_cart": {
+    "suggest_title": "Add to your order",
+    "suggest_add": "Add",
+    "tax_note": "Taxes included.",
     "bundle_discount": "10% off 3+ bottles",
     "pill": "10% off",
     "bundle_title": {
