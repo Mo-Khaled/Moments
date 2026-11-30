@@ -472,3 +472,8 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 ### PREPARED, NOT PUSHED: eight moments and moment pictures
 - 17 theme files (see data/backups/live-before-moments8/, the saved live copies).
 - Push: bash scripts/push-set.sh <commit> data/backups/live-before-moments8   Rollback: add --rollback
+
+### 2026-11-30 eight moments with pictures; All Day layout and name (live #162401091775, owner yes)
+- 2f263e1 (17 files, scripts/push-set.sh). The owner quoted 56b8542; 2f263e1 is that set plus the round-picture fix and the Love tile photo removal.
+- Store: all-day-moment renamed "All Day Moments", template "moment" (backup data/backups/allday-before-20261130-190125.json).
+- Rollback: bash scripts/push-set.sh 2f263e1 data/backups/live-before-moments8 --rollback; python scripts/apply-allday.py --rollback data/backups/allday-before-20261130-190125.json
