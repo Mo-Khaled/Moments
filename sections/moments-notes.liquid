@@ -63,7 +63,7 @@
         <span class="m-nf__label">{% if is_ar %}اللحظة{% else %}Moment{% endif %}</span>
         <div class="m-nf__chips" data-seg="moment">
           <button type="button" class="m-nf__chip" data-g="moment" data-v="" aria-pressed="true"><span class="m-nf__l">{% if is_ar %}الكل{% else %}All{% endif %}</span><span class="m-nf__n"></span></button>
-          {%- assign mh = 'fresh-moment,winter-moment,love-moment,night-moment,gift-moment,self-care-moment' | split: ',' -%}
+          {%- assign mh = 'love-moment,gift-moment,night-moment,winter-moment,fresh-moment,self-care-moment,luxury-moment,all-day-moment' | split: ',' -%}
           {%- for h in mh -%}
             {%- assign c = collections[h] -%}
             {%- if c != blank -%}

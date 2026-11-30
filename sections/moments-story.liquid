@@ -58,6 +58,10 @@
                       {{ 'moments.occasions' | t }}
                     {%- when 'winter' -%}
                       {{ 'moments.winter' | t }}
+                    {%- when 'luxury' -%}
+                      {{ 'moments.luxury' | t }}
+                    {%- when 'daylong' -%}
+                      {{ 'moments.daylong' | t }}
                     {%- else -%}
                       {{ 'moments.love' | t }}
                   {%- endcase -%}
@@ -274,39 +278,102 @@
   "name": "MOMENTS brand story",
   "limit": 1,
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading" },
-    { "type": "textarea", "id": "text", "label": "Text", "info": "Only confirmed facts." },
-    { "type": "url", "id": "link_url", "label": "Link" }
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "info": "Only confirmed facts."
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link"
+    }
   ],
   "blocks": [
     {
       "type": "moment",
       "name": "Moment row",
-      "limit": 6,
+      "limit": 8,
       "settings": [
-        { "type": "collection", "id": "collection", "label": "Collection" },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
         {
           "type": "select",
           "id": "mark",
           "label": "Moment mark",
           "options": [
-            { "value": "fresh", "label": "Fresh" },
-            { "value": "daily", "label": "Everyday" },
-            { "value": "love", "label": "Love" },
-            { "value": "night", "label": "Night" },
-            { "value": "gift", "label": "Gift" },
-            { "value": "allday", "label": "Self-Care (sand)" },
-            { "value": "occasions", "label": "Occasions (old)" },
-            { "value": "winter", "label": "Winter (old)" }
+            {
+              "value": "fresh",
+              "label": "Fresh"
+            },
+            {
+              "value": "daily",
+              "label": "Everyday"
+            },
+            {
+              "value": "love",
+              "label": "Love"
+            },
+            {
+              "value": "night",
+              "label": "Night"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "allday",
+              "label": "Self-Care (sand)"
+            },
+            {
+              "value": "occasions",
+              "label": "Occasions (old)"
+            },
+            {
+              "value": "winter",
+              "label": "Winter (old)"
+            },
+            {
+              "value": "luxury",
+              "label": "Luxury"
+            },
+            {
+              "value": "daylong",
+              "label": "All Day"
+            }
           ],
           "default": "night"
         },
-        { "type": "text", "id": "label", "label": "Label", "info": "Leave empty to use the moment name." },
-        { "type": "text", "id": "label_ar", "label": "Label (Arabic)", "info": "Shown on the Arabic site." }
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "info": "Leave empty to use the moment name."
+        },
+        {
+          "type": "text",
+          "id": "label_ar",
+          "label": "Label (Arabic)",
+          "info": "Shown on the Arabic site."
+        }
       ]
     }
   ],
-  "max_blocks": 6,
-  "presets": [{ "name": "MOMENTS brand story" }]
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "MOMENTS brand story"
+    }
+  ]
 }
 {% endschema %}

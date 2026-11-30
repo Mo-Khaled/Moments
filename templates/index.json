@@ -14,7 +14,6 @@
       "blocks": {
         "slide_allday": {
           "type": "slide",
-          "name": "WINTER",
           "settings": {
             "moment": "winter",
             "from_hour": 5,
@@ -32,11 +31,11 @@
             "primary_url": "/collections/winter-moment",
             "secondary_label": "",
             "secondary_url": "/pages/moments"
-          }
+          },
+          "name": "WINTER"
         },
         "slide_gift": {
           "type": "slide",
-          "name": "GIFT",
           "settings": {
             "moment": "gift",
             "from_hour": 0,
@@ -54,11 +53,11 @@
             "primary_url": "/collections/gift-moment",
             "secondary_label": "",
             "secondary_url": "/pages/moments"
-          }
+          },
+          "name": "GIFT"
         },
         "slide_love": {
           "type": "slide",
-          "name": "LOVE",
           "settings": {
             "moment": "love",
             "from_hour": 0,
@@ -76,11 +75,11 @@
             "primary_url": "/collections/love-moment",
             "secondary_label": "",
             "secondary_url": "/pages/moments"
-          }
+          },
+          "name": "LOVE"
         },
         "slide_night": {
           "type": "slide",
-          "name": "NIGHT",
           "settings": {
             "moment": "night",
             "from_hour": 18,
@@ -99,7 +98,8 @@
             "primary_url": "/collections/night-moment",
             "secondary_label": "",
             "secondary_url": "/pages/moments"
-          }
+          },
+          "name": "NIGHT"
         },
         "slide_fresh": {
           "type": "slide",
@@ -141,10 +141,10 @@
         }
       },
       "block_order": [
-        "slide_allday",
-        "slide_gift",
         "slide_love",
+        "slide_gift",
         "slide_night",
+        "slide_allday",
         "slide_fresh",
         "slide_daily"
       ],
@@ -319,15 +319,31 @@
             "label": "Self-Care Moments",
             "label_ar": "لحظات لنفسك"
           }
+        },
+        "tile_luxury": {
+          "type": "moment",
+          "settings": {
+            "collection": "luxury-moment",
+            "mark": "luxury"
+          }
+        },
+        "tile_daylong": {
+          "type": "moment",
+          "settings": {
+            "collection": "all-day-moment",
+            "mark": "daylong"
+          }
         }
       },
       "block_order": [
-        "tile_fresh",
-        "tile_daily",
         "tile_love",
-        "tile_night",
         "tile_gift",
-        "tile_selfcare"
+        "tile_night",
+        "tile_daily",
+        "tile_fresh",
+        "tile_selfcare",
+        "tile_luxury",
+        "tile_daylong"
       ],
       "settings": {
         "heading": "",
@@ -636,15 +652,31 @@
             "label": "Self-Care Moments",
             "label_ar": "لحظات لنفسك"
           }
+        },
+        "row_luxury": {
+          "type": "moment",
+          "settings": {
+            "collection": "luxury-moment",
+            "mark": "luxury"
+          }
+        },
+        "row_daylong": {
+          "type": "moment",
+          "settings": {
+            "collection": "all-day-moment",
+            "mark": "daylong"
+          }
         }
       },
       "block_order": [
-        "row_fresh",
-        "row_daily",
         "row_love",
-        "row_night",
         "row_gift",
-        "row_selfcare"
+        "row_night",
+        "row_daily",
+        "row_fresh",
+        "row_selfcare",
+        "row_luxury",
+        "row_daylong"
       ],
       "settings": {
         "heading": "",

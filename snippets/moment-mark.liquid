@@ -1,6 +1,9 @@
 {%- doc -%}
   One Moment mark: a small object illustration for a moment (Office, Evening out, Date night, Summer heat, Weddings & Eid,
   Winter nights; plus Gift and All day for older content). Keys: daily, night, love, fresh, occasions, winter, gift, allday.
+  A moment shows its picture, the store file moment-<handle>.webp (Shopify Files; owner 2026-11-30), round with a gold
+  ring; until that file is uploaded the drawing shows. Keys with a picture: love, gift, night, winter, fresh, allday
+  (Self-care), luxury, daylong (All Day). Pass drawing: true where the mark is only ornament.
   Decorative by default (aria-hidden); pass `label` when the mark is the only content of a link or button.
   Small (menu rows, card labels) or large (the art on Shop by Moment tiles, 160 px, double the gesture amplitude).
   A merchant-uploaded image or SVG replaces the built-in drawing, and the gesture is set per use.
@@ -14,6 +17,7 @@
   @param {string} [size] - sm (24 px) or lg (160 px). Default sm.
   @param {string} [label] - Accessible name. Leave blank when the mark is decorative.
   @param {string} [class] - Extra classes.
+  @param {boolean} [drawing] - Keep the line drawing (ornament, not a moment).
 
   @example
   {% render 'moment-mark', mark: 'night', size: 'lg' %}
@@ -48,6 +52,30 @@
     endcase
   endif
   assign known = 'night gift allday daily fresh love occasions winter home' | split: ' '
+  # the two new moments borrow a drawing until their picture is uploaded
+  assign symbol_key = mark_key
+  case mark_key
+    when 'luxury'
+      assign symbol_key = 'occasions'
+    when 'daylong'
+      assign symbol_key = 'daily'
+  endcase
+  assign picture = blank
+  if image == blank and drawing != true
+    assign picture_name = ''
+    case mark_key
+      when 'love', 'gift', 'night', 'winter', 'fresh', 'luxury'
+        assign picture_name = mark_key
+      when 'allday'
+        assign picture_name = 'self-care'
+      when 'daylong'
+        assign picture_name = 'all-day'
+    endcase
+    if picture_name != ''
+      assign picture_file = 'moment-' | append: picture_name | append: '.webp'
+      assign picture = images[picture_file]
+    endif
+  endif
 -%}
 
 <moment-mark
@@ -63,8 +91,10 @@
 >
   {%- if image != blank -%}
     {{- image | image_url: width: 480 | image_tag: loading: 'lazy', alt: '', class: 'moment-mark__image' -}}
-  {%- elsif known contains mark_key -%}
-    <svg viewBox="0 0 48 48" focusable="false"><use href="#moment-mark-{{ mark_key }}"></use></svg>
+  {%- elsif picture != blank -%}
+    {{- picture | image_url: width: 480 | image_tag: loading: 'lazy', alt: '', widths: '48, 96, 160, 240, 360, 480', sizes: '(min-width: 990px) 160px, 30vw', class: 'moment-mark__image moment-mark__picture' -}}
+  {%- elsif known contains symbol_key -%}
+    <svg viewBox="0 0 48 48" focusable="false"><use href="#moment-mark-{{ symbol_key }}"></use></svg>
   {%- endif -%}
 </moment-mark>
 
@@ -94,6 +124,10 @@
     overflow: visible;
     object-fit: contain;
   }
+
+  /* a moment's picture: round, with a gold ring, inside the room the drawing had in its box */
+  moment-mark .moment-mark__picture { inline-size: 80%; block-size: 80%; margin: 10%; border-radius: 50%; object-fit: cover; background: #FCFCFA; box-shadow: 0 0 0 2px #C9A45C; }
+  moment-mark.moment-mark--sm .moment-mark__picture { inline-size: 100%; block-size: 100%; margin: 0; box-shadow: 0 0 0 1px #C9A45C; }
 
   /* Where each gesture pivots. */
   moment-mark[data-mark='night'] { --mm-box: 50%; --mm-boy: 0%; }

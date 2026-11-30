@@ -468,3 +468,7 @@ Includes c5ac09c (product page notes open the note card + "Go to the notes page"
 - 6014afc: snippets/scent-guide-panel.liquid, locales/en.default.json, locales/ar.json ("an" before vowel sounds; one season and time phrase).
 - Checked live, EN + AR phone: Supremacy Collector's Edition, Bakhoor Amir Al Oud Special Edition.
 - Rollback: git revert --no-edit 6014afc && bash scripts/push-commit.sh HEAD
+
+### PREPARED, NOT PUSHED: eight moments and moment pictures
+- 17 theme files (see data/backups/live-before-moments8/, the saved live copies).
+- Push: bash scripts/push-set.sh <commit> data/backups/live-before-moments8   Rollback: add --rollback

@@ -44,7 +44,7 @@
             assign mark = marks[forloop.index0]
           -%}
           <li class="m-refer__step m-tone--{{ mark }}">
-            <span class="m-refer__art" aria-hidden="true">{% render 'moment-mark', mark: mark, size: 'lg' %}</span>
+            <span class="m-refer__art" aria-hidden="true">{% render 'moment-mark', mark: mark, size: 'lg', drawing: true %}</span>
             <span class="m-refer__step-title">{{ t_key | t }}</span>
             <span class="m-refer__step-text">{{ x_key | t }}</span>
           </li>

@@ -176,7 +176,7 @@
 
   .m-mega__moments {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
   }
 
@@ -240,9 +240,13 @@
   }
 
   .m-mega__moment-name {
+    min-inline-size: 0;
     font-family: var(--font-heading--family);
-    font-size: clamp(1.25rem, 8cqi, 1.75rem);
+    /* four tiles to a row: a long name takes two lines inside its tile */
+    font-size: clamp(1.125rem, 8cqi, 1.75rem);
     line-height: 1.1;
+    white-space: normal;
+    text-wrap: balance;
   }
 
   .m-mega__moment-count {

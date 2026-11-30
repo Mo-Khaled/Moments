@@ -361,6 +361,24 @@ html:root {
   --moment-winter-gold: var(--m-nude);
 
   /* Home & Bakhoor (2026-11-23): not a moment, its own tone, a smoky resin olive (hue ~70), pearl on field 5.3:1 */
+  --moment-luxury: linear-gradient(155deg, #33252D, #171015);
+  --moment-luxury-field: #33252D;
+  --moment-luxury-deep: #171015;
+  --moment-luxury-soft: #EDE6EA;
+  --moment-luxury-soft-ink: #241A20;
+  --moment-luxury-ink: var(--m-pearl);
+  --moment-luxury-body: color-mix(in oklab, #33252D 62%, var(--m-pearl));
+  --moment-luxury-accent: var(--m-nude);
+  --moment-luxury-gold: #D8B26A;
+  --moment-daylong: linear-gradient(155deg, #1F6B70, #144F53);
+  --moment-daylong-field: #1F6B70;
+  --moment-daylong-deep: #144F53;
+  --moment-daylong-soft: #DDEFEF;
+  --moment-daylong-soft-ink: #0F3B3E;
+  --moment-daylong-ink: var(--m-pearl);
+  --moment-daylong-body: color-mix(in oklab, #1F6B70 62%, var(--m-pearl));
+  --moment-daylong-accent: var(--m-nude);
+  --moment-daylong-gold: #F0D9A8;
   --moment-home: linear-gradient(155deg, #6f6230, #4f4520);
   --moment-home-field: #6f6230;
   --moment-home-deep: #4f4520;
@@ -433,6 +451,22 @@ html[data-moment='winter'] { --m-live: var(--moment-winter-deep); --m-live-ink: 
   --tile-body: var(--moment-allday-body);
   --tile-accent: var(--moment-allday-accent);
   --tile-gold: var(--moment-allday-gold);
+}
+
+.m-tone--luxury {
+  --tile-bg: var(--moment-luxury);
+  --tile-ink: var(--moment-luxury-ink);
+  --tile-body: var(--moment-luxury-body);
+  --tile-accent: var(--moment-luxury-accent);
+  --tile-gold: var(--moment-luxury-gold);
+}
+
+.m-tone--daylong {
+  --tile-bg: var(--moment-daylong);
+  --tile-ink: var(--moment-daylong-ink);
+  --tile-body: var(--moment-daylong-body);
+  --tile-accent: var(--moment-daylong-accent);
+  --tile-gold: var(--moment-daylong-gold);
 }
 
 .m-tone--daily {

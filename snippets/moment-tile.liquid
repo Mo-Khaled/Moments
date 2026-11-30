@@ -41,6 +41,10 @@
         assign tile_label = 'moments.occasions' | t
       when 'winter'
         assign tile_label = 'moments.winter' | t
+      when 'luxury'
+        assign tile_label = 'moments.luxury' | t
+      when 'daylong'
+        assign tile_label = 'moments.daylong' | t
       else
         assign tile_label = collection.title
     endcase

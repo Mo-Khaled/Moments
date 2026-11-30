@@ -1,5 +1,5 @@
 {%- doc -%}
-  The six moments, in grid order, in one place. Every list of moments in the theme (mega menu, phone menu, search chips,
+  The eight moments, in the owner's order (2026-11-30: Love, Gift, Night, Winter, Fresh, Self-care, Luxury, All Day), in one place. Every list of moments in the theme (mega menu, phone menu, search chips,
   hero chips, empty cart, bundle, About) reads this snippet, so the set is changed here only.
 
   Occasion-based set (owner decision 2026-10-30): Office, Evening out, Date night, Summer heat, Weddings & Eid, Winter nights.
@@ -19,10 +19,10 @@
 {%- liquid
   case part
     when 'handles'
-      echo 'fresh-moment,winter-moment,love-moment,night-moment,gift-moment,self-care-moment'
+      echo 'love-moment,gift-moment,night-moment,winter-moment,fresh-moment,self-care-moment,luxury-moment,all-day-moment'
     when 'keys'
-      echo 'fresh,winter,love,night,gift,allday'
+      echo 'love,gift,night,winter,fresh,allday,luxury,daylong'
     when 'labels'
-      echo 'moments.fresh,moments.winter,moments.love,moments.night,moments.gift,moments.self_care'
+      echo 'moments.love,moments.gift,moments.night,moments.winter,moments.fresh,moments.self_care,moments.luxury,moments.daylong'
   endcase
 -%}

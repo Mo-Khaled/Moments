@@ -1,6 +1,6 @@
 {%- comment -%}
-  The six Moment tiles, shared by the homepage and /pages/moments. One tile component (snippets/moment-tile.liquid),
-  one strict grid: 3 x 2 on desktop, 2 x 3 on tablet, 2 columns on phones. Six tiles always fill it, so there is
+  The eight Moment tiles, shared by the homepage and /pages/moments. One tile component (snippets/moment-tile.liquid),
+  one strict grid: 4 x 2 on desktop, 2 x 4 on tablet and phones. Eight tiles always fill it, so there is
   never an orphan cell. Tiles are colour fields with the large Moment mark. They never hold a cropped photograph.
   Each tile can carry its own English and Arabic label; empty labels fall back to the moment name in the locale files.
 {%- endcomment -%}
@@ -126,7 +126,7 @@
 
   @media screen and (min-width: 990px) {
     .m-moments__grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 {% endstylesheet %}
@@ -136,46 +136,111 @@
   "name": "MOMENTS shop by moment",
   "limit": 1,
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading" },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
     {
       "type": "select",
       "id": "heading_level",
       "label": "Heading level",
       "info": "Use H1 when the section is the main heading of a page.",
       "options": [
-        { "value": "h2", "label": "H2" },
-        { "value": "h1", "label": "H1" }
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        }
       ],
       "default": "h2"
     },
-    { "type": "textarea", "id": "text", "label": "Intro line" },
-    { "type": "checkbox", "id": "show_count", "label": "Show the number of moments", "default": false }
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Intro line"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Show the number of moments",
+      "default": false
+    }
   ],
   "blocks": [
     {
       "type": "moment",
       "name": "Moment tile",
-      "limit": 6,
+      "limit": 8,
       "settings": [
-        { "type": "collection", "id": "collection", "label": "Collection" },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
         {
           "type": "select",
           "id": "mark",
           "label": "Moment mark and colour",
           "options": [
-            { "value": "fresh", "label": "Fresh" },
-            { "value": "daily", "label": "Everyday" },
-            { "value": "love", "label": "Love" },
-            { "value": "night", "label": "Night" },
-            { "value": "gift", "label": "Gift" },
-            { "value": "allday", "label": "Self-Care (sand)" },
-            { "value": "occasions", "label": "Occasions (old)" },
-            { "value": "winter", "label": "Winter (old)" }
+            {
+              "value": "fresh",
+              "label": "Fresh"
+            },
+            {
+              "value": "daily",
+              "label": "Everyday"
+            },
+            {
+              "value": "love",
+              "label": "Love"
+            },
+            {
+              "value": "night",
+              "label": "Night"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "allday",
+              "label": "Self-Care (sand)"
+            },
+            {
+              "value": "occasions",
+              "label": "Occasions (old)"
+            },
+            {
+              "value": "winter",
+              "label": "Winter (old)"
+            },
+            {
+              "value": "luxury",
+              "label": "Luxury"
+            },
+            {
+              "value": "daylong",
+              "label": "All Day"
+            }
           ],
           "default": "night"
         },
-        { "type": "text", "id": "label", "label": "Label", "info": "Leave empty to use the moment name." },
-        { "type": "text", "id": "label_ar", "label": "Label (Arabic)", "info": "Shown on the Arabic site." },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "info": "Leave empty to use the moment name."
+        },
+        {
+          "type": "text",
+          "id": "label_ar",
+          "label": "Label (Arabic)",
+          "info": "Shown on the Arabic site."
+        },
         {
           "type": "image_picker",
           "id": "packshot",
@@ -185,17 +250,47 @@
       ]
     }
   ],
-  "max_blocks": 6,
+  "max_blocks": 8,
   "presets": [
     {
       "name": "MOMENTS shop by moment",
       "blocks": [
-        { "type": "moment", "settings": { "mark": "fresh" } },
-        { "type": "moment", "settings": { "mark": "daily" } },
-        { "type": "moment", "settings": { "mark": "love" } },
-        { "type": "moment", "settings": { "mark": "night" } },
-        { "type": "moment", "settings": { "mark": "gift" } },
-        { "type": "moment", "settings": { "mark": "allday" } }
+        {
+          "type": "moment",
+          "settings": {
+            "mark": "fresh"
+          }
+        },
+        {
+          "type": "moment",
+          "settings": {
+            "mark": "daily"
+          }
+        },
+        {
+          "type": "moment",
+          "settings": {
+            "mark": "love"
+          }
+        },
+        {
+          "type": "moment",
+          "settings": {
+            "mark": "night"
+          }
+        },
+        {
+          "type": "moment",
+          "settings": {
+            "mark": "gift"
+          }
+        },
+        {
+          "type": "moment",
+          "settings": {
+            "mark": "allday"
+          }
+        }
       ]
     }
   ]

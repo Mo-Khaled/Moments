@@ -363,7 +363,9 @@
     "love": "Love Moments",
     "occasions": "Weddings & Eid",
     "winter": "Winter Moments",
-    "self_care": "Self-Care Moments"
+    "self_care": "Self-Care Moments",
+    "luxury": "Luxury Moments",
+    "daylong": "All Day Moments"
   },
   "hero_box": {
     "label": "Welcome",
@@ -522,7 +524,7 @@
     },
     "moments": {
       "heading": "Shop by Moment.",
-      "text": "Six ways to wear a fragrance. Start with the one you are dressing for.",
+      "text": "Eight ways to wear a fragrance. Start with the one you are dressing for.",
       "count": "{{ count }} products",
       "total": "{{ count }} moments"
     },
@@ -565,9 +567,9 @@
     },
     "sell": {
       "heading": "What we sell",
-      "text": "Original fragrances from the brands you know, sorted into six moments: Fresh, Winter, Love, Night, Gift and Self-Care. Pick the moment you are dressing for and we show you what fits.",
+      "text": "Original fragrances from the brands you know, sorted into eight moments: Love, Gift, Night, Winter, Fresh, Self-Care, Luxury and All Day. Pick the moment you are dressing for and we show you what fits.",
       "badge_1": "100% original, sealed",
-      "badge_2": "Six moments",
+      "badge_2": "Eight moments",
       "badge_3": "Prices in EGP",
       "cta": "Shop by moment"
     },
@@ -769,7 +771,7 @@
     "explore_head": "Every bottle, sorted by when you will wear it.",
     "badge1": "100% original, sealed",
     "badge2": "Cash on delivery",
-    "badge3": "Six moments, one easy choice",
+    "badge3": "Eight moments, one easy choice",
     "explore_body": "MOMENTS is a fragrance store in Egypt. We sort every bottle by when you will wear it, so you can start from the moment you are dressing for instead of a brand name.",
     "explore_cta": "Shop by moment",
     "stand_light": "What we",

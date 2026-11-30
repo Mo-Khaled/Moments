@@ -20,7 +20,9 @@
   case key
     when 'self-care'
       assign tone = 'allday'
-    when 'fresh', 'daily', 'love', 'night', 'gift', 'winter'
+    when 'all-day'
+      assign tone = 'daylong'
+    when 'fresh', 'daily', 'love', 'night', 'gift', 'winter', 'luxury'
       assign tone = key
     else
       assign tone = 'night'

@@ -22,7 +22,7 @@
       {%- if poster != blank -%}
         {{ poster | image_url: width: 1800 | image_tag: class: 'm-astory__poster', alt: '', widths: '768, 1280, 1800', sizes: '(min-width: 990px) 1200px, 100vw', loading: 'eager', fetchpriority: 'high' }}
       {%- else -%}
-        <div class="m-astory__art" aria-hidden="true">{% render 'moment-mark', mark: 'night', size: 'lg' %}</div>
+        <div class="m-astory__art" aria-hidden="true">{% render 'moment-mark', mark: 'night', size: 'lg', drawing: true %}</div>
       {%- endif -%}
       {%- if video != blank -%}
         <video class="m-astory__video" muted loop playsinline preload="none" tabindex="-1" data-m-astory-video data-src="{% for source in video.sources %}{% if source.format == 'mp4' %}{{ source.url }}{% endif %}{% endfor %}"></video>
