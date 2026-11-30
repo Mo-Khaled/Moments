@@ -1,5 +1,7 @@
 {%- doc -%}
   A floating "Scent story" pill that leads to the scent notes. (The card under the buy buttons was removed, owner 2026-11-28.)
+  It appears only once the product name has scrolled off the top, steps aside while it would cover the price or an Add to
+  cart button (owner 2026-11-30), and is gone for good once the notes are reached.
 
   @param {string} anchor - The section id used in the guide's id (ScentGuide-<anchor>).
 {%- enddoc -%}
@@ -27,7 +29,21 @@
         else target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       };
       {
-        // shown until the visitor reaches the notes; gone for good after that
+        // between the product name leaving the screen and the notes arriving; never over the price or a buy button
+        let reached = false;
+        const place = () => {
+          const title = document.querySelector('.product-information h1');
+          const passed = title ? title.getBoundingClientRect().bottom < 0 : scrollY > innerHeight / 2;
+          pill.hidden = reached || !passed;
+          if (pill.hidden) return;
+          pill.style.visibility = '';
+          const p = pill.getBoundingClientRect();
+          const covers = [...document.querySelectorAll('.product-information product-price, .product-information .add-to-cart-button')].some((e) => {
+            const q = e.getBoundingClientRect();
+            return q.height && q.left < p.right && q.right > p.left && q.top < p.bottom + 8 && q.bottom > p.top - 8;
+          });
+          pill.style.visibility = covers ? 'hidden' : '';
+        };
         pill.addEventListener('click', go);
         document.body.append(pill);
         // sit above the sticky add-to-cart bar when it is showing (owner 2026-11-22: they overlapped on phone)
@@ -42,7 +58,7 @@
         };
         let raf = 0;
         let base;
-        const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; lift(); }); };
+        const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(); lift(); }); };
         addEventListener('scroll', queue, { passive: true });
         addEventListener('resize', queue);
         // the bar slides in: measure again once its animation has finished
@@ -56,9 +72,10 @@
         later();
         setInterval(queue, 1000);
         new IntersectionObserver(([e], io) => {
-          const reached = e.isIntersecting || e.boundingClientRect.top < 0;
-          pill.hidden = reached;
-          if (reached) io.disconnect();
+          if (!(e.isIntersecting || e.boundingClientRect.top < 0)) return;
+          reached = true;
+          pill.hidden = true;
+          io.disconnect();
         }).observe(target);
       }
     })();

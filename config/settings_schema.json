@@ -1760,7 +1760,7 @@
         "id": "show_accelerated_checkout_buttons",
         "label": "t:settings.checkout_buttons",
         "info": "t:info.checkout_buttons",
-        "default": true
+        "default": false
       },
       {
         "type": "url",
@@ -2365,8 +2365,8 @@
         "type": "text",
         "id": "moments_delivery_days",
         "label": "Delivery time in business days",
-        "info": "Fewest and most, for example 2-5. Used by the product page, FAQ, delivery texts and Google. The checkout rate name and the shipping policy are changed in the admin.",
-        "default": "2-5"
+        "info": "Fewest and most, for example 1-3. Used by the product page, FAQ, delivery texts and Google. The checkout rate name and the shipping policy are changed in the admin.",
+        "default": "1-3"
       },
       {
         "type": "text",
