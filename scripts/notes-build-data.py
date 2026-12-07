@@ -17,6 +17,10 @@ content = json.load(open(os.path.join(SRC, 'notes_content.json'), encoding='utf-
 preview = json.load(open(os.path.join(SRC, 'preview', 'notes-preview.json'), encoding='utf-8'))
 famous = json.load(open(os.path.join(SRC, 'notes_famous.json'), encoding='utf-8'))
 famous_detail = json.load(open(os.path.join(SRC, 'preview', 'notes_famous_preview.json'), encoding='utf-8'))
+# the cards added later (44 on 2026-12-07) are not in the hand-picked lists: their calculated lists (notes-recalc.py) fill in;
+# champagne-ros is the old handle of champagne-rose
+calculated = json.load(open(os.path.join(SRC, 'preview', 'notes_famous.json'), encoding='utf-8'))
+calculated.setdefault('champagne-rose', calculated.get('champagne-ros', []))
 key = lambda s: re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', s.lower()).encode('ascii', 'ignore').decode()).strip('-')  # Rosé -> rose
 strength = {}
 for r in csv.DictReader(open(os.path.join(SRC, 'preview', 'product-strength.csv'), encoding='utf-8-sig')):
@@ -28,7 +32,7 @@ for c in content:
     h = c['handle']
     p = by_name.get(h, {})
     tags = p.get('filter_tags', [])
-    fam = famous.get(h, [])
+    fam = famous[h] if h in famous else calculated.get(h, [])
     det = famous_detail.get(h, [])
     notes.append({
         **c,
