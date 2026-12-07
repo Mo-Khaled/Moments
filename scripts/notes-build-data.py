@@ -8,6 +8,7 @@ Inputs (D:\\MOMENTS_Content\\06_Website\\notes\\):
 Output: assets/notes-data.json (theme asset, fetched by sections/moments-notes.liquid).
 """
 import csv, json, os, re, sys
+import unicodedata
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else r'D:/MOMENTS_Content/06_Website/notes'
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), '..', 'assets', 'notes-data.json')
@@ -16,7 +17,7 @@ content = json.load(open(os.path.join(SRC, 'notes_content.json'), encoding='utf-
 preview = json.load(open(os.path.join(SRC, 'preview', 'notes-preview.json'), encoding='utf-8'))
 famous = json.load(open(os.path.join(SRC, 'notes_famous.json'), encoding='utf-8'))
 famous_detail = json.load(open(os.path.join(SRC, 'preview', 'notes_famous_preview.json'), encoding='utf-8'))
-key = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+key = lambda s: re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', s.lower()).encode('ascii', 'ignore').decode()).strip('-')  # Rosé -> rose
 strength = {}
 for r in csv.DictReader(open(os.path.join(SRC, 'preview', 'product-strength.csv'), encoding='utf-8-sig')):
     strength[(key(r['note']), r['handle'])] = r['level']
@@ -38,7 +39,8 @@ for c in content:
         'perfumes': [{'h': ph, 'level': strength.get((h, ph), 'touch')}
                   for i, ph in enumerate(fam)],
     })
-notes = [n for n in notes if n['count'] > 0]  # a note no perfume carries is left off the page
+# a card no perfume carries (copaiba: only bakhoor and air fresheners) stays in the data so a product page can open it; the Notes
+# page grid shows only count > 0 (sections/moments-notes.liquid), owner 2026-12-07
 json.dump({'version': 1, 'notes': notes}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 # the handles that have a note card, for Liquid (product page note tiles are only clickable for these); one line, commas around
 HANDLES = os.path.join(os.path.dirname(OUT), '..', 'snippets', 'notes-card-handles.liquid')

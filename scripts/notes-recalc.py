@@ -45,6 +45,25 @@ for _h, _names in _new.tags().items():
     NOTES.append(_names[0])
     for _n in _names:
         ALIAS[_n.lower()] = _names[0]
+# every other card in notes_content.json (the 44 added 2026-12-07, oriental-notes, ...): its English name, plus each spelling the
+# theme's lookup (snippets/moments-note-lookup.liquid) maps to its handle, so a card is never left at 0 perfumes and off the page
+_key = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+_shown = {_key(n) for n in NOTES}
+_cards = json.load(open(r'D:/MOMENTS_Content/06_Website/notes/notes_content.json', encoding='utf-8'))['notes']
+_table = re.search(r"assign table = '([^']*)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'snippets',
+                   'moments-note-lookup.liquid'), encoding='utf-8').read()).group(1)
+_spell = collections.defaultdict(list)
+for _pair in _table.split('~'):
+    if '=' in _pair:
+        _n, _h = _pair.rsplit('=', 1)
+        _spell[_h].append(_n)
+for _c in _cards:
+    if _c['handle'] in _shown or _key(_c['name_en']) in _shown:
+        continue
+    NOTES.append(_c['name_en'])
+    ALIAS[_c['name_en'].lower()] = _c['name_en']  # its own name wins over an older mapping (rum was counted as cognac)
+    for _n in [_c['name_en']] + _spell.get(_c['handle'], []):
+        ALIAS.setdefault(_n.lower(), _c['name_en'])
 MOMENTS = ['fresh-moment', 'winter-moment', 'love-moment', 'night-moment', 'gift-moment', 'self-care-moment']
 FRAG = {'Perfume', 'Extrait de Parfum', 'Perfume Oil', 'Perfume Mist', 'Body Spray', 'Perfume Set', 'Eau de Parfum', 'Gift Set', 'Deodorant'}
 EMO = re.compile('[\U0001F000-\U0001FFFF☀-➿️‍]')

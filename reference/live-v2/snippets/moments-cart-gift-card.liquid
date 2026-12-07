@@ -1,0 +1,145 @@
+{%- comment -%}
+  Free gift card on the order (owner 2026-12-07): To, a message (250 characters) and From, with suggested messages,
+  saved as the cart's attributes "Gift card to", "Gift card message", "Gift card from" (/cart/update.js), so they reach
+  the order's Additional details. The app writes the same keys (apps/mobile src/lib/data/giftCard.ts).
+{%- endcomment -%}
+{%- liquid
+  assign ar = false
+  if request.locale.iso_code == 'ar'
+    assign ar = true
+  endif
+  assign g_to = cart.attributes['Gift card to']
+  assign g_msg = cart.attributes['Gift card message']
+  assign g_from = cart.attributes['Gift card from']
+  assign has_card = false
+  if g_to != blank or g_msg != blank or g_from != blank
+    assign has_card = true
+  endif
+  if ar
+    assign t_title = 'أضف بطاقة إهداء مجانية'
+    assign t_line = 'مجانية مع طلبك: اسم المُهدى إليه ورسالتك واسمك.'
+    assign t_suggest = 'ابدأ من رسالة'
+    assign t_to = 'إلى'
+    assign t_msg = 'الرسالة'
+    assign t_from = 'من'
+    assign t_to_hint = 'اسم المُهدى إليه'
+    assign t_msg_hint = 'اكتب رسالتك'
+    assign t_from_hint = 'اسمك'
+    assign t_saved = 'حُفظت البطاقة'
+    assign suggestions = 'عيد ميلاد سعيد! أتمنى لك عامًا جميلًا مثلك.|شكرًا لك على كل شيء.|تهانينا بهذه اللحظة الجميلة.|أفكر فيك دائمًا.|مع كل حبي.|لأنك تستحق شيئًا مميزًا.' | split: '|'
+  else
+    assign t_title = 'Add a free gift card'
+    assign t_line = "Free with your order: who it's for, your message and your name."
+    assign t_suggest = 'Start from a message'
+    assign t_to = 'To'
+    assign t_msg = 'Message'
+    assign t_from = 'From'
+    assign t_to_hint = 'Their name'
+    assign t_msg_hint = 'Write your message'
+    assign t_from_hint = 'Your name'
+    assign t_saved = 'Gift card saved'
+    assign suggestions = 'Happy birthday! Wishing you a year as lovely as you are.|Thank you for everything.|Congratulations on this beautiful moment.|Thinking of you, always.|With all my love.|Just because you deserve something special.' | split: '|'
+  endif
+-%}
+<details class="m-giftcard"{% if has_card %} open{% endif %}>
+  <summary class="m-giftcard__summary">
+    <span class="m-giftcard__head">
+      <span class="m-giftcard__title">{{ t_title }}</span>
+      <span class="m-giftcard__line">{{ t_line }}</span>
+    </span>
+    <span class="svg-wrapper icon-plus" aria-hidden="true">{{- 'icon-plus.svg' | inline_asset_content -}}</span>
+  </summary>
+  <div class="m-giftcard__body" data-m-giftcard>
+    <p class="m-giftcard__label">{{ t_suggest }}</p>
+    <div class="m-giftcard__chips">
+      {%- for s in suggestions -%}
+        <button type="button" class="m-giftcard__chip" data-m-giftcard-suggest>{{ s }}</button>
+      {%- endfor -%}
+    </div>
+    <label class="m-giftcard__field">
+      <span class="m-giftcard__label">{{ t_to }}</span>
+      <input type="text" maxlength="60" data-key="Gift card to" value="{{ g_to | escape }}" placeholder="{{ t_to_hint }}" autocomplete="off">
+    </label>
+    <label class="m-giftcard__field">
+      <span class="m-giftcard__label">{{ t_msg }}</span>
+      <textarea rows="3" maxlength="250" data-key="Gift card message" placeholder="{{ t_msg_hint }}">{{ g_msg | escape }}</textarea>
+      <span class="m-giftcard__count" aria-hidden="true"><span data-m-giftcard-count>{{ g_msg.size | default: 0 }}</span>/250</span>
+    </label>
+    <label class="m-giftcard__field">
+      <span class="m-giftcard__label">{{ t_from }}</span>
+      <input type="text" maxlength="60" data-key="Gift card from" value="{{ g_from | escape }}" placeholder="{{ t_from_hint }}" autocomplete="off">
+    </label>
+    <p class="m-giftcard__saved" role="status" aria-live="polite" data-m-giftcard-status hidden>{{ t_saved }}</p>
+  </div>
+</details>
+
+{%- unless moments_giftcard_script_done -%}
+  {%- assign moments_giftcard_script_done = true -%}
+  <style>
+    .m-giftcard { border-block: 1px solid rgb(var(--color-foreground-rgb, 59 30 58) / 0.12); padding-block: 12px; margin-block: 8px; }
+    .m-giftcard__summary { display: flex; align-items: center; gap: 12px; cursor: pointer; list-style: none; min-height: 44px; }
+    .m-giftcard__summary::-webkit-details-marker { display: none; }
+    .m-giftcard__head { flex: 1; display: grid; gap: 2px; }
+    .m-giftcard__title { font-weight: 600; }
+    .m-giftcard__line, .m-giftcard__label, .m-giftcard__count, .m-giftcard__saved { font-size: 0.85em; opacity: 0.75; margin: 0; }
+    .m-giftcard[open] .icon-plus { transform: rotate(45deg); }
+    .m-giftcard .icon-plus { transition: transform 0.2s; }
+    .m-giftcard__body { display: grid; gap: 10px; padding-top: 10px; }
+    .m-giftcard__chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .m-giftcard__chip { flex: 0 0 200px; min-height: 52px; padding: 8px 12px; border: 1px solid rgb(var(--color-foreground-rgb, 59 30 58) / 0.2); border-radius: 6px; background: transparent; font: inherit; font-size: 0.85em; text-align: start; cursor: pointer; color: inherit; }
+    .m-giftcard__chip[aria-pressed="true"] { border-color: #542747; background: #F3ECEF; }
+    .m-giftcard__field { display: grid; gap: 4px; }
+    .m-giftcard__field input, .m-giftcard__field textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid rgb(var(--color-foreground-rgb, 59 30 58) / 0.25); border-radius: 6px; font: inherit; font-size: 16px; background: transparent; color: inherit; box-sizing: border-box; }
+    .m-giftcard__count { justify-self: end; }
+  </style>
+  <script>
+    (() => {
+      if (window.__momentsGiftCard) return;
+      window.__momentsGiftCard = true;
+      let timer = null;
+      const save = (root) => {
+        const attributes = {};
+        root.querySelectorAll('[data-key]').forEach((el) => { attributes[el.dataset.key] = el.value.trim(); });
+        // the page and the drawer each have a copy: keep them the same
+        document.querySelectorAll('[data-m-giftcard]').forEach((other) => {
+          if (other === root) return;
+          other.querySelectorAll('[data-key]').forEach((el) => { el.value = attributes[el.dataset.key] || ''; });
+        });
+        clearTimeout(timer);
+        timer = setTimeout(async () => {
+          try {
+            const r = await fetch((window.Shopify && Shopify.routes ? Shopify.routes.root : '/') + 'cart/update.js', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ attributes }),
+            });
+            if (r.ok) document.querySelectorAll('[data-m-giftcard-status]').forEach((s) => { s.hidden = false; });
+          } catch (e) {}
+        }, 500);
+      };
+      const count = (root) => {
+        const msg = root.querySelector('[data-key="Gift card message"]');
+        const out = root.querySelector('[data-m-giftcard-count]');
+        if (msg && out) out.textContent = msg.value.length;
+        root.querySelectorAll('[data-m-giftcard-suggest]').forEach((b) => b.setAttribute('aria-pressed', String(!!msg && b.textContent.trim() === msg.value.trim())));
+      };
+      document.addEventListener('input', (e) => {
+        const root = e.target.closest && e.target.closest('[data-m-giftcard]');
+        if (!root || !e.target.dataset.key) return;
+        root.querySelectorAll('[data-m-giftcard-status]').forEach((s) => { s.hidden = true; });
+        count(root);
+        save(root);
+      });
+      document.addEventListener('click', (e) => {
+        const chip = e.target.closest && e.target.closest('[data-m-giftcard-suggest]');
+        if (!chip) return;
+        const root = chip.closest('[data-m-giftcard]');
+        const msg = root.querySelector('[data-key="Gift card message"]');
+        msg.value = chip.textContent.trim();
+        count(root);
+        save(root);
+      });
+      document.querySelectorAll('[data-m-giftcard]').forEach(count);
+    })();
+  </script>
+{%- endunless -%}

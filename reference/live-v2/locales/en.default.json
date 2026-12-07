@@ -402,9 +402,9 @@
       "wedding": "Wedding",
       "new_baby": "New baby"
     },
-    "budget_under": "Under {{ max }} LE",
-    "budget_between": "{{ min }} to {{ max }} LE",
-    "budget_over": "Over {{ min }} LE",
+    "budget_under": "Under EGP {{ max }}",
+    "budget_between": "EGP {{ min }} to {{ max }}",
+    "budget_over": "Over EGP {{ min }}",
     "skip_hint": "You can skip any row.",
     "show_picks": "Show picks",
     "safest": "Not sure? Show the safest picks",
@@ -713,7 +713,7 @@
     "title": "Bundle",
     "line": "Choose {{ count }} or more bottles. Pay once.",
     "line_tiers": "Choose {{ count }} or more bottles. {{ first }} from bottle {{ n1 }}, {{ second }} from bottle {{ n2 }}.",
-    "offer": "Pick 3 or more bottles and get 10% off all of them. Free delivery over LE 3,000.",
+    "offer": "Pick 3 or more bottles and get 10% off all of them. Free delivery over EGP 3,000.",
     "perk_discount": "10% off",
     "slot": "Slot {{ n }}",
     "empty_slot": "Empty slot {{ n }}, add a bottle",
@@ -1510,12 +1510,12 @@
   },
   "seo": {
     "home_title": "MOMENTS | Original Perfumes in Egypt, Chosen by Moment",
-    "home_description": "Shop 100% original perfumes in Egypt, chosen by moment: fresh, winter, love, night, gift and self-care. Cash on delivery, free shipping over LE 3,000.",
+    "home_description": "Shop 100% original perfumes in Egypt, chosen by moment: fresh, winter, love, night, gift and self-care. Cash on delivery, free shipping over EGP 3,000.",
     "home_h1": "MOMENTS: original perfumes in Egypt, chosen by moment",
-    "collection_description": "Shop {{ title }} at MOMENTS: 100% original, sealed perfumes in Egypt, with cash on delivery and free shipping on orders over LE 3,000.",
+    "collection_description": "Shop {{ title }} at MOMENTS: 100% original, sealed perfumes in Egypt, with cash on delivery and free shipping on orders over EGP 3,000.",
     "all_title": "All Products",
     "all_description": "Perfumes, skincare, home scents and gifts — discover everything at MOMENTS, all in one place.",
-    "product_description": "{{ title }} by {{ vendor }}: 100% original and sealed at MOMENTS Egypt. Cash on delivery and free shipping on orders over LE 3,000.",
+    "product_description": "{{ title }} by {{ vendor }}: 100% original and sealed at MOMENTS Egypt. Cash on delivery and free shipping on orders over EGP 3,000.",
     "breadcrumb_home": "Home"
   },
   "home_bakhoor": {

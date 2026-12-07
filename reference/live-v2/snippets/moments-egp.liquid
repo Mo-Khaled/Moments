@@ -1,0 +1,44 @@
+{%- doc -%}
+  English pages write every price as "EGP 2,250" (owner 2026-12-07: one currency word everywhere, as the cart). Shopify's
+  Egyptian pound format prints "LE 2,250.00" on product pages, buttons and scripts; this turns any "LE <number>" in the
+  page into "EGP <number>", without ".00", also for content that arrives later (cart drawer, variant prices).
+  Arabic pages keep «ج.م» (snippets/moments-arabic-digits.liquid).
+
+  @example
+  {% render 'moments-egp' %}
+{%- enddoc -%}
+
+{%- unless request.locale.iso_code == 'ar' -%}
+  <script>
+    (() => {
+      const LE = /\bLE\s?(\d[\d,]*)(?:\.(\d\d))?/g;
+      const fix = (text) => text.replace(LE, (m, whole, cents) => 'EGP ' + whole + (cents && cents !== '00' ? '.' + cents : ''));
+      const convert = (root) => {
+        if (root.nodeType === Node.TEXT_NODE) {
+          if (LE.test(root.nodeValue)) root.nodeValue = fix(root.nodeValue);
+          LE.lastIndex = 0;
+          return;
+        }
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const p = node.parentNode;
+            if (p && /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
+            const hit = LE.test(node.nodeValue);
+            LE.lastIndex = 0;
+            return hit ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          },
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        for (const node of nodes) node.nodeValue = fix(node.nodeValue);
+      };
+      convert(document.body);
+      new MutationObserver((records) => {
+        for (const r of records) {
+          if (r.type === 'characterData') convert(r.target);
+          else for (const node of r.addedNodes) convert(node);
+        }
+      }).observe(document.body, { childList: true, characterData: true, subtree: true });
+    })();
+  </script>
+{%- endunless -%}

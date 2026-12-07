@@ -63,3 +63,19 @@ html[dir='rtl'] :is(.product-information h1, .product-name, .m-skin-card-name, .
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+/* 2026-12-07 (owner, iPhone 15 Pro Max): the dots under Arabic letters in the product title (ي ب ت) were cut by the white
+   block below it. The title gets room under its last line and draws above the next block. */
+html[dir="rtl"] .product-details h1,
+html[lang="ar"] .product-details h1 {
+  line-height: 1.5 !important;
+  padding-bottom: 0.2em;
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+html[dir="rtl"] .product-details .text-block:has(> h1),
+html[lang="ar"] .product-details .text-block:has(> h1) {
+  overflow: visible;
+  margin-bottom: 4px;
+}

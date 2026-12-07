@@ -233,7 +233,7 @@
     fsheet.addEventListener('click', (e) => { if (e.target === fsheet) fsheet.close(); });
 
     C.load().then((d) => {
-      notes = d.notes.slice().sort((a, b) => b.count - a.count);
+      notes = d.notes.filter((n) => n.count > 0).sort((a, b) => b.count - a.count); // a 0-perfume card opens from product pages only
       render();
       const m = location.pathname.match(/\/pages\/notes\/([a-z0-9-]+)/) || location.search.match(/[?&]note=([a-z0-9-]+)/);
       if (m && byHandle[m[1]]) open(m[1], false);

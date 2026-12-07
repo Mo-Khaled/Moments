@@ -24,6 +24,8 @@ def add(name, slug):
         table.setdefault(key, aliases.get(slug, slug))
 
 
+# fixed first, as live has them: a product's «عنبر» is amber, although the ambergris card is titled «عنبر» (2026-12-07)
+add('عنبر', 'amber')
 for note in load('assets/notes-data.json')['notes']:
     add(note['name_en'], note['handle'])
     add(note.get('name_ar'), note['handle'])

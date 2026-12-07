@@ -416,11 +416,11 @@
   ]
  },
  "champagne rose": {
-  "slug": "champagne-ros",
+  "slug": "champagne-rose",
   "ar": []
  },
  "champagne rosé": {
-  "slug": "champagne-ros",
+  "slug": "champagne-rose",
   "ar": [
    "شامبانيا روزيه"
   ]
@@ -2086,7 +2086,7 @@
   ]
  },
  "wine": {
-  "slug": "champagne-ros",
+  "slug": "champagne-rose",
   "ar": [
    "نبيذ"
   ]
@@ -2202,5 +2202,75 @@
  "الخزامى البرية": {
   "slug": "lavender",
   "ar": []
+ },
+ "floral bouquet": {
+  "slug": "floral-notes",
+  "ar": [
+   "باقة زهور"
+  ]
+ },
+ "floral opening": {
+  "slug": "floral-notes",
+  "ar": [
+   "افتتاحية زهرية"
+  ]
+ },
+ "fresh notes": {
+  "slug": "citrus",
+  "ar": [
+   "نفحات منعشة"
+  ]
+ },
+ "fresh rose": {
+  "slug": "rose",
+  "ar": [
+   "ورد منعش"
+  ]
+ },
+ "light floral bouquet": {
+  "slug": "floral-notes",
+  "ar": [
+   "باقة زهور خفيفة"
+  ]
+ },
+ "light woods": {
+  "slug": "woody-notes",
+  "ar": [
+   "أخشاب خفيفة"
+  ]
+ },
+ "metallic notes": {
+  "slug": "aldehydes",
+  "ar": []
+ },
+ "mineral notes": {
+  "slug": "sea-salt",
+  "ar": [
+   "نفحات معدنية"
+  ]
+ },
+ "soft florals": {
+  "slug": "floral-notes",
+  "ar": [
+   "زهور ناعمة"
+  ]
+ },
+ "solar note": {
+  "slug": "amber",
+  "ar": [
+   "نفحة شمسية"
+  ]
+ },
+ "stardust": {
+  "slug": "aldehydes",
+  "ar": [
+   "غبار النجوم"
+  ]
+ },
+ "woody musk": {
+  "slug": "musk",
+  "ar": [
+   "مسك خشبي"
+  ]
  }
 }

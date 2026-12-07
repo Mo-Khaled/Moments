@@ -106,6 +106,8 @@
     {%- endif -%}
   </div>
 
+  {%- render 'moments-cart-gift-card' -%}
+
   {% assign show_cart_discount = false %}
   {% if settings.show_add_discount_code and compact_drawer != true %}{% assign show_cart_discount = true %}{% endif %}
   {% if settings.show_cart_note or show_cart_discount %}
