@@ -1,0 +1,207 @@
+{%- doc -%}
+  Product page, above the stock line and Add to cart: two stacked radio cards, this bottle alone or this bottle in a
+  3-bottle bundle. 2026-12-07 (owner): the store's automatic "10% off 3+ bottles" ended, so the bundle card shows the
+  bottle's own price with no saving, tag or struck price, and no quantity is priced at a discount (data-discounted is
+  empty). The cards show only for an available bottle of the "Bundle perfumes" collection. The main and sticky buttons
+  follow the choice: "Add to cart · price" or "Build my bundle", which opens the bundle page with this bottle in the first slot
+  (?add=handle~variantId). Products without cards still get the price on the button.
+{%- enddoc -%}
+
+{%- liquid
+  assign item = closest.product
+  assign variant = item.selected_or_first_available_variant
+  assign pool = item.collections | where: 'handle', 'bundle-perfumes' | first
+  assign eligible = false
+  if pool != blank and variant.available and settings.moments_page_bundle != blank
+    assign eligible = true
+  endif
+  assign group = 'm-choice-' | append: block.id
+-%}
+
+<div
+  class="m-choice"
+  data-m-choice
+  data-price="{{ variant.price }}"
+  data-discounted=""
+  data-available="{{ variant.available }}"
+  data-format="{{ shop.money_format | strip_html | escape }}"
+  data-add="{{ 'moments_pdp.btn_add' | t | escape }}"
+  data-build="{{ 'moments_pdp.btn_build' | t | escape }}"
+  {{ block.shopify_attributes }}
+>
+  {%- if eligible -%}
+    <fieldset>
+      <legend class="visually-hidden">{{ 'moments_pdp.choice_legend' | t }}</legend>
+      <label class="m-choice__item">
+        <input type="radio" name="{{ group }}" value="single" checked>
+        <span class="m-choice__text">{{ 'moments_pdp.choice_single' | t }}</span>
+        <span class="m-choice__price">
+          <strong><bdi>{{ variant.price | money }}</bdi></strong>
+          {%- if variant.compare_at_price > variant.price -%}
+            <s><bdi>{{ variant.compare_at_price | money }}</bdi></s>
+          {%- endif -%}
+        </span>
+      </label>
+      <label class="m-choice__item">
+        <input type="radio" name="{{ group }}" value="bundle" data-href="{{ settings.moments_page_bundle.url }}?add={{ item.handle }}~{{ variant.id }}">
+        <span class="m-choice__text">
+          <span>{{ 'moments_pdp.choice_bundle' | t }}</span>
+          <span class="m-choice__note">{{ 'moments_pdp.choice_pick' | t }}</span>
+        </span>
+        <span class="m-choice__price">
+          <strong><bdi>{{ variant.price | money }}</bdi></strong>
+        </span>
+      </label>
+    </fieldset>
+  {%- endif -%}
+</div>
+
+<script>
+  (() => {
+    if (window.__mChoice) return;
+    window.__mChoice = true;
+    const box = () => document.querySelector('[data-m-choice]');
+    const scope = () => box()?.closest('.shopify-section');
+    const bundle = () => box()?.querySelector('input[value="bundle"]:checked');
+    const money = (format, cents) => format.replace(/\{\{\s*(\w+)\s*\}\}/, (m, kind) => {
+      const digits = kind.includes('no_decimals') ? 0 : 2;
+      return (cents / 100).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    });
+    const set = (node, text) => {
+      if (!node || node.dataset.mLabel === text) return;
+      node.dataset.mLabel = text;
+      node.textContent = text;
+    };
+
+    const apply = () => {
+      const el = box();
+      const section = scope();
+      if (!el || !section) return;
+      const chosen = !!bundle();
+      section.classList.toggle('m-building', chosen);
+      const main = section.querySelector('product-form-component .add-to-cart-button');
+      if (el.dataset.available !== 'true' || !main) return;
+      const quantity = Math.max(1, Number(section.querySelector('product-form-component input[name="quantity"]')?.value) || 1);
+      // from three of this bottle the automatic discount applies to them, so the button says what is charged
+      const each = quantity >= 3 && el.dataset.discounted ? Number(el.dataset.discounted) : Number(el.dataset.price);
+      const extra = Number(section.querySelector('[data-m-addon]:checked')?.dataset.price) || 0;
+      const label = chosen ? el.dataset.build : `${el.dataset.add} · ${money(el.dataset.format, each * quantity + extra)}`;
+      set(main.querySelector('.add-to-cart-text__content'), label);
+      set(document.querySelector('[data-sticky-atc-add]'), chosen ? el.dataset.build : el.dataset.add);
+    };
+    const later = () => setTimeout(apply, 60);
+
+    // "Build my bundle": both buttons open the bundle page instead of adding to the cart
+    window.addEventListener('click', (e) => {
+      const chosen = bundle();
+      if (!chosen) return;
+      const sticky = e.target.closest?.('[data-sticky-atc-add]');
+      const main = e.target.closest?.('product-form-component .add-to-cart-button');
+      if (!sticky && !(main && scope().contains(main))) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      location.assign(chosen.dataset.href);
+    }, true);
+    document.addEventListener('change', later);
+    document.addEventListener('quantity-selector:update', later);
+    document.addEventListener('cart:update', () => setTimeout(apply, 900));
+    document.addEventListener('variant:update', (e) => {
+      // only this product's own picker: other products on the page (cards, quick add) send the same event
+      if (!scope()?.contains(e.target)) return;
+      const next = e.detail?.data?.html?.querySelector('[data-m-choice]');
+      const el = box();
+      if (el && next) {
+        for (const name of ['price', 'discounted', 'available']) el.dataset[name] = next.dataset[name];
+        el.innerHTML = next.innerHTML;
+      }
+      setTimeout(apply, 200);
+    });
+    window.addEventListener('pageshow', later);
+    window.addEventListener('load', apply);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+    else apply();
+  })();
+</script>
+
+{% stylesheet %}
+  .m-choice { inline-size: 100%; }
+  .m-choice:empty { display: none; }
+  .m-choice fieldset { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+
+  .m-choice__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--m-hairline, #E6DDE3);
+    border-radius: var(--m-radius-box, 12px);
+    color: var(--m-plum);
+    cursor: pointer;
+  }
+
+  .m-choice__item:hover { border-color: var(--m-plum); }
+
+  .m-choice__item:has(input:checked) {
+    border-color: var(--m-plum);
+    box-shadow: inset 0 0 0 1px var(--m-plum);
+    background: #F7F3F5;
+  }
+
+  .m-choice input {
+    appearance: none;
+    flex: none;
+    inline-size: 18px;
+    block-size: 18px;
+    margin: 2px 0 0;
+    padding: 0;
+    border: 1.5px solid var(--m-plum);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .m-choice input:checked { border-width: 6px; }
+  .m-choice input:focus-visible { outline: 2px solid var(--m-berry); outline-offset: 2px; }
+
+  .m-choice__text {
+    display: grid;
+    flex: 1;
+    gap: 2px;
+    min-inline-size: 0;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .m-choice__tag {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 40px;
+    background: var(--m-plum);
+    color: #fff;
+    font-size: 0.6875rem;
+    white-space: nowrap;
+    vertical-align: 1px;
+  }
+
+  .m-choice__note { font-size: 0.8125rem; font-weight: 400; color: var(--m-text-muted); }
+  .m-choice__save { font-size: 0.8125rem; color: var(--m-berry); }
+
+  /* both cards keep their prices in one column at the end side */
+  .m-choice__price { display: grid; flex: none; justify-items: end; margin-inline-start: auto; text-align: end; line-height: 1.45; white-space: nowrap; }
+  .m-choice__price s { font-size: 0.8125rem; color: var(--m-text-muted); }
+
+  /* building a bundle: quantity and express payment would buy this bottle alone, so they step aside */
+  .m-building product-form-component :is(quantity-selector-component, .quantity-selector, .shopify-payment-button, .accelerated-checkout-block),
+  .m-building .m-addon { display: none !important; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments bundle choice",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Moments bundle choice" }]
+}
+{% endschema %}

@@ -1,7 +1,7 @@
 // Staging: the three product page screenshots to review (desktop EN and AR, phone EN, the bag ticked on none), the ticked
 // checkbox, and the cart drawer's thumbnail corner (one add, then the cart is emptied). One load per 10 s; stops at a 429.
 import { chromium, devices } from 'playwright-core';
-const THEME = '162401091775';
+const THEME = '162986098879';
 const OUT = 'docs/review-shots/round2';
 const PHONE = { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 };
 const DESKTOP = { viewport: { width: 1440, height: 900 } };

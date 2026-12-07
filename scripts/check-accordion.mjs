@@ -4,7 +4,7 @@
 // Nothing is added to a cart. A 429 or a human check ends the run.
 // usage: node scripts/check-accordion.mjs [theme id]
 import { chromium, devices } from 'playwright-core';
-const THEME = process.argv[2] || '162401091775';
+const THEME = process.argv[2] || '162986098879';
 const OUT = process.env.OUT || 'Claude outputs/step1';
 const b = await chromium.launch({ channel: 'chrome', headless: true });
 

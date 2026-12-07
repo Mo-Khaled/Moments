@@ -1,0 +1,224 @@
+{%- comment -%} Desktop shopping navigation and featured brands panel. {%- endcomment -%}
+
+{%- liquid
+  assign panel_mode = mode | default: 'moments'
+  assign logo_handles = 'afnan,khadlaj,lattafa,faan,assaf,rasasi-perfumes,laverne,nabeel-perfumes,ibraq,le-falcone,lattafa-pride,armaf,zimaya,dkhoon-emirates' | split: ','
+-%}
+
+{%- if panel_mode == 'brands' -%}
+  <div class="m-mega m-mega--brands m-wrap">
+    <ul class="m-mega__logos">
+      {%- for i in (1..8) -%}
+        {%- assign setting_key = 'brand_' | append: i -%}
+        {%- assign brand = panel_settings[setting_key] -%}
+        {%- if brand != blank -%}
+          <li>
+            <a class="m-mega__logo" href="{{ brand.url }}">
+              {%- if logo_handles contains brand.handle -%}
+                {%- assign logo_file = 'brand-' | append: brand.handle | append: '.png' -%}
+                <img src="{{ logo_file | asset_url }}" alt="{{ brand.title | escape }}" width="120" height="24" loading="lazy" decoding="async">
+              {%- else -%}
+                <span>{{ brand.title }}</span>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+    <a class="m-mega__all" href="{{ link.url }}">{{ 'homepage.mega.all_brands' | t }}{% render 'moments-chevron' %}</a>
+  </div>
+{%- else -%}
+  {%- assign ar = false -%}
+  {%- if request.locale.iso_code == 'ar' -%}{%- assign ar = true -%}{%- endif -%}
+  {%- assign perfume_collection = collections['bundle-perfumes'] -%}
+  {%- assign perfume_url = perfume_collection.url -%}
+  <div class="m-mega m-mega--moments m-wrap">
+    <div class="m-mega__col">
+      <p class="m-mega__heading">{% if ar %}العطور{% else %}Fragrances{% endif %}</p>
+      <ul>
+        {%- assign fragrance_handles = 'for-him,for-her,scent-amber-oriental,strong-projection,intoxicating,scent-citrus,limited-editions' | split: ',' -%}
+        {%- assign fragrance_en = 'For Him|For Her|Oriental|Strong Projection|Intoxicating|Citrus|Limited Editions' | split: '|' -%}
+        {%- assign fragrance_ar = 'رجالي|حريمي|شرقي|فواح|مُسكر|حمضيات|إصدارات خاصة ومحدودة' | split: '|' -%}
+        {%- for handle in fragrance_handles -%}
+          {%- assign destination = collections[handle].url -%}
+          <li{% if forloop.last %} class="m-mega__limited"{% endif %}>
+            {%- if destination != blank -%}
+              <a href="{{ destination }}">{% if ar %}{{ fragrance_ar[forloop.index0] }}{% else %}{{ fragrance_en[forloop.index0] }}{% endif %}</a>
+            {%- else -%}
+              <span class="m-mega__unavailable" aria-disabled="true">{% if ar %}{{ fragrance_ar[forloop.index0] }}{% else %}{{ fragrance_en[forloop.index0] }}{% endif %}<small>{% if ar %}قريبًا{% else %}Soon{% endif %}</small></span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div class="m-mega__col">
+      <p class="m-mega__heading">{% if ar %}الفئات{% else %}Categories{% endif %}</p>
+      <ul>
+        {% if perfume_url != blank %}<li><a href="{{ perfume_url }}">{% if ar %}عطور{% else %}Perfumes{% endif %}</a></li>{% endif %}
+        {%- assign category_handles = 'self-care-moment,insence,air-fresheners-1,gift-moment' | split: ',' -%}
+        {%- assign category_en = 'Skin Care|Bukhoor|Air Fresheners|Gifts' | split: '|' -%}
+        {%- assign category_ar = 'سكين كير|بخور|معطرات الجو|الهدايا' | split: '|' -%}
+        {%- for handle in category_handles -%}
+          {%- if collections[handle] != blank -%}<li><a href="{{ collections[handle].url }}">{% if ar %}{{ category_ar[forloop.index0] }}{% else %}{{ category_en[forloop.index0] }}{% endif %}</a></li>{%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div class="m-mega__col">
+      <p class="m-mega__heading">{% if ar %}مختارات التسوق{% else %}Shop Highlights{% endif %}</p>
+      <ul>
+        {% if collections['best-sellers'] != blank %}<li><a href="{{ collections['best-sellers'].url }}">{% if ar %}الأكثر مبيعًا{% else %}Best Sellers{% endif %}</a></li>{% endif %}
+        {% if collections['new-arrivals'] != blank %}<li><a href="{{ collections['new-arrivals'].url }}">{% if ar %}وصل حديثًا{% else %}New Arrivals{% endif %}</a></li>{% endif %}
+        {% if collections['special-offers'] != blank %}<li><a href="{{ collections['special-offers'].url }}">{% if ar %}العروض{% else %}Special Offers{% endif %}</a></li>{% endif %}
+        <li><a href="{{ routes.all_products_collection_url }}/gift-set">{% if ar %}أطقم هدايا{% else %}Gift Sets{% endif %}</a></li>
+        {%- for item in all_links -%}
+          {%- assign item_key = item.url | split: '?' | first | split: '/' | last | downcase -%}
+          {%- if item_key == 'brands' -%}<li><a href="{{ item.url }}">{% if ar %}البراندات{% else %}Brands{% endif %}</a></li>{%- break -%}{%- endif -%}
+        {%- endfor -%}
+        <li><a href="{{ routes.all_products_collection_url }}">{% if ar %}كل المنتجات{% else %}All Products{% endif %}</a></li>
+      </ul>
+    </div>
+    {% if perfume_url != blank %}
+    <div class="m-mega__col">
+      <p class="m-mega__heading">{% if ar %}تسوّق حسب السعر{% else %}Shop by Price{% endif %}</p>
+      <ul>
+        {%- assign limits = '1000,2000,3000' | split: ',' -%}
+        {%- assign labels = '1,000|2,000|3,000' | split: '|' -%}
+        {%- assign arabic_labels = '١٬٠٠٠|٢٬٠٠٠|٣٬٠٠٠' | split: '|' -%}
+        {%- for limit in limits -%}
+          <li><a href="{{ perfume_url }}?filter.v.price.lte={{ limit }}">{% if ar %}حتى {{ arabic_labels[forloop.index0] }} جنيه{% else %}Under EGP {{ labels[forloop.index0] }}{% endif %}</a></li>
+        {%- endfor -%}
+        <li><a href="{{ perfume_url }}?filter.v.price.gte=3000">{% if ar %}ميزانية مفتوحة (٣٬٠٠٠+){% else %}Open Budget (EGP 3,000+){% endif %}</a></li>
+      </ul>
+    </div>
+    {% endif %}
+    <a class="m-mega__moment-entry" href="{{ link.url }}">
+      <span class="m-mega__entry-mark" aria-hidden="true">✦</span>
+      <span class="m-mega__heading">{% if ar %}تسوّق حسب اللحظة{% else %}Shop by Moment{% endif %}</span>
+      <span class="m-mega__entry-cta">{% if ar %}اكتشف اللحظات{% else %}Explore Moments{% endif %} {% render 'moments-chevron' %}</span>
+    </a>
+  </div>
+{%- endif -%}
+{% stylesheet %}
+  /* The panel opens and closes by animating a clip (blocks/_header-menu.liquid). The content follows the theme's content opacity: it fades in
+     once the item is open and disappears at once when it closes, so a quick hover-and-leave never leaves a cropped strip of tiles under the
+     header while the clip runs back to zero. */
+  .m-mega {
+    display: grid;
+    padding-block: 16px 24px;
+    opacity: var(--submenu-content-opacity, 1);
+    transition: opacity 160ms var(--m-ease, ease-out);
+  }
+
+  .menu-list__list-item:not(:has([aria-expanded='true'])) .m-mega {
+    transition-duration: 0s;
+  }
+
+  /* A closed panel is not rendered at all, so Chrome can never show a stale piece of it (owner screenshots 2026-10-30: a strip of
+     tiles under the header after leaving the menu, and a pale band across the tiles). Open or hovered, it renders as usual. */
+  .menu-list__list-item:not(:has(> .menu-list__link[aria-expanded='true'])):not(:has(> .menu-list__submenu:hover)) .m-mega {
+    content-visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m-mega {
+      transition: none;
+    }
+  }
+
+  .m-mega ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .m-mega a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .m-mega--moments {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(20px, 3vw, 44px);
+    row-gap: 16px;
+    align-items: start;
+  }
+  .m-mega a:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 3px;
+  }
+
+
+  /* primary level: column headings are bigger and bold; the links under them are smaller and regular.
+     Same hierarchy as the phone menu (owner request 2026-11-24). Arabic needs !important to beat the global one-weight rule. */
+  html:root .m-mega__heading {
+    margin: 0 0 8px;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  html[lang='ar']:root body .m-mega__heading {
+    font-weight: 600 !important;
+  }
+
+  .m-mega__col li a {
+    display: block;
+    padding-block: 6px;
+    font-size: 1rem;
+  }
+
+  .m-mega__col li a:hover,
+  .m-mega__all:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .m-mega__col .m-mega__unavailable { display:flex; align-items:baseline; gap:7px; padding-block:6px; font-size:1rem; color:#75665F; }
+  .m-mega__unavailable small { font-size:11px; color:#75665F; }
+  .m-mega__col .m-mega__limited a, .m-mega__col .m-mega__limited .m-mega__unavailable { color:#A2385D; font-weight:600; }
+  .m-mega a.m-mega__moment-entry { grid-column:1/-1; display:flex; align-items:center; gap:10px; padding:12px 16px; background:#EEE7DD; border-radius:8px; color:#3B1E3A; }
+  .m-mega__entry-mark { font-size:18px; line-height:1; }
+  html:root .m-mega__moment-entry .m-mega__heading { margin:0; font-size:1rem; }
+  .m-mega__entry-cta { margin-inline-start:auto; display:flex; align-items:center; gap:8px; font-weight:600; font-size:14px; }
+  .m-mega__moment-entry:hover .m-mega__entry-cta { text-decoration:underline; }
+  /* "All brands" follows the last logo on the same line (it used to sit alone at the far edge of the panel), set off by a hairline */
+  .m-mega--brands {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    align-items: center;
+    gap: 16px 32px;
+  }
+
+  .m-mega__logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 32px;
+  }
+
+  .m-mega__logo {
+    display: block;
+  }
+
+  .m-mega__logo img {
+    display: block;
+    inline-size: auto;
+    block-size: 24px;
+    /* The logo files are pearl on transparent; on the light panel they are shown in plum. */
+    filter: brightness(0) saturate(100%) invert(12%) sepia(23%) saturate(1432%) hue-rotate(264deg) brightness(92%);
+  }
+
+  .m-mega__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 44px;
+    padding-inline-start: 32px;
+    border-inline-start: 1px solid var(--m-rule-quiet);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+{% endstylesheet %}

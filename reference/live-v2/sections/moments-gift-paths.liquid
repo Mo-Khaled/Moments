@@ -1,0 +1,134 @@
+{% liquid
+  assign ar = false
+  if request.locale.iso_code == 'ar'
+    assign ar = true
+  endif
+%}
+<section id="GiftShoppingPaths" class="m-gift-paths m-wrap" {% if section.settings.show_intro %}aria-labelledby="gift-path-title-{{ section.id }}"{% else %}aria-label="{% if ar %}طرق اختيار الهدية{% else %}Gift shopping options{% endif %}"{% endif %}>
+  {% if section.settings.show_intro %}
+  <header class="m-gift-paths__head">
+    <h2 id="gift-path-title-{{ section.id }}">{% if ar %}{{ section.settings.heading_ar | escape }}{% else %}{{ section.settings.heading | escape }}{% endif %}</h2>
+    <p>{% if ar %}{{ section.settings.text_ar | escape }}{% else %}{{ section.settings.text | escape }}{% endif %}</p>
+  </header>
+  {% endif %}
+  <div class="m-gift-paths__grid">
+    {% for block in section.blocks %}
+      {% liquid
+        assign active = block.settings.enabled
+        assign target = block.settings.link
+        if block.settings.kind == 'ready' and target == blank
+          assign target = '#ResultsList'
+        endif
+        if target == blank
+          assign active = false
+        endif
+      %}
+      {% unless active or section.settings.show_unavailable %}{% continue %}{% endunless %}
+      <article class="m-gift-path m-gift-path--{{ block.settings.kind }}" {{ block.shopify_attributes }}>
+        {% if block.settings.image != blank %}
+          {{ block.settings.image | image_url: width: 1000 | image_tag: class: 'm-gift-path__image', loading: 'lazy', widths: '320,480,720,1000', sizes: '(min-width: 750px) 24vw, 50vw', alt: '' }}
+        {% else %}
+          <div class="m-gift-path__symbol" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              {% case block.settings.kind %}
+                {% when 'build' %}<path d="M10 28l22-11 22 11-22 12zM10 28v21l22 11 22-11V28M32 40v20M10 28l-5-10 22-11 5 10 5-10 22 11-5 10"/>
+                {% when 'finder' %}<path d="M32 6c0 16-9 25-25 26 16 1 25 10 25 26 0-16 9-25 25-26C41 31 32 22 32 6z"/>
+                {% else %}<rect x="12" y="25" width="40" height="29" rx="2"/><rect x="8" y="18" width="48" height="9" rx="2"/><path d="M32 18v36M32 18C8 18 17-2 32 18c15-20 24 0 0 0z"/>
+              {% endcase %}
+            </svg>
+          </div>
+        {% endif %}
+        <div class="m-gift-path__copy">
+          <h3>{% if ar %}{{ block.settings.title_ar | escape }}{% else %}{{ block.settings.title | escape }}{% endif %}</h3>
+          <p>{% if ar %}{{ block.settings.text_ar | escape }}{% else %}{{ block.settings.text | escape }}{% endif %}</p>
+          {% if active %}
+            <a class="m-gift-path__action" href="{{ target }}">{% if ar %}{{ block.settings.cta_ar | escape }}{% else %}{{ block.settings.cta | escape }}{% endif %}<span aria-hidden="true">{% if ar %}←{% else %}→{% endif %}</span></a>
+          {% else %}
+            {% if block.settings.kind == "finder" %}<span class="m-gift-path__soon">{% if ar %}قريبًا{% else %}Coming soon{% endif %}</span>{% else %}<button class="m-gift-path__action m-gift-path__action--disabled" type="button" disabled>{% if ar %}قريبًا{% else %}Coming soon{% endif %}</button>{% endif %}
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% stylesheet %}
+.m-gift-paths{padding-block:16px 12px;color:#3B1E3A}
+.m-gift-paths__head{margin-block-end:12px;display:grid;gap:3px}
+.m-gift-paths__head h2,.m-gift-paths__head p,.m-gift-path h3,.m-gift-path p{margin:0}
+html body .m-gift-paths__head h2{font-size:clamp(21px,2vw,29px)!important;line-height:1.3!important}
+.m-gift-paths__head p,.m-gift-path p{color:#5E5048;font-size:13px;line-height:1.5}
+.m-gift-paths__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.m-gift-path{display:grid;grid-template-columns:42% minmax(0,1fr);overflow:hidden;border-radius:12px;background:#F3E6E4;border:1px solid #3B1E3A18;min-height:160px}
+.m-gift-path--build{background:#EEE7DF}
+.m-gift-path--finder{grid-column:1/-1;grid-template-columns:100px minmax(0,1fr);background:#EDE5EC;min-height:84px}
+.m-gift-path--ready:only-child{grid-column:1/-1;grid-template-columns:minmax(100px,30%) 1fr}
+.m-gift-path__image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;min-width:0;max-height:190px}
+.m-gift-path__symbol{display:grid;place-items:center;color:#3B1E3A;min-width:0}
+.m-gift-path__symbol svg{width:58px;height:58px}
+.m-gift-path__copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;padding:16px;min-width:0}
+html body .m-gift-path h3{font-size:clamp(18px,1.8vw,24px)!important;line-height:1.25!important;color:#3B1E3A}
+.m-gift-path__action{display:flex;gap:12px;align-items:center;justify-content:center;min-height:44px;background:#3B1E3A;color:#FCFCFA!important;border-radius:6px;padding:7px 12px;text-decoration:none;font-size:13px;text-align:center}
+.m-gift-path__action:focus-visible{outline:2px solid #3B1E3A;outline-offset:3px}
+.m-gift-path__soon{font-size:12px;color:#6B4A63}
+.m-gift-path--finder .m-gift-path__copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.m-gift-path--finder .m-gift-path__copy p{grid-column:1}
+.m-gift-path--finder .m-gift-path__action,.m-gift-path--finder .m-gift-path__soon{grid-column:2;grid-row:1/3}
+@media(max-width:749px){
+.m-gift-paths{padding-block:12px}.m-gift-paths__grid{gap:8px}
+.m-gift-path{grid-template-columns:1fr;grid-template-rows:120px 1fr;min-height:0}
+.m-gift-path__copy{padding:12px 10px;justify-content:flex-start}
+.m-gift-path__image{max-height:120px}
+.m-gift-path__symbol svg{width:48px;height:48px}
+html body .m-gift-path h3{font-size:17px!important}
+.m-gift-path p{font-size:12px}
+.m-gift-path--finder,.m-gift-path--ready:only-child{grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto}
+.m-gift-path--finder .m-gift-path__copy{display:flex}
+.m-gift-path--ready:only-child .m-gift-path__image{max-height:none}
+}
+ .m-gift-paths{scroll-margin-top:90px}.m-gift-path__copy{align-items:flex-start;text-align:start}.m-gift-path--finder .m-gift-path__copy{text-align:start;justify-items:start}.m-gift-path--finder .m-gift-path__soon{justify-self:end}.m-gift-path--finder .m-gift-path__symbol svg{width:38px;height:38px}
+ .m-gift-paths{padding-block:8px 12px}.m-gift-path--finder .m-gift-path__copy{align-content:center}.m-gift-path__action{margin-block-start:auto}@media(max-width:749px){.m-gift-paths{padding-block:4px 10px}.m-gift-path--finder .m-gift-path__copy{justify-content:center}.m-gift-path--finder .m-gift-path__soon{align-self:flex-start}}
+  /* Approved primary card pair: one equal-width, equal-height action slot at the bottom. */
+  .m-gift-paths__grid{align-items:stretch}
+  .m-gift-path:not(.m-gift-path--finder) .m-gift-path__copy{
+    justify-content:flex-start;align-items:stretch;min-height:0;box-sizing:border-box;
+  }
+  .m-gift-path:not(.m-gift-path--finder) .m-gift-path__action{
+    width:100%;box-sizing:border-box;min-height:44px;flex-shrink:0;
+    margin-block-start:auto;align-self:stretch;justify-content:center;
+    font-family:inherit;font-weight:500;line-height:1.3;border:1px solid #3B1E3A;
+  }
+  .m-gift-path__action--disabled{
+    background:transparent;color:#6B4A63!important;border-color:#3B1E3A38!important;
+    cursor:default;opacity:1;
+  }
+  @media(max-width:749px){
+    .m-gift-path:not(.m-gift-path--finder) .m-gift-path__action{font-size:12px;padding:7px 6px;gap:6px}
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name":"Gift shopping paths",
+  "settings":[
+    {"type":"checkbox","id":"show_intro","label":"Show section introduction","default":true},
+    {"type":"checkbox","id":"show_unavailable","label":"Preview coming soon services","default":false},
+    {"type":"text","id":"heading","label":"Heading","default":"Find your way to give."},
+    {"type":"text","id":"heading_ar","label":"Arabic heading","default":"اختار طريقتك في الإهداء."},
+    {"type":"text","id":"text","label":"Intro","default":"A thoughtful gift, made simple."},
+    {"type":"text","id":"text_ar","label":"Arabic intro","default":"كل هدية ليها حكاية، خلّي اختيارها أسهل."}
+  ],
+  "blocks":[{"type":"path","name":"Gift shopping path","settings":[
+    {"type":"select","id":"kind","label":"Path","options":[{"value":"ready","label":"Ready to gift"},{"value":"build","label":"Build a gift"},{"value":"finder","label":"Gift finder"}],"default":"ready"},
+    {"type":"checkbox","id":"enabled","label":"Enable shopping link","default":false},
+    {"type":"image_picker","id":"image","label":"Card image"},
+    {"type":"text","id":"title","label":"English title","default":"Ready to gift"},
+    {"type":"text","id":"title_ar","label":"Arabic title","default":"هدايا جاهزة"},
+    {"type":"textarea","id":"text","label":"English description"},
+    {"type":"textarea","id":"text_ar","label":"Arabic description"},
+    {"type":"text","id":"cta","label":"English button","default":"Explore gifts"},
+    {"type":"text","id":"cta_ar","label":"Arabic button","default":"تسوّق الهدايا"},
+    {"type":"url","id":"link","label":"Destination (ready defaults to product grid)"}
+  ]}],
+  "max_blocks":3,
+  "presets":[{"name":"Gift shopping paths","blocks":[{"type":"path","settings":{"kind":"ready","enabled":true}},{"type":"path","settings":{"kind":"build","title":"Make it yours","title_ar":"كوّن هديتك"}},{"type":"path","settings":{"kind":"finder","title":"Gift finder","title_ar":"ساعدني أختار"}}]}]
+}
+{% endschema %}

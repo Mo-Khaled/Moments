@@ -1,0 +1,12 @@
+{%- if request.page_type == 'index' and section.settings.m_padding_enabled -%}
+  {%- assign target = selector | default: 'section' -%}
+  <style>
+    #shopify-section-{{ section.id }} { --m-edit-top: {{ section.settings.m_padding_desktop_top }}px; --m-edit-bottom: {{ section.settings.m_padding_desktop_bottom }}px; }
+    @media(max-width:749px){#shopify-section-{{ section.id }}{--m-edit-top:{{ section.settings.m_padding_mobile_top }}px;--m-edit-bottom:{{ section.settings.m_padding_mobile_bottom }}px;}}
+    html:root:root body #MainContent > #shopify-section-{{ section.id }} > {{ target }} { padding-block-start:var(--m-edit-top)!important; padding-block-end:var(--m-edit-bottom)!important; margin-block:0!important; }
+    {%- if selector == '.m-all-entry' -%}
+    html:root:root body #MainContent > #shopify-section-{{ section.id }}:has(> .m-all-entry){padding-block-start:var(--m-edit-top)!important;padding-block-end:var(--m-edit-bottom)!important;}
+    html:root:root body #MainContent > #shopify-section-{{ section.id }} > .m-all-entry{padding-block:0!important;margin-block:0!important;}
+    {%- endif -%}
+  </style>
+{%- endif -%}

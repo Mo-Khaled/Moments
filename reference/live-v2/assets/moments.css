@@ -1,0 +1,3191 @@
+/* MOMENTS brand layer.
+   Three token layers: 1 primitive (raw values), 2 semantic (what a value is for), 3 component.
+   Sections, blocks and snippets use semantic or component tokens only, never a hex value.
+   Theme color schemes (Customize > Theme settings > Colors) stay the source of truth for page backgrounds;
+   these tokens cover the brand details the schemes do not. Documented in docs/design-system.md. */
+
+html:root {
+  /* 1. Primitive */
+  --m-plum: #3B1E3A;
+  --m-plum-900: #251224;
+  --m-berry: #B7406A;
+  --m-berry-600: #9E385D;
+  --m-berry-ink: #8A2F52;     /* berry used as text: 5.45:1 on nude, 7.49:1 on pearl */
+  --m-mauve: #9C6B8A;
+  --m-nude: #E9CFC8;
+  --m-nude-deep: #DCB9B0;
+  --m-pearl: #FCFCFA;  /* page white: Soft Off-White from the 2026 brand guide (was #FAF6F2, 2026-11-20) */
+  --m-white: #FFFFFF;
+  --m-taupe: #75665E;
+  --m-taupe-ink: #5E5048;     /* taupe used as text: 7.2:1 on pearl */
+  --m-taupe-light: #E6DED8;
+  --m-text-secondary: #6B4A63;
+
+  --m-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --m-dur-1: 160ms;
+  --m-dur-2: 240ms;
+  --m-dur-3: 360ms;
+
+  /* 2. Semantic */
+  --m-surface: var(--m-pearl);
+  --m-surface-raised: var(--m-white);
+  --m-surface-tint: var(--m-nude);
+  --m-surface-dark: var(--m-plum);
+  --m-text: var(--m-plum);
+  --m-text-muted: var(--m-taupe-ink);
+  --m-text-on-dark: var(--m-pearl);
+  --m-action: var(--m-berry);
+  --m-action-text: var(--m-white);
+  --m-accent-rule: var(--m-berry-ink); /* the identity palette has no gold (2026-10-30): accents are berry-ink on light, nude on dark */
+  --m-accent-on-dark: var(--m-nude);
+  --m-focus: var(--m-berry);  /* focus ring on light surfaces; dark bands set it to pearl */
+  --m-rule-quiet: var(--m-nude-deep);
+  --m-price-sale: var(--m-berry-ink);
+  --m-success: #2E7558;  /* states from the identity kit (03-Colors) */
+  --m-warning: #9A5B00;
+  --m-error: #B3261E;
+  --m-price-compare: var(--m-taupe-ink); /* #5E5048 on pearl: 7:1, was a 0.6 opacity text (about 3:1) */
+
+  /* 3. Component */
+  --m-badge-ink: var(--m-berry-ink);
+  --m-badge-bg: var(--m-surface);
+  --m-badge-ink-muted: var(--m-text-muted);
+  --m-badge-radius: 0;
+  --m-mark-ink: var(--m-plum);
+  --m-mark-body: var(--m-nude);
+  --m-mark-accent: var(--m-berry);
+  --m-mark-gold: var(--m-berry-ink);
+  --m-card-name-first: var(--m-text);
+  --m-card-name-rest: var(--m-text-muted);
+  --m-card-meta: var(--m-text-muted);
+
+  /* Type, per the 2026 brand guide (2026-11-20): Marcellus for headlines, Readex Pro for body and UI, El Messiri for Arabic.
+     El Messiri comes first in both stacks: its file covers Arabic letters only (unicode-range), so Latin falls through to
+     Marcellus or Readex Pro and Arabic never uses Readex Pro's Arabic cut. */
+  --m-font: 'Manrope', 'Readex Pro', system-ui, sans-serif; /* English headings Manrope; Arabic overrides in rtl.css. */
+  --m-font-body: 'Readex Pro', system-ui, sans-serif;
+  --font-body--family: var(--m-font-body);
+  --font-subheading--family: var(--m-font-body);
+  --font-accent--family: var(--m-font-body);
+  --font-heading--family: var(--m-font);
+  --font-heading--weight: 400;
+
+  /* Section spacing: three steps instead of a dozen ranges (2026-10-30) */
+  --m-space-s: clamp(32px, 4vw, 56px);
+  --m-space-m: clamp(48px, 6vw, 96px);
+  --m-space-l: clamp(64px, 8vw, 120px);
+
+  /* Heading sizes from the brand guide: H1 56px and H2 36px on the web, 34px and 26px on phones */
+  --m-h1: clamp(2.125rem, 1.25rem + 2.6vw, 3.5rem);
+  --m-h2: clamp(1.625rem, 1.2rem + 1.1vw, 2.25rem);
+}
+
+/* Arabic: the same stack as English (El Messiri for the Arabic letters), no letter-spacing and no uppercase anywhere (they break Arabic letter joining),
+   roomier line-height. Variables first, then a selector for blocks that set their own spacing.
+   The selectors below are more specific than the theme's single-class rules, so no override flags are needed. */
+html:root[lang="ar"] {
+  --font-heading--weight: 400;
+  --font-body--case: none;
+  --button-text-case: none;
+  --button-text-case-primary: none;
+  --button-text-case-secondary: none;
+}
+
+html[lang="ar"] body {
+  line-height: 1.7;
+}
+
+/* Marcellus has one weight; a faked bold smears it. Emphasis comes from size and case instead.
+   Arabic matches it: El Messiri has real bold weights, which made Arabic read heavier than English (owner request 2026-10-31),
+   so every Arabic text runs at the one regular weight, like English. */
+html {
+  font-synthesis-weight: none;
+}
+
+html[lang="ar"] body,
+html[lang="ar"] body * {
+  font-weight: 500 !important;
+}
+
+/* filter sidebar: the theme's margin is physical (right side), so in Arabic the products touched the filters; 32px on the
+   inner side in either direction */
+@media screen and (min-width: 750px) {
+  .collection-wrapper .facets-block-wrapper--vertical:not(#filters-drawer) {
+    margin: 0 !important;
+    margin-inline-end: 32px !important;
+  }
+}
+
+html[lang="ar"] body :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .custom-typography, .rte) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="ar"] body :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
+  line-height: 1.35;
+}
+
+/* Headings follow the 2026 brand guide: Marcellus, one weight, sentence case as written, no tracking, ending with a full stop
+   (in the copy). Specific enough to win over each section's own title rule; sizes come from --m-h1 and --m-h2 in each section. */
+html:not([lang="ar"]) :is(h1, h2, .h1, .h2, [role="heading"]:is([aria-level="1"], [aria-level="2"])) {
+  font-family: var(--font-heading--family);
+  font-weight: var(--font-heading--weight);
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+/* Sizes from the guide for every page heading in the content, Horizon text blocks included (they carry their own preset sizes) */
+html:root main :is(h1, [role="heading"][aria-level="1"]) {
+  font-size: var(--m-h1);
+}
+
+html:root main :is(h2, [role="heading"][aria-level="2"]) {
+  font-size: var(--m-h2);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* price: sale price in berry ink */
+.price,
+.price__regular,
+product-price .price {
+  font-weight: 600;
+}
+
+.price--on-sale .price-item--sale,
+.price__sale .price-item--last {
+  color: var(--m-price-sale);
+}
+
+/* header logo (inline brand SVG, colored by the header scheme) */
+.m-logo {
+  display: block;
+  height: 26px;
+  width: auto;
+  color: currentcolor;
+}
+
+@media screen and (min-width: 750px) {
+  .m-logo {
+    height: 34px;
+  }
+}
+
+::selection {
+  background: var(--m-nude);
+  color: var(--m-plum);
+}
+
+/* Motion: everything the brand animates ends here under reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --m-dur-1: 0.01ms;
+    --m-dur-2: 0.01ms;
+    --m-dur-3: 0.01ms;
+  }
+}
+
+/* Homepage building blocks (used by sections/moments-*.liquid) ------------------------------ */
+
+/* Page container. One content width and one gutter, shared by the announcement ticker, header, hero copy,
+   brand strip and every section, so all edges line up. They match the theme's own page-width values
+   (90rem of content, 16px gutter, 40px from 750px up). */
+html:root {
+  --m-content: 90rem;
+  --m-gutter: 16px;
+}
+
+@media screen and (min-width: 750px) {
+  html:root {
+    --m-gutter: 40px;
+  }
+}
+
+.m-wrap {
+  inline-size: 100%;
+  max-inline-size: calc(var(--m-content) + 2 * var(--m-gutter));
+  margin-inline: auto;
+  padding-inline: var(--m-gutter);
+}
+
+/* Primary action: berry pill, white text. */
+.m-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 48px;
+  padding-inline: 32px;
+  border-radius: 9999px;
+  background: var(--m-action);
+  color: var(--m-action-text);
+  font-family: var(--font-body--family);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--m-dur-1) var(--m-ease), transform var(--m-dur-1) var(--m-ease);
+}
+
+.m-btn:hover {
+  background: var(--m-berry-600);
+}
+
+.m-btn:active {
+  transform: scale(0.97);
+}
+
+.m-btn:focus-visible,
+.m-link:focus-visible {
+  outline: 2px solid var(--m-focus);
+  outline-offset: 3px;
+}
+
+/* Quiet text link: underlined, no arrow. */
+.m-link {
+  color: inherit;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-underline-offset var(--m-dur-2) var(--m-ease);
+}
+
+.m-link:hover {
+  text-underline-offset: 9px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-btn,
+  .m-link {
+    transition: none;
+  }
+}
+
+/* Struck-through compare-at price (cards, product page, cart): readable, not faded. The base theme fades it
+   with opacity 0.4, which drops it to about 2:1; the colour token is 7:1 on pearl. */
+html .compare-at-price {
+  opacity: 1;
+  color: var(--m-price-compare);
+}
+
+/* Moment tokens: one full-colour field per moment (used by snippets/moment-tile.liquid).
+   ONE tonal recipe in OKLCH (scripts/moment-palette.mjs): field L0.50 C0.12, deep L0.40 C0.10, soft L0.93 C0.035, ink L0.30 C0.07,
+   with a small per-moment lightness and chroma nudge so neighbouring rose and clay hues stay apart (closest pair dE 11.4, checked in the script).
+   All day is the one light moment: a golden sand with plum ink, so it no longer reads as a second brown beside Daily.
+   Hues: Night 300, Gift 338, All day 88, Daily 42, Fresh 152, Love 10. Pearl text on every deep field is 4.8:1 or better; plum on sand is 9:1. */
+html:root {
+  --moment-night: linear-gradient(155deg, #5f4589, #422e62);
+  --moment-night-field: #5f4589;
+  --moment-night-deep: #422e62;
+  --moment-night-soft: #ebe3fc;
+  --moment-night-soft-ink: #33244b;
+  --moment-night-ink: var(--m-pearl);
+  --moment-night-body: color-mix(in oklab, #5f4589 62%, var(--m-pearl));
+  --moment-night-accent: var(--m-nude);
+  --moment-night-gold: var(--m-nude);
+
+  --moment-gift: linear-gradient(155deg, #a44d8e, #7e376c);
+  --moment-gift-field: #a44d8e;
+  --moment-gift-deep: #7e376c;
+  --moment-gift-soft: #f8dff0;
+  --moment-gift-soft-ink: #441e3a;
+  --moment-gift-ink: var(--m-pearl);
+  --moment-gift-body: color-mix(in oklab, #a44d8e 62%, var(--m-pearl));
+  --moment-gift-accent: var(--m-nude);
+  --moment-gift-gold: var(--m-nude);
+
+  --moment-allday: linear-gradient(155deg, #e6c77c, #d0ad54);
+  --moment-allday-field: #e6c77c;
+  --moment-allday-deep: #d0ad54;
+  --moment-allday-soft: #f7eed8;
+  --moment-allday-soft-ink: #3c2b00;
+  --moment-allday-ink: var(--m-plum);
+  --moment-allday-body: color-mix(in oklab, #e6c77c 62%, var(--m-pearl));
+  --moment-allday-accent: var(--m-berry-ink);
+  --moment-allday-gold: var(--m-berry-ink);
+
+  --moment-daily: linear-gradient(155deg, #9c5132, #753a22);
+  --moment-daily-field: #9c5132;
+  --moment-daily-deep: #753a22;
+  --moment-daily-soft: #fee1d6;
+  --moment-daily-soft-ink: #4a200e;
+  --moment-daily-ink: var(--m-pearl);
+  --moment-daily-body: color-mix(in oklab, #9c5132 62%, var(--m-pearl));
+  --moment-daily-accent: var(--m-nude);
+  --moment-daily-gold: var(--m-nude);
+
+  --moment-fresh: linear-gradient(155deg, #1a763f, #0a562b);
+  --moment-fresh-field: #1a763f;
+  --moment-fresh-deep: #0a562b;
+  --moment-fresh-soft: #d8efdd;
+  --moment-fresh-soft-ink: #0a371b;
+  --moment-fresh-ink: var(--m-pearl);
+  --moment-fresh-body: color-mix(in oklab, #1a763f 62%, var(--m-pearl));
+  --moment-fresh-accent: var(--m-nude);
+  --moment-fresh-gold: var(--m-nude);
+
+  --moment-love: linear-gradient(155deg, #921f3f, #6a0628);
+  --moment-love-field: #921f3f;
+  --moment-love-deep: #6a0628;
+  --moment-love-soft: #fedfe2;
+  --moment-love-soft-ink: #4a1d26;
+  --moment-love-ink: var(--m-pearl);
+  --moment-love-body: color-mix(in oklab, #921f3f 62%, var(--m-pearl));
+  --moment-love-accent: var(--m-nude);
+  --moment-love-gold: var(--m-nude);
+
+  /* Weddings & Eid (2026-10-30): the festive sand of the retired All day, plum ink */
+  --moment-occasions: var(--moment-allday);
+  --moment-occasions-field: var(--moment-allday-field);
+  --moment-occasions-deep: var(--moment-allday-deep);
+  --moment-occasions-soft: var(--moment-allday-soft);
+  --moment-occasions-soft-ink: var(--moment-allday-soft-ink);
+  --moment-occasions-ink: var(--m-plum);
+  --moment-occasions-body: var(--moment-allday-body);
+  --moment-occasions-accent: var(--m-berry-ink);
+  --moment-occasions-gold: var(--m-berry-ink);
+
+  /* Winter nights (2026-10-30): same recipe, hue 250, a deep blue (pearl on field 5.6:1, on deep 8.5:1) */
+  --moment-winter: linear-gradient(155deg, #2266a4, #124a7b);
+  --moment-winter-field: #2266a4;
+  --moment-winter-deep: #124a7b;
+  --moment-winter-soft: #d7eaff;
+  --moment-winter-soft-ink: #0d2f4f;
+  --moment-winter-ink: var(--m-pearl);
+  --moment-winter-body: color-mix(in oklab, #2266a4 62%, var(--m-pearl));
+  --moment-winter-accent: var(--m-nude);
+  --moment-winter-gold: var(--m-nude);
+
+  /* Home & Bakhoor (2026-11-23): not a moment, its own tone, a smoky resin olive (hue ~70), pearl on field 5.3:1 */
+  --moment-home: linear-gradient(155deg, #6f6230, #4f4520);
+  --moment-home-field: #6f6230;
+  --moment-home-deep: #4f4520;
+  --moment-home-soft: #efe9cf;
+  --moment-home-soft-ink: #322b10;
+  --moment-home-ink: var(--m-pearl);
+  --moment-home-body: color-mix(in oklab, #6f6230 62%, var(--m-pearl));
+  --moment-home-accent: var(--m-nude);
+  --moment-home-gold: var(--m-nude);
+}
+
+/* The active moment. The hero script sets data-moment on <html>; everything that should follow the moment reads
+   --m-live (accent colour), --m-live-ink (text on it) and --m-live-soft (a light surface tint). Colour and opacity
+   transitions only. Without JS the page opens on Night. */
+html:root {
+  --m-live: var(--m-plum);
+  --m-live-ink: var(--m-pearl);
+  --m-live-soft: color-mix(in srgb, var(--m-live) 14%, var(--m-pearl));
+  --m-live-line: var(--m-nude);
+}
+
+html[data-moment='night'] { --m-live: var(--moment-night-deep); --m-live-ink: var(--m-pearl); --m-live-line: var(--m-nude); }
+html[data-moment='gift'] { --m-live: var(--moment-gift-deep); --m-live-ink: var(--m-pearl); --m-live-line: var(--m-nude); }
+html[data-moment='allday'] { --m-live: var(--moment-allday-deep); --m-live-ink: var(--m-plum); --m-live-line: var(--m-plum); }
+html[data-moment='daily'] { --m-live: var(--moment-daily-deep); --m-live-ink: var(--m-pearl); --m-live-line: var(--m-nude); }
+html[data-moment='fresh'] { --m-live: var(--moment-fresh-deep); --m-live-ink: var(--m-pearl); --m-live-line: var(--m-nude); }
+html[data-moment='love'] { --m-live: var(--moment-love-deep); --m-live-ink: var(--m-pearl); --m-live-line: var(--m-nude); }
+html[data-moment='occasions'] { --m-live: var(--moment-occasions-deep); --m-live-ink: var(--m-plum); --m-live-line: var(--m-plum); }
+html[data-moment='winter'] { --m-live: var(--moment-winter-deep); --m-live-ink: var(--m-pearl); --m-live-line: var(--m-nude); }
+
+/* Registered so the accent can transition (an unregistered custom property switches instantly). */
+@property --m-live {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #3b1e3a;
+}
+
+@property --m-live-line {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #E9CFC8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    transition: --m-live var(--m-dur-3) var(--m-ease), --m-live-line var(--m-dur-3) var(--m-ease);
+  }
+}
+
+/* Tone classes: map a moment's tokens to the generic tile variables. Used by the tiles and the hero slides. */
+.m-tone--night {
+  --tile-bg: var(--moment-night);
+  --tile-ink: var(--moment-night-ink);
+  --tile-body: var(--moment-night-body);
+  --tile-accent: var(--moment-night-accent);
+  --tile-gold: var(--moment-night-gold);
+}
+
+.m-tone--gift {
+  --tile-bg: var(--moment-gift);
+  --tile-ink: var(--moment-gift-ink);
+  --tile-body: var(--moment-gift-body);
+  --tile-accent: var(--moment-gift-accent);
+  --tile-gold: var(--moment-gift-gold);
+}
+
+.m-tone--allday {
+  --tile-bg: var(--moment-allday);
+  --tile-ink: var(--moment-allday-ink);
+  --tile-body: var(--moment-allday-body);
+  --tile-accent: var(--moment-allday-accent);
+  --tile-gold: var(--moment-allday-gold);
+}
+
+.m-tone--daily {
+  --tile-bg: var(--moment-daily);
+  --tile-ink: var(--moment-daily-ink);
+  --tile-body: var(--moment-daily-body);
+  --tile-accent: var(--moment-daily-accent);
+  --tile-gold: var(--moment-daily-gold);
+}
+
+.m-tone--fresh {
+  --tile-bg: var(--moment-fresh);
+  --tile-ink: var(--moment-fresh-ink);
+  --tile-body: var(--moment-fresh-body);
+  --tile-accent: var(--moment-fresh-accent);
+  --tile-gold: var(--moment-fresh-gold);
+}
+
+.m-tone--love {
+  --tile-bg: var(--moment-love);
+  --tile-ink: var(--moment-love-ink);
+  --tile-body: var(--moment-love-body);
+  --tile-accent: var(--moment-love-accent);
+  --tile-gold: var(--moment-love-gold);
+}
+
+.m-tone--occasions {
+  --tile-bg: var(--moment-occasions);
+  --tile-ink: var(--moment-occasions-ink);
+  --tile-body: var(--moment-occasions-body);
+  --tile-accent: var(--moment-occasions-accent);
+  --tile-gold: var(--moment-occasions-gold);
+}
+
+.m-tone--home {
+  --tile-bg: var(--moment-home);
+  --tile-ink: var(--moment-home-ink);
+  --tile-body: var(--moment-home-body);
+  --tile-accent: var(--moment-home-accent);
+  --tile-gold: var(--moment-home-gold);
+}
+
+.m-tone--winter {
+  --tile-bg: var(--moment-winter);
+  --tile-ink: var(--moment-winter-ink);
+  --tile-body: var(--moment-winter-body);
+  --tile-accent: var(--moment-winter-accent);
+  --tile-gold: var(--moment-winter-gold);
+}
+
+/* Outlined action, for the second button next to .m-btn on a dark or photographic surface. */
+.m-btn--outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentcolor;
+  color: var(--m-pearl);
+}
+
+.m-btn--outline:hover {
+  background: var(--m-pearl);
+  color: var(--m-plum);
+}
+
+/* Header: search as a pill on desktop (icon only on phones). One hairline under the header. */
+.search-modal__label {
+  display: none;
+}
+
+@media screen and (min-width: 1100px) {
+  .search-action .search-modal__button {
+    inline-size: auto;
+    min-inline-size: 200px;
+    justify-content: flex-start;
+    gap: 10px;
+    padding-inline: 14px 20px;
+    border: 1px solid var(--m-rule-quiet);
+    border-radius: 9999px;
+    color: var(--m-text-muted);
+  }
+
+  .search-action .search-modal__label {
+    display: inline;
+    font-size: 0.875rem;
+  }
+
+  /* the icon's 44px tap box (right for the icon-only button) left 21px of air before the word; in the pill the pill is the target */
+  .search-action .search-modal__button .svg-wrapper {
+    inline-size: auto;
+    block-size: auto;
+  }
+
+  /* the 44px icon box used to set the pill's height; without it the pill keeps that height and gets a little wider */
+  .search-action .search-modal__button {
+    min-block-size: 44px;
+    min-inline-size: 240px;
+  }
+}
+
+/* over the hero (transparent header): pearl text, a soft nude edge and a light deep-plum fill so the pill reads on plum or a photograph */
+@media screen and (min-width: 1100px) {
+  .header[transparent]:not([data-sticky-state='active']) .search-action .search-modal__button {
+    border-color: rgb(233 207 200 / 0.55);
+    background: rgb(37 18 36 / 0.35);
+    color: var(--m-pearl);
+  }
+}
+
+/* search-button raises the specificity over the theme's own negative margins (they pulled the EN/AR pill onto the search pill) */
+@media screen and (min-width: 750px) {
+  .header__column--right search-button.search-action {
+    margin-inline: 0 12px;
+  }
+}
+
+/* No layout shift from the header menu: until the overflow script has run, keep the menu on one clipped row instead of
+   letting it wrap onto extra rows and collapse later (at 750 to 1100px that pushed the whole page down by about 75px). */
+header-menu overflow-list[defer]::part(list) {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+/* The cart button carries padding around its icon; pull the actions column out so the icon lines up with the content edge. */
+@media screen and (min-width: 750px) {
+  .header__column--right {
+    margin-inline-end: -11px;
+  }
+}
+
+/* Visually hidden, still read by screen readers. */
+.m-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  list-style: none;
+}
+
+/* Gifts: an accent link in the primary navigation (a direct link, no panel). */
+.menu-list__link--accent .menu-list__link-title {
+  color: var(--m-berry-ink);
+  font-weight: 500;
+}
+
+/* over the hero (transparent header, not yet sticky) the accent link is nude: berry ink on plum or on a photograph is too dark */
+.header[transparent]:not([data-sticky-state='active']) .menu-list__link--accent .menu-list__link-title {
+  color: var(--m-nude);
+}
+
+/* a menu panel open over the hero turns the header light: the accent link and the search pill go back to their normal colours
+   (owner screenshot 2026-11-08: "Make a bundle" unreadable on the light header) */
+.header[transparent]:not([data-sticky-state='active']):has(
+    .mega-menu__list:hover,
+    .menu-list__link[aria-haspopup]:is(:hover, [aria-expanded='true'], [data-animating])
+  )
+  .menu-list__link--accent
+  .menu-list__link-title {
+  color: var(--m-berry-ink);
+}
+
+@media screen and (min-width: 1100px) {
+  .header[transparent]:not([data-sticky-state='active']):has(
+      .mega-menu__list:hover,
+      .menu-list__link[aria-haspopup]:is(:hover, [aria-expanded='true'], [data-animating])
+    )
+    .search-action
+    .search-modal__button {
+    border-color: var(--m-rule-quiet);
+    background: transparent;
+    color: var(--m-text-muted);
+  }
+}
+
+/* Product cards: the bottle is never cropped. Images sit contained on a backdrop token inside the card frame. */
+html:root {
+  --m-card-backdrop: var(--m-surface-raised);
+}
+
+.card-gallery {
+  background: var(--m-card-backdrop);
+}
+
+.card-gallery,
+.card-gallery .product-media-container,
+.card-gallery slideshow-slide,
+.card-gallery .slideshow-slide {
+  --product-media-fit: contain;
+}
+
+.card-gallery .product-media-container.media-fit img,
+.card-gallery .product-media__image,
+.card-gallery product-media img,
+.card-gallery img {
+  object-fit: contain;
+}
+
+html:root {
+  --m-radius-card: 16px;
+}
+
+/* Ghost action: an outlined pill that fills on hover. */
+.m-btn--ghost {
+  border: 0;
+  background: transparent;
+  color: var(--m-plum);
+  box-shadow: inset 0 0 0 1.5px var(--m-plum);
+  cursor: pointer;
+}
+
+.m-btn--ghost:hover {
+  background: var(--m-plum);
+  color: var(--m-pearl);
+}
+
+
+/* Editor-only draft labels and the berry accent word used in two-weight headings. */
+.m-draft {
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px dashed var(--m-berry-ink);
+  color: var(--m-berry-ink);
+  font-size: 0.75rem;
+  inline-size: fit-content;
+}
+
+.m-accent {
+  color: var(--m-berry-ink);
+}
+
+
+/* ---------- Product carousels (best sellers and every product list set to "carousel") ----------
+   Inside the shared content width with equal gutters, an exact number of cards per breakpoint (4, 3, 2, and 1.15 as an intentional peek on
+   phones), a token gap, and one backdrop token for every card. The arrows live in the section header beside "View all" (see
+   snippets/moments-carousel-controls.liquid). */
+html:root {
+  --m-card-gap: 20px;
+  --m-cols: 1.15;
+  --m-cols-whole: 2;
+}
+
+@media screen and (min-width: 750px) {
+  html:root { --m-cols: 2; --m-cols-whole: 2; }
+}
+
+@media screen and (min-width: 990px) {
+  html:root { --m-cols: 3; --m-cols-whole: 3; }
+}
+
+.section-resource-list .resource-list.resource-list__carousel {
+  inline-size: 100%;
+  max-inline-size: calc(var(--m-content) + 2 * var(--m-gutter));
+  margin-inline: auto;
+}
+
+.section-resource-list .resource-list__carousel > slideshow-component > slideshow-container > slideshow-slides {
+  gap: var(--m-card-gap);
+  /* Desktop: the scroller is inset by the gutter, so it clips exactly at the content edge and no card is ever cut off. */
+  margin-inline: var(--m-gutter);
+  inline-size: calc(100% - 2 * var(--m-gutter));
+  padding-inline: 0;
+  scroll-padding-inline: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .section-resource-list .resource-list__carousel > slideshow-component > slideshow-container > slideshow-slides {
+    /* Phones: the next card peeks past the gutter on purpose (1.15 cards). */
+    margin-inline: 0;
+    inline-size: 100%;
+    padding-inline: var(--m-gutter);
+    scroll-padding-inline: var(--m-gutter);
+  }
+}
+
+.section-resource-list .resource-list__carousel slideshow-slide.resource-list__slide {
+  flex: 0 0 calc((100% - (var(--m-cols-whole) - 1) * var(--m-card-gap)) / var(--m-cols));
+  inline-size: calc((100% - (var(--m-cols-whole) - 1) * var(--m-card-gap)) / var(--m-cols));
+  min-inline-size: 0;
+  max-inline-size: none;
+  scroll-snap-align: start;
+}
+
+/* The carousel's own overlaid arrows are replaced by the header controls. */
+.section-resource-list .resource-list__carousel slideshow-arrows {
+  display: none;
+}
+
+.m-carousel-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.m-carousel-controls {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.m-carousel-controls button {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid currentcolor;
+  border-radius: 9999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color var(--m-dur-1) var(--m-ease), opacity var(--m-dur-1) var(--m-ease);
+}
+
+.m-carousel-controls button:hover:not([disabled]) {
+  background: var(--m-plum);
+  border-color: var(--m-plum);
+  color: var(--m-pearl);
+}
+
+.m-carousel-controls button[disabled] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.m-carousel-controls button:focus-visible {
+  outline: 2px solid var(--m-plum);
+  outline-offset: 2px;
+}
+
+.m-carousel-controls [data-dir='prev'] .m-chevron {
+  transform: scaleX(-1);
+}
+
+html[dir='rtl'] .m-carousel-controls [data-dir='prev'] .m-chevron {
+  transform: none;
+}
+
+html[dir='rtl'] .m-carousel-controls [data-dir='next'] .m-chevron {
+  transform: scaleX(-1);
+}
+
+/* One backdrop token for every card, whatever backdrop the photo came with: the photo is multiplied onto the token and lifted a little
+   so a light grey backdrop and a white one both land on the same colour. The bottle stays contained with even padding. */
+html:root {
+  --m-card-backdrop: var(--m-pearl);
+}
+
+.card-gallery {
+  isolation: isolate;
+  background: var(--m-card-backdrop);
+}
+
+.card-gallery img {
+  box-sizing: border-box;
+  padding: 3%;
+  mix-blend-mode: multiply;
+  filter: brightness(1.09);
+}
+
+/* Phones: the header may wrap, the title never breaks into two lines. */
+@media screen and (max-width: 749px) {
+  .section-resource-list__header .layout-panel-flex {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .section-resource-list__header .text-block h2 {
+    white-space: nowrap;
+  }
+
+  .m-carousel-end {
+    margin-inline-start: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-carousel-controls button {
+    transition: none;
+  }
+}
+
+/* Header panels close at once: the theme's 200ms clip and background transitions left the old panel (headings and tile tops) hanging over the hero. */
+.menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu,
+.overflow-menu::after {
+  transition: none;
+}
+
+.menu-list__list-item:has([aria-expanded='true']) > .menu-list__submenu {
+  transition: clip-path var(--submenu-animation-speed) var(--ease-out-cubic);
+}
+
+/* Muted text (the product count, filter labels, small captions) was foreground at 60% opacity, 4.0:1 on pearl.
+   One token, 78%: 6:1 on pearl, still clearly quieter than the main text. */
+html:root {
+  --opacity-subdued-text: 0.78;
+}
+
+/* The scheme token behind filter labels and the product count was 60% (4.0:1). Same 78%. It is set per colour scheme, so it is set on the scheme classes too. */
+html:root:root,
+html:root:root [class*="color-scheme-"] {
+  --color-foreground-muted: rgb(var(--color-foreground-rgb) / 0.78);
+}
+
+/* Focus ring colour on dark surfaces (the moment fields and the footer; the page itself is white since 2026-11-20) */
+:is(.hgb, .m-tile, .shopify-section-group-footer-group, .shopify-section-group-footer-group .color-scheme-3) {
+  --m-focus: var(--m-pearl);
+}
+
+/* Page text (main-page, policies, articles): on the same content edge as every other section, with a readable measure,
+   instead of a narrow column centred on the page. */
+.section.page-width-content {
+  --page-content-width: var(--narrow-page-width);
+}
+
+.section.page-width-content > .section-content-wrapper {
+  max-inline-size: 48rem;
+}
+
+/* Cart drawer: "View cart" beside the title, an outlined berry pill (the secondary partner of the filled Check out pill).
+   The close button is position: fixed in the base theme, so it sat on top of the link; in this header it joins the row instead. */
+.cart-drawer__header .cart-drawer__close-button {
+  position: static;
+  flex: none;
+}
+
+.cart-drawer__view-cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 40px;
+  padding-inline: 18px;
+  margin-inline-start: auto;
+  margin-inline-end: 12px;
+  border: 1px solid var(--m-berry-ink);
+  border-radius: 9999px;
+  color: var(--m-berry-ink);
+  font-family: var(--font-body--family);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--m-dur-1) var(--m-ease), color var(--m-dur-1) var(--m-ease), transform var(--m-dur-1) var(--m-ease);
+}
+
+.cart-drawer__view-cart:hover {
+  background: var(--m-berry-ink);
+  color: var(--m-action-text);
+}
+
+.cart-drawer__view-cart:active {
+  transform: scale(0.97);
+}
+
+.cart-drawer__view-cart:focus-visible {
+  outline: 2px solid var(--m-focus);
+  outline-offset: 3px;
+}
+
+/* Product form error ("The maximum quantity of this item is already in your cart"): it is a flex item of the buy-buttons row,
+   so it sat beside the quantity box, top-aligned, half a line too high (owner screenshot 2026-10-30). It takes a row of its own,
+   between the quantity box and the buttons, with the icon centred on the text. */
+.product-form-buttons > .product-form-text__error {
+  flex: 1 0 100%;
+  min-width: 0;
+  align-items: center;
+  margin-block: 0;
+  color: var(--m-berry-ink);
+  font-size: 0.875rem;
+}
+
+/* Header menus over the page (owner screenshots 2026-10-30):
+   - the header and the page's sticky parts (the collection filter bar) were both at z-index 8, so the later one in the page painted
+     over the open mega panel (a pale band across the moment tiles); the header group is one level above;
+   - the menu's background layer drew its drop shadow up to 100px outside its clip, and Chrome did not repaint that area when the
+     panel closed (a strip of tiles left under the header); the panel keeps its own shadow, the background layer has none. */
+html:root:root #header-group > .header-section {
+  z-index: calc(var(--layer-sticky) + 1);
+}
+
+html:root:root .overflow-menu::after {
+  box-shadow: none;
+}
+
+/* ---------- Colour flow: a white page, one plum footer (2026-11-20) ----------
+   The page is white end to end (Soft Off-White #FCFCFA, brand guide 2026). The only dark surface is the footer group, which stays plum.
+   The footer opens with a fade strip (::before on its first section, --blend tall) from the page white into plum, interpolated in
+   oklab, so there is no hard line where the page meets the footer. The strip is its own box above the footer content: no text sits in
+   the fade and nothing overlaps. Every other band is light, so no other join needs a strip. */
+html:root {
+  --blend: 160px;
+  --s-plum: #3B1E3A;
+  --s-pearl: #FCFCFA;
+}
+
+@media screen and (max-width: 749px) {
+  html:root {
+    --blend: 112px;
+  }
+}
+
+/* Footer step (owner 2026-11-20): NO fade. One solid middle tone (the footer plum lightened with white) sits between the white page and
+   the plum footer, so the page never jumps from white to plum in one edge. Where the last section of the page is the email signup,
+   that section IS the middle band (full width, tinted). On pages without a signup, a plain tinted strip does the same job. */
+html:root {
+  --m-step: #E9E1E7;
+  --m-step-strip: 40px;
+}
+
+.shopify-section:has(email-signup-block) > .section-background,
+.shopify-section:has(email-signup-block) > .section {
+  background-color: var(--m-step) !important;
+}
+
+main:not(:has(> .shopify-section:last-child email-signup-block)) + .shopify-section-group-footer-group::before {
+  content: '';
+  display: block;
+  block-size: var(--m-step-strip);
+  background: var(--m-step);
+}
+
+@media (forced-colors: active) {
+  .shopify-section::before {
+    display: none;
+  }
+}
+
+/* ---------- White page: bands that were dark now read on white (2026-11-20) ----------
+   Sections set to the dark schemes (scheme-3 plum, scheme-5 deep) inside the page body take the light scheme's colours; the footer
+   group keeps them. The hero, brand strip, Shop by Moment, story and steps are restyled in their own section files. */
+
+/* ---------- Product card: immune to colour-scheme differences ----------
+   Real browsers can adapt colours that a headless test never sees (Chrome's auto dark mode, a forced scheme, an extension, a scheme class
+   from a different section leaking onto the card). The card's text area therefore states its own colours: `color-scheme: only light`
+   (also on the page, plus the meta tag in theme.liquid), explicit scheme variables on the card and on every scheme class inside it, and an
+   explicit surface and text colour with enough specificity to beat any `.color-scheme-N` rule. Plum text on pearl is 14:1. */
+html:root {
+  color-scheme: only light;
+}
+
+html:root:root product-card,
+html:root:root product-card .product-card__content,
+html:root:root product-card [class*='color-scheme-'] {
+  color-scheme: only light;
+  --color-background: #FCFCFA;
+  --color-background-rgb: 252 252 250;
+  --color-foreground: #3B1E3A;
+  --color-foreground-rgb: 59 30 58;
+  --color-foreground-heading: #3B1E3A;
+  --color-foreground-heading-rgb: 59 30 58;
+  --color-foreground-muted: #5E5048;
+  --color-border: #DCB9B0;
+  --color-border-rgb: 220 185 176;
+}
+
+html:root:root product-card .product-card__content {
+  background-color: #FCFCFA;
+  color: #3B1E3A;
+}
+
+/* ---------- Product card: one bordered container, shared by every placement ----------
+   Home carousels, collections, search, bundle, recommendations and the cart all render snippets/product-card.liquid, so this is the one
+   place the card is styled. The card is a bordered, clipped container (nothing can draw outside it) on a surface a shade lighter than the
+   page; the image frame spans its full width on a tinted backdrop; the badge and the add button sit INSIDE the frame, 12px from its edges
+   (logical properties, so RTL mirrors); the text area has the card's own padding and the price is pinned to the bottom so cards in a row end
+   level without dead space. Hover and keyboard focus lift 4px (transform only) and darken the border. */
+html:root {
+  --m-card-surface: #FFFDFB;
+  --m-card-border: #D9BFB6;
+  --m-card-border-strong: #A98A9C;
+  --m-card-frame: #FFFDFB;   /* the same as the card surface: photos with a baked-in light backdrop show no box inside the card */
+  --m-card-pad: 14px;
+  --m-card-inset: 12px;
+  --m-card-backdrop: var(--m-card-frame);
+}
+
+@media screen and (max-width: 749px) {
+  html:root {
+    /* 1.04 cards: the card is about 84% of the phone width and the next one peeks. */
+    --m-cols: 1.04;
+  }
+}
+
+html:root:root product-card {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  border: 1px solid var(--m-card-border);
+  border-radius: var(--m-radius-card);
+  background: var(--m-card-surface);
+  overflow: clip;
+  transition: transform var(--m-dur-2) var(--m-ease), box-shadow var(--m-dur-2) var(--m-ease), border-color var(--m-dur-2) var(--m-ease);
+}
+
+html:root:root product-card .product-card__content {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  gap: 0;
+  background-color: var(--m-card-surface);
+}
+
+html:root:root product-card .card-gallery {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--m-card-frame);
+}
+
+/* text area. The theme nests the text in wrappers that carry 24px of their own padding, and on some placements the meta row is a direct child of
+   the card content. Both shapes end up the same: wrappers above the meta row are padding-free and fill the free height, the wrapper that holds
+   the meta row carries the card's padding, and the price block sits at the bottom, so cards in a row end level with no dead space. */
+html:root:root product-card .product-card__content {
+  padding: 0;
+  border: 0;
+}
+
+html:root:root product-card .product-card__content > :not(.card-gallery):not(.card-meta):has(.card-meta) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 0;
+  padding: 0;
+}
+
+html:root:root product-card :has(> .card-meta):not(.product-card__content) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 0;
+  padding: 12px var(--m-card-pad) var(--m-card-pad);
+}
+
+html:root:root product-card :has(> .card-meta):not(.product-card__content) > * {
+  padding-inline: 0;
+}
+
+/* meta row as a direct child of the content */
+html:root:root product-card .product-card__content > .card-meta {
+  padding: 12px var(--m-card-pad) 0;
+}
+
+html:root:root product-card .product-card__content > :not(.card-gallery):not(.card-meta):not(.product-card__link):not(.product-grid-view-zoom-out--details):not(:has(.card-meta)):not(.contents) {
+  padding-inline: var(--m-card-pad);
+}
+
+/* the name block lives in a display:contents link, which cannot carry padding: inset its block instead */
+html:root:root product-card .product-card__content > .contents > * {
+  margin-inline: var(--m-card-pad);
+}
+
+html:root:root product-card .product-card__content > product-price {
+  padding-block-end: var(--m-card-pad);
+}
+
+html:root:root product-card product-price {
+  margin-block-start: auto;
+  padding-block-start: 8px;
+}
+
+/* overlays live inside the frame */
+html:root:root product-card .product-badges--top-left,
+html:root:root product-card .product-badges {
+  inset-block-start: var(--m-card-inset);
+  inset-inline-start: var(--m-card-inset);
+  inset-inline-end: auto;
+  inset-block-end: auto;
+  max-inline-size: calc(100% - 2 * var(--m-card-inset));
+}
+
+html:root:root product-card .product-badges__badge {
+  max-inline-size: 100%;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+html:root:root product-card quick-add-component.quick-add {
+  inset: var(--m-card-inset);
+}
+
+html:root:root product-card .quick-add__button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+
+/* states: hover and keyboard focus lift 4px and darken the border; selected (in a bundle) is berry */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:root:root product-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--m-card-border-strong);
+    box-shadow: 0 14px 24px -16px rgb(59 30 58 / 0.35);
+  }
+}
+
+html:root:root product-card:has(.product-card__link:focus-visible) {
+  border-color: var(--m-plum);
+  outline: 2px solid var(--m-berry);
+  outline-offset: 2px;
+}
+
+html:root:root product-card[data-selected] {
+  border-color: var(--m-berry);
+  box-shadow: inset 0 0 0 1px var(--m-berry);
+}
+
+/* grid and carousel cells give the card the full cell height so a row ends level */
+html:root:root .product-grid__item,
+html:root:root .resource-list__slide {
+  display: flex;
+  flex-direction: column;
+}
+
+html:root:root .product-grid__item > product-card,
+html:root:root .resource-list__slide > product-card,
+html:root:root .resource-list__slide > * {
+  flex: 1 1 auto;
+}
+
+@media (forced-colors: active) {
+  html:root:root product-card {
+    border-color: CanvasText;
+  }
+}
+
+/* One layout for every placement: the theme's recommendation cards add a full-width buy-buttons block and centre the text. The card already has the
+   round add button inside the frame, so the in-flow block is hidden; the frame never shrinks; text and prices start at the inline start. */
+html:root:root product-card .buy-buttons-block {
+  display: none;
+}
+
+html:root:root product-card .product-card__content,
+html:root:root product-card .product-card__content :is(.group-block, .group-block-content, .text-block, .price-container, .card-meta) {
+  text-align: start;
+}
+
+html:root:root product-card .product-card__content :is(.group-block-content, .price-container) {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+html:root:root product-card .card-gallery img,
+html:root:root product-card .card-gallery .product-media-container {
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Recommendation cards add a second brand (a centred rich-text heading) and centre the name and prices. The brand shows once, in the moment row;
+   every text block starts at the inline start. */
+html:root:root product-card .group-block-content > rte-formatter {
+  display: none;
+}
+
+html:root:root product-card .product-card__content :is(p, h3, h4, h5, h6, span) {
+  text-align: start;
+}
+
+html:root:root product-card .product-card__content :is(.text-block, product-price, .price-wrapper) {
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: start;
+}
+
+/* One frame shape for every card: square, whatever ratio the section was set to (the packshot is contained and centred inside it). */
+html:root:root product-card .card-gallery {
+  --gallery-aspect-ratio: 1 !important;
+  aspect-ratio: 1 / 1;
+}
+
+/* Page numbers (collections and search): 44px targets, round, brand type; the current page is a plum disc. */
+html:root:root .pagination {
+  --pagination-size: 44px;
+  --pagination-radius: 22;
+
+  margin-block: clamp(32px, 5vw, 56px) clamp(8px, 2vw, 24px);
+}
+
+html:root:root .pagination__link {
+  font-size: 1rem;
+  color: var(--m-plum);
+}
+
+html:root:root .pagination__link--current {
+  color: var(--m-pearl);
+}
+
+html:root:root .pagination__link--disabled {
+  opacity: 0.4;
+}
+
+/* ---------- Cart page ----------
+   Line items are cards (same edge, radius and surface as the product cards), the packshot sits contained on the frame token, the moment label and brand
+   show once, and the summary is a sticky card beside them (stacked on phones, with a pinned checkout bar). Scoped to .cart-page so the cart drawer is unchanged. */
+html:root:root .cart-page .cart-items__table-row {
+  padding: 14px;
+  margin-block-end: 12px;
+  border: 1px solid var(--m-card-border);
+  border-radius: var(--m-radius-card);
+  background: var(--m-card-surface);
+}
+
+html:root:root .cart-page .cart-items--dividers .cart-items__table-row,
+html:root:root .cart-page .cart-items--dividers .cart-items__table-row:last-child,
+html:root:root .cart-page .cart-items__table-row:last-child {
+  padding: 14px;
+  border: 1px solid var(--m-card-border);
+  margin-block-end: 12px;
+}
+
+/* cart drawer and cart page: the packshot has the card corner too (owner 2026-11-28: no sharp corners) */
+html:root:root .cart-items__media-container,
+html:root:root .cart-items__media-image {
+  border-radius: var(--m-radius-box, 12px);
+  overflow: clip;
+}
+
+html:root:root .cart-page .cart-items__media-container {
+  border-radius: 12px;
+  background: var(--m-card-frame);
+  overflow: clip;
+}
+
+html:root:root .cart-page .cart-items__media-image {
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+html:root:root .cart-page .cart-items__details {
+  color: var(--m-text-muted);
+}
+
+html:root:root .cart-page .cart-items__title {
+  color: var(--m-plum);
+  font-family: var(--font-heading--family);
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+html:root:root .cart-page .cart-items__details .card-meta {
+  margin-block-end: 8px;
+}
+
+html:root:root .cart-page .cart-items__price {
+  color: var(--m-plum);
+  font-weight: 600;
+}
+
+/* summary: a sticky card on desktop */
+html:root:root .cart-page__summary {
+  padding: clamp(16px, 2.4vw, 24px);
+  border: 1px solid var(--m-card-border);
+  border-radius: var(--m-radius-card);
+  background: var(--m-card-surface);
+}
+
+html:root:root .cart-page__summary .cart__summary-totals {
+  display: grid;
+  gap: 14px;
+}
+
+@media screen and (min-width: 750px) {
+  html:root:root .cart-page__summary {
+    display: block;
+    block-size: auto;
+    align-self: start;
+    position: sticky;
+    inset-block-start: 100px;
+  }
+}
+
+/* the claims we may make, and nothing else */
+.m-cart-claims {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  color: var(--m-text-muted);
+}
+
+.m-cart-claims li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.m-cart-claims__icon {
+  display: inline-flex;
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--m-berry-ink);
+  --icon-stroke-width: 1.5px;
+}
+
+.m-cart-claims__icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.m-cart-claims a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+/* the pinned checkout bar, phones only */
+.m-cart-bar {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .cart-page .m-cart-bar {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-block-start: 1px solid var(--m-card-border);
+    background: var(--m-pearl);
+  }
+
+  .m-cart-bar__total {
+    display: grid;
+    gap: 2px;
+    font-size: 0.8125rem;
+    color: var(--m-text-muted);
+  }
+
+  .m-cart-bar__total strong {
+    font-size: 1.125rem;
+    color: var(--m-plum);
+  }
+
+  .m-cart-bar__button {
+    flex: 1 1 auto;
+    max-inline-size: 220px;
+    min-block-size: 48px;
+  }
+
+  /* the in-flow checkout button would repeat the bar; the accelerated buttons stay */
+  html:root:root .cart-page__summary .cart__checkout-button {
+    display: none;
+  }
+
+  html:root:root .cart-page:not(.cart-page--empty) {
+    padding-block-end: 96px;
+  }
+}
+
+/* the theme's "extend summary to the page edge" padding is not needed inside the summary card */
+html:root:root .cart-page__summary .cart__summary-container,
+html:root:root .cart-page__summary .cart__summary-inner {
+  block-size: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+@media screen and (max-width: 749px) {
+  html:root:root .cart-page .cart-items__table-row {
+    padding: 12px;
+  }
+
+  html:root:root .cart-page .cart-items__title {
+    font-size: 1rem;
+  }
+
+  html:root:root .cart-page .cart-items__price {
+    font-size: 1rem;
+  }
+}
+
+/* phones: the summary and its children may shrink below their content width (the discount row pushed the page 34px wide at 320px) */
+@media screen and (max-width: 749px) {
+  html:root:root .cart-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html:root:root .cart-page__summary,
+  html:root:root .cart-page__summary * {
+    min-inline-size: 0;
+  }
+
+  html:root:root .cart-page__summary {
+    max-inline-size: 100%;
+    overflow-x: clip;
+  }
+}
+
+/* the saving badge keeps its pill shape inside cards (the card override above rounds other badges to 6px) */
+html:root:root product-card .product-badges__badge--save {
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+/* ---------- Page structure on a white page (2026-11-20, staging UI; owner task C) ----------
+   The page stays white; structure comes from one hairline colour (#E6DDE3, a plum-tinted grey), a divider under the header,
+   a very soft shadow under the sticky header once the page scrolls, and ONE vertical rhythm for every homepage section
+   (48px phone / 80px desktop each side). Where two white sections meet, a hairline marks the join (not inside the hero and
+   not after the brand strip, which carries its own lines). */
+html:root {
+  --m-hairline: #E6DDE3;
+  --m-home-y: 48px;
+}
+
+@media screen and (min-width: 750px) {
+  html:root {
+    --m-home-y: 80px;
+  }
+}
+
+/* (a) header divider, always visible: 1px brand purple (was #E6DDE3, read as a pink/red line on phones) */
+/* owner 2026-11-20: one thin line in the brand purple. Drawn on the header rows (inset), because the opaque row paints over a border on #header-component. */
+html:root:root #header-component {
+  border-block-end: 0;
+}
+
+html:root:root #header-component .header__row--top {
+  box-shadow: inset 0 -1px 0 var(--m-plum);
+}
+
+/* (b) soft shadow only once the page has scrolled (Horizon sets data-sticky-state="active" then) */
+html:root:root #header-component {
+  transition: box-shadow var(--m-dur-2) var(--m-ease);
+}
+
+html:root:root #header-component[data-sticky-state='active'] {
+  box-shadow: 0 2px 12px rgb(84 39 71 / 0.06);
+}
+
+/* (e) homepage: equal spacing for every section, hairline where two white sections touch */
+main:has(.m-hero) > .shopify-section > :is(.m-moments, .m-gift, .m-story, .section) {
+  padding-block: var(--m-home-y);
+}
+
+
+/* Product image area (owner choice 2026-11-20, option 2): every product card's photo sits on one soft plum-tinted panel
+   (#F7F3F5), so photos shot on white and on light grey look the same. The photo is still multiplied onto it (rule above). */
+html:root:root {
+  --m-card-backdrop: #F7F3F5;
+}
+
+html:root:root product-card .card-gallery {
+  background: var(--m-card-backdrop);
+}
+
+/* Arabic cart: the title block was left-aligned (theme setting "left") so the title sat indented from the right edge; align it to the start side (owner 2026-11-21). */
+html[dir='rtl'] .cart-title {
+  text-align: start;
+}
+
+/* Wishlist Guru's heart on product cards: it sat on top of the "Save LE x" badge (badge spans most of the card). Move it below the badge,
+   keep it in the corner, and give it the card-button look (owner 2026-11-21). */
+.card-gallery .wf-wishlist-collection-icon {
+  inset-block-start: 50px !important;
+}
+
+/* Wishlist Guru popup in Arabic: right-to-left, Arabic font (the text is swapped by locale in snippets/header-actions.liquid). */
+html[dir='rtl'] #wg-myModal,
+html[dir='rtl'] #wg-myModal * {
+  font-family: var(--font-body--family);
+}
+
+html[dir='rtl'] #wg-myModal {
+  direction: rtl;
+  text-align: start;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------------------
+   Cart summary (page + drawer), 2026-11-21: one type system. Body font for labels and text, serif for the total.
+   The checkout and express buttons are drawn by Shopify / the payment provider and are NOT restyled; only the space around them is.
+   --------------------------------------------------------------------------------------------------------------------------- */
+html:root:root :is(.cart__summary-totals, .cart__total-container, .cart-actions, .cart-discount, .cart__original-total-container) {
+  font-family: var(--font-body--family);
+  font-style: normal;
+}
+
+html:root:root :is(.cart-discount, .cart-discount *, .cart__total-label, .cart__original-total-label) {
+  font-family: var(--font-body--family);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+html:root:root :is(.cart__total-value, .cart__original-total-value) {
+  font-family: var(--font-heading--family);
+  font-weight: 400;
+}
+
+html:root:root .cart__total-value { font-size: 1.75rem; line-height: 1.1; }
+
+html:root:root .cart__ctas { display: grid; gap: 12px; inline-size: 100%; }
+html:root:root .cart__ctas .additional-checkout-buttons { inline-size: 100%; margin: 0; }
+
+html:root:root .m-cart-claims {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-block-start: 20px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--m-hairline, #E6DDE3);
+  font-family: var(--font-body--family);
+  font-size: 0.875rem;
+  color: var(--m-plum);
+}
+
+@media screen and (min-width: 750px) {
+  html:root:root .m-cart-claims { grid-template-columns: repeat(auto-fit, minmax(max-content, 1fr)); gap: 10px 16px; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------------------
+   Cart bundle box + details sheet (page and drawer), 2026-11-21. Prices come from the cart lines; the 10% on a bottle outside the
+   bundle is shown by the normal item card (struck price, discounted price, small tag).
+   --------------------------------------------------------------------------------------------------------------------------- */
+html.m-bsheet-lock,
+html.m-bsheet-lock body { overflow: hidden; }
+
+.m-row-bundled[hidden] { display: none !important; }
+
+.m-bbox { margin-block-end: 16px; }
+
+.m-bbox__main {
+  display: grid;
+  gap: 8px;
+  inline-size: 100%;
+  padding: 16px;
+  border: 1.5px solid var(--m-berry);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--m-plum);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.m-bbox__main:focus-visible { outline: 2px solid var(--m-plum); outline-offset: 2px; }
+
+.m-bbox__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.m-bbox__thumbs { display: flex; }
+.m-bbox__thumb {
+  display: grid;
+  place-items: center;
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: 12px;
+  background: #F7F3F5;
+  box-shadow: 0 0 0 2px #fff;
+  overflow: hidden;
+}
+.m-bbox__thumb + .m-bbox__thumb { margin-inline-start: -14px; }
+.m-bbox__thumb img { inline-size: 100%; block-size: 100%; object-fit: contain; mix-blend-mode: multiply; }
+
+.m-bbox__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #F9E4EC;
+  color: var(--m-berry-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.m-bbox__title { font-family: var(--font-heading--family); font-size: 1.375rem; line-height: 1.15; }
+.m-bbox__names { font-size: 0.875rem; color: var(--m-text-muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.m-bbox__prices { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.m-bbox__amounts { display: grid; text-align: end; margin-inline-start: auto; }
+.m-bbox__was { font-size: 0.8125rem; color: var(--m-text-muted); }
+.m-bbox__now { font-size: 1.375rem; line-height: 1.1; font-weight: 600; }
+.m-bbox__save { color: #1E7A45; font-size: 0.875rem; font-weight: 600; }
+.m-bbox__see { display: inline-flex; align-items: center; gap: 6px; padding-block-start: 10px; border-block-start: 1px solid var(--m-hairline, #E6DDE3); color: var(--m-berry-ink); font-weight: 600; font-size: 0.9375rem; }
+
+.m-notin { margin: 4px 0 0; font-size: 0.8125rem; color: var(--m-text-muted); }
+.m-bnotice { margin-block-end: 16px; padding: 12px 14px; border: 1px solid var(--m-card-border); border-radius: 12px; background: var(--m-card-surface); font-size: 0.875rem; }
+.m-bnotice p { margin: 0; }
+.m-bnotice a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--m-berry-ink); font-weight: 600; text-decoration: underline; }
+.m-discount-title { display: inline-block; margin-block-start: 4px; padding: 2px 8px; border-radius: 9999px; background: #F9E4EC; color: var(--m-berry-ink); font-size: 0.75rem; font-weight: 600; list-style: none; }
+
+/* sheet: bottom sheet on phones, centred window on desktop */
+.m-bsheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  max-block-size: 88dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  background: #fff;
+  color: var(--m-plum);
+  box-shadow: 0 -8px 32px rgb(59 30 58 / 0.18);
+}
+.m-bsheet::backdrop { background: rgb(29 15 28 / 0.5); }
+.m-bsheet[open] { animation: m-bsheet-up var(--m-dur-3, 0.3s) var(--m-ease, ease); }
+@keyframes m-bsheet-up { from { transform: translateY(100%); } }
+.m-bsheet__panel { display: flex; flex-direction: column; max-block-size: 88dvh; }
+.m-bsheet__grip { display: grid; place-items: center; block-size: 24px; flex: none; }
+.m-bsheet__grip span { inline-size: 40px; block-size: 4px; border-radius: 4px; background: var(--m-hairline, #E6DDE3); }
+.m-bsheet__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 20px 8px; flex: none; }
+.m-bsheet__title { margin: 0; font-size: 1.5rem; line-height: 1.15; }
+.m-bsheet__x { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border: 1px solid rgb(59 30 58 / 0.2); border-radius: 14px; background: transparent; color: inherit; cursor: pointer; }
+.m-bsheet__body { overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px calc(24px + env(safe-area-inset-bottom, 0px)); }
+.m-bsheet__rows { margin: 0; padding: 0; list-style: none; }
+.m-bsheet__row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto 36px; align-items: center; gap: 12px; padding-block: 12px; border-block-end: 1px solid var(--m-hairline, #E6DDE3); }
+.m-bsheet__img { display: grid; place-items: center; inline-size: 56px; block-size: 56px; border-radius: 12px; background: #F7F3F5; overflow: hidden; }
+.m-bsheet__img img { inline-size: 100%; block-size: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.m-bsheet__info { display: grid; gap: 2px; min-inline-size: 0; }
+.m-bsheet__name { font-family: var(--font-heading--family); font-size: 1.0625rem; line-height: 1.2; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.m-bsheet__meta { font-size: 0.8125rem; color: var(--m-text-muted); }
+.m-bsheet__price { display: grid; text-align: end; font-size: 0.9375rem; }
+.m-bsheet__price s { font-size: 0.8125rem; color: var(--m-text-muted); }
+.m-bsheet__rm { display: grid; place-items: center; inline-size: 36px; block-size: 36px; border: 0; border-radius: 9999px; background: transparent; color: var(--m-text-muted); cursor: pointer; }
+.m-bsheet__rewards { margin-block: 16px; padding: 14px 16px; border-radius: 16px; background: #F7F3F5; }
+.m-bsheet__rewards-title { margin: 0 0 8px; font-weight: 600; }
+.m-bsheet__rewards ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.m-bsheet__rewards li { display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; }
+.m-bsheet__tick { display: grid; place-items: center; flex: none; inline-size: 22px; block-size: 22px; border-radius: 9999px; background: #1E7A45; color: #fff; }
+.m-bsheet__totals { display: grid; gap: 8px; margin: 0 0 16px; }
+.m-bsheet__totals div { display: flex; justify-content: space-between; gap: 12px; }
+.m-bsheet__totals dt, .m-bsheet__totals dd { margin: 0; }
+.m-bsheet__saved { color: #1E7A45; font-weight: 600; }
+.m-bsheet__total { font-size: 1.25rem; font-weight: 600; padding-block-start: 8px; border-block-start: 1px solid var(--m-hairline, #E6DDE3); }
+.m-bsheet__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.m-bsheet__edit { background: var(--m-plum); color: var(--m-pearl); text-decoration: none; }
+.m-bsheet__remove { background: transparent; color: var(--m-plum); border: 1px solid rgb(59 30 58 / 0.3); }
+
+@media screen and (min-width: 750px) {
+  .m-bsheet { inset: 50% auto auto 50%; transform: translate(-50%, -50%); inline-size: min(560px, 92vw); border-radius: 20px; }
+  html[dir='rtl'] .m-bsheet { inset: 50% 50% auto auto; transform: translate(50%, -50%); }
+  .m-bsheet[open] { animation: none; }
+  .m-bsheet__grip { display: none; }
+  .m-bsheet__head { padding-block-start: 20px; }
+}
+
+.m-btoast {
+  position: fixed;
+  inset-inline: 16px;
+  inset-block-end: calc(80px + env(safe-area-inset-bottom, 0px));
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-inline-size: 420px;
+  margin-inline: auto;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--m-plum);
+  color: var(--m-pearl);
+  box-shadow: 0 8px 24px rgb(29 15 28 / 0.3);
+}
+.m-btoast button { min-block-size: 44px; padding-inline: 12px; border: 0; background: none; color: #fff; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+/* drawer: compact box */
+cart-drawer-component .m-bbox__main { padding: 12px; gap: 6px; border-radius: 16px; }
+cart-drawer-component .m-bbox__thumb { inline-size: 40px; block-size: 40px; }
+cart-drawer-component .m-bbox__title { font-size: 1.125rem; }
+cart-drawer-component .m-bbox__names { display: none; }
+cart-drawer-component .m-bbox__now { font-size: 1.125rem; }
+
+/* drawer: compact summary so the item list keeps room (the claims row stays on the cart page) */
+html:root:root cart-drawer-component .m-cart-claims { display: none; }
+html:root:root cart-drawer-component .cart__summary-totals { gap: 8px; }
+html:root:root cart-drawer-component .m-ship { padding: 10px 14px; gap: 8px; }
+html:root:root cart-drawer-component .cart__ctas { gap: 8px; }
+html:root:root cart-drawer-component .cart__total-value { font-size: 1.5rem; }
+
+/* ---------------------------------------------------------------------------------------------------------------------------
+   Cart design pass (2026-11-21): bundle card desktop layout, one price per item (struck above, in the price column),
+   summary lines (bundle, items, shipping), claims aligned to the card.
+   --------------------------------------------------------------------------------------------------------------------------- */
+.m-unitprice[hidden] { display: none !important; }
+
+.m-was {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--m-text-muted);
+}
+
+.cart-items__price { text-align: end; }
+
+.m-bbox__text { display: grid; gap: 4px; min-inline-size: 0; }
+.m-bbox__thumb { inline-size: 56px; block-size: 56px; }
+
+@media screen and (min-width: 750px) {
+  .cart-page .m-bbox__main {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "thumbs text pill"
+      "thumbs text prices"
+      "see see see";
+    column-gap: 20px;
+    row-gap: 6px;
+    padding: 20px 24px;
+    align-items: center;
+  }
+  .cart-page .m-bbox__top { display: contents; }
+  .cart-page .m-bbox__thumbs { grid-area: thumbs; align-self: center; }
+  .cart-page .m-bbox__thumb { inline-size: 72px; block-size: 72px; border-radius: 14px; }
+  .cart-page .m-bbox__thumb + .m-bbox__thumb { margin-inline-start: -18px; }
+  .cart-page .m-bbox__pill { grid-area: pill; justify-self: end; align-self: end; }
+  .cart-page .m-bbox__text { grid-area: text; align-self: center; }
+  .cart-page .m-bbox__title { font-size: 1.5rem; }
+  .cart-page .m-bbox__prices { grid-area: prices; flex-direction: column; align-items: flex-end; gap: 2px; align-self: start; }
+  .cart-page .m-bbox__amounts { margin: 0; }
+  .cart-page .m-bbox__see { grid-area: see; margin-block-start: 8px; justify-content: space-between; }
+}
+
+/* summary lines */
+.m-sumlines {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 4px 0 14px;
+  list-style: none;
+  border-block-end: 1px solid var(--m-hairline, #E6DDE3);
+  font-family: var(--font-body--family);
+  font-size: 0.9375rem;
+  color: var(--m-plum);
+}
+.m-sumlines li { display: flex; justify-content: space-between; gap: 16px; }
+.m-sumlines li > span:first-child { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-sumlines li > span:last-child { flex: none; }
+.m-sumlines__free { color: #1E7A45; font-weight: 600; }
+.m-sumlines__later { color: var(--m-text-muted); font-size: 0.8125rem; }
+cart-drawer-component .m-sumlines { display: none; }
+
+/* claims: aligned to the card, one tidy list with a full-width rule */
+html:root:root .cart-page .m-cart-claims {
+  justify-items: start;
+  text-align: start;
+  inline-size: 100%;
+  margin-inline: 0;
+}
+
+/* phone: bundle card price area with room to breathe (owner 2026-11-21: "very crowded").
+   Bundle price first and large, the struck full price small next to it, "You save" on its own line as a soft green tag. */
+@media screen and (max-width: 749px) {
+  .m-bbox__main { gap: 10px; padding: 16px 16px 14px; }
+  .m-bbox__names { -webkit-line-clamp: 1; }
+  .m-bbox__prices { display: grid; justify-items: start; gap: 8px; padding-block-start: 12px; border-block-start: 1px solid var(--m-hairline, #E6DDE3); }
+  .m-bbox__amounts { display: flex; align-items: baseline; gap: 10px; margin: 0; text-align: start; }
+  .m-bbox__now { order: 1; font-size: 1.5rem; }
+  .m-bbox__was { order: 2; font-size: 0.875rem; }
+  .m-bbox__save { display: inline-flex; gap: 0.35em; padding: 4px 10px; border-radius: 9999px; background: #E7F4EC; font-size: 0.8125rem; }
+  .m-bbox__see { padding-block-start: 12px; }
+}
+
+/* the 10% tag on an item card: small, one line */
+html:root:root .cart-items .m-discount-title {
+  display: inline-block;
+  margin-block-start: 6px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* bundle card, all widths (owner 2026-11-21): the arrow sits right after "See your bottles" and points forward
+   (left in Arabic); the price block is airy: bundle price first, struck price small beside it, "You save" as a green tag. */
+.m-bbox__see { justify-content: flex-start !important; gap: 6px; }
+.m-bbox__chev { display: inline-flex; }
+html[dir='rtl'] .m-bbox__chev svg { transform: scaleX(-1); }
+.m-bbox__amounts { display: flex; align-items: baseline; gap: 10px; margin: 0; }
+.m-bbox__now { order: 1; }
+.m-bbox__was { order: 2; font-size: 0.875rem; }
+.m-bbox__save { display: inline-flex; gap: 0.35em; padding: 4px 10px; border-radius: 9999px; background: #E7F4EC; font-size: 0.8125rem; }
+
+@media screen and (min-width: 750px) {
+  .cart-page .m-bbox__main {
+    grid-template-areas:
+      "thumbs text pill"
+      "thumbs text prices"
+      "see see see";
+    row-gap: 10px;
+    padding: 24px 28px 20px;
+  }
+  .cart-page .m-bbox__pill { align-self: end; }
+  .cart-page .m-bbox__prices { align-items: flex-end; gap: 8px; align-self: start; }
+  .cart-page .m-bbox__now { font-size: 1.625rem; }
+  .cart-page .m-bbox__see { margin-block-start: 12px; padding-block-start: 14px; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------------------
+   Owner fixes 2026-11-21 (batch)
+   --------------------------------------------------------------------------------------------------------------------------- */
+/* Notes card: title and line centred in Arabic too; "Learn more" as a centred, clear toggle */
+html:root .m-note__title,
+html:root .m-note__simple { text-align: center; margin-inline: auto; }
+.m-note__more summary {
+  justify-content: center;
+  gap: 8px;
+  list-style: none;
+  color: var(--m-berry-ink);
+  font-weight: 600;
+}
+.m-note__more summary::-webkit-details-marker { display: none; }
+.m-note__more summary::after {
+  content: '';
+  inline-size: 8px;
+  block-size: 8px;
+  /* physical sides (not logical): the chevron must point down when closed and up when open in Arabic too (owner 2026-11-23) */
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform var(--m-dur-2, 0.2s) var(--m-ease, ease);
+}
+.m-note__more[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+
+/* Scent guide on the product page: bigger, bolder card titles; a small note picture beside each note */
+.m-guide__card h3 {
+  font-family: var(--font-heading--family);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--m-plum);
+}
+.m-guide__note { display: flex; align-items: flex-start; gap: 12px; }
+.m-guide__note-img { flex: none; inline-size: 48px; block-size: 48px; border-radius: 12px; background: #F7F3F5; object-fit: cover; }
+.m-guide__note-text { display: grid; gap: 2px; min-inline-size: 0; }
+
+/* Wishlist Guru "Add to wishlist" on the product page: the site's outline button, not black */
+#inject_wish_button .buttonStyleHead {
+  background: transparent !important;
+  color: var(--m-plum) !important;
+  border: 1.5px solid var(--m-plum) !important;
+  border-radius: 9999px !important;
+  min-block-size: 48px;
+  font-family: var(--font-body--family) !important;
+  font-weight: 600 !important;
+}
+#inject_wish_button .buttonStyleHead * { color: inherit !important; font-family: inherit !important; }
+#inject_wish_button .buttonStyleHead img,
+#inject_wish_button .buttonStyleHead [class*='heart'] { filter: brightness(0) saturate(100%) invert(12%) sepia(23%) saturate(1432%) hue-rotate(264deg) brightness(92%) !important; }
+
+/* Arabic: the cart drawer opens from the left (the cart icon is on the left) */
+html[dir='rtl'] cart-drawer-component .dialog-drawer {
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+  margin-left: 0;
+  margin-right: auto;
+  /* it sits on the left edge, so it slides in from the left and out to the left (it used the right-side slide and crossed the page) */
+  --dialog-drawer-opening-animation: slideInRight;
+  --dialog-drawer-closing-animation: slideOutRight;
+  --custom-transform-to: -100%;
+}
+html[dir='rtl'] cart-drawer-component .dialog-drawer[open] { --custom-transform-to: 0; }
+html[dir='rtl'] cart-drawer-component .dialog-drawer.dialog-closing { --custom-transform-to: -100%; }
+
+/* Brands dropdown: the logo row centred in the white panel */
+
+
+/* About dropdown: a soft card */
+html:root .m-about-menu__panel {
+  gap: 8px 28px;
+  min-inline-size: 380px;
+  padding: 20px;
+  border: 1px solid var(--m-hairline, #E6DDE3);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgb(59 30 58 / 0.14);
+}
+html:root .m-about-menu__heading { color: var(--m-berry-ink); font-weight: 600; margin-block-end: 6px; }
+html:root .m-about-menu__panel a {
+  padding: 10px 12px;
+  margin-inline: -12px;
+  border-radius: 10px;
+  color: var(--m-plum);
+  text-decoration: none;
+  transition: background var(--m-dur-2, 0.2s) var(--m-ease, ease);
+}
+html:root .m-about-menu__panel a:hover,
+html:root .m-about-menu__panel a:focus-visible { background: #F7F3F5; }
+
+/* Cart page, desktop: "See your bottles" on the end side; quantity stepper under the price on the end side */
+@media screen and (min-width: 750px) {
+  .cart-page .m-bbox__see { justify-content: flex-end !important; }
+}
+@container cart-items (min-width: 720px) {
+  html:root:root .cart-page .cart-items__table-row {
+    grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'media details price'
+      'media details quantity'
+      'media details error';
+  }
+  html:root:root .cart-page .cart-items__price { grid-area: price; }
+  html:root:root .cart-page .cart-items__quantity { grid-area: quantity; align-self: end; justify-self: end; }
+}
+
+/* scent guide: stronger selectors (the section's own styles won) */
+html:root .m-guide .m-guide__card h3 {
+  font-family: var(--font-body--family);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--m-plum);
+}
+html:root .m-guide .m-guide__note { display: flex !important; flex-direction: row; align-items: flex-start; gap: 12px; }
+html:root .m-guide .m-guide__note-img { flex: none; inline-size: 44px; block-size: 44px; margin: 2px 0 0; border-radius: 12px; background: #F7F3F5; object-fit: cover; }
+
+/* bundle card: bottle photos side by side, no overlap (owner 2026-11-21) */
+html:root .m-bbox .m-bbox__thumbs { gap: 6px; }
+html:root .m-bbox .m-bbox__thumb + .m-bbox__thumb { margin-inline-start: 0 !important; }
+html:root .m-bbox .m-bbox__thumb { box-shadow: none; }
+
+/* one number style in the cart (page, drawer, bundle sheet, summary): body font, even digits (owner 2026-11-21) */
+html:root:root :is(.m-bbox__now, .m-bbox__was, .m-bbox__save, .m-bbox__title, .m-bsheet__title, .m-bsheet__price, .m-bsheet__totals, .m-sumlines, .cart-items__price, .cart__total-value, .cart__original-total-value, .m-cart-bar__total, .m-ship__text, .m-unitprice, .m-was, .cart-title .cart-bubble__text) {
+  font-family: var(--font-body--family) !important;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+html:root:root :is(.m-bbox__now, .cart__total-value, .m-bsheet__total dd) { font-weight: 600; }
+
+/* Header dropdowns (owner 2026-11-21): brand logo row centred (the panel's own bottom padding pushed it up);
+   a purple divider along the bottom edge of every dropdown, the same as under the header. */
+
+html:root .menu-list__submenu .m-mega--brands { transform: translateY(18px); } /* the panel measures its own height, so the row is moved visually only: equal space above and below */
+html:root .menu-list__submenu { box-shadow: inset 0 -1px 0 var(--m-plum); }
+
+/* Notes card close button (owner 2026-11-27): a small, clear round button with a thin plum ring, pinned in the corner; 44px tap area */
+html:root .m-note__close {
+  inset-block-start: 12px;
+  inset-inline-end: 12px;
+  inline-size: 36px;
+  block-size: 36px;
+  border: 1px solid rgb(59 30 58 / 0.22);
+  border-radius: 9999px;
+  background: #fff;
+  color: var(--m-plum);
+  box-shadow: 0 2px 10px rgb(59 30 58 / 0.12);
+}
+html:root .m-note__close svg { inline-size: 18px; block-size: 18px; }
+html:root .m-note__close:hover { background: #F7F3F5; }
+html:root .m-note__close::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
+html:root .m-note__close:active { transform: scale(0.94); }
+html:root .m-note__close:focus { outline: none; }
+html:root .m-note__close:focus-visible { outline: 2px solid var(--m-plum); outline-offset: 2px; }
+
+/* cart (owner 2026-11-21): "See your bottles" on the end side at every width; on item cards the quantity
+   controls sit on the end side, delete first then the count */
+html:root .m-bbox__see { justify-content: flex-end !important; }
+html:root:root .cart-items__quantity {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  inline-size: 100%;
+}
+html:root .m-note__body:focus { outline: none; }
+
+/* cart lines (owner 2026-11-22): delete first, then the count; the pair sits at the end of the card (left in Arabic, right
+   in English), under the price, on the cart page and in the drawer */
+html:root:root:root .cart-items__quantity {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  inline-size: auto;
+  justify-self: stretch;
+}
+html:root:root:root .cart-items__quantity .cart-items__remove { order: -1; }
+@container cart-items (max-width: 719px) {
+  html:root:root:root .cart-items__table-row {
+    grid-template-areas:
+      'media details price'
+      'media quantity quantity'
+      'media error error';
+  }
+}
+
+/* Arabic: rtl.css pushes every heading and paragraph to the right; text boxes set to "center" in the editor stay centred
+   (owner 2026-11-22: the "Skin Moments, coming soon" box on the home page sat to the right) */
+html[dir='rtl'] .text-block--align-center,
+html[dir='rtl'] .text-block--align-center > :is(p, h1, h2, h3, h4, h5, h6, li) {
+  text-align: center;
+}
+html[dir='rtl'] .text-block--align-center { margin-inline: auto; align-self: center; }
+
+/* One type rule for the whole site (owner 2026-11-22): perfume names in the heading font (Marcellus), every price in the
+   body font (Readex Pro) with lining numbers. Before: the cart drawer set names in Readex, and the product page and the
+   home page cards set prices in Marcellus while moment pages, the bundle page and the cart used Readex. */
+html:root:root cart-drawer-component .cart-items__title {
+  color: var(--m-plum);
+  font-family: var(--font-heading--family);
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+html:root:root :is(product-price, .price-container, .price-container *, .price, .compare-at-price) {
+  font-family: var(--font-body--family) !important;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Cart type scale, page and drawer (owner 2026-11-22, "fix all these inconsistent fonts"):
+   titles   Marcellus 400  (cart heading, bundle title, perfume names)
+   labels   Readex 500 1rem (View cart, See your bottles, free shipping, Discount, Estimated total, Check out)
+   prices   Readex 600      (bundle price, line prices, total)
+   small    Readex 400 0.8125rem (struck prices, tax note) */
+html:root:root:root :is(cart-drawer-component, .cart-page) :is(.m-bbox__title, .cart-items__title) {
+  font-family: var(--font-heading--family) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0;
+}
+html:root:root:root :is(cart-drawer-component, .cart-page) :is(.cart-drawer__view-cart, .m-bbox__see, .m-ship__text, .disclosure-trigger__label, .cart__total-label, .cart__checkout-button, #checkout, button[name='checkout']) {
+  font-family: var(--font-body--family) !important;
+  font-weight: 500 !important;
+  font-size: 1rem !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+html:root:root:root :is(cart-drawer-component, .cart-page) :is(.m-bbox__now, .cart-items__price, .cart-items__price .price, .cart__total-value) {
+  font-family: var(--font-body--family) !important;
+  font-weight: 600 !important;
+}
+html:root:root:root :is(cart-drawer-component, .cart-page) :is(.m-bbox__was, .m-was, .cart-items__price .compare-at-price, .cart__tax-note, [class*='tax-note']) {
+  font-family: var(--font-body--family) !important;
+  font-weight: 400 !important;
+  font-size: 0.8125rem !important;
+}
+
+/* Cart type scale v2 (owner 2026-11-22), cart page and drawer, EN and AR. Replaces the mixed 12/13/14px and 400/500/600 bits.
+   titles      Marcellus 400 (cart heading, bundle title, perfume names) - unchanged
+   labels      Readex 500 16px (View cart, See your bottles, free shipping, Discount, Estimated total, Check out)
+   secondary   Readex 500 14px (You save, 10% off pill, Not in the bundle, 10% off 3+ bottles tag, size, brand)
+   fine print  Readex 400 12px (Duties and taxes ...)
+   prices      Readex 600: item prices 18px, struck prices 14px, total 24px drawer / 28px page
+   The PayPal button is drawn by PayPal inside its own frame and cannot be restyled. */
+html:root:root:root:root :is(cart-drawer-component, .cart-page) :is(.m-bbox__save, .m-bbox__pill, .m-notin, .m-discount-title, .m-discount-title *, .product-name__size, .card-meta__brand) {
+  font-family: var(--font-body--family) !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  letter-spacing: normal !important;
+}
+html:root:root:root:root :is(cart-drawer-component, .cart-page) :is(.m-bbox__pill, .m-discount-title) {
+  padding-block: 4px !important;
+  white-space: nowrap;
+  overflow: visible !important;
+}
+html:root:root:root:root :is(cart-drawer-component, .cart-page) :is(.tax-note, .tax-note *) {
+  font-family: var(--font-body--family) !important;
+  font-weight: 400 !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+html:root:root:root:root :is(cart-drawer-component, .cart-page) :is(.m-bbox__now, .cart-items__price, .cart-items__price .price) {
+  font-family: var(--font-body--family) !important;
+  font-weight: 600 !important;
+  font-size: 18px !important;
+  line-height: 1.3 !important;
+}
+html:root:root:root:root :is(cart-drawer-component, .cart-page) :is(.m-bbox__was, .m-was, .cart-items__price .compare-at-price) {
+  font-family: var(--font-body--family) !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  line-height: 1.3 !important;
+}
+html:root:root:root:root cart-drawer-component .cart__total-value { font-weight: 600 !important; font-size: 24px !important; line-height: 1.3 !important; }
+html:root:root:root:root .cart-page .cart__total-value { font-weight: 600 !important; font-size: 28px !important; line-height: 1.3 !important; }
+/* Arabic glyphs sit taller: a little more line height so nothing clips */
+html[dir='rtl']:root:root:root :is(cart-drawer-component, .cart-page) :is(.m-bbox__save, .m-bbox__pill, .m-notin, .m-discount-title, .product-name__size, .card-meta__brand, .m-bbox__see, .m-ship__text, .disclosure-trigger__label, .cart__total-label) { line-height: 1.6 !important; }
+html[dir='rtl']:root:root:root :is(cart-drawer-component, .cart-page) :is(.tax-note, .tax-note *) { line-height: 1.7 !important; }
+
+html:root:root:root:root :is(cart-drawer-component, .cart-page) .m-bbox__names {
+  font-family: var(--font-body--family) !important; font-weight: 500 !important; font-size: 14px !important; line-height: 1.4 !important;
+}
+html:root:root:root:root .m-sumlines li > span:first-child { font-family: var(--font-body--family) !important; font-weight: 500 !important; font-size: 16px !important; }
+html:root:root:root:root .m-sumlines li > span:last-child { font-family: var(--font-body--family) !important; font-weight: 600 !important; font-size: 16px !important; }
+
+/* Product page "What you'll smell": a note with a card is a real button that opens it (2026-11-23). Same layout as before;
+   a soft hover / press state, pointer cursor and a visible focus ring. */
+html:root .m-guide .m-guide__note--card { display: block !important; }
+html:root .m-guide .m-guide__note-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  inline-size: calc(100% + 12px);
+  margin: -6px;
+  padding: 6px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--m-dur-2, 0.2s) var(--m-ease, ease), transform var(--m-dur-1, 0.12s) var(--m-ease, ease);
+  -webkit-tap-highlight-color: transparent;
+}
+html:root .m-guide .m-guide__note-btn:hover { background: #F7F3F5; }
+html:root .m-guide .m-guide__note-btn:active { transform: scale(0.985); }
+html:root .m-guide .m-guide__note-btn:focus-visible { outline: 2px solid var(--m-plum); outline-offset: 2px; }
+
+/* The note card: "Go to the notes page", the site's primary button, centred under the card content */
+.m-note__go { display: flex; justify-content: center; margin-block: 24px 8px; padding-block-start: 24px; border-block-start: 1px solid var(--m-hairline, #E6DDE3); }
+
+/* Product page price block: the struck-through price and the tax note were set on the heading's tight line height, so the old
+   price touched the tax note and the Save pill sat right against the price. Roomier rows and gaps, product page only (cards untouched). */
+html:root:root:root .product-information product-price .price-container { gap: 8px; }
+html:root:root:root .product-information product-price .price-wrapper--sale { column-gap: 14px; row-gap: 8px; }
+html:root:root:root .product-information product-price .price-wrapper--original .compare-at-price--strikethrough { line-height: 1.7 !important; }
+html:root:root:root .product-information product-price .tax-note { margin-block-start: 12px; line-height: 1.8; }
+
+/* Footer accordion groups on the phone (owner 2026-11-24): the last link of a group ran straight into the next heading, and the rows had
+   different heights in each group. Now every group has the same padding and a hairline under it, every heading the same height, and every
+   link the same row height. */
+@media (max-width: 749px) {
+  html:root:root .shopify-section-group-footer-group .menu .menu__details {
+    padding-block: 6px 14px;
+    border-block-end: 1px solid rgb(250 246 242 / 0.18);
+  }
+  html:root:root .shopify-section-group-footer-group .menu .menu__heading {
+    align-items: center;
+    min-block-size: 48px;
+  }
+  html:root:root .shopify-section-group-footer-group .menu .details-content {
+    margin-block-start: 4px;
+    padding-block-end: 0;
+  }
+  html:root:root .shopify-section-group-footer-group .menu .menu__item,
+  html:root:root .shopify-section-group-footer-group .menu .menu__item + .menu__item {
+    margin-block: 0;
+  }
+  html:root:root .shopify-section-group-footer-group .menu .menu__item a {
+    display: flex;
+    align-items: center;
+    min-block-size: 38px;
+    line-height: 1.4;
+  }
+}
+
+/* Cart discount code field (owner 2026-11-24: "no part where I can write the promo code", then "it only opened once"). The field is always
+   shown now: the open/close row got out of step after the cart drawer redrew itself. Roomy 48px field and Apply button. */
+html:root:root .cart-discount__panel { display: block; padding-block-end: 12px; }
+html:root:root .cart-discount__panel .cart-discount__content { block-size: auto; }
+html:root:root .cart-discount__panel .cart-discount__form { gap: 10px; block-size: auto; }
+html:root:root .cart-discount__panel .cart-discount__input { min-block-size: 48px; flex: 1 1 auto; }
+html:root:root .cart-discount__panel .cart-discount__button { min-block-size: 48px; flex: none; padding-inline: 20px; }
+
+/* Always light (owner 2026-11-24): the page never follows the phone's dark mode. Also set in layout/theme.liquid (meta + inline). */
+html:root,
+html:root body {
+  color-scheme: only light;
+}
+/* No background colour on html or body here: a background on html makes body paint above every .section-background
+   (z-index -2), which hid the plum footer (2026-11-26). body's own page colour already covers the canvas. */
+@media (prefers-color-scheme: dark) {
+  html:root,
+  html:root body {
+    color-scheme: only light;
+  }
+}
+
+/* Product page size and gender lines in the text face: the title face draws "1" and "0" like "I" and "O", so "100ml"
+   read as "IOOml" (owner 2026-11-28). Arabic lines keep their own face and digits. */
+html[lang='en'] .product-details .text-block :is(h5, h6, p) { font-family: var(--font-body--family); }
+
+html[data-moment='home'] { --m-live: var(--moment-home-deep); --m-live-ink: var(--m-pearl); --m-live-line: var(--m-nude); }
+
+/* MOMENTS PDP: current price · previous price · savings on one row.
+   Scoped to the product information area, never product cards or cart. */
+html:root:root:root .product-information product-price .price-container:has(.price-wrapper--original) {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  column-gap: clamp(7px, 1.8vw, 14px);
+  row-gap: 0;
+  width: 100%;
+  min-width: 0;
+}
+html:root:root:root .product-information product-price .price-container:has(.price-wrapper--original) > .price-wrapper--sale {
+  display: contents;
+}
+html:root:root:root .product-information product-price .price-container:has(.price-wrapper--original) > .price-wrapper--sale > [role="group"] {
+  order: 1;
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+html:root:root:root .product-information product-price .price-container:has(.price-wrapper--original) > .price-wrapper--original {
+  order: 2;
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+html:root:root:root .product-information product-price .price-container:has(.price-wrapper--original) > .price-wrapper--sale > .price-badge {
+  order: 3;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  align-self: center;
+}
+html:root:root:root .product-information product-price .price-container:has(.price-wrapper--original) .compare-at-price--strikethrough {
+  font-size: clamp(0.84rem, 2.7vw, 1.05rem) !important;
+  line-height: 1.2 !important;
+}
+@media screen and (max-width: 749px) {
+  html:root:root:root .product-information product-price .price-container:has(.price-wrapper--original) {
+    column-gap: clamp(5px, 1.5vw, 9px);
+  }
+  html:root:root:root .product-information product-price .price-container:has(.price-wrapper--original) .price--sale {
+    font-size: clamp(1.22rem, 5.5vw, 1.75rem);
+  }
+  html:root:root:root .product-information product-price .price-container:has(.price-wrapper--original) .price-badge {
+    font-size: 0.71rem;
+    padding: 0.24rem 0.44rem;
+  }
+}
+
+/* PDP refinement: distinguish informational facts from purchase decisions. */
+.product-information .m-benefits li.m-fact {
+  border-color: color-mix(in srgb, var(--m-hairline, 
+  background: transparent;
+}
+.product-information .m-choice__unit {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--m-text-muted);
+  line-height: 1.3;
+  white-space: normal;
+  max-inline-size: 110px;
+}
+.product-information .m-choice__price { row-gap: 2px; }
+/* Keep branded express checkout intact; its footprint is secondary to Add to cart. */
+.product-information .shopify-payment-button { margin-block-start: 4px; }
+.product-information .shopify-payment-button__more-options { font-size: 0.8125rem; }
+.product-information .m-fact svg { inline-size: 20px; block-size: 20px; }
+@media(max-width:360px) {
+  html:root:root:root .product-information product-price .price-container:has(.price-wrapper--original) {
+    flex-wrap: wrap;
+    column-gap: 6px;
+    row-gap: 4px;
+  }
+}
+
+/* English heading standard: Manrope SemiBold; body and Arabic remain unchanged. */
+html:root:not([lang^="ar"]) {
+  --m-font: "Sora", system-ui, sans-serif;
+  --font-heading--family: var(--m-font);
+  --font-heading--weight: 600;
+  --font-h1--family: var(--m-font);
+  --font-h2--family: var(--m-font);
+  --font-h3--family: var(--m-font);
+  --font-h4--family: var(--m-font);
+  --font-h5--family: var(--m-font);
+  --font-h6--family: var(--m-font);
+  --font-h1--weight: 600;
+  --font-h2--weight: 600;
+  --font-h3--weight: 600;
+  --font-h4--weight: 600;
+  --font-h5--weight: 600;
+  --font-h6--weight: 600;
+}
+html:not([lang^="ar"]) body :is(h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6,[role="heading"],.m-slide__title) {
+  font-family: var(--m-font);
+  font-weight: 600;
+}
+
+/* Explicit English heading cascade; no change to body typography. */
+html:root:not([lang^="ar"]) body :is(h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6,[role="heading"],.m-slide__title),
+html:root:not([lang^="ar"]) body :is(h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6,[role="heading"],.m-slide__title) :is(span,a,strong) {
+  font-family: "Sora", system-ui, sans-serif !important;
+  font-weight: 600 !important;
+}
+
+/* Hero primary CTA final radius — independent of layout preset or section CSS. */
+html:root body .m-hero .m-slide__actions > a.m-btn:not(.m-btn--outline) {
+  border-radius: 6px !important;
+  min-height: 48px !important;
+  box-sizing: border-box;
+  padding: 12px 26px;
+  background: #B54878 !important;
+  color: #fff !important;
+  border: 1px solid #B54878 !important;
+  box-shadow: none !important;
+}
+html:root body .m-hero .m-slide__actions > a.m-btn:not(.m-btn--outline):hover {
+  background: #98385f !important;
+  border-color: #98385f !important;
+}
+
+/* Shared shopping CTA geometry; filter chips retain their existing shape. */
+html:root body :is(.m-btn,.m-category-banner__cta,.add-to-cart-button) {
+  border-radius: 6px !important;
+  min-height: 48px;
+}
+
+/* Homepage product rows: override fixed 3-card legacy sizing, even for old cached section markup. */
+html:root:root main[data-template="index"] .section-resource-list {
+  --m-cols: var(--home-mobile-cols, 2);
+  --m-cols-whole: var(--home-mobile-cols, 2);
+  --m-card-gap: var(--home-card-gap, 12px);
+  --m-radius-card: var(--home-card-radius, 8px);
+  --m-card-pad: var(--home-card-padding, 10px);
+}
+@media(min-width:750px){
+  html:root:root main[data-template="index"] .section-resource-list {
+    --m-cols:var(--home-tablet-cols, 3);
+    --m-cols-whole:var(--home-tablet-cols, 3);
+  }
+}
+@media(min-width:990px){
+  html:root:root main[data-template="index"] .section-resource-list {
+    --m-cols:var(--home-desktop-cols, 5);
+    --m-cols-whole:var(--home-desktop-cols, 5);
+  }
+}
+html:root:root main[data-template="index"] .section-resource-list .resource-list__carousel > slideshow-component > slideshow-container > slideshow-slides {
+  gap:var(--m-card-gap)!important;
+}
+html:root:root main[data-template="index"] .section-resource-list .resource-list__carousel slideshow-slide.resource-list__slide {
+  --slide-width:calc((100% - (var(--m-cols) - 1) * var(--m-card-gap)) / var(--m-cols));
+  flex:0 0 var(--slide-width)!important;
+  width:var(--slide-width)!important;
+  inline-size:var(--slide-width)!important;
+  min-width:0!important;
+  max-width:none!important;
+}
+html:root:root main[data-template="index"] .section-resource-list product-card {
+  border-radius:var(--m-radius-card)!important;
+}
+
+/* Hero switcher shared square corners, matching the shopping CTA. */
+@media screen and (min-width:750px) {
+  html:root body .m-hero .m-hero__controls .m-switch,
+  html:root body .m-hero .m-hero__controls .m-switch .m-switch__btn,
+  html:root body .m-hero .m-hero__controls .m-switch .m-switch__btn[aria-pressed="true"] {
+    border-radius:6px!important;
+  }
+}
+
+/* Compact card hierarchy: real notes, image, name, specifications, price. */
+html:root:root product-card .product-card__content > .cro-card-notes {
+  margin:0; padding:7px 8px; min-height:28px; text-align:center;
+  background:var(--m-card-backdrop); font-family:var(--font-body--family);
+  font-size:0.75rem; line-height:1.35;
+}
+html:root:root product-card .product-card__content > .card-meta--specs {
+  padding:4px var(--m-card-pad) 0;
+  margin:0 0 4px; gap:3px 5px; font-size:0.75rem;
+  font-family:var(--font-body--family); line-height:1.4;
+}
+.card-meta--specs > span{overflow-wrap:anywhere}
+.card-meta--specs .card-meta__sep{color:var(--m-berry);font-size:0.6rem}
+
+
+/* Fit the actual packshot to the full square card frame, not its intrinsic image size. */
+html:root:root product-card .card-gallery > a > slideshow-component,
+html:root:root product-card .card-gallery > a > slideshow-component > slideshow-container,
+html:root:root product-card .card-gallery > a > slideshow-component > slideshow-container > slideshow-slides {
+  inline-size:100%;
+  block-size:100%;
+}
+html:root:root product-card .card-gallery slideshow-slide.product-media-container {
+  inline-size:100%;
+  block-size:100%;
+  max-height:none;
+  align-items:center;
+  justify-content:center;
+}
+html:root:root product-card .card-gallery .product-media {
+  inline-size:100%;
+  block-size:100%;
+  display:grid;
+  place-items:center;
+}
+html:root:root product-card .card-gallery img.product-media__image {
+  inline-size:100%!important;
+  block-size:100%!important;
+  max-inline-size:100%;
+  max-block-size:100%;
+  padding:0!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+
+/* Square product image: isolate nested media carousel from the homepage product carousel. */
+html:root:root product-card .card-gallery {
+  position:relative;
+  aspect-ratio:1 / 1!important;
+  --gallery-aspect-ratio:1!important;
+  overflow:hidden;
+}
+html:root:root product-card .card-gallery slideshow-component {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+html:root:root product-card .card-gallery slideshow-container,
+html:root:root product-card .card-gallery slideshow-slides {
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  gap:0!important;
+  scroll-padding:0!important;
+}
+html:root:root product-card .card-gallery slideshow-slide.product-media-container {
+  --slide-width:100%;
+  flex:0 0 100%!important;
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:1;
+  min-height:0!important;
+  max-height:none!important;
+}
+html:root:root product-card .card-gallery .product-media {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+html:root:root product-card .card-gallery img.product-media__image {
+  display:block;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:0!important;
+}
+
+/* Mobile packshots: edge-to-edge square with aligned notes, no inner photo border. */
+@media(max-width:749px){
+  html:root:root product-card .product-card__content > .cro-card-notes {
+    box-sizing:border-box;
+    flex:0 0 auto;
+    height:calc(2 * 1.35em + 10px);
+    min-height:calc(2 * 1.35em + 10px);
+    padding:5px 8px;
+    margin:0;
+    text-align:start;
+    overflow:hidden;
+  }
+  html:root:root product-card .card-gallery {
+    box-sizing:border-box;
+    width:100%!important;
+    max-width:none!important;
+    padding:0!important;
+    margin:0!important;
+    background:#fff!important;
+  }
+  html:root:root product-card .card-gallery :is(slideshow-component,slideshow-container,slideshow-slides,slideshow-slide.product-media-container,.product-media) {
+    box-sizing:border-box;
+    padding:0!important;
+    margin:0!important;
+    border:0!important;
+    background:transparent!important;
+  }
+  html:root:root product-card .card-gallery img.product-media__image {
+    box-sizing:border-box;
+    position:absolute;
+    inset:0;
+    width:100%!important;
+    height:100%!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    object-fit:cover!important;
+    object-position:center!important;
+    mix-blend-mode:normal;
+    filter:none;
+  }
+}
+
+/* Mobile card media: one square edge-to-edge canvas, independent of text padding. */
+@media screen and (max-width:749px){
+  html:root:root body product-card .product-card__content {
+    padding:0!important;
+    align-items:stretch;
+  }
+  html:root:root body product-card .product-card__content .card-gallery {
+    --padding-inline-start:0px;
+    --padding-inline-end:0px;
+    --padding-block-start:0px;
+    --padding-block-end:0px;
+    flex:none!important;
+    align-self:stretch!important;
+    inline-size:100%!important;
+    min-inline-size:100%!important;
+    max-inline-size:100%!important;
+    block-size:auto!important;
+    aspect-ratio:1!important;
+    padding:0!important;
+    margin:0!important;
+    background:#fff!important;
+  }
+  html:root:root body product-card .card-gallery slideshow-slide.product-media-container {
+    --slide-width:100%;
+    flex:0 0 100%!important;
+    min-inline-size:100%!important;
+    max-inline-size:100%!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html:root:root body product-card .card-gallery .product-media {
+    display:block!important;
+    position:absolute!important;
+    inset:0!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  html:root:root body product-card .card-gallery .product-media > img.product-media__image {
+    display:block!important;
+    position:absolute!important;
+    inset:0!important;
+    inline-size:100%!important;
+    block-size:100%!important;
+    max-inline-size:none!important;
+    max-block-size:none!important;
+    object-fit:cover!important;
+    object-position:center!important;
+    padding:0!important;
+    margin:0!important;
+    border-radius:0!important;
+    transform:none!important;
+  }
+}
+
+/* Homepage phone: eliminate the inset white packshot rectangle.
+   Some catalog images have white pixels around the bottle; multiply makes
+   those pixels inherit the same square media-panel background. This does
+   not crop or enlarge bottles. Also clear padding on any Shopify wrapper
+   immediately around the gallery (not the title/price wrappers). */
+@media screen and (max-width:749px) {
+  html:root:root main[data-template="index"] .section-resource-list product-card .product-card__content > :has(> .card-gallery) {
+    box-sizing:border-box;
+    padding-inline:0!important;
+    margin-inline:0!important;
+    width:100%!important;
+    max-width:none!important;
+    align-self:stretch!important;
+  }
+  html:root:root main[data-template="index"] .section-resource-list product-card .card-gallery {
+    background:var(--m-card-backdrop, #F7F3F5)!important;
+    width:100%!important;
+    aspect-ratio:1/1!important;
+    overflow:hidden;
+  }
+  html:root:root main[data-template="index"] .section-resource-list product-card .card-gallery .product-media-container {
+    background:transparent!important;
+  }
+  html:root:root main[data-template="index"] .section-resource-list product-card .card-gallery .product-media > img.product-media__image {
+    mix-blend-mode:multiply!important;
+    filter:none!important;
+    transform:none!important;
+    object-fit:cover!important;
+  }
+}
+
+/* Dec 2026 editorial headline + restrained CTA trial.
+   Scope deliberately limited to the unpublished concept homepage. */
+html:root:not([lang^="ar"]) body main[data-template="index"] :is(
+  .m-hero .m-slide__title,
+  .m-moments__title,
+  .section-resource-list__header h2,
+  .section-resource-list__header h3,
+  .m-home-card__heading,
+  .m-home-section-title
+),
+html:root:not([lang^="ar"]) body main[data-template="index"] :is(
+  .m-hero .m-slide__title,
+  .m-moments__title,
+  .section-resource-list__header h2,
+  .section-resource-list__header h3
+) :is(span,a,strong) {
+  font-family:"Sora",system-ui,sans-serif!important;
+  font-weight:600!important;
+  letter-spacing:-.018em;
+}
+@media(max-width:749px) {
+  html:root:not([lang^="ar"]) body main[data-template="index"] .m-hero .m-slide__title {
+    font-size:clamp(43px,10.8vw,58px)!important;
+    line-height:.98!important;
+    max-inline-size:11ch;
+    text-wrap:balance;
+  }
+  html:root:not([lang^="ar"]) body main[data-template="index"] .m-moments__title {
+    font-size:clamp(38px,9.2vw,46px)!important;
+    line-height:1.04!important;
+  }
+}
+@media(min-width:750px) {
+  html:root:not([lang^="ar"]) body main[data-template="index"] .m-hero .m-slide__title {
+    font-size:clamp(52px,5.5vw,84px)!important;
+    line-height:.96!important;
+  }
+  html:root:not([lang^="ar"]) body main[data-template="index"] .m-moments__title {
+    font-size:clamp(40px,3.5vw,58px)!important;
+    line-height:1.02!important;
+  }
+}
+/* Cream contrasts naturally with the photography; plum stays the action ink.
+   Keep the approved 6px corners and strong focus treatment. */
+html:root body main[data-template="index"] .m-hero .m-slide__actions > a.m-btn:not(.m-btn--outline),
+html:root body main[data-template="index"] .m-hero[data-mobile-layout="editorial"] .m-slide__actions > a.m-btn:not(.m-btn--outline),
+html:root body main[data-template="index"] .m-hero[data-desktop-layout="original"] .m-slide__actions > a.m-btn:not(.m-btn--outline) {
+  background:#F8F4ED!important;
+  color:#3B1E3A!important;
+  border:1px solid #F8F4ED!important;
+  border-radius:6px!important;
+  min-height:48px!important;
+  box-shadow:0 3px 12px rgb(24 13 25 / .13)!important;
+  font-family:var(--font-body--family)!important;
+  font-weight:500!important;
+}
+html:root body main[data-template="index"] .m-hero .m-slide__actions > a.m-btn:not(.m-btn--outline):hover {
+  background:#EEE7DD!important;
+  border-color:#EEE7DD!important;
+}
+
+
+
+/* MOMENTS homepage polish — single source of truth, both locales.
+   Affects layout, type and CTAs only; artwork and product image fit untouched. */
+html:root body main[data-template="index"] {
+  --m-home-section-space:clamp(26px,3.2vw,44px);
+  --m-home-title-size:clamp(27px,2.65vw,39px);
+  --m-home-heading-gap:clamp(14px,1.6vw,24px);
+}
+html:root body main[data-template="index"] :is(
+  .m-moments__title,.mdis__title,.mdis__head h2,.m-home-edit__head h2,
+  .m-category-banner__copy h2,.section-resource-list__header h2,
+  .section-resource-list__header h3,.cro-recent h2
+) {
+  font-size:var(--m-home-title-size)!important;
+  line-height:1.2!important;
+  text-wrap:balance;
+  overflow-wrap:break-word;
+}
+html:root:not([lang^="ar"]) body main[data-template="index"] :is(
+  .m-moments__title,.mdis__title,.mdis__head h2,.m-home-edit__head h2,
+  .m-category-banner__copy h2,.section-resource-list__header h2,
+  .section-resource-list__header h3,.cro-recent h2
+) {
+  font-family:"Sora",system-ui,sans-serif!important;
+  font-weight:600!important;
+}
+html:root[lang^="ar"] body main[data-template="index"] :is(
+  .m-moments__title,.mdis__title,.mdis__head h2,.m-home-edit__head h2,
+  .m-category-banner__copy h2,.section-resource-list__header h2,
+  .section-resource-list__header h3,.cro-recent h2
+) {
+  font-family:"IBM Plex Sans Arabic","Readex Pro",sans-serif!important;
+  font-weight:700!important;
+  line-height:1.42!important;
+}
+html:root body main[data-template="index"] :is(
+  .m-moments__head,.mdis__head,.m-home-edit__head,.section-resource-list__header
+) {margin-block-end:var(--m-home-heading-gap)!important;}
+html:root body main[data-template="index"] :is(
+  .m-moments__text,.m-category-banner__copy p,.mdis__head p
+) {text-wrap:pretty;overflow-wrap:break-word;}
+html:root body main[data-template="index"] :is(
+  .m-moment-editorial__title,.m-moment-soft__label,.m-home-edit__label,
+  .m-category-banner__copy h2
+) {
+  text-wrap:balance;
+  overflow-wrap:break-word;
+}
+html:root body main[data-template="index"] :is(
+  .m-btn,.m-category-banner__cta,.mdis__link.button
+) {
+  border-radius:6px!important;
+  min-height:48px;
+}
+html:root body main[data-template="index"] .m-category-banner__cta {
+  background:#3B1E3A;
+  border:1px solid #3B1E3A;
+  color:#F8F4ED;
+  padding-inline:22px;
+  font-weight:600;
+}
+html:root body main[data-template="index"] .m-category-banner__cta:hover {
+  background:#542747;
+  border-color:#542747;
+}
+@media(max-width:749px) {
+  html:root body main[data-template="index"] {
+    --m-home-section-space:26px;
+    --m-home-title-size:clamp(25px,6.2vw,30px);
+    --m-home-heading-gap:14px;
+  }
+  html:root body main[data-template="index"] .m-moment-editorial__title {
+    line-height:1.32;
+    overflow-wrap:anywhere;
+  }
+  html:root body main[data-template="index"] .m-category-banner__cta {
+    min-height:46px;
+    font-size:14px;
+  }
+  /* Product-carousel arrows remain accessible, with 40px hit targets. */
+  html:root body main[data-template="index"] .section-resource-list__header .m-carousel-end,
+  html:root body main[data-template="index"] .section-resource-list__header .m-carousel-controls {
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  html:root body main[data-template="index"] .section-resource-list__header .m-carousel-controls button {
+    inline-size:40px;
+    block-size:40px;
+    border-radius:6px;
+    touch-action:manipulation;
+  }
+  html:root body main[data-template="index"] .section-resource-list__header .m-carousel-controls button:disabled {opacity:.35;}
+}
+/* Phase two: Arabic homepage only — ergonomic density and nav.
+   No product image changes, no changes on collection/product templates. */
+@media(max-width:749px) {
+  html:root[lang^="ar"] body main[data-template="index"] {
+    --m-home-title-size:clamp(24px,6vw,29px);
+  }
+  html:root[lang^="ar"] body main[data-template="index"] .m-moment-editorial__title {
+    overflow-wrap:break-word;
+    hyphens:none;
+    line-height:1.45;
+  }
+  html:root[lang^="ar"] body main[data-template="index"] .section-resource-list product-card .product-card__content {
+    --m-card-pad:9px;
+  }
+  html:root[lang^="ar"] body main[data-template="index"] .section-resource-list product-card .product-card__content > :has(> .card-meta) {
+    padding-block:8px 9px;
+    gap:2px;
+  }
+  html:root[lang^="ar"] body main[data-template="index"] .section-resource-list product-card product-price {
+    padding-block-start:5px;
+    margin-block-start:auto;
+  }
+  html:root[lang^="ar"] body main[data-template="index"] .section-resource-list .resource-list__carousel > slideshow-component > slideshow-container > slideshow-slides {
+    scroll-snap-type:x mandatory;
+    scroll-padding-inline:var(--m-gutter);
+    overscroll-behavior-inline:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  html:root[lang^="ar"] body main[data-template="index"] .section-resource-list .resource-list__slide {
+    scroll-snap-align:start;
+  }
+  html:root[lang^="ar"] body:has(main[data-template="index"]) #header-component .header__row--top .header__columns {
+    --padding-block-start:8px;
+    --padding-block-end:8px;
+  }
+  html:root[lang^="ar"] body:has(main[data-template="index"]) .m-tabbar__tab {
+    gap:3px;
+    font-size:11px;
+    min-block-size:44px;
+    text-align:center;
+  }
+  html:root[lang^="ar"] body:has(main[data-template="index"]) .m-tabbar__tab svg,
+  html:root[lang^="ar"] body:has(main[data-template="index"]) .m-tabbar__mark svg {
+    inline-size:23px;
+    block-size:23px;
+  }
+  html:root[lang^="ar"] body:has(main[data-template="index"]) .m-tabbar__tab span:last-child {
+    max-inline-size:100%;
+    text-overflow:ellipsis;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+}
+
+/* Homepage final polish: cohesive non-hero actions and resilient small screens.
+   Existing hero action intentionally retains warm ivory against campaigns. */
+html:root body main[data-template="index"] :is(.m-home-edit > .m-btn,.mdis__banner .m-btn,.m-category-banner__cta) {
+  background:#3B1E3A!important;
+  border:1px solid #3B1E3A!important;
+  color:#F8F4ED!important;
+  border-radius:6px!important;
+  min-height:48px!important;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:none!important;
+}
+html:root body main[data-template="index"] :is(.m-home-edit > .m-btn,.mdis__banner .m-btn,.m-category-banner__cta):hover {
+  background:#542747!important;
+  border-color:#542747!important;
+}
+html:root body main[data-template="index"] :is(.m-moments__head,.m-home-edit__head,.mdis__head,.section-resource-list__header) {
+  min-inline-size:0;
+}
+html:root body main[data-template="index"] .section-resource-list__header .text-block h2 {
+  white-space:normal;
+  overflow-wrap:break-word;
+}
+html:root body main[data-template="index"] .m-moment-editorial__title {
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  overflow-wrap:break-word;
+}
+@media(max-width:749px){
+  html:root body main[data-template="index"] .mdis__head {
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  html:root body main[data-template="index"] .mdis__head > div {
+    min-width:0;
+    flex:1 1 170px;
+  }
+  html:root body main[data-template="index"] .m-moment-editorial__title {
+    -webkit-line-clamp:3;
+  }
+  html:root[lang^="ar"] body main[data-template="index"] .section-resource-list__header .layout-panel-flex {
+    min-width:0;
+    row-gap:10px;
+  }
+  html:root[lang^="ar"] body main[data-template="index"] .section-resource-list product-card :is(.card-meta--specs,.cro-card-notes) {
+    overflow-wrap:break-word;
+  }
+  html:root[lang^="ar"] body:has(main[data-template="index"]) .m-tabbar__tab {
+    min-inline-size:0;
+    padding-inline:2px;
+  }
+}
+
+/* Moment tiles: editorial palette refinement and compact title hierarchy. */
+html:root body main[data-template="index"] .m-moments:has(.m-moment-editorial) .m-moments__head {
+  margin-block-end:20px!important;
+}
+.m-moment-editorial.m-moment-editorial--fresh {
+  background:linear-gradient(150deg,rgba(255,255,255,.12),transparent 58%,rgba(31,19,33,.04)),var(--editorial-tile-bg,#B8D5BD);
+}
+html:root body main .m-moment-editorial .m-moment-editorial__title {
+  display:block;
+  inset-inline:6px;
+  inset-block-start:10px;
+  max-inline-size:none;
+  text-align:center;
+  font-weight:500;
+  font-size:clamp(12px,1.03vw,15px);
+  line-height:1.18;
+  letter-spacing:normal;
+  overflow-wrap:normal;
+  text-wrap:balance;
+}
+.m-moment-editorial__title-main,
+.m-moment-editorial__title-tail {
+  display:block;
+}
+html:root[lang^="ar"] body main .m-moment-editorial .m-moment-editorial__title {
+  font-weight:500;
+  line-height:1.35;
+}
+@media(max-width:749px) {
+  html:root body main .m-moment-editorial .m-moment-editorial__title {
+    inset-block-start:9px;
+    inset-inline:4px;
+    font-size:clamp(11px,2.85vw,13px);
+    line-height:1.18;
+  }
+}
+
+/* MOMENTS editorial category typography — English only. */
+html:root:not([lang^="ar"]) body main .m-moments--editorial .m-moment-editorial .m-moment-editorial__title {
+  font-family: 'Sora', system-ui, sans-serif !important;
+  font-weight: 600 !important;
+  font-size: clamp(14.4px, 1.395vw, 23.4px) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: uppercase !important;
+  line-height: 1.15 !important;
+  color: var(--moment-en-ink, var(--editorial-tile-ink)) !important;
+  white-space: nowrap !important;
+}
+.m-moment-editorial--fresh { --moment-en-ink: #263D35; }
+.m-moment-editorial--night { --moment-en-ink: #FAF3E8; }
+.m-moment-editorial--love, .m-moment-editorial--winter { --moment-en-ink: #FFF5EB; }
+.m-moment-editorial--allday { --moment-en-ink: #243E4A; }
+.m-moment-editorial--gift { --moment-en-ink: #542C40; }
+.m-moment-editorial--home { --moment-en-ink: #422D24; }
+.m-moment-editorial--luxury { --moment-en-ink: #F5E5CC; }
+@media(max-width:989px) {
+  html:root:not([lang^="ar"]) body main .m-moments--editorial .m-moment-editorial .m-moment-editorial__title {
+    font-size: clamp(11.7px, 3.33vw, 18px) !important;
+  }
+}
+
+
+/* Homepage V2.1 — bounded visual harmony, homepage only. */
+html:root body main[data-template="index"] {
+  --m-home-section-space: 14px;
+  --m-home-heading-gap: 12px;
+  --m-home-title-size: 26px;
+}
+@media(min-width:750px){
+  html:root body main[data-template="index"] {
+    --m-home-section-space:18px;
+    --m-home-heading-gap:20px;
+    --m-home-title-size:clamp(28px,2.65vw,39px);
+  }
+}
+html:root body main[data-template="index"] > .shopify-section + .shopify-section {
+  border-block-start:0;
+}
+html:root:root body main[data-template="index"] .m-moments:has(.m-moment-editorial) .m-moments__head {
+  margin-block-end:var(--m-home-heading-gap)!important;
+}
+html:root body main[data-template="index"] .m-moments:has(.m-moment-editorial) .m-moments__head:not(:has(h2:not(:empty),p:not(:empty),h1:not(:empty))) {
+  display:none;
+}
+html:root body main[data-template="index"] .m-brands {
+  border-block:0;
+}
+html:root body main[data-template="index"] .m-brands .m-ticker {
+  max-inline-size:var(--m-content);
+  inline-size:calc(100% - 2 * var(--m-gutter));
+  margin-inline:auto;
+  padding-block:12px;
+}
+html:root body main[data-template="index"] .m-brands__heading {
+  margin-block:0 8px;
+  color:var(--m-plum);
+  font-family:var(--font-heading--family);
+  font-size:var(--m-home-title-size);
+  line-height:1.3;
+  font-weight:600;
+}
+html:root:not([lang^="ar"]) body main[data-template="index"] .m-brands__heading {
+  font-family:"Sora",system-ui,sans-serif;
+}
+html:root[lang^="ar"] body main[data-template="index"] .m-brands__heading {
+  font-family:"IBM Plex Sans Arabic","Readex Pro",sans-serif;
+  font-weight:700;
+  line-height:1.42;
+}
+html:root body main[data-template="index"] .m-brands__link {
+  min-block-size:44px;
+}
+html:root body main[data-template="index"] .m-brands__item {
+  padding-inline:24px;
+}
+@media(max-width:749px){
+  html:root body main[data-template="index"] .m-moments--editorial .m-moments__grid--photo[style*="--moment-mobile-cols:3;"] {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:9px;
+  }
+  html:root body main[data-template="index"] .m-moments--editorial .m-moments__grid--photo[style*="--moment-mobile-cols:3;"] > .m-tile-item {
+    flex:0 0 calc((100% - 18px)/3);
+    min-inline-size:0;
+  }
+  html:root body main[data-template="index"] .m-brands__item {
+    padding-inline:17px;
+  }
+}
+@media(min-width:990px){
+  html:root body main[data-template="index"] .m-home-edit--v2 .m-home-edit__grid {
+    max-width:min(1120px,calc(var(--home-photo-height,330px) * 3.2 + 18px));
+  }
+}
+
+
+/* V2 homepage closing rhythm — compact trust section, independent of other discovery layouts. */
+html:root:root body main[data-template="index"] .mdis--trust .mdis__inner{gap:12px!important}
+html:root:root body main[data-template="index"] .mdis--trust .mdis__head{justify-content:center;text-align:center;align-items:center}
+html:root:root body main[data-template="index"] .mdis--trust .mdis__head h2{font-size:clamp(22px,2vw,28px)!important;line-height:1.3}
+html:root:root body main[data-template="index"] .mdis--trust .mdis__grid{gap:0;align-items:start}
+html:root:root body main[data-template="index"] .mdis--trust .mdis__tile{padding:8px 12px!important;gap:5px!important;justify-content:flex-start}
+html:root:root body main[data-template="index"] .mdis--trust .mdis__tile svg{width:40px!important;height:40px!important;margin-bottom:3px}
+html:root:root body main[data-template="index"] .mdis--trust .mdis__name{font-size:15px!important;font-weight:600;line-height:1.35}
+html:root:root body main[data-template="index"] .mdis--trust .mdis__body{font-size:12px!important;line-height:1.4;color:#75665F}
+html:root:root body main[data-template="index"] .mdis--trust .mdis__tile + .mdis__tile{border-inline-start:1px solid #3B1E3A16;border-radius:0}
+@media(max-width:749px){
+html:root:root body main[data-template="index"] .mdis--trust .mdis__tile{padding:5px 5px!important;gap:4px!important}
+html:root:root body main[data-template="index"] .mdis--trust .mdis__tile svg{width:34px!important;height:34px!important}
+html:root:root body main[data-template="index"] .mdis--trust .mdis__name{font-size:12px!important}
+html:root:root body main[data-template="index"] .mdis--trust .mdis__body{font-size:11px!important}
+}
+@media(min-width:750px){
+html:root:root .shopify-section-group-footer-group .footer-content{column-gap:24px;row-gap:12px}
+html:root:root .shopify-section-group-footer-group .menu .menu__heading{font-size:16px!important;line-height:1.45;margin-block-end:9px}
+html:root:root .shopify-section-group-footer-group .menu .menu__item a{font-size:13px;line-height:1.55}
+html:root:root .shopify-section-group-footer-group .menu .menu__item + .menu__item{margin-block-start:6px}
+}
+
+/* Homepage V2 mobile closure: shared type rhythm, scoped to visible content modules.
+   Keep campaign artwork, merchant-controlled top padding, product cards and action states intact. */
+@media(max-width:749px){
+  html:root:root body main[data-template="index"] :is(.m-moments__head,.m-home-product-list .section-resource-list__header) {
+    margin-block-end:var(--m-home-heading-gap,12px)!important;
+  }
+  /* The home image grid already supplies its own 12px row gap. */
+  html:root:root body main[data-template="index"] .m-home-edit--v2 .m-home-edit__head {
+    margin-block-end:0!important;
+  }
+  html:root:root body main[data-template="index"] :is(.m-moments__title,.m-home-product-list .section-resource-list__header h2,.m-home-product-list .section-resource-list__header h3,.m-category-banner--gift .m-category-banner__copy h2,.msf .msf-heading h2,.m-home-edit__head h2,.m-home-reviews h2) {
+    font-size:var(--m-home-title-size,26px)!important;
+    line-height:1.3!important;
+    color:var(--m-plum,#3B1E3A);
+    text-wrap:balance;
+    overflow-wrap:break-word;
+  }
+  html:root:root[lang^="ar"] body main[data-template="index"] :is(.m-moments__title,.m-home-product-list .section-resource-list__header h2,.m-home-product-list .section-resource-list__header h3,.m-category-banner--gift .m-category-banner__copy h2,.msf .msf-heading h2,.m-home-edit__head h2,.m-home-reviews h2,.cro-finder__copy strong) {
+    font-family:"IBM Plex Sans Arabic","Readex Pro",sans-serif!important;
+    font-weight:700!important;
+    line-height:1.4!important;
+  }
+  html:root:root:not([lang^="ar"]) body main[data-template="index"] :is(.m-moments__title,.m-home-product-list .section-resource-list__header h2,.m-home-product-list .section-resource-list__header h3,.m-category-banner--gift .m-category-banner__copy h2,.msf .msf-heading h2,.m-home-edit__head h2,.m-home-reviews h2,.cro-finder__copy strong) {
+    font-family:"Sora",system-ui,sans-serif!important;
+    font-weight:600!important;
+  }
+  /* Utility panel remains a smaller hierarchy than discovery headings. */
+  html:root:root body main[data-template="index"] .cro-finder__copy strong {
+    font-size:23px!important;
+    line-height:1.3;
+    color:var(--m-plum,#3B1E3A);
+  }
+  html:root:root body main[data-template="index"] :is(.m-moments__text,.m-category-banner__subheading,.cro-finder__copy small) {
+    font-size:14px!important;
+    line-height:1.5;
+    color:#75665F;
+  }
+  html:root:root body main[data-template="index"] .cro-finder details {
+    background:#F1E8DD;
+  }
+  html:root:root body main[data-template="index"] .m-category-banner--gift .m-category-banner__copy {
+    gap:10px;
+  }
+}
+
+/* Final homepage desktop rhythm Dec 03: preserve merchant settings and campaign palettes. */
+@media(min-width:750px){
+  html:root body main[data-template="index"] :is(.m-moments__title,.m-home-product-list .section-resource-list__header h2,.m-category-banner--gift .m-category-banner__copy h2,.msf .msf-heading h2,.m-home-edit__head h2,.m-home-reviews h2){line-height:1.3;text-wrap:balance;}
+  html:root body main[data-template="index"] .cro-finder details{background:#F1E8DD;}
+  html:root body main[data-template="index"] :is(.m-moments__text,.m-category-banner__subheading,.cro-finder__copy small){line-height:1.5;}
+}
+
+/* MOMENTS Dec 03 homepage audit — desktop home, matching gateway proportions,
+   and seamless trust/footer. Preserve editor settings and mobile Home Moments. */
+@media (min-width: 750px) {
+  body:has(main[data-template="index"]) .m-home-edit--v2.m-home-edit--editorial-cards .m-home-edit__grid {
+    max-width: 1120px;
+    gap: clamp(16px, 2vw, 28px);
+  }
+  body:has(main[data-template="index"]) .m-home-edit--v2.m-home-edit--editorial-cards .m-home-edit__card {
+    aspect-ratio: 1.52;
+  }
+  body:has(main[data-template="index"]) .m-home-edit--v2.m-home-edit--editorial-cards .m-home-edit__image img {
+    object-fit: cover;
+  }
+  body:has(main[data-template="index"]) .m-all-entry,
+  body:has(main[data-template="index"]) .cro-finder details {
+    min-height: 164px;
+    box-sizing: border-box;
+  }
+  body:has(main[data-template="index"]) .cro-finder details:not([open]) {
+    display: grid;
+    align-items: center;
+  }
+}
+body:has(main[data-template="index"]) .m-all-entry,
+body:has(main[data-template="index"]) .cro-finder details {
+  border-radius: 14px;
+}
+body:has(main[data-template="index"]) .mdis--trust {
+  background: var(--color-background, #F8F4ED);
+  border-block: 0;
+  margin-block-end: 0;
+}
+body:has(main[data-template="index"]) .mdis--trust + * { border-block-start: 0; }
+
+/* Dec 03 audit: seamless homepage Trust -> Footer transition.
+   The global legacy footer-step pseudo-element caused the mauve band.
+   Keep that legacy treatment on other templates; remove only on homepage. */
+html:root:root body:has(main[data-template="index"]) main + .shopify-section-group-footer-group::before {
+  content: none !important;
+  display: none !important;
+}
+html:root:root body main[data-template="index"] > .shopify-section > .mdis--trust {
+  background: #F8F4ED !important;
+  margin-block-end: 0 !important;
+  border-block-end: 0 !important;
+}
+html:root:root body:has(main[data-template="index"]) main + .shopify-section-group-footer-group {
+  margin-block-start: 0 !important;
+  border-block-start: 0 !important;
+}
+
+/* MOMENTS homepage Dec 03: visually distinguish Trust from Fragrance Finder.
+   Scoped to homepage; all editor settings and hidden sections preserved. */
+html:root:root body main[data-template="index"] > .shopify-section > .mdis--trust {
+  background-color: #FCFCFA !important;
+  border-block-start: 0 !important;
+}
+html:root:root body main[data-template="index"] > .shopify-section:has(> .mdis--trust) {
+  background-color: #FCFCFA !important;
+  border-block-start: 0 !important;
+}
+html:root:root body main[data-template="index"] > .shopify-section:has(> .cro-finder) {
+  border-block-end: 0 !important;
+}
+
+/* Dec 03 — sales-first mobile closing sequence (homepage only).
+   Compact All Products gateway; Finder stays the sole discovery feature;
+   Moments Picks keeps its approved product cards and View all link. */
+@media (max-width:749px) {
+  html:root:root body main[data-template="index"] > .shopify-section > .m-all-entry {
+    display:block !important;
+    min-height:0 !important;
+    height:auto !important;
+    margin-block:4px 12px !important;
+    padding:0 !important;
+    background:transparent !important;
+    border:0 !important;
+    border-radius:0 !important;
+  }
+  html:root:root body main[data-template="index"] .m-all-entry__copy {display:none !important;}
+  html:root:root body main[data-template="index"] .m-all-entry__link {
+    display:flex !important;
+    width:100%;min-height:68px;box-sizing:border-box;
+    justify-content:space-between;align-items:center;
+    padding:14px 20px !important;
+    background:#F3ECEF;color:#3B1E3A;
+    border:1px solid #3B1E3A15;border-radius:12px;
+    font-size:15px;font-weight:650;
+  }
+  html:root:root body main[data-template="index"] .m-all-entry__link:hover {background:#EEE5EB;color:#3B1E3A;}
+  html:root:root body main[data-template="index"] > .shopify-section > .cro-finder {padding-block:8px !important;}
+  html:root:root body main[data-template="index"] .cro-finder details:not([open]) {min-height:0 !important;}
+  html:root:root body main[data-template="index"] .cro-finder details {padding:14px 16px !important;}
+  html:root:root body main[data-template="index"] .cro-finder summary.cro-finder__intro {gap:9px 12px;}
+  html:root:root body main[data-template="index"] .cro-finder__copy {gap:4px;}
+  html:root:root body main[data-template="index"] .cro-finder .cro-finder__cta {min-height:44px;padding-block:10px;}
+  html:root:root body main[data-template="index"] > .shopify-section[id$="__selected_by_moments"] .section-resource-list__header {
+    margin-block-end:12px !important;
+  }
+  html:root:root body main[data-template="index"] > .shopify-section[id$="__selected_by_moments"] .m-carousel-controls,
+  html:root:root body main[data-template="index"] > .shopify-section[id$="__selected_by_moments"] .m-carousel-end,
+  html:root:root body main[data-template="index"] > .shopify-section[id$="__selected_by_moments"] slideshow-arrows {
+    display:none !important;
+  }
+}

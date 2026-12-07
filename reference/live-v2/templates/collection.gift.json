@@ -1,0 +1,362 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "moment_header": {
+      "type": "moments-gift-header",
+      "settings": {
+        "title": "A gift from the heart.",
+        "title_ar": "هدية من القلب.",
+        "text": "Make someone’s moment special.",
+        "text_ar": "خلّي لحظة حد غالي عليك أجمل.",
+        "mobile_image": "shopify://shop_images/MOMENTS_Mobile_Guide_c7478d65-7f36-4542-a14c-eed015324120.png",
+        "mobile_height": 200,
+        "desktop_height": 280,
+        "photo_focus": 55,
+        "show_campaign_hero": false,
+        "compact_title": "Gift Moments",
+        "compact_title_ar": "لحظات تهادي",
+        "compact_text": "Find the perfect gift, or make it your own.",
+        "compact_text_ar": "اختار هدية مناسبة أو كوّنها بطريقتك."
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "filters": {
+          "type": "filters",
+          "static": true,
+          "settings": {
+            "enable_filtering": true,
+            "filter_style": "horizontal",
+            "filter_width": "centered",
+            "text_label_case": "default",
+            "show_swatch_label": false,
+            "show_filter_label": false,
+            "enable_sorting": true,
+            "enable_grid_density": false,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "facets_margin_bottom": 8,
+            "facets_margin_right": 20
+          },
+          "blocks": {}
+        },
+        "product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 0,
+            "inherit_color_scheme": false,
+            "color_scheme": "scheme-1",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 10,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "card-gallery": {
+              "type": "_product-card-gallery",
+              "settings": {
+                "image_ratio": "square",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "group": {
+              "type": "_product-card-group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 4,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "padding-block-start": 10,
+                "padding-block-end": 10,
+                "padding-inline-start": 8,
+                "padding-inline-end": 8
+              },
+              "blocks": {
+                "product_title_NzQUxN": {
+                  "type": "product-title",
+                  "name": "t:names.product_title",
+                  "settings": {
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "price": {
+                  "type": "price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "paragraph",
+                    "width": "fit-content",
+                    "alignment": "center",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "color": "var(--color-foreground)",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "swatches_4339Te": {
+                  "type": "swatches",
+                  "name": "t:names.swatches",
+                  "settings": {
+                    "product_swatches_alignment": "flex-start",
+                    "product_swatches_alignment_mobile": "flex-start",
+                    "hide_padding": false,
+                    "product_swatches_padding_top": 4,
+                    "product_swatches_padding_bottom": 0,
+                    "product_swatches_padding_left": 0,
+                    "product_swatches_padding_right": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "product_title_NzQUxN",
+                "price",
+                "swatches_4339Te"
+              ]
+            }
+          },
+          "block_order": [
+            "card-gallery",
+            "group"
+          ]
+        }
+      },
+      "settings": {
+        "layout_type": "grid",
+        "product_card_size": "medium",
+        "mobile_product_card_size": "small",
+        "enable_infinite_scroll": false,
+        "products_per_page": 36,
+        "product_grid_width": "centered",
+        "full_width_on_mobile": false,
+        "columns_gap_horizontal": 12,
+        "columns_gap_vertical": 16,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0,
+        "color_scheme": "",
+        "padding-block-start": 12,
+        "padding-block-end": 32
+      }
+    },
+    "cro_recent": {
+      "type": "moments-recently-viewed",
+      "settings": {}
+    },
+    "gift_paths": {
+      "type": "moments-gift-paths",
+      "blocks": {
+        "ready": {
+          "type": "path",
+          "settings": {
+            "kind": "ready",
+            "enabled": true,
+            "title": "Ready to gift",
+            "title_ar": "هدايا جاهزة",
+            "text": "Gifts selected with care.",
+            "text_ar": "هدايا مختارة بعناية.",
+            "cta": "Explore gifts",
+            "cta_ar": "تسوّق الهدايا",
+            "image": "shopify://shop_images/moments-gift-dec02.png"
+          }
+        },
+        "build": {
+          "type": "path",
+          "settings": {
+            "kind": "build",
+            "enabled": true,
+            "title": "Build your gift",
+            "title_ar": "كوّن هديتك",
+            "text": "Make it personal.",
+            "text_ar": "هدية بطريقتك.",
+            "cta": "Create your gift",
+            "cta_ar": "كوّن هديتك",
+            "link": "shopify://pages/gift-builder"
+          }
+        },
+        "finder": {
+          "type": "path",
+          "settings": {
+            "kind": "finder",
+            "enabled": false,
+            "title": "Not sure what to choose?",
+            "title_ar": "محتار تختار إيه؟",
+            "text": "Let us help you find their gift.",
+            "text_ar": "هنساعدك تختار الهدية المناسبة.",
+            "cta": "Find a gift",
+            "cta_ar": "ساعدني أختار"
+          }
+        }
+      },
+      "block_order": [
+        "ready",
+        "build",
+        "finder"
+      ],
+      "settings": {
+        "heading": "How would you like to give?",
+        "heading_ar": "تحب تهدي إزاي؟",
+        "show_unavailable": true,
+        "show_intro": false
+      }
+    },
+    "gift_filters": {
+      "type": "moments-gift-filters",
+      "settings": {},
+      "blocks": {
+        "him": {
+          "type": "recipient",
+          "settings": {
+            "label": "For Him",
+            "label_ar": "له",
+            "link": "shopify://collections/gift-moment-for-him"
+          }
+        },
+        "her": {
+          "type": "recipient",
+          "settings": {
+            "label": "For Her",
+            "label_ar": "لها",
+            "link": "shopify://collections/gift-moment-for-her"
+          }
+        },
+        "unisex": {
+          "type": "recipient",
+          "settings": {
+            "label": "Unisex",
+            "label_ar": "للجنسين",
+            "link": "shopify://collections/gift-moment-unisex"
+          }
+        },
+        "b1": {
+          "type": "budget",
+          "settings": {
+            "label": "Under 1,000 EGP",
+            "label_ar": "أقل من ١٠٠٠ ج.م",
+            "min": 0,
+            "max": 1000
+          }
+        },
+        "b2": {
+          "type": "budget",
+          "settings": {
+            "label": "1,000–2,000 EGP",
+            "label_ar": "١٠٠٠–٢٠٠٠ ج.م",
+            "min": 1000,
+            "max": 2000
+          }
+        },
+        "b3": {
+          "type": "budget",
+          "settings": {
+            "label": "2,000–3,000 EGP",
+            "label_ar": "٢٠٠٠–٣٠٠٠ ج.م",
+            "min": 2000,
+            "max": 3000
+          }
+        },
+        "b4": {
+          "type": "budget",
+          "settings": {
+            "label": "Over 3,000 EGP",
+            "label_ar": "أكثر من ٣٠٠٠ ج.م",
+            "min": 3000,
+            "max": 0
+          }
+        }
+      },
+      "block_order": [
+        "him",
+        "her",
+        "unisex",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    }
+  },
+  "order": [
+    "moment_header",
+    "gift_paths",
+    "gift_filters",
+    "main",
+    "cro_recent"
+  ]
+}

@@ -1,0 +1,65 @@
+/* MOMENTS fixes, 2026-12-07. A separate file on purpose: assets/moments.css stops parsing at line 2267 (an unclosed
+   color-mix( in ".product-information .m-benefits li.m-fact"), so nothing appended to it reaches the page. Loaded last in
+   layout/theme.liquid. */
+/* 2026-12-07 (owner): "Add to cart" and "Buy it now" were the same rose. Add to cart stays the filled rose button; Buy it now
+   is filled plum with white text so it stands out (owner, second pass: "make buy now color the purple to be noticed"). */
+html:root body .product-information .shopify-payment-button button.shopify-payment-button__button--unbranded,
+html:root body .product-form-buttons button.shopify-payment-button__button--unbranded {
+  --button-color: #fff;
+  --button-background-color: var(--m-plum, #3B1E3A);
+  --button-border-color: var(--m-plum, #3B1E3A);
+  color: #fff !important;
+  background-color: var(--m-plum, #3B1E3A) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+html:root body .product-information .shopify-payment-button button.shopify-payment-button__button--unbranded:hover:not([disabled]),
+html:root body .product-form-buttons button.shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  color: #fff !important;
+  background-color: color-mix(in srgb, var(--m-plum, #3B1E3A) 82%, #000) !important;
+}
+
+/* 2026-12-07 (owner): the back-in-stock phone field on Arabic pages. Phone fields are set left-to-right, so the Arabic
+   placeholder "رقم الموبايل" hugged the left edge. The placeholder now starts at the right like the label above it; the
+   digits a customer types still run left to right. */
+html[dir='rtl'] .back-in-stock-notify input[type='tel'] {
+  direction: ltr;
+  text-align: right;
+  padding-inline: 14px !important;
+  min-height: 46px;
+  box-sizing: border-box;
+}
+html[dir='rtl'] .back-in-stock-notify input[type='tel']::placeholder {
+  direction: rtl;
+  text-align: right;
+}
+html[dir='rtl'] .back-in-stock-notify label {
+  text-align: right;
+}
+
+/* 2026-12-07 (owner): on category pages the product grid started right under the title and product count. */
+.m-scf {
+  margin-block-end: clamp(20px, 2.4vw, 32px);
+}
+.m-scf .scf-results {
+  padding-block-end: 4px;
+}
+.m-ho-results {
+  padding-block-end: clamp(16px, 2vw, 24px) !important;
+}
+
+/* 2026-12-07 (owner): skincare names stay in their original English on Arabic pages. Inside a right-to-left page an
+   English name lost its word order ("Days 30 BHA-PHA ..."). Each name now takes its direction from its own first letter
+   (English names read left to right, Arabic names right to left) and stays aligned to the right like the page.
+   snippets/moments-arabic-digits.liquid keeps Western digits in names written only in Latin letters. */
+html[dir='rtl'] :is(.product-information h1, .product-name, .m-skin-card-name, .breadcrumb-text, .resource-card__title, .cart-items__title, .product-card-gallery__title-placeholder) {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
+/* 2026-12-07 (owner): the skin-finder arrows on Arabic pages pointed inward. The glyphs "‹" and "›" are mirrored inside
+   right-to-left text, so each button keeps a left-to-right direction and its arrow points outward. */
+.msf .msf-arrow {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

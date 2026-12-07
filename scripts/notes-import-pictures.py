@@ -68,7 +68,7 @@ def main():
     files.append('snippets/scent-guide-panel.liquid')
     print(f'imported {len(done)} pictures; still missing {len(missing)}: {" ".join(missing)}')
     print('push to staging first:')
-    print('  shopify theme push --theme 162401091775 --allow-live ' + ' '.join('--only ' + f for f in files))
+    print('  bash scripts/push.sh ' + ' '.join('--only ' + f for f in files) + '   (work copy only)')
 
 
 if __name__ == '__main__':

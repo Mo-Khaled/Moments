@@ -1,7 +1,7 @@
 // The floating "Scent story" pill on a fresh product page: close the open row, press the pill, and the notes row opens
 // with its heading just under the header; layout shift on the way. usage: node scripts/check-scent-pill.mjs [theme id]
 import { chromium, devices } from 'playwright-core';
-const THEME = process.argv[2] || '162401091775';
+const THEME = process.argv[2] || '162986098879';
 const b = await chromium.launch({ channel: 'chrome', headless: true });
 for (const lang of ['en', 'ar']) {
   const ctx = await b.newContext(devices['iPhone SE']);

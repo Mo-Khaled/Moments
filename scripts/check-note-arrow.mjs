@@ -3,7 +3,7 @@
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 const STAGE = process.argv[2] || 'before';
-const THEME = process.argv[3] || '162401091775';
+const THEME = process.argv[3] || '162986098879';
 const OUT = 'docs/arrow-shots';
 fs.mkdirSync(OUT, { recursive: true });
 const b = await chromium.launch({ channel: 'chrome', headless: true });

@@ -1,0 +1,1064 @@
+{%- comment -%}
+  The six Moment tiles, shared by the homepage and /pages/moments. One tile component (snippets/moment-tile.liquid),
+  one strict grid: 3 x 2 on desktop, 2 x 3 on tablet, 2 columns on phones. Six tiles always fill it, so there is
+  never an orphan cell. Tiles are colour fields with the large Moment mark. They never hold a cropped photograph.
+  Each tile can carry its own English and Arabic label; empty labels fall back to the moment name in the locale files.
+{%- endcomment -%}
+
+{%- liquid
+  assign tag = section.settings.heading_level | default: 'h2'
+  assign is_ar = false
+  if request.locale.iso_code == 'ar'
+    assign is_ar = true
+  endif
+  assign tile_count = 0
+  for block in section.blocks
+    if block.settings.collection != blank
+      assign tile_count = tile_count | plus: 1
+    endif
+  endfor
+-%}
+
+<section data-moments-layout data-desktop-arrows-position="{{ section.settings.desktop_arrows_position | default: 'separate' }}" data-desktop-mouse-drag="{{ section.settings.desktop_mouse_drag }}" data-mobile-arrows="{{ section.settings.carousel_arrows }}" data-desktop-arrows="{{ section.settings.desktop_carousel_arrows }}" data-mobile-layout="{{ section.settings.mobile_layout | default: 'grid' }}" data-desktop-layout="{{ section.settings.desktop_layout | default: 'grid' }}" class="m-moments{% if section.settings.experience_mode %} m-moments--experience{% endif %}{% if section.settings.card_style == 'editorial' %} m-moments--editorial m-moments--finish-{{ section.settings.editorial_finish | default: 'original' }}{% endif %}" style="--moment-tint-strength:{{ section.settings.editorial_tint_strength | default: 9 }}%;{% if section.settings.audit_space > 0 %}--audit-moment-space:{{ section.settings.audit_space }}px;{% endif %}--audit-moment-header-gap:{{ section.settings.audit_header_gap }}px;{% if section.settings.audit_heading_gap > 0 %}--audit-moment-heading-gap:{{ section.settings.audit_heading_gap }}px{% endif %}" aria-labelledby="m-moments-title-{{ section.id }}">
+  <div class="m-wrap">
+    <header class="m-moments__head">
+      <{{ tag }} class="m-moments__title" id="m-moments-title-{{ section.id }}">
+        {%- if section.settings.heading != blank -%}
+          {{ section.settings.heading }}
+        {%- else -%}
+          {{ 'homepage.moments.heading' | t }}
+        {%- endif -%}
+      </{{ tag }}>
+      <p class="m-moments__text">
+        {%- if section.settings.text != blank -%}
+          {{ section.settings.text }}
+        {%- else -%}
+          {{ 'homepage.moments.text' | t }}
+        {%- endif -%}
+      </p>
+      {%- if section.settings.show_count -%}
+        <p class="m-moments__total">{{ 'homepage.moments.total' | t: count: tile_count }}</p>
+      {%- endif -%}
+    </header>
+
+    {% if section.settings.carousel_arrows or section.settings.desktop_carousel_arrows %}
+      <div class="m-moments-layout__controls" data-moments-controls hidden>
+        <button type="button" data-moments-scroll="-1" aria-controls="moments-rail-{{ section.id }}" aria-label="{% if is_ar %}اللحظات السابقة{% else %}Previous moments{% endif %}" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" data-moments-scroll="1" aria-controls="moments-rail-{{ section.id }}" aria-label="{% if is_ar %}اللحظات التالية{% else %}Next moments{% endif %}" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    {% endif %}
+    <ul role="list" id="moments-rail-{{ section.id }}" data-moments-rail class="m-moments__grid{% if section.settings.card_style != 'classic' %} m-moments__grid--photo{% endif %}" style="--moment-mobile-cols:{{ section.settings.mobile_columns }};--moment-desktop-cols:{{ section.settings.desktop_columns }};--moment-mobile-carousel:{{ section.settings.mobile_carousel_count | default: 2.5 }};--moment-desktop-carousel:{{ section.settings.desktop_carousel_count | default: 5 }};--moment-mobile-gap:{{ section.settings.mobile_card_gap | default: 9 }}px;--moment-desktop-gap:{{ section.settings.desktop_card_gap | default: 14 }}px">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.collection != blank -%}
+          {%- liquid
+            assign tile_label = block.settings.label
+            if is_ar and block.settings.label_ar != blank
+              assign tile_label = block.settings.label_ar
+            endif
+          -%}
+          <li class="m-tile-item" {{ block.shopify_attributes }}>
+            {% if section.settings.card_style == 'soft' %}
+              <a class="m-moment-soft m-moment-soft--{{ block.settings.mark }}" href="{{ block.settings.collection.url }}" style="--photo-bg:{{ block.settings.card_color }}">
+                <span class="m-moment-soft__label">{{ tile_label | default: block.settings.collection.title | escape }}</span>
+                <span class="m-moment-soft__art" aria-hidden="true">
+                  {% if block.settings.symbol_image != blank %}{{ block.settings.symbol_image | image_url: width: 480 | image_tag: loading: 'lazy', alt: '' }}{% else %}{% render 'moments-soft-symbol', mark: block.settings.mark, uid: block.id %}{% endif %}
+                </span>
+              </a>
+            {% elsif section.settings.card_style == 'editorial' %}
+              {%- liquid
+                assign editorial_photo = block.settings.artwork_en
+                if is_ar and block.settings.artwork_ar != blank
+                  assign editorial_photo = block.settings.artwork_ar
+                endif
+                if editorial_photo == blank
+                  assign editorial_photo = block.settings.artwork_ar
+                endif
+                assign embedded_title = false
+                if is_ar and block.settings.artwork_ar != blank
+                  assign embedded_title = true
+                endif
+                assign editorial_bg = block.settings.card_color
+                assign editorial_ink = '#3B1E3A'
+                case block.settings.mark
+                  when 'fresh'
+                    assign editorial_bg = '#B8D5BD'
+                  when 'winter'
+                    assign editorial_bg = '#843D50'
+                    assign editorial_ink = '#FFF8F1'
+                  when 'night'
+                    assign editorial_bg = '#283D63'
+                    assign editorial_ink = '#FFF8F1'
+                  when 'love'
+                    assign editorial_bg = '#B23D4C'
+                    assign editorial_ink = '#FFF8F1'
+                  when 'allday'
+                    assign editorial_bg = '#A7CFE4'
+                  when 'home'
+                    assign editorial_bg = '#B89170'
+                  when 'luxury'
+                    assign editorial_bg = '#3B1E3A'
+                    assign editorial_ink = '#FFF8F1'
+                  when 'gift'
+                    assign editorial_bg = '#D1A0B8'
+                endcase
+                if block.settings.editorial_bg_override != blank
+                  assign editorial_bg = block.settings.editorial_bg_override
+                endif
+                if block.settings.editorial_ink_override != blank
+                  assign editorial_ink = block.settings.editorial_ink_override
+                endif
+                assign editorial_label = tile_label | default: block.settings.collection.title
+              -%}
+              <a class="m-moment-editorial m-moment-editorial--{{ block.settings.mark }}{% if embedded_title and editorial_ink == '#FFF8F1' %} m-moment-editorial--light-lettering{% endif %}" aria-label="{{ editorial_label | escape }}" href="{{ block.settings.collection.url }}" style="--editorial-tile-bg:{{ editorial_bg }};--editorial-tile-ink:{{ editorial_ink }}">
+                {% unless embedded_title %}
+                <span class="m-moment-editorial__title"{% unless is_ar %} style="font-weight:600!important;text-transform:uppercase!important;letter-spacing:0.01em!important;line-height:1.15!important;font-size:clamp(13px,calc(9.3px + 0.8vw),23.4px)!important;color:var(--moment-en-ink,var(--editorial-tile-ink))!important"{% endunless %}>
+                  {%- if is_ar -%}
+                    {{ editorial_label | escape }}
+                  {%- else -%}
+                    {%- assign label_last = editorial_label | split: ' ' | last | downcase -%}
+                    {%- if label_last == 'moments' -%}
+                      {%- assign label_size = editorial_label.size | minus: 8 -%}
+                      {{ editorial_label | slice: 0, label_size | strip | escape }}
+                    {%- else -%}
+                      {{ editorial_label | escape }}
+                    {%- endif -%}
+                  {%- endif -%}
+                </span>
+                {% endunless %}
+                <span class="m-moment-editorial__visual{% if editorial_photo != blank %} m-moment-editorial__visual--artwork{% endif %}"{% if embedded_title and editorial_ink == '#FFF8F1' %} style="--moment-art-mask:url({{ editorial_photo | image_url: width: 900 | json | escape }})"{% endif %} aria-hidden="true">
+                  {% if editorial_photo != blank %}
+                    {{ editorial_photo | image_url: width: 900 | image_tag: widths: '180,300,480,720,900', sizes: '(min-width: 990px) 24vw, (min-width: 750px) 34vw, 33vw', loading: 'lazy', alt: '', class: 'm-moment-editorial__image' }}
+                  {% else %}
+                    {% render 'moments-soft-symbol', mark: block.settings.mark, uid: block.id %}
+                  {% endif %}
+                </span>
+              </a>
+            {% elsif section.settings.card_style == 'photo' %}
+              {%- liquid
+                assign photo = block.settings.lifestyle_image
+                if photo == blank
+                  assign photo = block.settings.packshot
+                endif
+                if photo == blank
+                  assign photo = block.settings.collection.image
+                endif
+                if photo == blank
+                  assign photo = block.settings.collection.products.first.featured_image
+                endif
+                assign photo_label = tile_label | default: block.settings.collection.title
+              -%}
+              <a class="m-moment-photo" href="{{ block.settings.collection.url }}" style="--photo-bg:{{ block.settings.card_color }};--photo-fit:{{ block.settings.image_fit }}">
+                <span class="m-moment-photo__heading">{{ photo_label | escape }}{% if section.settings.photo_count %}<small>{{ 'homepage.moments.count' | t: count: block.settings.collection.products_count }}</small>{% endif %}</span>
+                <span class="m-moment-photo__media">{% if photo != blank %}{{ photo | image_url: width: 720 | image_tag: widths: '180,240,360,540,720', sizes: '(min-width: 990px) 17vw, 48vw', loading: 'lazy', alt: '' }}{% else %}{% render 'moment-mark', mark: block.settings.mark, size: 'lg' %}{% endif %}</span>
+              </a>
+            {% else %}
+              {% if block.settings.mark == 'luxury' or block.settings.mark == 'home' %}<a class="m-moment-soft" href="{{ block.settings.collection.url }}" style="--photo-bg:{{ block.settings.card_color }}"><span class="m-moment-soft__label">{{ tile_label | escape }}</span><span class="m-moment-soft__art">{% render 'moments-soft-symbol', mark: block.settings.mark, uid: block.id %}</span></a>{% else %}{% render 'moment-tile', collection: block.settings.collection, mark: block.settings.mark, label: tile_label, packshot: block.settings.packshot %}{% endif %}
+            {% endif %}
+            {% if section.settings.experience_mode %}
+              {% assign moment_caption = block.settings.moment_description %}{% if is_ar %}{% assign moment_caption = block.settings.moment_description_ar %}{% endif %}
+              {% if moment_caption != blank %}<span class="m-moment-caption">{{ moment_caption | escape }}</span>{% endif %}
+            {% endif %}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- comment -%} 7th tile: Home & Bakhoor, not a moment (own tone, censer mark), full width under the six {%- endcomment -%}
+      {%- assign home_collection = collections['home-and-ambiance'] -%}
+      {%- assign home_block = section.blocks | where: 'type', 'moment' -%}
+      {%- assign has_home = false -%}
+      {%- for tile in home_block -%}{%- if tile.settings.collection.handle == 'home-and-ambiance' -%}{%- assign has_home = true -%}{%- endif -%}{%- endfor -%}
+      {%- if home_collection != blank and section.settings.show_home_tile and has_home == false -%}
+        <li class="m-tile-item m-tile-item--home">
+          {%- assign home_label = 'home_bakhoor.title' | t -%}
+          {% render 'moment-tile', collection: home_collection, mark: 'home', label: home_label, class: 'm-tile--wide' %}
+        </li>
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+  .m-moments {
+    padding-block: var(--m-space-l);
+    background: var(--m-surface);
+    color: var(--m-text);
+  }
+
+  .m-moments__head {
+    display: grid;
+    gap: 8px;
+    margin-block-end: clamp(24px, 3vw, 40px);
+  }
+
+  .m-moments__title {
+    margin: 0;
+    color: var(--m-text);
+    font-size: var(--m-h2);
+    line-height: 1;
+  }
+
+  .m-moments__text {
+    margin: 0;
+    max-inline-size: 48ch;
+    color: var(--m-text-muted);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .m-moments__total {
+    margin: 0;
+    color: var(--m-text-muted);
+    font-size: 0.875rem;
+  }
+
+  html[lang='ar'] .m-moments__title {
+    line-height: 1.35;
+  }
+
+  html[lang='ar'] .m-moments__text {
+    line-height: 1.7;
+  }
+
+  .m-moments__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .m-moments__grid {
+      gap: 12px;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .m-moments__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .m-moments__grid--photo {grid-template-columns:repeat(var(--moment-mobile-cols),minmax(0,1fr));gap:10px;}
+  .m-moments__grid--photo .m-tile-item {container-type:normal;}
+  .m-moment-photo {display:grid;grid-template-rows:minmax(54px,auto) minmax(0,1fr);aspect-ratio:4/5;background:var(--photo-bg);border:1px solid #54274712;border-radius:16px;overflow:hidden;text-decoration:none;color:#542747;transition:transform .2s ease;}
+  .m-moment-photo__heading {display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:clamp(14px,2vw,18px);line-height:1.25;font-weight:500;padding:10px 6px;text-wrap:balance;}
+  .m-moment-photo__heading small {font-size:11px;font-weight:400;margin-top:3px;}
+  .m-moment-photo__media {display:block;position:relative;min-height:0;overflow:hidden;}
+  .m-moment-photo__media img {display:block;width:100%;height:100%;object-fit:var(--photo-fit);object-position:center;}
+  .m-moment-photo:focus-visible {outline:2px solid #542747;outline-offset:3px;}
+  @media(hover:hover) {.m-moment-photo:hover {transform:translateY(-2px);}}
+  @media(min-width:990px){.m-moments__grid--photo {grid-template-columns:repeat(var(--moment-desktop-cols),minmax(0,1fr));gap:14px;}}
+  @media(max-width:749px){.m-moments:has(.m-moments__grid--photo) .m-moments__head {margin-block-end:18px;}.m-moments:has(.m-moments__grid--photo) .m-moments__text {font-size:14px;}.m-moment-photo__heading {min-height:54px;}}
+  .m-moment-soft{display:grid;grid-template-rows:42px minmax(0,1fr);aspect-ratio:4/5;overflow:hidden;position:relative;border-radius:14px;border:1px solid #5427470d;background:linear-gradient(150deg,#fff9,var(--photo-bg));color:#542747;text-decoration:none;transition:transform .2s ease;}
+  .m-moment-soft__label{display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(12px,1.3vw,17px);font-weight:500;line-height:1.25;padding:8px 5px;text-wrap:balance;z-index:1;}
+  .m-moment-soft__art{display:block;position:relative;min-height:0;}
+  .m-moment-soft__art svg,.m-moment-soft__art img{display:block;width:100%;height:100%;object-fit:contain;}
+  .m-moment-soft:focus-visible{outline:2px solid #542747;outline-offset:3px;}
+  @media(hover:hover){.m-moment-soft:hover{transform:translateY(-2px);}}
+  @media(max-width:749px){.m-moments__grid--photo{gap:8px;}.m-moment-soft{grid-template-rows:38px minmax(0,1fr);border-radius:12px;}.m-moment-soft__label{font-size:12px;}}
+@media(max-width:749px){.m-moments__grid--photo[style*="--moment-mobile-cols:4;"] .m-moment-soft__label{font-size:11px;padding-inline:2px;}.m-moments__grid--photo[style*="--moment-mobile-cols:4;"]{gap:6px;}}
+  /* Visual category tiles: artwork emerges from the right like the approved reference. */
+  .m-moment-editorial {
+    position:relative; isolation:isolate; display:block;
+    aspect-ratio:3 / 4; overflow:hidden;
+    border:1px solid rgb(59 30 58 / .085); border-radius:14px;
+    text-decoration:none; color:#3B1E3A;
+    background:linear-gradient(155deg, rgb(255 255 255 / .80) 0%,rgb(255 255 255 / .19) 42%, transparent 70%),var(--editorial-tile-bg,#F8F4ED);
+    transition:transform .2s ease,border-color .2s ease;
+  }
+  .m-moment-editorial__title {
+    position:absolute; z-index:2; inset-block-start:14px; inset-inline-start:14px;
+    max-inline-size:calc(100% - 28px);
+    color:#3B1E3A; font-weight:600; font-size:clamp(13px,1.35vw,18px);
+    line-height:1.25; text-wrap:balance;
+  }
+  .m-moment-editorial__visual {
+    position:absolute; z-index:1; display:block;
+    inset-inline:0; inset-block:24% 0; overflow:hidden;
+    pointer-events:none;
+  }
+  .m-moment-editorial__visual img {
+    display:block; position:absolute; inset-block-end:-2%;
+    inset-inline-end:-12%; width:112%; height:106%;
+    object-fit:contain; object-position:bottom right;
+    mix-blend-mode:multiply;
+  }
+  .m-moment-editorial__visual svg {
+    position:absolute; inset-block-end:-8%; inset-inline-end:-10%;
+    width:100%;height:104%;object-fit:contain;
+  }
+  /* First approved art direction: genuine 9 PM Night Out packshot,
+     leaned toward the right, cropped only at the art/card edge. */
+  .m-moment-editorial--night {
+    background:linear-gradient(155deg,#f9f6fb 3%,#eee8f2 55%,#ded4e5 100%);
+  }
+  .m-moment-editorial--night .m-moment-editorial__visual {inset-block-start:18%;}
+  .m-moment-editorial--night .m-moment-editorial__image {
+    width:119%;height:110%;inset-inline-end:-22%;inset-block-end:-9%;
+    object-fit:contain;transform:rotate(13deg);
+    transform-origin:56% 70%;
+  }
+  .m-moment-editorial:focus-visible {outline:2px solid #542747;outline-offset:3px;}
+  @media(hover:hover) {.m-moment-editorial:hover {transform:translateY(-3px);border-color:#B54878;}}
+  @media(max-width:749px){
+    .m-moments__grid--photo:has(.m-moment-editorial){gap:9px;}
+    .m-moment-editorial{border-radius:13px;}
+    .m-moment-editorial__title{
+      inset-block-start:12px;inset-inline-start:10px;
+      max-inline-size:calc(100% - 20px);
+      font-size:clamp(11px,2.85vw,13px);
+      line-height:1.24;
+    }
+    .m-moment-editorial__visual{inset-block-start:29%;}
+    .m-moment-editorial--night .m-moment-editorial__visual{inset-block-start:23%;}
+  }
+  /* Full transparent artwork canvas: no automatic rotation, mirroring or crop. */
+  .m-moment-editorial .m-moment-editorial__visual--artwork {
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+  }
+  .m-moment-editorial .m-moment-editorial__visual--artwork img.m-moment-editorial__image {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+    transform:none;
+    mix-blend-mode:normal;
+    filter:none;
+  }
+  /* Saturated, brand-coordinated moment tones. Fresh retains its existing treatment. */
+  .m-moment-editorial:not(.m-moment-editorial--fresh) {
+    background:linear-gradient(150deg,rgba(255,255,255,.09),transparent 58%,rgba(31,19,33,.05)),var(--editorial-tile-bg);
+    border-color:rgba(59,30,58,.06);
+  }
+  .m-moment-editorial .m-moment-editorial__title {
+    color:var(--editorial-tile-ink,#3B1E3A);
+  }
+  /* Editorial grid: equal card widths, explicit language-aware title line break. */
+  html body .m-moments--editorial .m-moment-editorial .m-moment-editorial__title {
+    display:block!important;
+    inset-inline:4px!important;
+    inset-block-start:10px!important;
+    width:auto!important;
+    max-inline-size:none!important;
+    text-align:center!important;
+    font-weight:500!important;
+    font-size:clamp(12px,1.03vw,15px)!important;
+    line-height:1.2!important;
+    letter-spacing:normal!important;
+    white-space:normal!important;
+    overflow:visible!important;
+    -webkit-line-clamp:unset!important;
+  }
+  html body .m-moments--editorial .m-moment-editorial__title-main,
+  html body .m-moments--editorial .m-moment-editorial__title-tail {
+    display:inline!important;
+    font:inherit!important;
+    white-space:nowrap!important;
+  }
+  html body .m-moments--editorial .m-moment-editorial__title br {
+    display:block!important;
+  }
+  html[lang^="ar"] body .m-moments--editorial .m-moment-editorial__title {
+    line-height:1.35!important;
+  }
+  @media(max-width:749px) {
+    html body .m-moments--editorial .m-moment-editorial .m-moment-editorial__title {
+      font-size:clamp(10px,2.9vw,13px)!important;
+      inset-block-start:9px!important;
+    }
+    html body .m-moments--editorial .m-moment-editorial {
+      width:100%!important;
+      aspect-ratio:3 / 4!important;
+    }
+  }
+  /* English Moment titles: category first, quiet brand descriptor second. */
+  html body .m-moments--editorial .m-moment-editorial .m-moment-editorial__title-main {
+    font-size:1em!important;
+    font-weight:600!important;
+    line-height:1.2!important;
+  }
+  html body .m-moments--editorial .m-moment-editorial .m-moment-editorial__title-tail {
+    font-size:.78em!important;
+    font-weight:400!important;
+    line-height:1.25!important;
+    letter-spacing:.015em!important;
+    opacity:.95;
+  }
+  /* Single-line category titles, keeping full collection names unchanged. */
+  html:not([lang^="ar"]) body .m-moments--editorial .m-moment-editorial .m-moment-editorial__title {
+    font-family:"Sora",system-ui,sans-serif!important;
+    font-weight:600!important;
+    font-size:clamp(14.4px,1.395vw,23.4px)!important;
+    letter-spacing:0.01em!important;
+    text-transform:uppercase!important;
+    white-space:nowrap!important;
+    line-height:1.15!important;
+  }
+  html[lang^="ar"] body .m-moments--editorial .m-moment-editorial .m-moment-editorial__title {
+    white-space:nowrap!important;
+    font-size:clamp(11px,1.05vw,15px)!important;
+    font-weight:500!important;
+    line-height:1.5!important;
+  }
+  @media(max-width:749px) {
+    html:not([lang^="ar"]) body .m-moments--editorial .m-moment-editorial .m-moment-editorial__title {
+      font-size:clamp(11.7px,3.33vw,18px)!important;
+    }
+    html[lang^="ar"] body .m-moments--editorial .m-moment-editorial .m-moment-editorial__title {
+      font-size:clamp(10px,2.75vw,12px)!important;
+    }
+  }
+  /* Optional finishes: the approved original palette remains the default. */
+  .m-moments--finish-tint .m-moment-editorial.m-moment-editorial {
+    background:linear-gradient(155deg,#FCFCFA 0%,color-mix(in srgb,var(--editorial-tile-bg) var(--moment-tint-strength,9%),#FCFCFA) 100%);
+    border-color:transparent;
+    --moment-en-ink:#3B1E3A;
+    color:#3B1E3A;
+  }
+  .m-moments--finish-outline .m-moment-editorial.m-moment-editorial {
+    background:transparent;
+    border:1px solid transparent;
+    --moment-en-ink:#3B1E3A;
+    color:#3B1E3A;
+  }
+  :is(.m-moments--finish-tint,.m-moments--finish-outline) .m-moment-editorial .m-moment-editorial__title {
+    color:#3B1E3A;
+  }
+  /* Separate the embedded lettering from product pixels without changing the original file.
+     Complementary clips share one boundary, so the original pale lettering cannot show through. */
+  @supports (mask-image:url("")) {
+    :is(.m-moments--finish-tint,.m-moments--finish-outline) .m-moment-editorial--light-lettering {
+      --moment-title-cut:21%;
+    }
+    :is(.m-moments--finish-tint,.m-moments--finish-outline) .m-moment-editorial--luxury {
+      --moment-title-cut:20%;
+    }
+    :is(.m-moments--finish-tint,.m-moments--finish-outline) .m-moment-editorial--light-lettering .m-moment-editorial__visual--artwork img {
+      clip-path:inset(var(--moment-title-cut) 0 0);
+    }
+    :is(.m-moments--finish-tint,.m-moments--finish-outline) .m-moment-editorial--light-lettering .m-moment-editorial__visual--artwork::after {
+      content:"";position:absolute;inset:0;background:#3B1E3A;
+      mask-image:var(--moment-art-mask);mask-size:contain;mask-position:center;mask-repeat:no-repeat;
+      clip-path:inset(0 0 calc(100% - var(--moment-title-cut)) 0);
+    }
+  }
+  /* Uniform editorial card edge: rendered above artwork to preserve every corner. */
+  :is(.m-moments--finish-tint,.m-moments--finish-outline) .m-moment-editorial::after {
+    content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+    border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(59,30,58,0.16);background:none;
+  }
+  .m-moments--finish-outline .m-moment-editorial::after {
+    box-shadow:inset 0 0 0 1px #3B1E3A;
+  }
+  :is(.m-moments--finish-tint,.m-moments--finish-outline) .m-moment-editorial:hover {
+    border-color:transparent;
+  }
+/* Homepage editor controls: zero values preserve original responsive spacing. */
+.m-moments{padding-block:var(--audit-moment-space,var(--m-space-l))}
+.m-moments__head{gap:var(--audit-moment-header-gap,8px);margin-block-end:var(--audit-moment-heading-gap,clamp(24px,3vw,40px))}
+{% endstylesheet %}
+
+{% style %}
+  /* Responsive layout is scoped to this section, preserving original card artwork and ratios. */
+  #shopify-section-{{ section.id }} [data-moments-rail] {
+    --moment-layout-gap:var(--moment-mobile-gap,9px);
+    --moment-layout-count:var(--moment-mobile-carousel,2.5);
+    min-inline-size:0;
+  }
+  #shopify-section-{{ section.id }} [data-moments-layout] [data-moments-rail] > .m-tile-item {min-inline-size:0;}
+  #shopify-section-{{ section.id }} [data-moments-layout] .m-moments-layout__controls[hidden] {display:none!important;}
+  #shopify-section-{{ section.id }} .m-moments-layout__controls {display:flex;justify-content:flex-end;gap:7px;margin:0 0 8px;}
+  #shopify-section-{{ section.id }} .m-moments-layout__controls button {display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid #3B1E3A45;border-radius:50%;background:transparent;color:#3B1E3A;cursor:pointer;touch-action:manipulation;}
+  #shopify-section-{{ section.id }} .m-moments-layout__controls button svg {width:19px;height:19px;}
+  #shopify-section-{{ section.id }} .m-moments-layout__controls button:disabled {opacity:.3;cursor:default;}
+  #shopify-section-{{ section.id }} .m-moments-layout__controls button:focus-visible,#shopify-section-{{ section.id }} [data-moments-rail]:focus-visible {outline:2px solid #3B1E3A;outline-offset:3px;}
+  html[lang^="ar"] #shopify-section-{{ section.id }} .m-moments-layout__controls button svg {transform:scaleX(-1);}
+  #shopify-section-{{ section.id }} [data-moments-layout] [data-moments-rail] img {-webkit-user-drag:none;user-select:none;}
+  @media(max-width:989px){
+    #shopify-section-{{ section.id }} [data-mobile-layout="grid"] [data-moments-rail] {display:grid!important;grid-template-columns:repeat(var(--moment-mobile-cols,3),minmax(0,1fr))!important;gap:var(--moment-layout-gap)!important;}
+    #shopify-section-{{ section.id }} [data-mobile-layout="carousel"] [data-moments-rail] {
+      display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-template-rows:none!important;grid-auto-rows:auto!important;
+      grid-auto-columns:calc((100% - (var(--moment-layout-count) - 1) * var(--moment-layout-gap)) / var(--moment-layout-count))!important;
+      gap:var(--moment-layout-gap)!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;scrollbar-width:none;padding-block:3px 5px;scroll-behavior:auto;
+    }
+    #shopify-section-{{ section.id }} [data-mobile-layout="carousel"] [data-moments-rail] > .m-tile-item {grid-column:auto!important;grid-row:auto!important;scroll-snap-align:start;}
+    #shopify-section-{{ section.id }} [data-mobile-layout="carousel"] [data-moments-rail]::-webkit-scrollbar {display:none;}
+  }
+  @media(min-width:990px){
+    #shopify-section-{{ section.id }} [data-moments-rail] {--moment-layout-gap:var(--moment-desktop-gap,14px);--moment-layout-count:var(--moment-desktop-carousel,5);}
+    #shopify-section-{{ section.id }} [data-desktop-layout="grid"] [data-moments-rail] {display:grid!important;grid-template-columns:repeat(var(--moment-desktop-cols,6),minmax(0,1fr))!important;gap:var(--moment-layout-gap)!important;}
+    #shopify-section-{{ section.id }} [data-desktop-layout="carousel"] [data-moments-rail] {
+      display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-template-rows:none!important;grid-auto-rows:auto!important;
+      grid-auto-columns:calc((100% - (var(--moment-layout-count) - 1) * var(--moment-layout-gap)) / var(--moment-layout-count))!important;
+      gap:var(--moment-layout-gap)!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;scrollbar-width:none;padding-block:4px 6px;scroll-behavior:auto;
+    }
+    #shopify-section-{{ section.id }} [data-desktop-layout="carousel"] [data-moments-rail] > .m-tile-item {grid-column:auto!important;grid-row:auto!important;scroll-snap-align:start;}
+    #shopify-section-{{ section.id }} [data-desktop-layout="carousel"] [data-moments-rail]::-webkit-scrollbar {display:none;}
+  }
+  @media(max-width:749px){html:root:root body main[data-template="index"] > #shopify-section-{{ section.id }} > .m-moments[data-moments-layout]{padding-block-start:{{ section.settings.home_mobile_top_padding | default: 4 }}px!important;}}
+  @media(min-width:990px){
+    #shopify-section-{{ section.id }} [data-desktop-layout="carousel"] [data-moments-rail] {grid-auto-columns:max({{ section.settings.desktop_min_card_width | default: 160 }}px,calc((100% - (var(--moment-layout-count) - 1) * var(--moment-layout-gap)) / var(--moment-layout-count)))!important;}
+    #shopify-section-{{ section.id }} [data-desktop-mouse-drag="true"][data-desktop-layout="carousel"] [data-moments-rail] {cursor:grab;}
+    #shopify-section-{{ section.id }} [data-moments-rail].is-mouse-dragging {cursor:grabbing;scroll-snap-type:none!important;user-select:none;}
+  }
+  @media(min-width:990px){
+    #shopify-section-{{ section.id }} [data-desktop-layout="carousel"][data-desktop-arrows-position="heading"] > .m-wrap:has(> .m-moments-layout__controls:not([hidden])) {
+      display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:var(--audit-moment-heading-gap,clamp(24px,3vw,40px));align-items:start;
+    }
+    #shopify-section-{{ section.id }} [data-desktop-layout="carousel"][data-desktop-arrows-position="heading"] > .m-wrap:has(> .m-moments-layout__controls:not([hidden])) > .m-moments__head {
+      grid-column:1;grid-row:1;min-inline-size:0;margin-block-end:0!important;
+    }
+    #shopify-section-{{ section.id }} [data-desktop-layout="carousel"][data-desktop-arrows-position="heading"] > .m-wrap > .m-moments-layout__controls:not([hidden]) {
+      grid-column:2;grid-row:1;align-self:start;justify-self:end;margin:0;
+    }
+    #shopify-section-{{ section.id }} [data-desktop-layout="carousel"][data-desktop-arrows-position="heading"] > .m-wrap:has(> .m-moments-layout__controls:not([hidden])) > [data-moments-rail] {
+      grid-column:1 / -1;grid-row:2;min-inline-size:0;
+    }
+  }
+  {% if section.settings.experience_mode %}
+  #shopify-section-{{ section.id }} .m-moments--experience {padding-block:{{ section.settings.m_padding_mobile_top }}px {{ section.settings.m_padding_mobile_bottom }}px;}
+  #shopify-section-{{ section.id }} .m-moments--experience > .m-wrap {max-inline-size:calc({{ section.settings.experience_max_width }}px + {{ section.settings.experience_gutter_m }}px * 2);padding-inline:{{ section.settings.experience_gutter_m }}px;}
+  #shopify-section-{{ section.id }} .m-moments--experience[data-mobile-layout="grid"] [data-moments-rail] {row-gap:{{ section.settings.experience_row_gap_m }}px!important;}
+  #shopify-section-{{ section.id }} .m-moments--experience .m-moment-caption {display:block;text-align:center;padding:9px 4px 3px;color:{{ section.settings.experience_caption_color }};font-size:{{ section.settings.experience_caption_size_m }}px;font-weight:400;line-height:1.5;text-wrap:balance;}
+  #shopify-section-{{ section.id }} .m-moments--experience .m-moments__title {font-size:clamp(24px,3vw,36px);line-height:1.25;}
+  @media(min-width:750px){
+    #shopify-section-{{ section.id }} .m-moments--experience {padding-block:{{ section.settings.m_padding_desktop_top }}px {{ section.settings.m_padding_desktop_bottom }}px;}
+    #shopify-section-{{ section.id }} .m-moments--experience > .m-wrap {max-inline-size:calc({{ section.settings.experience_max_width }}px + {{ section.settings.experience_gutter_d }}px * 2);padding-inline:{{ section.settings.experience_gutter_d }}px;}
+    @media(min-width:990px){#shopify-section-{{ section.id }} .m-moments--experience[data-desktop-layout="grid"] [data-moments-rail] {row-gap:{{ section.settings.experience_row_gap_d }}px!important;}}
+    #shopify-section-{{ section.id }} .m-moments--experience .m-moment-caption {font-size:{{ section.settings.experience_caption_size_d }}px;padding:12px 6px 6px;}
+  }
+  {% endif %}
+{% endstyle %}
+{% javascript %}
+  (() => {
+    const selector = '[data-moments-layout]';
+    const initialized = new WeakMap();
+    function setup(root) {
+      if (initialized.has(root)) return;
+      const rail = root.querySelector('[data-moments-rail]');
+      if (!rail) return;
+      const controls = root.querySelector('[data-moments-controls]');
+      const prev = controls?.querySelector('[data-moments-scroll="-1"]');
+      const next = controls?.querySelector('[data-moments-scroll="1"]');
+      const desktop = matchMedia('(min-width:990px)');
+      let frame = 0;
+      const isCarousel = () => (desktop.matches ? root.dataset.desktopLayout : root.dataset.mobileLayout) === 'carousel';
+      function update() {
+        frame = 0;
+        const max = Math.max(0, rail.scrollWidth - rail.clientWidth);
+        const show = isCarousel() && max > 2;
+        if (controls) controls.hidden = !show || (desktop.matches ? root.dataset.desktopArrows !== 'true' : root.dataset.mobileArrows !== 'true');
+        if (show) rail.setAttribute('tabindex','0'); else rail.removeAttribute('tabindex');
+        const offset = Math.abs(rail.scrollLeft);
+        if (prev) prev.disabled = !show || offset <= 2;
+        if (next) next.disabled = !show || offset >= max - 2;
+      }
+      function queue() { if (!frame) frame = requestAnimationFrame(update); }
+      function onClick(e) {
+        const button = e.target.closest('[data-moments-scroll]');
+        if (!button || button.disabled || !isCarousel()) return;
+        const first = rail.querySelector('.m-tile-item');
+        if (!first) return;
+        const style = getComputedStyle(rail);
+        const distance = first.getBoundingClientRect().width + (parseFloat(style.columnGap) || 0);
+        const sign = style.direction === 'rtl' ? -1 : 1;
+        rail.scrollBy({left: sign * Number(button.dataset.momentsScroll) * distance,behavior:'instant'});
+        queue();
+      }
+      function onDrag(e) {if (isCarousel() && e.target.closest('img,a')) e.preventDefault();}
+      rail.addEventListener('scroll',queue,{passive:true});
+      rail.addEventListener('dragstart',onDrag);
+      let mouseDrag = null;
+      let suppressClickUntil = 0;
+      function onPointerDown(e) {
+        if (!desktop.matches || !isCarousel() || root.dataset.desktopMouseDrag !== 'true' || e.pointerType !== 'mouse' || e.button !== 0 || rail.scrollWidth <= rail.clientWidth + 2) return;
+        mouseDrag = {id:e.pointerId,x:e.clientX,y:e.clientY,scroll:rail.scrollLeft,active:false};
+      }
+      function onPointerMove(e) {
+        if (!mouseDrag || e.pointerId !== mouseDrag.id) return;
+        if (!(e.buttons & 1)) {finishDrag(e);return;}
+        const dx=e.clientX-mouseDrag.x,dy=e.clientY-mouseDrag.y;
+        if (!mouseDrag.active) {
+          if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>7){mouseDrag=null;return;}
+          if(Math.abs(dx)<7)return;
+          mouseDrag.active=true;
+          rail.classList.add('is-mouse-dragging');
+          rail.setPointerCapture(e.pointerId);
+        }
+        e.preventDefault();
+        rail.scrollLeft=mouseDrag.scroll-dx;
+      }
+      function finishDrag(e) {
+        if(!mouseDrag||e.pointerId!==mouseDrag.id)return;
+        if(mouseDrag.active){suppressClickUntil=performance.now()+250;rail.classList.remove('is-mouse-dragging');if(rail.hasPointerCapture(e.pointerId))rail.releasePointerCapture(e.pointerId);}
+        mouseDrag=null;queue();
+      }
+      function preventDraggedClick(e){if(performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();}}
+      rail.addEventListener('pointerdown',onPointerDown);
+      rail.addEventListener('pointermove',onPointerMove);
+      rail.addEventListener('pointerup',finishDrag);
+      rail.addEventListener('pointercancel',finishDrag);
+      rail.addEventListener('lostpointercapture',finishDrag);
+      rail.addEventListener('click',preventDraggedClick,true);
+      root.addEventListener('click',onClick);
+      desktop.addEventListener('change',queue);
+      const observer = new ResizeObserver(queue);
+      observer.observe(rail);
+      initialized.set(root, () => {
+        observer.disconnect();
+        desktop.removeEventListener('change',queue);
+        rail.removeEventListener('scroll',queue);
+        rail.removeEventListener('dragstart',onDrag);
+        rail.removeEventListener('pointerdown',onPointerDown);
+        rail.removeEventListener('pointermove',onPointerMove);
+        rail.removeEventListener('pointerup',finishDrag);
+        rail.removeEventListener('pointercancel',finishDrag);
+        rail.removeEventListener('lostpointercapture',finishDrag);
+        rail.removeEventListener('click',preventDraggedClick,true);
+        root.removeEventListener('click',onClick);
+        if (frame) cancelAnimationFrame(frame);
+        initialized.delete(root);
+      });
+      queue();
+    }
+    function scan(node) {if (node.matches?.(selector)) setup(node);node.querySelectorAll?.(selector).forEach(setup);}
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>scan(document),{once:true});else scan(document);
+    document.addEventListener('shopify:section:load',e=>scan(e.target));
+    document.addEventListener('shopify:section:unload',e=>e.target.querySelectorAll(selector).forEach(root=>initialized.get(root)?.()));
+  })();
+{% endjavascript %}
+
+{% render 'moments-responsive-padding', section: section, selector: '.m-moments' %}
+{% schema %}
+{
+  "name": "MOMENTS shop by moment",
+  "limit": 1,
+  "settings": [
+{"type":"header","content":"Moments page caption and row spacing"},{"type":"color","id":"experience_caption_color","label":"Caption color","default":"#75665F"},{"type":"range","id":"experience_caption_size_m","label":"Mobile caption size","min":11,"max":18,"step":1,"unit":"px","default":12},{"type":"range","id":"experience_caption_size_d","label":"Desktop caption size","min":12,"max":22,"step":1,"unit":"px","default":14},{"type":"range","id":"experience_row_gap_m","label":"Mobile space between rows","min":8,"max":48,"step":2,"unit":"px","default":24},{"type":"range","id":"experience_row_gap_d","label":"Desktop space between rows","min":12,"max":64,"step":2,"unit":"px","default":28},
+{"type":"checkbox","id":"experience_mode","label":"Moments page: show card descriptions","default":false},{"type":"range","id":"experience_gutter_d","label":"Moments page desktop side margin","min":16,"max":100,"step":4,"unit":"px","default":40},{"type":"range","id":"experience_gutter_m","label":"Moments page mobile side margin","min":8,"max":32,"step":2,"unit":"px","default":16},{"type":"range","id":"experience_max_width","label":"Moments page maximum content width","min":800,"max":1800,"step":40,"unit":"px","default":1440},
+{"type":"select","id":"desktop_arrows_position","label":"Desktop carousel arrows position","options":[{"value":"heading","label":"Beside heading"},{"value":"separate","label":"Separate row"}],"default":"separate"},{"type":"range","id":"desktop_min_card_width","label":"Desktop carousel minimum card width","min":120,"max":260,"step":5,"unit":"px","default":160},{"type":"checkbox","id":"desktop_carousel_arrows","label":"Show desktop carousel arrows","default":false},{"type":"checkbox","id":"desktop_mouse_drag","label":"Enable mouse drag on desktop carousel","default":true},{"type":"header","content":"Homepage responsive padding"},{"type":"checkbox","id":"m_padding_enabled","label":"Use responsive homepage padding","default":true},{"type":"range","id":"m_padding_mobile_top","label":"Mobile - Padding top","min":0,"max":100,"step":1,"unit":"px","default":16},{"type":"range","id":"m_padding_mobile_bottom","label":"Mobile - Padding bottom","min":0,"max":100,"step":1,"unit":"px","default":30},{"type":"range","id":"m_padding_desktop_top","label":"Desktop - Padding top","min":0,"max":100,"step":1,"unit":"px","default":30},{"type":"range","id":"m_padding_desktop_bottom","label":"Desktop - Padding bottom","min":0,"max":100,"step":1,"unit":"px","default":30},
+    {"type":"header","content":"Homepage layout controls"},
+    {"type":"range","id":"audit_space","label":"Section vertical spacing (0 = theme default)","min":0,"max":100,"step":2,"unit":"px","default":0},
+    {"type":"range","id":"audit_header_gap","label":"Heading and description gap","min":0,"max":32,"step":2,"unit":"px","default":8},
+    {"type":"range","id":"audit_heading_gap","label":"Space below heading (0 = theme default)","min":0,"max":80,"step":2,"unit":"px","default":0},
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_level",
+      "label": "Heading level",
+      "info": "Use H1 when the section is the main heading of a page.",
+      "options": [
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Intro line"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Show the number of moments",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Card design",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic icons"
+        },
+        {
+          "value": "photo",
+          "label": "Light photo cards"
+        },
+        {
+          "value": "soft",
+          "label": "Soft sculptural icons"
+        },
+        {
+          "value": "editorial",
+          "label": "Editorial product categories"
+        }
+      ],
+      "default": "classic"
+    },
+    {
+      "type": "select",
+      "id": "editorial_finish",
+      "label": "Editorial card color style",
+      "info": "Changes the background only for Editorial product categories.",
+      "options": [
+        {
+          "value": "original",
+          "label": "Original moment colors"
+        },
+        {
+          "value": "tint",
+          "label": "Very light moment tint"
+        },
+        {
+          "value": "outline",
+          "label": "Plum outline — no fill"
+        }
+      ],
+      "default": "original"
+    },
+    {
+      "type": "range",
+      "id": "editorial_tint_strength",
+      "label": "Moment tint intensity",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "%",
+      "default": 9,
+      "info": "Applies only to Very light moment tint."
+    },
+    {
+      "type": "header",
+      "content": "Responsive layout"
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "carousel",
+          "label": "Carousel"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
+      "id": "desktop_layout",
+      "label": "Desktop layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "carousel",
+          "label": "Carousel"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "range",
+      "id": "mobile_carousel_count",
+      "label": "Mobile carousel — cards visible",
+      "min": 1.5,
+      "max": 4,
+      "step": 0.5,
+      "default": 2.5
+    },
+    {
+      "type": "range",
+      "id": "desktop_carousel_count",
+      "label": "Desktop carousel — cards visible",
+      "min": 2,
+      "max": 8,
+      "step": 0.5,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "mobile_card_gap",
+      "label": "Mobile spacing between cards",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 9
+    },
+    {
+      "type": "range",
+      "id": "desktop_card_gap",
+      "label": "Desktop spacing between cards",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "checkbox",
+      "id": "carousel_arrows",
+      "label": "Show carousel navigation arrows",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Mobile grid — cards per row (card size)",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "desktop_columns",
+      "label": "Desktop grid — cards per row (card size)",
+      "options": [
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "5",
+          "label": "5"
+        },
+        {
+          "value": "6",
+          "label": "6"
+        },
+        {
+          "value": "7",
+          "label": "7"
+        },
+        {
+          "value": "8",
+          "label": "8"
+        }
+      ],
+      "default": "6"
+    },
+    {
+      "type": "checkbox",
+      "id": "photo_count",
+      "label": "Show product count on photo cards",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_home_tile",
+      "label": "Show Home Moments tile",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "home_mobile_top_padding",
+      "label": "Homepage mobile top padding",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ],
+  "blocks": [
+    {
+      "type": "moment",
+      "name": "Moment tile",
+      "limit": 8,
+      "settings": [
+{"type":"text","id":"moment_description","label":"Moment description (English)"},{"type":"text","id":"moment_description_ar","label":"Moment description (Arabic)"},
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "select",
+          "id": "mark",
+          "label": "Moment mark and colour",
+          "options": [
+            {
+              "value": "fresh",
+              "label": "Fresh"
+            },
+            {
+              "value": "daily",
+              "label": "Everyday"
+            },
+            {
+              "value": "love",
+              "label": "Love"
+            },
+            {
+              "value": "night",
+              "label": "Night"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "allday",
+              "label": "Self-Care (sand)"
+            },
+            {
+              "value": "occasions",
+              "label": "Occasions (old)"
+            },
+            {
+              "value": "winter",
+              "label": "Winter (old)"
+            },
+            {
+              "value": "home",
+              "label": "Home"
+            },
+            {
+              "value": "luxury",
+              "label": "Luxury"
+            }
+          ],
+          "default": "night"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "info": "Leave empty to use the moment name."
+        },
+        {
+          "type": "text",
+          "id": "label_ar",
+          "label": "Label (Arabic)",
+          "info": "Shown on the Arabic site."
+        },
+        {
+          "type": "image_picker",
+          "id": "packshot",
+          "label": "Bottle packshot (optional)",
+          "info": "A normalised, uncropped packshot of a real best seller of this moment. Leave empty until such an image exists."
+        },
+        {
+          "type": "image_picker",
+          "id": "lifestyle_image",
+          "label": "Lifestyle photograph"
+        },
+        {
+          "type": "color",
+          "id": "card_color",
+          "label": "Card background",
+          "default": "#F8F4ED"
+        },
+        {"type":"color","id":"editorial_bg_override","label":"Editorial card background override"},         {"type":"color","id":"editorial_ink_override","label":"Editorial text color override"},
+        {
+          "type": "select",
+          "id": "image_fit",
+          "label": "Image fit",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Fill"
+            },
+            {
+              "value": "contain",
+              "label": "Fit"
+            }
+          ],
+          "default": "cover"
+        },
+        {
+          "type": "image_picker",
+          "id": "symbol_image",
+          "label": "Custom moment icon (optional)"
+        },
+        {
+          "type": "image_picker",
+          "id": "artwork_en",
+          "label": "Moment artwork — English",
+          "info": "Transparent 900 × 1200 px canvas. Compose one or more products with the title area clear; no text."
+        },
+        {
+          "type": "image_picker",
+          "id": "artwork_ar",
+          "label": "Moment artwork — Arabic",
+          "info": "Transparent 900 × 1200 px canvas with Arabic title embedded. English artwork is used if empty."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "MOMENTS shop by moment",
+      "blocks": [
+        {
+          "type": "moment",
+          "settings": {
+            "mark": "fresh"
+          }
+        },
+        {
+          "type": "moment",
+          "settings": {
+            "mark": "daily"
+          }
+        },
+        {
+          "type": "moment",
+          "settings": {
+            "mark": "love"
+          }
+        },
+        {
+          "type": "moment",
+          "settings": {
+            "mark": "night"
+          }
+        },
+        {
+          "type": "moment",
+          "settings": {
+            "mark": "gift"
+          }
+        },
+        {
+          "type": "moment",
+          "settings": {
+            "mark": "allday"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

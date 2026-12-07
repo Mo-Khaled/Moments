@@ -1,0 +1,158 @@
+{%- doc -%}
+  Product page, under the price: one row of up to three equal boxes (owner 2026-11-29, as in "Understanding this scent"):
+  Best for (season and time tags), Scent family (family: tags) and the shop's "100% original" statement. Icon on top, a
+  small label, the value in bold. A box without data is left out and the others share the row.
+{%- enddoc -%}
+
+{%- liquid
+  assign item = closest.product
+  assign season_words = ''
+  assign time_words = ''
+  assign families = ''
+  assign family_count = 0
+  for tag in item.tags
+    if tag contains 'season:' or tag contains 'time:'
+      assign slug = tag | split: ':' | last | strip | handleize
+      case slug
+        when 'spring', 'summer', 'autumn', 'winter'
+          assign key = 'moments_scent.' | append: slug
+          assign label = key | t
+          assign season_words = season_words | append: label | append: '|'
+        when 'day', 'night'
+          assign key = 'moments_scent.' | append: slug
+          assign label = key | t
+          assign time_words = time_words | append: label | append: '|'
+        when 'day-night'
+          assign day_label = 'moments_scent.day' | t
+          assign night_label = 'moments_scent.night' | t
+          assign time_words = time_words | append: day_label | append: '|' | append: night_label | append: '|'
+        else
+          assign key = 'scent.value.' | append: slug
+          assign label = key | t
+          unless label contains 'ranslation missing'
+            assign season_words = season_words | append: label | append: '|'
+          endunless
+      endcase
+    elsif tag contains 'family:' and family_count < 3
+      assign value = tag | remove_first: 'family:' | strip
+      assign slug = value | handleize
+      assign key = 'scent.family.' | append: slug | append: '.name'
+      assign label = key | t
+      if label contains 'ranslation missing'
+        assign label = value
+      endif
+      assign families = families | append: label | append: '|'
+      assign family_count = family_count | plus: 1
+    endif
+  endfor
+  assign best = season_words | append: time_words | split: '|' | join: ' · '
+  assign best_icon = ''
+  assign icon_order = 'season:spring,season:summer,season:autumn,season:winter,season:all-year,time:day,time:night,time:day-night' | split: ','
+  for wanted in icon_order
+    for tag in item.tags
+      assign kind = tag | split: ':' | first | strip | downcase
+      assign slug = tag | split: ':' | last | strip | handleize
+      assign found = kind | append: ':' | append: slug
+      if found == wanted and best_icon == blank
+        assign best_icon = slug | replace: 'all-year', 'summer' | replace: 'day-night', 'day'
+      endif
+    endfor
+  endfor
+  assign families = families | split: '|' | join: ' · '
+-%}
+
+<ul class="m-benefits" role="list" {{ block.shopify_attributes }}>
+  {%- if best != blank -%}
+    <li class="m-fact m-fact--link">
+      <button type="button" class="m-fact__go" data-m-explain>
+        {%- render 'moments-season-icon', name: best_icon -%}
+        <span class="m-fact__label">{{ 'moments_pdp.best_for' | t }}</span>
+        <strong class="m-fact__value">{{ best }}</strong>
+      </button>
+    </li>
+  {%- endif -%}
+  {%- if families != blank -%}
+    <li class="m-fact m-fact--link">
+      <button type="button" class="m-fact__go" data-m-explain>
+        {%- render 'moments-season-icon', name: 'spring' -%}
+        <span class="m-fact__label">{{ 'moments_pdp.family' | t }}</span>
+        <strong class="m-fact__value">{{ families }}</strong>
+      </button>
+    </li>
+  {%- endif -%}
+  <li class="m-fact m-fact--solo">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+    <strong class="m-fact__value">{{ 'moments_pdp.original' | t }}</strong>
+  </li>
+</ul>
+
+<script>
+  (() => {
+    if (window.__mFacts) return;
+    window.__mFacts = true;
+    // "Best for" and "Scent family" open "Understanding this scent" and bring its heading just below the header (the
+    // accordion in blocks/moments-product-tabs does the moving).
+    document.addEventListener('click', (e) => {
+      const button = e.target.closest?.('[data-m-explain]');
+      if (!button) return;
+      const row = button.closest('.shopify-section')?.querySelector('.m-tabs__panel[id$="-explain"]')?.closest('[data-m-tab]');
+      row?.dispatchEvent(new CustomEvent('m-tabs:show'));
+    });
+  })();
+</script>
+
+{% stylesheet %}
+  .m-benefits {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--m-plum);
+  }
+
+  /* two classes: the Arabic list style would right-align the words and open up the lines */
+  .m-benefits li.m-fact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 12px 6px;
+    border: 1px solid var(--m-hairline, #E6DDE3);
+    border-radius: var(--m-radius-box, 12px);
+    text-align: center;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+
+  /* the statement has no label: icon and words sit in the middle of a box as tall as its neighbours */
+  .m-benefits li.m-fact--solo { justify-content: center; }
+
+  /* a box that opens a section: the whole box is the button */
+  .m-benefits li.m-fact--link { padding: 0; }
+  .m-fact__go { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; inline-size: 100%; padding: 12px 6px; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; line-height: inherit; letter-spacing: inherit; text-align: center; cursor: pointer; }
+  .m-benefits li.m-fact--link:hover { border-color: var(--m-plum); }
+  .m-fact__go:focus-visible { outline: 2px solid var(--m-berry); outline-offset: 2px; }
+
+  .m-fact svg { flex: none; inline-size: 22px; block-size: 22px; margin-block-end: 2px; }
+  .m-fact__label { font-size: 0.75rem; color: var(--m-text-muted); }
+  .m-fact__value { font-size: 0.8125rem; font-weight: 600; }
+
+  /* Arabic text runs at one weight (moments.css); these values are bold on the owner's request */
+  html[lang='ar'] body .m-benefits li.m-fact strong.m-fact__value { font-weight: 600 !important; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments benefits",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Moments benefits" }]
+}
+{% endschema %}

@@ -1,0 +1,22 @@
+{%- liquid
+ assign layers = 'top,heart,base' | split: ','
+ for layer in layers
+   assign list_key = layer | append: '_notes'
+   assign values = product.metafields.custom[list_key].value
+   if values != blank
+     for note in values
+       if note != blank
+         echo note | append: '|||'
+       endif
+     endfor
+   else
+     for i in (1..6)
+       assign key = list_key | append: '_' | append: i
+       assign note = product.metafields.custom[key].value
+       if note != blank
+         echo note | append: '|||'
+       endif
+     endfor
+   endif
+ endfor
+-%}

@@ -1,0 +1,32 @@
+{%- liquid
+  assign category = 'other'
+  assign pt = product.type | downcase | strip
+  if pt contains 'perfume' or pt contains 'fragrance' or pt contains 'cologne' or pt contains 'mist'
+    assign category = 'perfume'
+  elsif pt contains 'skin' or pt contains 'cosmetic'
+    assign category = 'skincare'
+  elsif pt contains 'incense' or pt contains 'bukhoor' or pt contains 'bakhoor' or pt contains 'mamoul' or pt contains 'freshener' or pt contains 'home'
+    assign category = 'home'
+  endif
+-%}
+<article class="m-gb-product m-gb-select-card" data-product-search="{{ product.title | append: ' ' | append: product.vendor | escape }}" data-category="{{ category }}">
+  <a class="m-gb-select-card__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    {% if product.featured_image != blank %}{{ product.featured_image | image_url: width: 440 | image_tag: loading: 'lazy', alt: product.title, widths: '220,320,440', sizes: '(max-width:749px) 45vw, 22vw' }}{% endif %}
+  </a>
+  <small class="m-gb-select-card__vendor">{% render 'vendor-name', vendor: product.vendor %}</small>
+  <h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+  {% for variant in product.variants %}
+    {% if variant.available %}
+      <div class="m-gb-select-card__variant" data-gb-variant="{{ variant.id }}">
+        {% unless product.has_only_default_variant %}<span class="m-gb-select-card__option">{{ variant.title | escape }}</span>{% endunless %}
+        <strong class="m-gb-select-card__price">{{ variant.price | money }}</strong>
+        <button type="button" class="m-gb-select-card__add" data-product-id="{{ variant.id }}" data-title="{{ product.title | append: ' ' | append: variant.title | escape }}" data-price="{{ variant.price }}">{% if ar %}أضف +{% else %}Add +{% endif %}</button>
+        <div class="m-gb-select-card__qty" data-gb-qty hidden>
+          <button type="button" data-gb-decrease="{{ variant.id }}" aria-label="{% if ar %}تقليل كمية {{ product.title | escape }}{% else %}Decrease quantity of {{ product.title | escape }}{% endif %}">−</button>
+          <span data-gb-qty-value aria-live="polite">0</span>
+          <button type="button" data-gb-increase="{{ variant.id }}" aria-label="{% if ar %}زيادة كمية {{ product.title | escape }}{% else %}Increase quantity of {{ product.title | escape }}{% endif %}">+</button>
+        </div>
+      </div>
+    {% endif %}
+  {% endfor %}
+</article>

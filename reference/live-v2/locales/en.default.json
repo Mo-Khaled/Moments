@@ -1,0 +1,1630 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "accessibility": {
+    "account": "Account",
+    "cart": "Cart",
+    "cart_count": "Total items in cart",
+    "close_dialog": "Close dialog",
+    "country_region": "Country/Region",
+    "country_results_count": "{{ count }} results",
+    "decrease_quantity": "Decrease quantity",
+    "discount": "Apply a discount code",
+    "discount_menu": "Discount Codes",
+    "discount_applied": "Applied discount code: {{ code }}",
+    "filters": "Filters",
+    "filter_count": {
+      "one": "{{ count }} filter applied",
+      "other": "{{ count }} filters applied"
+    },
+    "increase_quantity": "Increase quantity",
+    "inventory_status": "Inventory status",
+    "localization_region_and_language": "Region and language selector",
+    "menu": "Menu",
+    "nested_product": "{{ product_title }} for {{ parent_title }}",
+    "new_window": "Opens in a new window.",
+    "quantity": "Quantity",
+    "pause_video": "Pause video",
+    "play_model": "Play 3D model",
+    "play_video": "Play video",
+    "loading_product_recommendations": "Loading product recommendations",
+    "rating": "Rating of this product is {{ rating }} out of 5",
+    "remove_item": "Remove {{ title}}",
+    "reset_search": "Reset search",
+    "scroll_to": "Scroll to {{ title }}",
+    "search_results_count": "{{ count }} search results found for \"{{ query }}\"",
+    "search_results_no_results": "No results found for \"{{ query }}\"",
+    "skip_to_product_info": "Skip to product information",
+    "skip_to_results_list": "Skip to results list",
+    "skip_to_text": "Skip to content",
+    "slide_status": "Slide {{ index }} of {{ length }}",
+    "slideshow_next": "Next slide",
+    "slideshow_pause": "Pause slideshow",
+    "slideshow_play": "Play slideshow",
+    "slideshow_previous": "Previous slide",
+    "unit_price": "Unit price",
+    "find_country": "Find country",
+    "switch_to_english": "Switch to English",
+    "switch_to_arabic": "Switch to Arabic"
+  },
+  "actions": {
+    "add": "Add",
+    "add_to_cart": "Add to cart",
+    "added": "Added",
+    "apply": "Apply",
+    "back": "Back",
+    "choose": "Choose",
+    "clear": "Clear",
+    "clear_all": "Clear all",
+    "close": "Close",
+    "open": "Open",
+    "continue_shopping": "Continue shopping",
+    "enter_password": "Enter password",
+    "log_in_html": "Have an account? <a href=\"{{ link }}\">Log in</a> to check out faster.",
+    "log_in": "Sign in",
+    "log_out": "Log out",
+    "open_image_in_full_screen": "Open image in full screen",
+    "remove": "Remove",
+    "remove_discount": "Remove discount {{ code }}",
+    "show_all_options": "Show all options",
+    "see_items": {
+      "one": "See {{ count }} item",
+      "other": "See {{ count }} items"
+    },
+    "show_filters": "Filter",
+    "show_less": "Show less",
+    "show_more": "Show more",
+    "sign_in_options": "Other sign in options",
+    "view_in_your_space": "View in your space",
+    "view_all": "View all",
+    "more": "More",
+    "zoom": "Zoom",
+    "close_dialog": "Close dialog",
+    "reset": "Reset",
+    "enter_using_password": "Enter using password",
+    "sign_up": "Sign up",
+    "submit": "Submit",
+    "view_store_information": "View store information",
+    "sort": "Sort"
+  },
+  "blocks": {
+    "contact_form": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "comment": "Comment",
+      "post_success": "Thanks for contacting us. We'll get back to you as soon as possible.",
+      "error_heading": "Please adjust the following:"
+    },
+    "email_signup": {
+      "label": "Email",
+      "placeholder": "Email address",
+      "success": "Thanks for subscribing!"
+    },
+    "filter": "Filter",
+    "load_video": "Load video: {{ description }}",
+    "sold_out": "Sold out",
+    "payment_methods": "Payment methods"
+  },
+  "blogs": {
+    "article": {
+      "comments_heading": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      },
+      "comment_author_separator": "•"
+    },
+    "comment_form": {
+      "email": "Email",
+      "error": "Comment failed to post, please address the following:",
+      "heading": "Leave a comment",
+      "message": "Message",
+      "moderated": "Please note, comments need to be approved before they are published.",
+      "name": "Name",
+      "post": "Post comment",
+      "success_moderated": "Comment posted, awaiting moderation",
+      "success": "Comment posted"
+    }
+  },
+  "content": {
+    "discount": "Discount",
+    "account_title": "Account",
+    "terms_and_policies": "Terms and Policies",
+    "account_title_personalized": "Hi {{ first_name }}",
+    "account_orders": "Orders",
+    "account_profile": "Profile",
+    "blog_details_separator": "|",
+    "cart_estimated_total": "Estimated total",
+    "cart_title": "Cart",
+    "cart_subtotal": "Subtotal",
+    "cart_total": "Cart total",
+    "checkout": "Check out",
+    "collection_placeholder": "Collection title",
+    "discount_code": "Discount code",
+    "shipping_discount_error": "Shipping discounts are shown at checkout after adding an address",
+    "discount_code_error": "Discount code cannot be applied to your cart",
+    "discounts": "Discounts",
+    "duties_and_taxes_included": "Duties and taxes included.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Duties and taxes included. Discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Duties and taxes included. Shipping is calculated at checkout.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy": "Duties and taxes included. Discounts and shipping calculated at checkout.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts": "Duties and taxes included. Shipping is calculated at checkout.",
+    "duties_included": "Duties included.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Duties included. Taxes, discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "Duties included. Shipping is calculated at checkout.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Duties included. Taxes, discounts and shipping calculated at checkout.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "Duties included. Shipping is calculated at checkout.",
+    "featured_products": "Featured products",
+    "filters": "Filters",
+    "grid_view": {
+      "default_view": "Default",
+      "grid_fieldset": "Column grid",
+      "single_item": "Single",
+      "zoom_out": "Zoom out"
+    },
+    "inventory_low_stock_show_count": {
+      "one": "{{ count }} left",
+      "other": "{{ count }} left"
+    },
+    "inventory_low_stock": "Low stock",
+    "inventory_in_stock": "In stock",
+    "inventory_out_of_stock": "Out of stock",
+    "item_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
+    "language": "Language",
+    "localization_region_and_language": "Region and language",
+    "no_products_found": "No products found.",
+    "no_results_found": "No results found",
+    "page_placeholder_title": "Page title",
+    "page_placeholder_content": "Select a page to display its content.",
+    "pagination": {
+      "nav_label": "Pagination navigation",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{ page }}"
+    },
+    "pickup_available_at_html": "Pickup available at <b>{{ location }}</b>",
+    "pickup_available_in": "Pickup available, {{ pickup_time }}",
+    "pickup_not_available": "Pickup currently not available",
+    "pickup_ready_in": "{{ pickup_time }}",
+    "powered_by": "This shop will be powered by",
+    "price": "Price",
+    "price_compare_at": "Compare at price",
+    "price_from": "From {{ price }}",
+    "price_regular": "Regular price",
+    "price_sale": "Sale price",
+    "price_filter_html": "The highest price is {{ price }}",
+    "product_image": "Product image",
+    "product_information": "Product information",
+    "product_total": "Product total",
+    "product_badge_sold_out": "Sold out",
+    "product_badge_sale": "Sale",
+    "product_card_placeholder": "Product title",
+    "placeholder_image": "Placeholder image",
+    "quantity": "Quantity",
+    "recently_viewed_products": "Recently viewed",
+    "reviews": "reviews",
+    "read_more": "Read more...",
+    "search_input_label": "Search",
+    "search_input_placeholder": "Search",
+    "search": "Search",
+    "search_results": "Search results",
+    "search_results_label": "Search results",
+    "search_results_no_results": "No results found for \"{{ terms }}\". Try another search.",
+    "search_results_no_results_check_spelling": "No results found for \"{{ terms }}\". Check the spelling or use a different word or phrase.",
+    "search_results_resource_articles": "Blog posts",
+    "search_results_resource_collections": "Collections",
+    "search_results_resource_pages": "Pages",
+    "search_results_resource_products": "Products",
+    "search_results_resource_products_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "search_results_resource_queries": "Search suggestions",
+    "search_results_view_all": "View all",
+    "search_results_view_all_button": "View all",
+    "seller_note": "Special instructions",
+    "shipping_policy": "Shipping calculated at checkout.",
+    "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+    "store_owner_link_html": "Are you the store owner? <a href=\"{{ link }}\">Log in here</a>",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Taxes, discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "Taxes and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy": "Taxes, discounts and shipping calculated at checkout.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "Taxes and shipping calculated at checkout.",
+    "taxes_included": "Taxes included.",
+    "taxes_included_shipping_at_checkout_with_policy_html": "Taxes included. Discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
+    "taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Taxes included. Shipping is calculated at checkout.",
+    "taxes_included_shipping_at_checkout_without_policy": "Taxes included. Discounts and shipping calculated at checkout.",
+    "taxes_included_shipping_at_checkout_without_policy_without_discounts": "Taxes included. Shipping is calculated at checkout.",
+    "unavailable": "Unavailable",
+    "use_fewer_filters_html": "Try using fewer filters, or <a class=\"{{ class }}\" href=\"{{ link }}\">clear all filters</a>.",
+    "view_more_details": "View more details",
+    "your_cart_is_empty": "Your cart is empty.",
+    "product_count": "Product count",
+    "errors": "Errors",
+    "wrong_password": "Wrong password",
+    "recipient_form_send_to": "Send to",
+    "recipient_form_email_label": "Recipient’s email",
+    "recipient_form_email_label_my_email": "My email",
+    "recipient_form_email_address": "Recipient email address",
+    "recipient_form_name_label": "Recipient name (optional)",
+    "recipient_form_message": "Message (optional)",
+    "recipient_form_characters_used": "{{ used_chars }}/{{ max_chars }} characters used",
+    "recipient_form_send_on": "YYYY-MM-DD",
+    "recipient_form_send_on_label": "Send on (optional)",
+    "recipient_form_fields_visible": "Recipient form fields are now visible",
+    "recipient_form_fields_hidden": "Recipient form fields are now hidden",
+    "recipient_form_error": "There was an error with the form submission",
+    "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} characters used",
+    "gift_bag_prompt": "Add a gift bag",
+    "product_badge_save": "Save {{ amount }}"
+  },
+  "fields": {
+    "separator": "to"
+  },
+  "gift_cards": {
+    "issued": {
+      "how_to_use_gift_card": "Use the gift card code online or QR code in-store",
+      "title": "Here's your {{ value }} gift card balance for {{ shop }}!",
+      "subtext": "Your gift card",
+      "shop_link": "Visit online store",
+      "add_to_apple_wallet": "Add to Apple Wallet",
+      "qr_image_alt": "QR code — scan to redeem gift card",
+      "copy_code": "Copy gift card code",
+      "expiration_date": "Expires {{ expires_on }}",
+      "copy_code_success": "Code copied successfully",
+      "expired": "Expired"
+    }
+  },
+  "placeholders": {
+    "password": "Password",
+    "search": "Search",
+    "product_title": "Product title",
+    "collection_title": "Collection title",
+    "blog_posts": "Blog Posts",
+    "blog_post_title": "Title",
+    "blog_post_author": "Author",
+    "blog_post_date": "Date",
+    "blog_post_description": "An excerpt of your blog post's content",
+    "hero_image_todo": "TODO: add hero photography (2400 x 1350 px)"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "adding_to_cart": "Adding...",
+      "added_to_cart": "Added to cart",
+      "add_to_cart_error": "Error adding to cart",
+      "quantity_error_max": "This item has a maximum of {{ maximum }}",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "quantity_increments": "Increments of {{ increment }}",
+      "quantity_minimum": "Minimum of {{ minimum }}",
+      "quantity_maximum": "Maximum of {{ maximum }}",
+      "in_cart": "in cart"
+    }
+  },
+  "shopify": {
+    "links": {
+      "powered_by_shopify": " "
+    },
+    "checkout": {
+      "thank_you": {
+        "thank_you_confirmed_with_email_description": {
+          "single_store": "You’ll receive a confirmation on WhatsApp soon"
+        },
+        "thank_you_confirmed_with_email_and_phone_description": {
+          "single_store": "You’ll receive a confirmation on WhatsApp soon"
+        }
+      },
+      "delivery_options": {
+        "free_total_label": "Variable"
+      },
+      "order_summary": {
+        "free_total_label": "Variable",
+        "free_shipping_total_label": "Variable"
+      },
+      "shipping": {
+        "free_rate_label": "Based on Location"
+      },
+      "payment_summary": {
+        "free_label": "Based on Location"
+      }
+    }
+  },
+  "customer_accounts": {
+    "order_details": {
+      "shipping": {
+        "free": "Based on Location"
+      }
+    }
+  },
+  "sections": {
+    "coming_soon_gate": {
+      "open_collection": "Now open: {{ title }}",
+      "editor_hint": "This coming soon page is active. Turn on \"Line has launched\" and pick a collection to send visitors there."
+    }
+  },
+  "moments": {
+    "night": "Night Moments",
+    "gift": "Gift Moments",
+    "all_day": "Self-Care Moments",
+    "daily": "Office",
+    "fresh": "Fresh Moments",
+    "love": "Love Moments",
+    "occasions": "Weddings & Eid",
+    "winter": "Winter Moments",
+    "self_care": "Self-Care Moments"
+  },
+  "hero_box": {
+    "label": "Welcome",
+    "headline_1": "Every moment has a scent.",
+    "line_1": "Gifts and fragrances, sorted by the moment you are dressing for.",
+    "headline_2": "Open a moment.",
+    "headline_3": "Now choose your moment.",
+    "shop_gifts": "Shop gifts",
+    "find_moment": "Find your moment",
+    "bottle_alt": "{{ title }} by {{ brand }}, rising out of a MOMENTS gift box",
+    "scroll_cue": "Scroll to open",
+    "moments_label": "Shop by moment",
+    "bottle_alt_generic": "A faceted perfume bottle rising out of a MOMENTS gift box",
+    "credit_html": "3D bottle adapted from {{ model }} by {{ author }}, {{ license }}"
+  },
+  "gift_finder": {
+    "strip_title": "Find a gift in 3 taps",
+    "page_heading": "Find the right gift",
+    "page_intro": "Tell us who it is for. We show a few easy choices and explain each one in plain words.",
+    "who_label": "Who is it for?",
+    "occasion_label": "What is the occasion?",
+    "budget_label": "Budget",
+    "who": {
+      "wife": "Wife",
+      "husband": "Husband",
+      "mother": "Mother",
+      "father": "Father",
+      "friend": "Friend",
+      "colleague": "Colleague"
+    },
+    "occasion": {
+      "birthday": "Birthday",
+      "anniversary": "Anniversary",
+      "eid": "Eid",
+      "thank_you": "Thank you",
+      "wedding": "Wedding",
+      "new_baby": "New baby"
+    },
+    "budget_under": "Under {{ max }} LE",
+    "budget_between": "{{ min }} to {{ max }} LE",
+    "budget_over": "Over {{ min }} LE",
+    "skip_hint": "You can skip any row.",
+    "show_picks": "Show picks",
+    "safest": "Not sure? Show the safest picks",
+    "reset": "Start again",
+    "no_js_note": "The gift finder needs JavaScript. You can still browse every fragrance.",
+    "browse_all": "Browse all fragrances",
+    "results_heading": "Your picks",
+    "found_one": "1 pick found",
+    "found_other": "{{ count }} picks found",
+    "found_safest": "Showing the safest picks",
+    "empty": "We have no match for that combination yet. Try fewer filters.",
+    "empty_safest_heading": "The safest picks instead",
+    "nothing_tagged": "No fragrances are ready for the gift finder yet.",
+    "editor_count": "Editor preview: {{ tagged }} of {{ total }} products on this page are tagged for the gift finder. Untagged products are left out.",
+    "easy_to_like": "Easy to like",
+    "rows": {
+      "price": "Price",
+      "feel": "Feels",
+      "strength": "Strength",
+      "moment": "Best moment",
+      "why": "Why this one",
+      "ready": "Gift-ready"
+    },
+    "ready_yes": "Yes",
+    "feel": {
+      "fresh": "Fresh and light",
+      "warm": "Warm and rich",
+      "sweet": "Sweet and soft",
+      "woody": "Deep and woody",
+      "clean": "Clean and crisp"
+    },
+    "strength": {
+      "1": "Soft",
+      "2": "Light",
+      "3": "Medium",
+      "4": "Strong",
+      "5": "Very strong"
+    },
+    "strength_aria": "Strength: {{ word }}, {{ level }} of 5",
+    "add_to_cart": "Add to cart",
+    "choose_size": "Choose size",
+    "view_details": "View details",
+    "compare_tick": "Compare",
+    "compare_tick_for": "Compare {{ title }}",
+    "compare_hint": "Tick 2 or 3 picks to compare them side by side.",
+    "compare_button": "Compare {{ count }} picks",
+    "compare_heading": "Side by side",
+    "compare_caption": "Comparison of the picks you ticked",
+    "compare_fragrance": "Fragrance",
+    "compare_close": "Close comparison",
+    "compare_max": "You can compare up to 3 picks.",
+    "verdict_similar": "These picks are similar: the same strength and the same feel.",
+    "verdict_same_strength": "They are the same strength; {{ parts }}.",
+    "verdict_part": "{{ title }} feels {{ feel }}",
+    "verdict_item": "{{ title }} is {{ strength }} and feels {{ feel }}",
+    "verdict_lightest": "the lightest in strength",
+    "verdict_strongest": "the strongest",
+    "verdict_middle": "in the middle for strength"
+  },
+  "homepage": {
+    "hero": {
+      "text": "100% original fragrances, curated for every moment of your day.",
+      "link": "Find your moment",
+      "label": "Featured moments",
+      "switcher": "Choose a moment",
+      "pause": "Pause video",
+      "play": "Play video",
+      "mute": "Mute video",
+      "unmute": "Unmute video",
+      "shop_moment": "Shop {{ moment }}",
+      "slides": {
+        "night": {
+          "headline": "Your evening out.",
+          "text": "Deep, warm and unmistakable. For dinners, outings and late nights."
+        },
+        "gift": {
+          "headline": "Give a moment.",
+          "text": "Fragrance sets, ready to hand over."
+        },
+        "allday": {
+          "headline": "A moment just for you.",
+          "text": "Skincare, body care and fragrance for taking care of yourself."
+        },
+        "daily": {
+          "headline": "Ready for the office.",
+          "text": "Clean and polished, close to the skin. Right for work and university."
+        },
+        "fresh": {
+          "headline": "Cool in the summer heat.",
+          "text": "Fresh, light and bright. Made for hot days that stay fresh."
+        },
+        "love": {
+          "headline": "Set for date night.",
+          "text": "Soft, warm and a little bold. For the two of you."
+        },
+        "occasions": {
+          "headline": "For weddings and Eid.",
+          "text": "Rich, long-lasting and festive. For the days everyone remembers."
+        },
+        "winter": {
+          "headline": "Warm for winter.",
+          "text": "Oud, amber and spice that stay with you through cold days and nights."
+        }
+      }
+    },
+    "pillars": {
+      "original_title": "100% original, sealed",
+      "original_text": "Every bottle arrives in its original sealed packaging.",
+      "cod_title": "Cash on delivery",
+      "cod_text": "Pay when your order arrives.",
+      "shipping_title": "Free shipping",
+      "shipping_text": "On orders over {{ amount }}.",
+      "returns_title": "Returns policy",
+      "returns_text": "Read the full policy before you order."
+    },
+    "moments": {
+      "heading": "Shop by Moment.",
+      "text": "Discover something special for every moment.",
+      "count": "{{ count }} products",
+      "total": "{{ count }} moments"
+    },
+    "story": {
+      "heading": "Fragrance, sorted by the moment.",
+      "text": "MOMENTS is a fragrance store in Egypt. We sort every bottle by when you will wear it, so you can start from the moment you are dressing for instead of a brand name.",
+      "link": "Explore the moments",
+      "todo": "TODO: add the real brand story, founding year and team photograph. Only confirmed facts."
+    },
+    "ticker": {
+      "shipping": "Free shipping over {{ amount }}"
+    },
+    "brands": {
+      "label": "Our brands"
+    },
+    "gift": {
+      "heading": "Give a moment.",
+      "text": "Fragrance sets, ready to hand over. Pick the moment, we have the scent.",
+      "cta": "Shop gifts"
+    },
+    "mega": {
+      "all": "All fragrances",
+      "edits": "More ways to shop",
+      "bestsellers": "Best sellers",
+      "new": "New arrivals",
+      "gifts": "Gifts",
+      "all_brands": "All brands",
+      "shop_by": "Shop for him or her"
+    }
+  },
+  "about": {
+    "hero": {
+      "headline": "Fragrance for every moment.",
+      "text": "MOMENTS is a fragrance store in Egypt. We sort every bottle by when you will wear it.",
+      "play": "Play our story",
+      "play_close": "Close video"
+    },
+    "trust": {
+      "shipping_link": "Shipping policy"
+    },
+    "sell": {
+      "heading": "What we sell",
+      "text": "Original fragrances from the brands you know, sorted into six moments: Fresh, Winter, Love, Night, Gift and Self-Care. Pick the moment you are dressing for and we show you what fits.",
+      "badge_1": "100% original, sealed",
+      "badge_2": "Six moments",
+      "badge_3": "Prices in EGP",
+      "cta": "Shop by moment"
+    },
+    "promises": {
+      "heading": "Four promises",
+      "draft": "DRAFT, needs owner approval",
+      "p1_title": "Original and sealed",
+      "p1_text": "Every bottle arrives in its original sealed packaging.",
+      "p2_title": "Sorted by moment, not by brand name",
+      "p2_text": "Start from the moment you are dressing for.",
+      "p3_title": "Clear prices in EGP",
+      "p3_text": "The price you see is the price in Egyptian pounds.",
+      "p4_title": "Easy to choose a gift",
+      "p4_text": "Gift sets ready to hand over, in the Gifts collection."
+    },
+    "steps": {
+      "heading": "How it works",
+      "s1_title": "Choose a moment",
+      "s1_text": "Fresh, Winter, Love, Night, Gift or Self-Care Moments.",
+      "s2_title": "Order and pay on delivery",
+      "s2_text": "Cash on delivery is available.",
+      "s3_title": "Receive your sealed bottle",
+      "s3_text": "It arrives in its original sealed packaging.",
+      "fine": "Returns policy"
+    },
+    "story": {
+      "heading": "Our story",
+      "todo": "TODO: write this chapter and add a photograph. Only confirmed facts."
+    },
+    "support": {
+      "heading": "Shipping and support",
+      "shipping": "Shipping policy",
+      "phone": "Phone",
+      "email": "Email",
+      "areas": "Where we deliver"
+    }
+  },
+  "about_menu": {
+    "label": "About",
+    "who": "Who we are",
+    "help": "Help",
+    "about_us": "About us",
+    "refer": "Refer a friend",
+    "contact": "Contact us",
+    "faq": "FAQ",
+    "explore": "More to explore"
+  },
+  "cart_page": {
+    "ship_more": "Add {{ amount }} more for free shipping",
+    "ship_done": "You have free shipping",
+    "empty_title": "Start with a moment.",
+    "claims_label": "Why order from MOMENTS",
+    "toast_added": "Added to cart",
+    "toast_view": "View cart"
+  },
+  "moments_shipping": {
+    "journey_range_html": "<p><strong>🚚 How We Deliver</strong></p><p>Once you place your order, here's what happens:</p><p><strong>1. Order Confirmed</strong> — You'll receive a WhatsApp confirmation shortly after placing your order.</p><p><strong>2. Prepared &amp; Dispatched</strong> — Your order is carefully packed and handed to our courier within 1 business day.</p><p><strong>3. Out for Delivery</strong> — Our courier will contact you before arrival. Delivery takes <strong>{{ min }} to {{ max }} business days</strong> depending on your governorate.</p><p>📍 We deliver to <strong>all governorates across Egypt</strong>.</p><p>🎁 Free shipping on orders over <strong>{{ amount }}</strong>.</p><p><strong>Returns</strong> — Accepted only for items that arrived damaged or are not as described. Requests must be submitted within a few hours of delivery.</p>",
+    "delivery_range_html": "Delivery takes <strong>{{ min }} to {{ max }} business days</strong> depending on your governorate.",
+    "returns_html": "Returns are accepted only for items that are not as described or arrived damaged. Requests must be submitted <strong>within a few hours of delivery</strong> and will be reviewed by our team promptly."
+  },
+  "brands_index": {
+    "title": "Brands",
+    "text": "100% original, sealed. Find the scent that fits your moment.",
+    "count": "{{ count }} brands",
+    "products": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    }
+  },
+  "mobile_menu": {
+    "shop_by": "Shop for him or her",
+    "more_ways": "More ways to shop",
+    "search": "Search",
+    "moments": "Shop by moment",
+    "products": "{{ count }} products",
+    "more": "Menu links",
+    "about": "About",
+    "account": "Account",
+    "cart": "Cart"
+  },
+  "faq": {
+    "heading": "Questions, answered",
+    "text": "Short answers about orders, authenticity and gifting. Can't find yours? Ask us.",
+    "search": "Search the questions",
+    "no_results": "No question matches. Try another word or contact us.",
+    "contact": "Contact us",
+    "todo": "TODO: write this answer. Only confirmed facts.",
+    "group_orders": "Orders & delivery",
+    "group_authenticity": "Authenticity",
+    "group_returns": "Returns",
+    "group_payment": "Payment",
+    "group_gifting": "Gifting",
+    "topic_time_q": "How long does delivery take?",
+    "topic_time_range_a": "Delivery takes {{ min }} to {{ max }} business days depending on your governorate.",
+    "topic_ship_q": "How much is shipping?",
+    "topic_ship_a": "Shipping is free on orders over {{ amount }}.",
+    "topic_cod_q": "Can I pay on delivery?",
+    "topic_cod_a": "Yes. Cash on delivery is available.",
+    "topic_orig_q": "Are your fragrances original?",
+    "topic_orig_a": "Yes. Every bottle is 100% original and arrives in its original sealed packaging.",
+    "topic_returns_q": "What is your returns policy?",
+    "topic_returns_a": "The full details are on our returns policy page.",
+    "topic_returns_link": "Read the returns policy",
+    "topic_gift_q": "How do I choose a gift?",
+    "topic_gift_a": "Start with Gifts, which collects gift sets, or choose the moment the person is dressing for, such as Weddings & Eid."
+  },
+  "contact": {
+    "heading": "Contact us",
+    "text": "Send us a message and we will reply by email.",
+    "faq": "Read the questions and answers first",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "order": "Order number (optional)",
+    "message": "Message",
+    "send": "Send message",
+    "success": "Thank you. Your message was sent.",
+    "error": "Please check the fields marked below and try again.",
+    "details": "Other ways to reach us",
+    "whatsapp": "WhatsApp",
+    "areas": "Where we deliver",
+    "required": "Required"
+  },
+  "refer": {
+    "heading": "Share MOMENTS with a friend",
+    "text": "Know someone choosing a fragrance? Send them the store.",
+    "share_whatsapp": "Share on WhatsApp",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "share": "Share",
+    "message": "Original fragrances, sorted by the moment. Have a look:",
+    "steps": "How it works",
+    "s1": "Share",
+    "s1_text": "Send the link to a friend.",
+    "s2": "Your friend orders",
+    "s2_text": "They choose a moment and order.",
+    "s3": "Enjoy",
+    "s3_text": "Everyone enjoys a sealed, original bottle.",
+    "reward": "Reward details"
+  },
+  "bundle": {
+    "nav": "Make a bundle",
+    "title": "Bundle",
+    "line": "Choose {{ count }} or more bottles. Pay once.",
+    "line_tiers": "Choose {{ count }} or more bottles. {{ first }} from bottle {{ n1 }}, {{ second }} from bottle {{ n2 }}.",
+    "offer": "Pick 3 or more bottles and get 10% off all of them. Free delivery over LE 3,000.",
+    "perk_discount": "10% off",
+    "slot": "Slot {{ n }}",
+    "empty_slot": "Empty slot {{ n }}, add a bottle",
+    "remove": "Remove {{ title }} from the bundle",
+    "prev": "Previous slots",
+    "next": "Next slots",
+    "items": "{{ count }} in your bundle",
+    "subtotal": "Subtotal",
+    "add_more": "Add {{ count }} more to build your bundle",
+    "ready": "Your bundle is ready",
+    "shipping_hint": "Add {{ amount }} more to reach free shipping",
+    "shipping_done": "Your bundle ships free",
+    "checkout": "Add bundle to cart",
+    "add": "Add to bundle",
+    "sold_out": "Sold out",
+    "added": "{{ title }} added to the bundle",
+    "removed": "{{ title }} removed",
+    "limit": "A bundle holds up to {{ count }} bottles.",
+    "error": "Something went wrong. Please try again.",
+    "unavailable": "Some bottles are no longer available. Please remove them and try again.",
+    "search": "Search bottles",
+    "all": "All",
+    "for_her": "For Her",
+    "for_him": "For Him",
+    "load_more": "Load more",
+    "loading": "Loading",
+    "none": "No bottles match.",
+    "filters": "Filter bottles",
+    "tier": "{{ count }} bottles: {{ label }}",
+    "saving": "You save {{ amount }}",
+    "bar": "Bundle",
+    "stored": "Your picks are saved on this device only."
+  },
+  "gender": {
+    "her": "For her",
+    "him": "For him"
+  },
+  "about2": {
+    "draft": "DRAFT, needs owner approval",
+    "story_light": "Our story behind",
+    "story_accent": "MOMENTS.",
+    "story_sub": "Original fragrance, sorted by the moment.",
+    "play": "Play our story",
+    "close": "Close video",
+    "pause": "Pause video",
+    "play_loop": "Play video",
+    "inside_todo": "TODO: headline for the inside look, once there is real footage.",
+    "brands": "Original bottles from {{ count }} fragrance houses.",
+    "explore_light": "Explore our",
+    "explore_accent": "fragrances.",
+    "tile": "Shop by moment.",
+    "eyebrow": "About our collection",
+    "explore_head": "Every bottle, sorted by when you will wear it.",
+    "badge1": "100% original, sealed",
+    "badge2": "Cash on delivery",
+    "badge3": "Six moments, one easy choice",
+    "explore_body": "MOMENTS is a fragrance store in Egypt. We sort every bottle by when you will wear it, so you can start from the moment you are dressing for instead of a brand name.",
+    "explore_cta": "Shop by moment",
+    "stand_light": "What we",
+    "stand_accent": "stand for.",
+    "c1_title": "Original",
+    "c1_a_html": "Every bottle arrives <strong>original and sealed</strong>.",
+    "c1_b_html": "",
+    "c2_title": "Clear",
+    "c2_a_html": "Prices are in EGP.",
+    "c2_b_html": "<strong>What you see is what you pay.</strong>",
+    "c3_title": "Made for moments",
+    "c3_a_html": "Fresh, Winter, Love, Night, Gift and Self-Care Moments.",
+    "c3_b_html": "Every bottle sits in the <strong>moment it suits best</strong>.",
+    "c4_title": "Easy gifting",
+    "c4_a_html": "Not sure what to pick? <strong>Start from the occasion.</strong>",
+    "c4_b_html": "The Gifts collection holds gift sets, ready to hand over.",
+    "pair_left_a": "Because choosing a fragrance should start with the",
+    "pair_left_accent": "moment,",
+    "pair_left_b": "not a brand name.",
+    "pair_right": "Pick your moment"
+  },
+  "scent": {
+    "filters_title": "Scent filters",
+    "clear": "Clear scent filters",
+    "group_family": "Scent family",
+    "group_note": "Notes",
+    "group_gender": "For",
+    "group_season": "Season",
+    "group_time": "Time of day",
+    "group_type": "Strength",
+    "group_size": "Bottle size",
+    "show_all_notes": "Show all notes",
+    "hint_cta": "See the scent story",
+    "hint_pill": "Scent story",
+    "explain_title": "Understanding this scent.",
+    "explain_intro": "New to perfume? Here is what this one smells like, in plain words.",
+    "pyramid_title": "How a perfume unfolds",
+    "pyramid_top": "First minutes: the light notes you smell first. They fade within about 15 to 30 minutes.",
+    "pyramid_heart": "The next hours: the heart, the true character of the perfume, for about 2 to 4 hours.",
+    "pyramid_base": "What stays: the deep notes that remain on your skin for many hours.",
+    "family_title": "Its scent family",
+    "notes_title": "What you will smell",
+    "wear_title": "When to wear it",
+    "skin_note": "Every skin is different: the same perfume can smell slightly different on you.",
+    "family": {
+      "woody": {
+        "name": "Woody",
+        "about": "Dry, warm and calm, like polished wood or a cedar chest. Smooth and grown-up."
+      },
+      "floral": {
+        "name": "Floral",
+        "about": "Smells like fresh flowers: soft, romantic and easy to like."
+      },
+      "gourmand": {
+        "name": "Gourmand",
+        "about": "Sweet and edible: vanilla, caramel, sugar. Cosy, like a dessert."
+      },
+      "amber-oriental": {
+        "name": "Amber & Oriental",
+        "about": "Warm, rich and slightly sweet, with resins and spices. Lasts long and feels luxurious."
+      },
+      "musky": {
+        "name": "Musky",
+        "about": "Clean, soft and skin-like, like fresh laundry. Close to the skin and comforting."
+      },
+      "citrus": {
+        "name": "Citrus",
+        "about": "Bright and juicy: lemon, orange, bergamot. Fresh and energising, best in the heat."
+      },
+      "spicy": {
+        "name": "Spicy",
+        "about": "Warm kitchen spices like cinnamon, cardamom and pepper. Lively and bold."
+      },
+      "fruity": {
+        "name": "Fruity",
+        "about": "Sweet, juicy fruit like berries, apple or peach. Playful and cheerful."
+      },
+      "patchouli": {
+        "name": "Patchouli",
+        "about": "Earthy and deep, like damp soil and dark leaves. Adds depth and lasts long."
+      },
+      "oud": {
+        "name": "Oud",
+        "about": "The precious Middle Eastern wood: smoky, rich and intense. A little goes a long way."
+      },
+      "leather-tobacco": {
+        "name": "Leather & Tobacco",
+        "about": "Smooth leather and dried tobacco leaves. Warm, confident and evening-ready."
+      },
+      "fresh-aquatic": {
+        "name": "Fresh & Aquatic",
+        "about": "Cool and airy, like sea breeze or fresh water. Clean and light for hot days."
+      }
+    },
+    "note": {
+      "musk": {
+        "name": "Musk",
+        "about": "Soft and clean, like warm skin. It makes a perfume last."
+      },
+      "white-musk": {
+        "name": "White Musk",
+        "about": "The cleanest musk: fresh laundry and powder."
+      },
+      "warm-musk": {
+        "name": "Warm Musk",
+        "about": "Musk with a cosy, slightly sweet warmth."
+      },
+      "vanilla": {
+        "name": "Vanilla",
+        "about": "Sweet and creamy, like a vanilla dessert. Warm and comforting."
+      },
+      "amber": {
+        "name": "Amber",
+        "about": "Warm, golden and slightly sweet. Gives a cosy glow."
+      },
+      "dry-amber": {
+        "name": "Dry Amber",
+        "about": "Amber without the sugar: warm, woody and dry."
+      },
+      "ambergris": {
+        "name": "Ambergris",
+        "about": "Salty, warm and skin-like. Makes a scent glow and last."
+      },
+      "ambroxan": {
+        "name": "Ambroxan",
+        "about": "Modern, clean and woody-amber. Feels fresh but lasts."
+      },
+      "amberwood": {
+        "name": "Amberwood",
+        "about": "Dry, warm wood with an amber glow. Strong and modern."
+      },
+      "patchouli": {
+        "name": "Patchouli",
+        "about": "Earthy and dark, like damp soil. Adds depth."
+      },
+      "bergamot": {
+        "name": "Bergamot",
+        "about": "A bright citrus between lemon and orange. Fresh opening."
+      },
+      "jasmine": {
+        "name": "Jasmine",
+        "about": "A rich white flower: sweet, heady and elegant."
+      },
+      "sandalwood": {
+        "name": "Sandalwood",
+        "about": "Creamy, smooth wood. Soft, warm and calming."
+      },
+      "rose": {
+        "name": "Rose",
+        "about": "The classic flower: romantic, fresh and a little sweet."
+      },
+      "cedarwood": {
+        "name": "Cedarwood",
+        "about": "Dry, clean wood, like pencil shavings. Calm and steady."
+      },
+      "oud": {
+        "name": "Oud",
+        "about": "Precious, smoky and intense wood, loved across the Gulf."
+      },
+      "oud-wood": {
+        "name": "Oud Wood",
+        "about": "A smoother, softer take on oud."
+      },
+      "tonka-bean": {
+        "name": "Tonka Bean",
+        "about": "Sweet like vanilla with a hint of almond and hay."
+      },
+      "coumarin": {
+        "name": "Coumarin",
+        "about": "The sweet, hay-like smell found in tonka beans."
+      },
+      "saffron": {
+        "name": "Saffron",
+        "about": "Warm, slightly leathery spice. Luxurious and rich."
+      },
+      "lavender": {
+        "name": "Lavender",
+        "about": "Fresh, herbal and calming, like clean sheets."
+      },
+      "vetiver": {
+        "name": "Vetiver",
+        "about": "Green, earthy grass roots. Dry and elegant."
+      },
+      "leather": {
+        "name": "Leather",
+        "about": "Smooth new leather. Bold and confident."
+      },
+      "suede": {
+        "name": "Suede",
+        "about": "Soft, velvety leather. Gentle and warm."
+      },
+      "cinnamon": {
+        "name": "Cinnamon",
+        "about": "Warm, sweet spice, like fresh baking."
+      },
+      "orange-blossom": {
+        "name": "Orange Blossom",
+        "about": "Sunny white flower with a honeyed sweetness."
+      },
+      "orange-flower": {
+        "name": "Orange Flower",
+        "about": "Sunny white flower with a honeyed sweetness."
+      },
+      "neroli": {
+        "name": "Neroli",
+        "about": "Fresh, green-citrus side of the orange flower."
+      },
+      "pink-pepper": {
+        "name": "Pink Pepper",
+        "about": "A light, sparkling spice. Fresh, not hot."
+      },
+      "black-pepper": {
+        "name": "Black Pepper",
+        "about": "Dry, sharp spice that adds a kick."
+      },
+      "incense": {
+        "name": "Incense",
+        "about": "Smoky resin, like a calm, peaceful room."
+      },
+      "cardamom": {
+        "name": "Cardamom",
+        "about": "Fresh, warm spice, like Arabic coffee."
+      },
+      "apple": {
+        "name": "Apple",
+        "about": "Crisp and juicy. Fresh and cheerful."
+      },
+      "lemon": {
+        "name": "Lemon",
+        "about": "Sharp, sunny and clean. A fresh start."
+      },
+      "lime": {
+        "name": "Lime",
+        "about": "Zesty, green and tangy."
+      },
+      "mandarin": {
+        "name": "Mandarin",
+        "about": "Sweet, juicy citrus. Bright and happy."
+      },
+      "tangerine": {
+        "name": "Tangerine",
+        "about": "Sweet, juicy citrus. Bright and happy."
+      },
+      "orange": {
+        "name": "Orange",
+        "about": "Sweet, juicy orange peel. Sunny and fresh."
+      },
+      "grapefruit": {
+        "name": "Grapefruit",
+        "about": "Bitter-fresh citrus. Sparkling and energising."
+      },
+      "geranium": {
+        "name": "Geranium",
+        "about": "Green, rosy leaf. Fresh and a little minty."
+      },
+      "caramel": {
+        "name": "Caramel",
+        "about": "Sweet, buttery and golden, like toffee."
+      },
+      "pineapple": {
+        "name": "Pineapple",
+        "about": "Tropical, sweet and juicy."
+      },
+      "lily-of-the-valley": {
+        "name": "Lily Of The Valley",
+        "about": "Delicate spring flower: fresh, green and clean."
+      },
+      "muguet": {
+        "name": "Muguet",
+        "about": "Delicate spring flower: fresh, green and clean."
+      },
+      "oakmoss": {
+        "name": "Oakmoss",
+        "about": "Damp forest moss. Earthy, green and classic."
+      },
+      "oak-moss": {
+        "name": "Oak Moss",
+        "about": "Damp forest moss. Earthy, green and classic."
+      },
+      "moss": {
+        "name": "Moss",
+        "about": "Green, damp and earthy, like a forest floor."
+      },
+      "raspberry": {
+        "name": "Raspberry",
+        "about": "Sweet-tart red berry. Juicy and fun."
+      },
+      "red-berries": {
+        "name": "Red Berries",
+        "about": "A mix of sweet red berries. Juicy and bright."
+      },
+      "strawberry": {
+        "name": "Strawberry",
+        "about": "Sweet, candy-like strawberry."
+      },
+      "cherry": {
+        "name": "Cherry",
+        "about": "Dark, sweet cherry. Juicy and a little almond-like."
+      },
+      "blackcurrant": {
+        "name": "Blackcurrant",
+        "about": "Tart, dark berry with a green edge."
+      },
+      "black-currant": {
+        "name": "Black Currant",
+        "about": "Tart, dark berry with a green edge."
+      },
+      "cassis": {
+        "name": "Cassis",
+        "about": "Tart, dark berry with a green edge."
+      },
+      "iris": {
+        "name": "Iris",
+        "about": "Powdery and elegant, like soft make-up powder."
+      },
+      "orris": {
+        "name": "Orris",
+        "about": "Powdery and elegant, like soft make-up powder."
+      },
+      "nutmeg": {
+        "name": "Nutmeg",
+        "about": "Warm, nutty spice."
+      },
+      "labdanum": {
+        "name": "Labdanum",
+        "about": "Sticky, warm resin. Deep and amber-like."
+      },
+      "cistus": {
+        "name": "Cistus",
+        "about": "Warm, resinous shrub. Deep and amber-like."
+      },
+      "ginger": {
+        "name": "Ginger",
+        "about": "Fresh, zesty spice with a warm bite."
+      },
+      "coconut": {
+        "name": "Coconut",
+        "about": "Creamy, sunny and tropical."
+      },
+      "woody-notes": {
+        "name": "Woody Notes",
+        "about": "A blend of woods: dry, warm and smooth."
+      },
+      "precious-woods": {
+        "name": "Precious Woods",
+        "about": "A blend of fine woods: warm and rich."
+      },
+      "benzoin": {
+        "name": "Benzoin",
+        "about": "Sweet, vanilla-like resin. Soft and warm."
+      },
+      "violet": {
+        "name": "Violet",
+        "about": "Soft, powdery flower with a sweet touch."
+      },
+      "violet-leaf": {
+        "name": "Violet Leaf",
+        "about": "Green and fresh, like cut leaves."
+      },
+      "praline": {
+        "name": "Praline",
+        "about": "Sweet caramelised nuts. Rich and gourmand."
+      },
+      "peach": {
+        "name": "Peach",
+        "about": "Soft, velvety and juicy fruit."
+      },
+      "apricot": {
+        "name": "Apricot",
+        "about": "Soft, sunny fruit, a little like peach."
+      },
+      "plum": {
+        "name": "Plum",
+        "about": "Dark, sweet and jammy fruit."
+      },
+      "honey": {
+        "name": "Honey",
+        "about": "Golden, sweet and warm."
+      },
+      "tuberose": {
+        "name": "Tuberose",
+        "about": "Creamy, intense white flower. Bold and glamorous."
+      },
+      "pear": {
+        "name": "Pear",
+        "about": "Fresh, juicy and lightly sweet."
+      },
+      "guaiac-wood": {
+        "name": "Guaiac Wood",
+        "about": "Smoky, slightly sweet wood."
+      },
+      "guaiacwood": {
+        "name": "Guaiacwood",
+        "about": "Smoky, slightly sweet wood."
+      },
+      "sage": {
+        "name": "Sage",
+        "about": "Fresh, herbal and aromatic."
+      },
+      "clary-sage": {
+        "name": "Clary Sage",
+        "about": "Herbal and slightly sweet, with a soft musky side."
+      },
+      "peony": {
+        "name": "Peony",
+        "about": "Light, fresh pink flower."
+      },
+      "cashmeran": {
+        "name": "Cashmeran",
+        "about": "Soft, warm and fuzzy, like a cashmere sweater."
+      },
+      "cashmere": {
+        "name": "Cashmere",
+        "about": "Soft, warm and fuzzy, like a cashmere sweater."
+      },
+      "mint": {
+        "name": "Mint",
+        "about": "Cool and refreshing."
+      },
+      "tobacco": {
+        "name": "Tobacco",
+        "about": "Dried tobacco leaves: warm, sweet and smoky (not cigarette smoke)."
+      },
+      "ylang-ylang": {
+        "name": "Ylang Ylang",
+        "about": "Creamy, sunny tropical flower."
+      },
+      "cananga": {
+        "name": "Cananga",
+        "about": "A cousin of ylang-ylang: creamy and floral."
+      },
+      "white-flowers": {
+        "name": "White Flowers",
+        "about": "A bouquet of white flowers: creamy and elegant."
+      },
+      "white-florals": {
+        "name": "White Florals",
+        "about": "A bouquet of white flowers: creamy and elegant."
+      },
+      "florals": {
+        "name": "Florals",
+        "about": "A mixed bouquet of flowers."
+      },
+      "floral-notes": {
+        "name": "Floral Notes",
+        "about": "A mixed bouquet of flowers."
+      },
+      "aquatic-notes": {
+        "name": "Aquatic Notes",
+        "about": "Cool and watery, like a sea breeze."
+      },
+      "marine": {
+        "name": "Marine",
+        "about": "Salty sea air. Fresh and open."
+      },
+      "sea-salt": {
+        "name": "Sea Salt",
+        "about": "Salty, sunny skin after a swim."
+      },
+      "almond": {
+        "name": "Almond",
+        "about": "Sweet, nutty, like marzipan."
+      },
+      "sugar": {
+        "name": "Sugar",
+        "about": "Pure sweetness, like candy."
+      },
+      "marshmallow": {
+        "name": "Marshmallow",
+        "about": "Soft, fluffy and sugary."
+      },
+      "coffee": {
+        "name": "Coffee",
+        "about": "Roasted coffee beans. Rich and energising."
+      },
+      "litchi": {
+        "name": "Litchi",
+        "about": "Juicy, rosy exotic fruit."
+      },
+      "lychee": {
+        "name": "Lychee",
+        "about": "Juicy, rosy exotic fruit."
+      },
+      "clove": {
+        "name": "Clove",
+        "about": "Strong, warm spice. Bold and festive."
+      },
+      "magnolia": {
+        "name": "Magnolia",
+        "about": "Creamy flower with a fresh, lemony touch."
+      },
+      "spice": {
+        "name": "Spice",
+        "about": "A mix of warm spices."
+      },
+      "spicy-notes": {
+        "name": "Spicy Notes",
+        "about": "A mix of warm spices."
+      },
+      "smoke": {
+        "name": "Smoke",
+        "about": "Smoky, like a wood fire."
+      },
+      "basil": {
+        "name": "Basil",
+        "about": "Fresh, green herb."
+      },
+      "orchid": {
+        "name": "Orchid",
+        "about": "Exotic, soft and slightly sweet flower."
+      },
+      "osmanthus": {
+        "name": "Osmanthus",
+        "about": "Flower that smells of apricot and leather."
+      },
+      "fig": {
+        "name": "Fig",
+        "about": "Green, milky and fruity, like a fig tree."
+      },
+      "elemi": {
+        "name": "Elemi",
+        "about": "Fresh, lemony resin."
+      },
+      "nagarmotha": {
+        "name": "Nagarmotha",
+        "about": "Earthy, smoky root, close to oud."
+      },
+      "cypriol": {
+        "name": "Cypriol",
+        "about": "Earthy, smoky root, close to oud."
+      },
+      "milk": {
+        "name": "Milk",
+        "about": "Soft, creamy and comforting."
+      },
+      "mango": {
+        "name": "Mango",
+        "about": "Juicy, tropical and sweet."
+      },
+      "herbal": {
+        "name": "Herbal",
+        "about": "Fresh green herbs."
+      },
+      "green-notes": {
+        "name": "Green Notes",
+        "about": "Freshly cut grass and leaves."
+      },
+      "freesia": {
+        "name": "Freesia",
+        "about": "Light, fresh and fruity flower."
+      },
+      "dates": {
+        "name": "Dates",
+        "about": "Sweet, rich and syrupy."
+      },
+      "birch": {
+        "name": "Birch",
+        "about": "Smoky, leathery wood."
+      },
+      "aldehydes": {
+        "name": "Aldehydes",
+        "about": "Sparkling, soapy and clean, like fresh linen."
+      },
+      "akigalawood": {
+        "name": "Akigalawood",
+        "about": "Woody and peppery, with a spicy edge."
+      },
+      "rosemary": {
+        "name": "Rosemary",
+        "about": "Fresh, herbal and aromatic."
+      },
+      "myrrh": {
+        "name": "Myrrh",
+        "about": "Ancient, smoky-sweet resin."
+      },
+      "heliotrope": {
+        "name": "Heliotrope",
+        "about": "Powdery, almond-like flower."
+      },
+      "gardenia": {
+        "name": "Gardenia",
+        "about": "Creamy, lush white flower."
+      },
+      "cypress": {
+        "name": "Cypress",
+        "about": "Fresh, green, piney wood."
+      },
+      "cacao": {
+        "name": "Cacao",
+        "about": "Dark, bitter-sweet chocolate."
+      },
+      "cocoa": {
+        "name": "Cocoa",
+        "about": "Dark, bitter-sweet chocolate."
+      },
+      "artemisia": {
+        "name": "Artemisia",
+        "about": "Bitter, green and herbal."
+      },
+      "lily": {
+        "name": "Lily",
+        "about": "Fresh, elegant white flower."
+      },
+      "thyme": {
+        "name": "Thyme",
+        "about": "Warm, aromatic herb."
+      },
+      "rhubarb": {
+        "name": "Rhubarb",
+        "about": "Tart, green and juicy."
+      },
+      "pistachio": {
+        "name": "Pistachio",
+        "about": "Creamy, nutty and sweet."
+      },
+      "juniper": {
+        "name": "Juniper",
+        "about": "Fresh, piney berry."
+      },
+      "black-tea": {
+        "name": "Black Tea",
+        "about": "Smoky, dry tea leaves."
+      },
+      "tagete": {
+        "name": "Tagete",
+        "about": "Green, fruity marigold flower."
+      },
+      "oriental-notes": {
+        "name": "Oriental Notes",
+        "about": "Warm resins and spices."
+      },
+      "fruity-notes": {
+        "name": "Fruity Notes",
+        "about": "A mix of sweet fruits."
+      },
+      "davana": {
+        "name": "Davana",
+        "about": "Fruity, boozy herb, a little like dried apricot."
+      },
+      "cognac": {
+        "name": "Cognac",
+        "about": "Warm, fruity and boozy."
+      },
+      "citrus": {
+        "name": "Citrus",
+        "about": "A mix of lemon, orange and other citrus fruits. Bright and fresh."
+      },
+      "cherry-blossom": {
+        "name": "Cherry Blossom",
+        "about": "Soft, delicate pink blossom. Light and romantic."
+      },
+      "white-wood": {
+        "name": "White Wood",
+        "about": "Light, clean and creamy wood."
+      },
+      "toffee": {
+        "name": "Toffee",
+        "about": "Buttery, golden caramel candy."
+      },
+      "ambrofix": {
+        "name": "Ambrofix",
+        "about": "Clean, modern amber-wood that makes a scent last."
+      }
+    },
+    "value": {
+      "men": "Men",
+      "women": "Women",
+      "unisex": "Unisex",
+      "summer": "Summer",
+      "winter": "Winter",
+      "all-year": "All year",
+      "day": "Day",
+      "night": "Night",
+      "day-night": "Day & night",
+      "eau-de-parfum": "Eau de Parfum",
+      "extrait-de-parfum": "Extrait de Parfum",
+      "body-mist": "Body Mist"
+    },
+    "value_about": {
+      "summer": "Light enough for hot days.",
+      "winter": "Warm and rich, made for cool weather.",
+      "all-year": "Easy to wear in any season.",
+      "day": "Fresh and easy for daytime, work or university.",
+      "night": "Deeper and bolder: evenings and going out.",
+      "day-night": "Works from morning to evening."
+    }
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "all_perfumes": "All perfumes",
+    "label": "Breadcrumb"
+  },
+  "brand_rows": {
+    "new_in": "New in",
+    "top_sellers": "Top sellers",
+    "new_in_tag": "New in",
+    "top_seller_tag": "Top seller",
+    "shop_now": "Shop now",
+    "slideshow_label": "{{ brand }}: new in and top sellers"
+  },
+  "moments_cart": {
+    "bundle_discount": "10% off 3+ bottles",
+    "pill": "10% off",
+    "bundle_title": {
+      "one": "Your bundle · {{ count }} bottle",
+      "other": "Your bundle · {{ count }} bottles"
+    },
+    "you_save": "You save",
+    "you_save_row": "You save",
+    "see_bottles": "See your bottles",
+    "not_in_bundle": "Not in the bundle",
+    "rewards": "Bundle rewards",
+    "reward_delivery": "Free delivery over {{ amount }}",
+    "reward_off": "10% off every bottle from 3 bottles",
+    "full_price": "Full price",
+    "bundle_total": "Bundle total",
+    "edit_bundle": "Edit bundle",
+    "remove_bundle": "Remove bundle",
+    "remove_bottle": "Remove this bottle",
+    "close": "Close",
+    "shipping": "Shipping",
+    "ship_free": "Free",
+    "ship_later": "Calculated at checkout",
+    "broken_note": "Your bundle changed. Its bottles are now individual items.",
+    "broken_more_one": "Add one more bottle to make a bundle again",
+    "broken_more_two": "Add two more bottles to make a bundle again"
+  },
+  "notes_nav": {
+    "label": "Notes"
+  },
+  "tabbar": {
+    "label": "Main",
+    "home": "Home",
+    "moments": "Moments",
+    "bundle": "Bundle",
+    "cart": "Cart",
+    "account": "Account"
+  },
+  "seo": {
+    "home_title": "MOMENTS | Original Perfumes in Egypt, Chosen by Moment",
+    "home_description": "Shop 100% original perfumes in Egypt, chosen by moment: fresh, winter, love, night, gift and self-care. Cash on delivery, free shipping over LE 3,000.",
+    "home_h1": "MOMENTS: original perfumes in Egypt, chosen by moment",
+    "collection_description": "Shop {{ title }} at MOMENTS: 100% original, sealed perfumes in Egypt, with cash on delivery and free shipping on orders over LE 3,000.",
+    "all_title": "All Products",
+    "all_description": "Perfumes, skincare, home scents and gifts — discover everything at MOMENTS, all in one place.",
+    "product_description": "{{ title }} by {{ vendor }}: 100% original and sealed at MOMENTS Egypt. Cash on delivery and free shipping on orders over LE 3,000.",
+    "breadcrumb_home": "Home"
+  },
+  "home_bakhoor": {
+    "title": "Home Moments",
+    "headline": "A scent that feels like home.",
+    "text": "Discover bukhoor and home fragrances for your everyday rituals.",
+    "cta": "Shop now",
+    "type_bakhoor": "Bakhoor",
+    "type_air": "Air & Fabric Fresheners"
+  },
+  "moments_policies": {
+    "privacy-policy": "Privacy policy",
+    "refund-policy": "Returns policy",
+    "terms-of-service": "Terms of service",
+    "shipping-policy": "Shipping policy",
+    "contact-information": "Contact us"
+  },
+  "moments_scent": {
+    "and": " and ",
+    "story_top": "opens with {{ notes }}",
+    "story_heart": "softens into {{ notes }}",
+    "story_base": "settles on {{ notes }}",
+    "top": "Top",
+    "heart": "Heart",
+    "base": "Base",
+    "top_when": "first 15–30 min",
+    "heart_when": "2–4 hours",
+    "base_when": "what stays on your skin",
+    "tap_hint": "Tap a note to see what it smells like and other perfumes with it.",
+    "in_short": "In short:",
+    "short": "a {{ families }} scent.",
+    "short_when": "a {{ families }} scent for {{ when }}.",
+    "when_summer": "warm days",
+    "when_winter": "cool days",
+    "when_all_year": "every season",
+    "when_day": "daytime",
+    "when_night": "evenings",
+    "smells_like": "Smells like",
+    "best_season": "Best season",
+    "best_time": "Best time",
+    "spring": "Spring",
+    "summer": "Summer",
+    "autumn": "Autumn",
+    "winter": "Winter",
+    "day": "Day",
+    "night": "Night",
+    "yes": "suits it",
+    "no": "not listed",
+    "examples": {
+      "citrus": "lemon, orange, bergamot",
+      "fresh-aquatic": "sea breeze, clean water, mint",
+      "fruity": "berries, apple, peach",
+      "floral": "rose, jasmine, orange blossom",
+      "woody": "sandalwood, cedar, vetiver",
+      "musky": "white musk, clean skin, soft powder",
+      "gourmand": "vanilla, caramel, tonka bean",
+      "amber-oriental": "amber, resins, warm spice",
+      "spicy": "cinnamon, cardamom, pepper",
+      "oud": "agarwood, smoke, resin",
+      "leather-tobacco": "leather, tobacco, smoke",
+      "patchouli": "earthy leaves, damp soil, wood"
+    }
+  },
+  "moments_gift": {
+    "title": "Make it a gift",
+    "add_bag": "Add a gift bag",
+    "line": "MOMENTS bag, gold handles, tissue inside",
+    "see": "See the bag",
+    "button_add": "Add the gift bag",
+    "button_remove": "Remove the gift bag",
+    "fact_1": "Plum paper bag with gold rope handles",
+    "fact_2": "Tissue paper inside",
+    "fact_3": "Fits one 100 ml bottle in its box",
+    "illustration": "Picture is an illustration until the real photo is added."
+  },
+  "moments_pdp": {
+    "whatsapp": "WhatsApp",
+    "open_maps": "Open in Maps",
+    "only_left": "Only {{ count }} left",
+    "choice_legend": "How to buy",
+    "choice_single": "This bottle",
+    "choice_bundle": "In a 3-bottle bundle",
+    "choice_best": "Best value",
+    "choice_pick": "This one goes in first, pick 2 more",
+    "choice_save": "Save 10%",
+    "btn_add": "Add to cart",
+    "btn_build": "Build my bundle",
+    "step_ordered": "Ordered",
+    "step_shipped": "Shipped",
+    "step_delivered": "Delivered",
+    "step_today": "Today",
+    "step_next": "Next business day",
+    "addon": "Add",
+    "rating_label": "Rated {{ rating }} out of 5 from {{ count }} reviews",
+    "longevity": "Lasts",
+    "best_for": "Best for",
+    "family": "Scent family",
+    "original": "100% original",
+    "ship_empty": "Free shipping on orders over {{ amount }}",
+    "ship_more": "{{ amount }} away from free shipping",
+    "ship_done": "Free shipping unlocked",
+    "eta_range": "Delivery in {{ min }} to {{ max }} business days",
+    "cod": "Cash on delivery available",
+    "returns": "Returns policy",
+    "tab_story": "Scent story & notes",
+    "tab_explain": "Understanding this scent",
+    "tab_description": "Description",
+    "tab_shipping": "Shipping & returns",
+    "reviews": "Reviews",
+    "videos": "Seen on you"
+  }
+}

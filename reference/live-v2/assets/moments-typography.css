@@ -1,0 +1,67 @@
+/* MOMENTS typography system — English storefront.
+   Sora for English headings and body, using clear weight hierarchy.
+   The bilingual wordmark, Arabic copy and icons are intentionally excluded.
+   Remove this stylesheet link to roll back the visual experiment. */
+html:root:not([lang^="ar"]) {
+  --m-font: "Sora", system-ui, sans-serif;
+  --m-font-body: "Sora", system-ui, sans-serif;
+  --font-heading--family: var(--m-font);
+  --font-heading--weight: 600;
+  --font-body--family: var(--m-font-body);
+  --font-paragraph--family: var(--m-font-body);
+  --font-subheading--family: var(--m-font-body);
+  --font-accent--family: var(--m-font-body);
+  --font-h1--family: var(--m-font);
+  --font-h2--family: var(--m-font);
+  --font-h3--family: var(--m-font);
+  --font-h4--family: var(--m-font);
+  --font-h5--family: var(--m-font);
+  --font-h6--family: var(--m-font);
+  --button-font-family-primary: var(--m-font-body);
+  --button-font-family-secondary: var(--m-font-body);
+}
+html:root:not([lang^="ar"]) body {
+  font-family: var(--m-font-body);
+}
+html:root:not([lang^="ar"]) body :is(p,li,button,input,select,textarea,summary,.m-btn,.cro-finder__cta,.msf-submit,.m-quick a,.m-home-edit__cta,.m-category-banner__cta) {
+  font-family: var(--m-font-body);
+}
+html:root:not([lang^="ar"]) body :is(h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6,[role="heading"],.m-slide__title),
+html:root:not([lang^="ar"]) body :is(h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6,[role="heading"],.m-slide__title) :is(span,a,strong) {
+  font-family: var(--m-font) !important;
+  font-weight: 600;
+}
+/* Explicit legacy exceptions being superseded for the candidate. */
+html:root:not([lang^="ar"]) body :is(.m-moments__title,.m-home-edit__head h2,.m-category-banner__copy h2,.msf h2,.cro-finder__copy strong,.m-home-reviews h2,.mdis__head h2,.m-brands__heading,.m-slide__title) {
+  font-family: var(--m-font) !important;
+}
+html:root:not([lang^="ar"]) body .m-moments--editorial .m-moment-editorial__title {
+  font-family: var(--m-font) !important;
+  font-weight: 600 !important;
+}
+html:root:not([lang^="ar"]) body .m-hero .m-slide__actions .m-btn {
+  font-family: var(--m-font-body) !important;
+}
+
+/* English type unification for legacy storefront components. */
+html:root:not([lang^="ar"]) body :is(
+  .m-moments--editorial .m-moment-editorial__title,
+  .msf h2,
+  .m-hero .m-slide__title,
+  .m-home-edit__head h2,
+  .m-category-banner__copy h2,
+  .cro-finder__copy strong,
+  .m-brands__heading,
+  .mdis__head h2
+) { font-family: "Sora", system-ui, sans-serif !important; }
+html:root:not([lang^="ar"]) body :is(
+  .m-slide__actions .m-btn,
+  .m-home-reviews,
+  .footer-content,
+  .utilities,
+  .product-details,
+  .product-information,
+  .m-home-product-list,
+  .m-quick,
+  .msf-actions
+) { font-family: "Sora", system-ui, sans-serif !important; }

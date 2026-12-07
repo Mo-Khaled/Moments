@@ -1,0 +1,221 @@
+{%- doc -%}
+  Product page, under the delivery box: "Make it a gift" (owner reference 21). One optional small extra (theme setting
+  moments_addon_products): the first chosen product that is available and is the same brand as this product, or the
+  store's own (vendor MOMENTS). A card with its picture, name, one line, price and a checkbox; "See the bag" or the
+  picture opens a small window with the big picture, the facts and Add / Remove. The button total includes it
+  (moments-bundle-choice reads the box), and it goes into the cart just before the perfume, so it sits under it.
+  With no product to offer, nothing is rendered. The line and facts are written for the MOMENTS gift bag; another
+  product shows its name only.
+{%- enddoc -%}
+
+{%- liquid
+  assign extra_id = 0
+  assign own = closest.product.vendor | downcase
+  for candidate in settings.moments_addon_products
+    assign vendor = candidate.vendor | downcase
+    if candidate.available and candidate.id != closest.product.id
+      if vendor == own or vendor == 'moments'
+        assign extra = candidate
+        assign extra_id = candidate.id
+        break
+      endif
+    endif
+  endfor
+  assign is_bag = false
+  if extra.handle == 'moments-gift-bag'
+    assign is_bag = true
+  endif
+-%}
+
+{%- if extra_id != 0 and closest.product.available -%}
+  {%- assign variant = extra.selected_or_first_available_variant -%}
+  {%- capture name -%}{% render 'product-name', product: extra, plain: true %}{%- endcapture -%}
+  <div class="m-addgift" data-m-gift data-product="{{ closest.product.id }}" {{ block.shopify_attributes }}>
+    <p class="m-addgift__label">{{ 'moments_gift.title' | t }}</p>
+    <div class="m-addgift__card">
+      {%- if extra.featured_image -%}
+        <button type="button" class="m-addgift__picture" data-m-gift-open aria-label="{{ 'moments_gift.see' | t | escape }}">
+          {{ extra.featured_image | image_url: width: 240 | image_tag: widths: '120, 240', sizes: '84px', loading: 'lazy', alt: '' }}
+        </button>
+      {%- endif -%}
+      <div class="m-addgift__text">
+        <strong>{% if is_bag %}{{ 'moments_gift.add_bag' | t }}{% else %}{{ name }}{% endif %}</strong>
+        {%- if is_bag -%}<span>{{ 'moments_gift.line' | t }}</span>{%- endif -%}
+        <button type="button" class="m-addgift__see" data-m-gift-open>{{ 'moments_gift.see' | t }}</button>
+      </div>
+      <label class="m-addgift__choose">
+        <span class="m-addgift__price"><bdi>+ {{ variant.price | money }}</bdi></span>
+        <input type="checkbox" autocomplete="off" data-m-addon value="{{ variant.id }}" data-price="{{ variant.price }}" aria-label="{{ 'moments_gift.add_bag' | t | escape }}">
+      </label>
+    </div>
+    <dialog class="m-addgift__sheet" data-m-gift-sheet aria-labelledby="MGift-{{ block.id }}">
+      <button type="button" class="m-addgift__close" data-m-gift-close aria-label="{{ 'actions.close' | t | escape }}">&times;</button>
+      {%- if extra.featured_image -%}
+        <div class="m-addgift__big">{{ extra.featured_image | image_url: width: 900 | image_tag: widths: '450, 900', sizes: '(min-width: 750px) 420px, 100vw', loading: 'lazy', alt: extra.featured_image.alt }}</div>
+      {%- endif -%}
+      <div class="m-addgift__body">
+        <h2 id="MGift-{{ block.id }}">{{ name }}</h2>
+        <p class="m-addgift__big-price"><bdi>{{ variant.price | money }}</bdi></p>
+        {%- if is_bag -%}
+          <ul role="list">
+            <li>{{ 'moments_gift.fact_1' | t }}</li>
+            <li>{{ 'moments_gift.fact_2' | t }}</li>
+            <li>{{ 'moments_gift.fact_3' | t }}</li>
+          </ul>
+        {%- endif -%}
+        <button type="button" class="m-addgift__action" data-m-gift-toggle data-add="{{ 'moments_gift.button_add' | t | escape }}" data-remove="{{ 'moments_gift.button_remove' | t | escape }}" data-price="{{ variant.price | money | strip_html | escape }}">{{ 'moments_gift.button_add' | t }}</button>
+        {%- if is_bag -%}<p class="m-addgift__note">{{ 'moments_gift.illustration' | t }}</p>{%- endif -%}
+      </div>
+    </dialog>
+  </div>
+  <script>
+    (() => {
+      if (window.__mGift) return;
+      window.__mGift = true;
+      const box = () => document.querySelector('[data-m-addon]');
+      const sync = () => {
+        const input = box();
+        const button = document.querySelector('[data-m-gift-toggle]');
+        if (!input || !button) return;
+        button.textContent = input.checked ? button.dataset.remove : `${button.dataset.add} · ${button.dataset.price}`;
+      };
+      sync();
+      document.addEventListener('change', (e) => { if (e.target.matches?.('[data-m-addon]')) sync(); });
+      // a page restored by the Back button keeps its old ticks: the bag is only added when the customer ticks it now
+      window.addEventListener('pageshow', (e) => {
+        if (!e.persisted) return;
+        document.querySelectorAll('[data-m-addon]:checked').forEach((input) => {
+          input.checked = false;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      });
+      document.addEventListener('click', (e) => {
+        const root = e.target.closest?.('[data-m-gift]');
+        if (!root) return;
+        const sheet = root.querySelector('[data-m-gift-sheet]');
+        if (e.target.closest('[data-m-gift-open]')) {
+          sync();
+          sheet.showModal();
+        } else if (e.target.closest('[data-m-gift-close]') || e.target === sheet) sheet.close();
+        else if (e.target.closest('[data-m-gift-toggle]')) {
+          const input = box();
+          input.checked = !input.checked;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+          sheet.close();
+        }
+      });
+      // The bag goes in first, then the perfume, so the cart shows the perfume with the bag under it.
+      const addUrl = '{{ routes.cart_add_url }}.js';
+      let passing = false;
+      let added = null;
+      window.addEventListener('click', async (e) => {
+        const button = e.target.closest?.('product-form-component .add-to-cart-button, [data-sticky-atc-add]');
+        const input = box();
+        if (passing || !button || !input || !input.checked || input.closest('.m-building') || button.disabled) return;
+        if (!button.matches('[data-sticky-atc-add]') && !input.closest('.shopify-section').contains(button)) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        try {
+          const res = await fetch(addUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: [{ id: Number(input.value), quantity: 1 }] }) });
+          if (res.ok) {
+            added = input.value;
+            input.checked = false;
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+            const { CartAddEvent } = await import('@theme/events');
+            document.dispatchEvent(new CartAddEvent({}, input.value, { source: 'product-form-component', itemCount: 1, productId: 'addon' }));
+          }
+        } catch (error) { /* the perfume is still added; the box stays ticked */ }
+        passing = true;
+        button.click();
+        passing = false;
+      }, true);
+      // if the perfume then fails to go in, the bag comes out again
+      document.addEventListener('cart:update', (e) => {
+        const data = e.detail?.data || {};
+        if (!added || data.productId === 'addon') return;
+        const id = added;
+        added = null;
+        if (data.didError) fetch('{{ routes.cart_change_url }}.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, quantity: 0 }) });
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% stylesheet %}
+  .m-addgift { inline-size: 100%; }
+  .m-addgift__label { margin: 0 0 8px; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--m-text-muted); }
+  html[dir='rtl'] .m-addgift__label { letter-spacing: 0; }
+
+  .m-addgift__card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border: 1px solid var(--m-hairline, #E6DDE3);
+    border-radius: var(--m-radius-box, 12px);
+    color: var(--m-plum);
+  }
+
+  .m-addgift__card:has(input:checked) { border-color: var(--m-plum); box-shadow: inset 0 0 0 1px var(--m-plum); background: #F7F3F5; }
+
+  .m-addgift__picture { flex: none; inline-size: 84px; block-size: 84px; padding: 0; overflow: hidden; border: 0; border-radius: var(--m-radius-box, 12px); background: #F6F2F4; cursor: pointer; }
+  .m-addgift__picture img { inline-size: 100%; block-size: 100%; object-fit: contain; }
+  .m-addgift__text { display: grid; flex: 1; gap: 2px; min-inline-size: 0; justify-items: start; line-height: 1.45; }
+  .m-addgift__text span { font-size: 0.8125rem; color: var(--m-text-muted); }
+  .m-addgift__see { min-block-size: 32px; padding: 0; border: 0; background: none; color: var(--m-plum); font: inherit; font-size: 0.8125rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .m-addgift__choose { display: grid; justify-items: end; gap: 8px; min-inline-size: 64px; min-block-size: 44px; cursor: pointer; }
+  .m-addgift__price { font-weight: 600; white-space: nowrap; }
+  .m-addgift__choose input { appearance: none; inline-size: 24px; block-size: 24px; margin: 0; padding: 0; border: 1.5px solid var(--m-plum); border-radius: 8px; background: #fff center / 16px no-repeat; cursor: pointer; }
+  .m-addgift__choose input:checked { background-color: var(--m-plum); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+  .m-addgift__choose input:focus-visible { outline: 2px solid var(--m-berry); outline-offset: 2px; }
+
+  .m-addgift__sheet {
+    inline-size: min(420px, calc(100vw - 32px));
+    max-block-size: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: var(--m-radius-box, 12px);
+    background: #fff;
+    color: var(--m-plum);
+  }
+
+  .m-addgift__sheet::backdrop { background: rgb(30 18 29 / 0.5); }
+
+  .m-addgift__close {
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline-end: 10px;
+    z-index: 1;
+    inline-size: 44px;
+    block-size: 44px;
+    border: 1px solid var(--m-hairline, #E6DDE3);
+    border-radius: var(--style-border-radius-buttons-primary, 40px);
+    background: #fff;
+    color: var(--m-plum);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .m-addgift__big { background: #F6F2F4; }
+  .m-addgift__big img { display: block; inline-size: 100%; block-size: auto; }
+  .m-addgift__body { display: grid; gap: 12px; padding: 20px; }
+  .m-addgift__body h2 { margin: 0; font-size: 1.5rem; line-height: 1.3; }
+  .m-addgift__big-price { margin: 0; font-weight: 600; font-size: 1.125rem; }
+  .m-addgift__body ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .m-addgift__body li { display: flex; gap: 10px; line-height: 1.5; }
+  .m-addgift__body li::before { content: '✓'; color: var(--m-plum); }
+  .m-addgift__action { min-block-size: 52px; padding: 10px 16px; border: 0; border-radius: var(--style-border-radius-buttons-primary, 40px); background: var(--m-plum); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .m-addgift__note { margin: 0; font-size: 0.75rem; text-align: center; color: var(--m-text-muted); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments add-on",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Moments add-on" }]
+}
+{% endschema %}

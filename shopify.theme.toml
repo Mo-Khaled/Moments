@@ -1,11 +1,11 @@
-# LIVE theme (2026-11-21): "MOMENTS - Gift banner + fonts (Claude)" #162418163903, published outside this repo (a copy of Hero fix #162384347327 plus a font and headline edit, merged here). Hero fix #162384347327 is the previous live theme (unpublished, keep).
-# LIVE theme: "MOMENTS - Hero fix" #162384347327 (role main), published 2026-11-20 outside this repo (synced the same day).
-# Before it: "moments-redesign + moment pages" #161651720383 (live 2026-11-06 to 2026-11-20, unpublished, keep).
-# Previous live theme: moments-redesign #161294745791 (unpublished, keep). Its copy: #161628979391 "Copy of moments-redesign".
-# Older backups: #161251229887 "MOMENTS - Homepage v2", #161334263999 "MOMENTS - Backup 2026-10-26 11-47" (keep, do not delete).
-# Push specific files only: bash scripts/push.sh --only <files> (it refuses when the published theme is not the one below)
-# LIVE theme (found 2026-11-29): "MOMENTS - staging UI" #162401091775 was published outside this repo.
-# Previous live: #162553200831 "Menu heading spacing" (unpublished, keep). New staging: #162732081343 (scripts/push-staging.sh).
-[environments.live]
+# OWNER RULE (2026-12-05): the published theme "MOMENTS — V2" #162968961215 is the partner's work and the source of
+# truth. NEVER push, edit or publish anything on it, not even one file. A read-only copy of it is in reference/live-v2
+# (pulled 2026-12-05; pull again before building from it). Website work goes only to the unpublished work copy below;
+# every push script goes through scripts/theme-guard.sh, which refuses the published theme. If something can only be
+# fixed on the live theme: stop and tell the owner (owner and partner decide).
+# Work copy: "MOMENTS — V2 work copy (Claude)" #162986098879, duplicated from V2 on 2026-12-05.
+# Other themes (keep, never write): #162971779263 "Copy of MOMENTS — V2 (COPY)" (not made by Claude), #162732081343
+# "MOMENTS — V1 (Archive)".
+[environments.work]
 store = "dezrva-2z.myshopify.com"
-theme = "162401091775"
+theme = "162986098879"

@@ -1,0 +1,18 @@
+{%- if request.locale.iso_code == 'ar' and request.page_type == 'index' -%}
+  {%- capture slug -%}{%- render 'moments-note-lookup', name: name -%}{%- endcapture -%}
+  {%- assign slug = slug | strip -%}
+  {%- if slug != blank -%}
+    {%- assign key = 'scent.note.' | append: slug | append: '.name' -%}
+    {%- assign translated = key | t -%}
+    {%- assign translated_check = translated | downcase -%}
+    {%- unless translated_check contains 'translation missing' or translated == blank or translated == key -%}
+      {{- translated | escape -}}
+    {%- else -%}
+      {{- name | escape -}}
+    {%- endunless -%}
+  {%- else -%}
+    {{- name | escape -}}
+  {%- endif -%}
+{%- else -%}
+  {{- name | escape -}}
+{%- endif -%}

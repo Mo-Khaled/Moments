@@ -1,6 +1,6 @@
 // Product page screenshots on a preview theme. usage: node scripts/shot-pdp.mjs <before|after> [theme id]
 import { chromium, devices } from 'playwright-core';
-const tag = process.argv[2]; const THEME = process.argv[3] || '162401091775';
+const tag = process.argv[2]; const THEME = process.argv[3] || '162986098879';
 const out = `Claude outputs/pdp-layout`;
 const sizes = { small: { ...devices['iPhone SE'] }, desktop: { viewport: { width: 1440, height: 900 } } };
 const pages = { normal: '/products/9-pm-night-out', sale: '/products/intoxicate-100-ml', soldout: '/products/afeef' };

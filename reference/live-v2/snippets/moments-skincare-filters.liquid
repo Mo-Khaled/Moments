@@ -1,0 +1,178 @@
+{% liquid
+ assign ar = false
+ if request.locale.iso_code contains 'ar'
+  assign ar = true
+ endif
+ assign skins = 'all,oily,dry,combination,normal' | split: ','
+ assign skin_en = 'All|Oily|Dry|Combination|Normal' | split: '|'
+ assign skin_ar = 'الكل|دهنية|جافة|مختلطة|عادية' | split: '|'
+ assign steps = 'all,cleanser,toner,serum,ampoule,essence,moisturizer,sunscreen' | split: ','
+ assign step_en = 'All|Cleanser|Toner|Serum|Ampoule|Essence|Moisturizer|Sunscreen' | split: '|'
+ assign step_ar = 'الكل|غسول|تونر|سيروم|أمبول|إيسنس|مرطب|واقي شمس' | split: '|'
+ assign image_names = 'oily,dry,combination,normal' | split: ','
+%}
+<div id="HomeCollectionResults" class="m-scf m-wrap" data-scf="{{ section.id }}" data-ar="{{ ar }}" hidden>
+ <div class="scf-intro">
+  <div class="scf-intro-copy">
+   <h1>{% if ar %}لحظة لبشرتك{% else %}A moment for your skin{% endif %}</h1>
+   <p data-scf-message>{% if ar %}اكتشفي العناية المناسبة لبشرتك{% else %}Discover care for your skin{% endif %}</p>
+  </div>
+  <div class="scf-portraits" aria-hidden="true">
+   {% for name in image_names %}
+    {% assign filename = 'moments-skin-' | append: name | append: '.jpg' %}
+    <img data-scf-portrait="{{ name }}" src="{{ filename | file_img_url: '240x240' }}" width="96" height="96" loading="eager" alt="">
+   {% endfor %}
+  </div>
+  <div class="scf-skin-options" role="group" aria-label="{% if ar %}نوع بشرتك{% else %}Skin type{% endif %}">
+   {% for skin in skins %}<button type="button" data-scf-skin="{{ skin }}" aria-pressed="false">{% if ar %}{{ skin_ar[forloop.index0] }}{% else %}{{ skin_en[forloop.index0] }}{% endif %}</button>{% endfor %}
+  <label class="scf-sensitive"><input type="checkbox" data-scf-sensitive><span class="scf-switch" aria-hidden="true"></span><span>{% if ar %}بشرتي حساسة كمان{% else %}My skin is sensitive too{% endif %}</span></label>
+  </div>
+ </div>
+ <div class="scf-routine">
+  <h2>{% if ar %}اختاري من روتينك{% else %}Shop your routine{% endif %}</h2>
+  <div class="scf-steps" role="group" aria-label="{% if ar %}خطوة الروتين{% else %}Routine step{% endif %}">
+   {% for step in steps %}
+    <button type="button" data-scf-step="{{ step }}" aria-pressed="false">
+     <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      {% case step %}
+       {% when 'all' %}<rect x="5" y="5" width="9" height="9" rx="2"/><rect x="18" y="5" width="9" height="9" rx="2"/><rect x="5" y="18" width="9" height="9" rx="2"/><rect x="18" y="18" width="9" height="9" rx="2"/>
+       {% when 'cleanser' %}<path d="M8 4h16l-3 21H11L8 4Z"/><path d="M12 25v3h8v-3M12 8h8"/>
+       {% when 'toner' %}<rect x="10" y="10" width="12" height="18" rx="3"/><path d="M12 10V5h8v5M13 18h6"/>
+       {% when 'serum' %}<rect x="10" y="14" width="12" height="14" rx="3"/><path d="M13 14V9h6v5M14 9V4h4v5M16 19v5"/>
+       {% when 'ampoule' %}<path d="M13 3h6v7l4 6v10a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3V16l4-6V3ZM13 7h6M9 19h14"/>
+       {% when 'essence' %}<rect x="10" y="11" width="12" height="17" rx="3"/><path d="M13 11V5h9v3h-6v3M13 19h6"/>
+       {% when 'moisturizer' %}<rect x="6" y="13" width="20" height="14" rx="3"/><path d="M7 13V8h18v5M11 20h10"/>
+       {% when 'sunscreen' %}<circle cx="16" cy="16" r="6"/><path d="M16 3v4m0 18v4M3 16h4m18 0h4M7 7l3 3m12 12 3 3M25 7l-3 3M10 22l-3 3"/>
+      {% endcase %}
+     </svg>
+     <span>{% if ar %}{{ step_ar[forloop.index0] }}{% else %}{{ step_en[forloop.index0] }}{% endif %}</span>
+    </button>
+   {% endfor %}
+  </div>
+ </div>
+ <div class="scf-results">
+  <div><h2 data-scf-results-title>{% if ar %}كل منتجات السكين كير{% else %}All skincare{% endif %}</h2><p data-scf-count role="status" aria-live="polite"></p></div>
+  <details class="scf-more">
+   <summary><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="white"/><circle cx="15" cy="17" r="2" fill="white"/></svg>{% if ar %}الفلاتر{% else %}Filters{% endif %}</summary>
+   <div class="scf-fields">
+    <label>{% if ar %}احتياجات البشرة{% else %}Skin concerns{% endif %}<select data-scf-concern><option value="">{% if ar %}الكل{% else %}All{% endif %}</option></select></label>
+    <label>{% if ar %}البراند{% else %}Brand{% endif %}<select data-scf-vendor><option value="">{% if ar %}الكل{% else %}All{% endif %}</option></select></label>
+    <label>{% if ar %}السعر{% else %}Price{% endif %}<select data-scf-price><option value="">{% if ar %}الكل{% else %}All{% endif %}</option><option value="0-500">{% if ar %}أقل من ٥٠٠ ج.م{% else %}Under EGP 500{% endif %}</option><option value="500-1000">500 – 1,000 EGP</option><option value="1000-">{% if ar %}١٠٠٠ ج.م فأكثر{% else %}EGP 1,000 and up{% endif %}</option></select></label>
+   </div>
+  </details>
+  <button type="button" data-scf-reset hidden>{% if ar %}مسح الفلاتر{% else %}Clear filters{% endif %}</button>
+ </div>
+ <div class="scf-empty" data-scf-empty hidden>{% if ar %}مفيش منتجات مطابقة للاختيارات دي حاليًا. جرّبي تغيير الفلاتر.{% else %}No products match these choices. Try changing your filters.{% endif %}</div>
+</div>
+<script>
+(()=>{
+ const root=document.querySelector('[data-scf="{{ section.id }}"]');if(!root||root.dataset.ready)return;
+ function init(){
+  if(root.dataset.ready)return;const section=root.closest('results-list');if(!section)return;
+  const cards=[...section.querySelectorAll('[data-scf-product]')];if(!cards.length)return;
+  root.dataset.ready='1';
+  const ar=root.dataset.ar==='true',params=new URLSearchParams(location.search);
+  const skins=['all','oily','dry','combination','normal'],steps=['all','cleanser','toner','serum','ampoule','essence','moisturizer','sunscreen'];
+  const lower=v=>(v||'').toLowerCase().trim();
+  const aliases={
+   type:{'غسول':'cleanser','تونر':'toner','سيروم':'serum','أمبول':'ampoule','امبول':'ampoule','إيسنس':'essence','ايسنس':'essence','مرطب':'moisturizer','واقي شمس':'sunscreen'},
+   skin_concerns:{'الحبوب':'acne','الرؤوس السوداء والبيضاء':'blackheads,whiteheads','الرؤوس السوداء':'blackheads','المسام الواسعة':'enlarged pores','خشونة الملمس':'rough texture','البهتان':'dullness','الاحمرار':'redness','التهيج':'irritation','انسداد المسام':'clogged pores','عدم توازن الدهون والترطيب':'oil-moisture imbalance','ضعف حاجز البشرة':'weakened skin barrier','الجفاف':'dehydration','الحماية من الأشعة فوق البنفسجية':'uv protection','الحساسية':'sensitivity','الدهون الزائدة':'excess oil','عدم توازن الحموضة':'imbalanced ph','الحبوب الخفيفة':'mild breakouts','آثار الحبوب':'post-acne marks','الخطوط الرفيعة':'fine lines','فقدان الترطيب والمرونة':'loss of elasticity,dehydration','خطوط الجفاف':'fine dehydration lines','التجاعيد':'wrinkles','تفاوت الملمس':'uneven texture','البقع الداكنة':'dark spots','تفاوت اللون':'uneven skin tone','أضرار الشمس':'sun damage','التصبغات':'hyperpigmentation','التهيج بعد الشمس أو الحلاقة':'post-sun irritation,razor burn'}
+  };
+  const tokens=(c,k)=>lower(c.getAttribute('data-scf-'+k)).split(/[,،]/).map(x=>x.trim()).filter(Boolean).flatMap(x=>(aliases[k]?.[x]||x).split(','));
+  const skinTypes=c=>{
+   const raw=lower(c.getAttribute('data-scf-skin_type')),words=raw.split(/[^a-z]+/),all=raw.includes('all skin types')||raw.includes('جميع الأنواع')||raw.includes('جميع أنواع البشرة')||raw.includes('كل أنواع البشرة');
+   const arabic={oily:'دهنية',dry:'جافة',combination:'مختلطة',normal:'عادية',sensitive:'حساسة'};
+   return Object.keys(arabic).filter(v=>words.includes(v)||raw.includes(arabic[v])||(v!=='sensitive'&&all));
+  };
+  const labels={oily:['الدهنية','oily'],dry:['الجافة','dry'],combination:['المختلطة','combination'],normal:['العادية','normal']};
+  const concernGroups={hydration:['dryness','dehydration'],acne:['acne','blackheads','whiteheads','clogged pores','mild breakouts'],brightening:['dullness','dark spots','hyperpigmentation','uneven skin tone'],soothing:['redness','irritation','sensitivity','weakened skin barrier','damaged skin barrier'],aging:['fine lines','wrinkles','loss of elasticity','early fine lines'],sun:['uv protection','sun damage'],oil:['excess oil','excess sebum','oil-moisture imbalance','enlarged pores']};
+  const concernLabels={hydration:['الترطيب','Hydration'],acne:['الحبوب والمسام','Acne & pores'],brightening:['الإشراقة وتوحيد اللون','Brightening'],soothing:['التهدئة ودعم حاجز البشرة','Soothing & barrier care'],aging:['الخطوط الدقيقة','Fine lines'],sun:['الحماية من الشمس','Sun protection'],oil:['الدهون الزائدة','Excess oil']};
+  const concernMatch=(c,v)=>tokens(c,'skin_concerns').some(t=>(concernGroups[v]||[v]).includes(t));
+  const check=root.querySelector('[data-scf-sensitive]'),concern=root.querySelector('[data-scf-concern]'),vendor=root.querySelector('[data-scf-vendor]'),price=root.querySelector('[data-scf-price]');
+  let skin=skins.includes(params.get('sc_skin'))?params.get('sc_skin'):'all', step=steps.includes(lower(params.get('sc_type')))?lower(params.get('sc_type')):'all';
+  check.checked=params.get('sc_sensitive')==='1';
+  Object.keys(concernGroups).forEach(v=>{if(cards.some(c=>concernMatch(c,v)))concern.add(new Option(concernLabels[v][ar?0:1],v));});
+  [...new Set(cards.map(c=>c.getAttribute('data-scf-vendor')).filter(Boolean))].sort().forEach(v=>vendor.add(new Option(v,v)));
+  for(const [field,key] of [[concern,'sc_concern'],[vendor,'sc_vendor'],[price,'sc_price']]){const val=params.get(key);if([...field.options].some(o=>o.value===val))field.value=val;}
+  function apply(){
+   root.querySelectorAll('[data-scf-skin]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scfSkin===skin)));
+   root.querySelectorAll('[data-scf-step]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scfStep===step)));
+   root.querySelectorAll('[data-scf-portrait]').forEach(img=>img.hidden=skin==='all'?img.dataset.scfPortrait!=='normal':img.dataset.scfPortrait!==skin);
+   root.querySelector('[data-scf-message]').textContent=skin==='all'?(ar?'اكتشفي العناية المناسبة لبشرتك':'Discover care for your skin'):(ar?'اكتشفي العناية ببشرتك '+labels[skin][0]:'Discover care for your '+labels[skin][1]+' skin');
+   const stepTitles={cleanser:['غسولات','Cleansers'],toner:['تونر','Toners'],serum:['سيرومات','Serums'],ampoule:['أمبولات','Ampoules'],essence:['إيسنس','Essences'],moisturizer:['مرطبات','Moisturizers'],sunscreen:['واقيات شمس','Sunscreens']};
+   const base=step==='all'?(ar?'منتجات العناية':'Skincare'):stepTitles[step][ar?0:1];
+   root.querySelector('[data-scf-results-title]').textContent=skin==='all'?(step==='all'?(ar?'كل منتجات السكين كير':'All skincare'):base):(ar?base+' للبشرة '+labels[skin][0]:base+' for '+labels[skin][1]+' skin');
+   const url=new URL(location.href);
+   for(const [k,v] of [['sc_skin',skin==='all'?'':skin],['sc_type',step==='all'?'':step],['sc_sensitive',check.checked?'1':''],['sc_concern',concern.value],['sc_vendor',vendor.value],['sc_price',price.value]]){if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);}
+   history.replaceState(history.state,'',url);
+   let count=0;for(const c of cards){
+    const amount=Number(c.dataset.scfPrice)/100,range=price.value.split('-'),priceOK=!price.value||(amount>=Number(range[0])&&(!range[1]||amount<Number(range[1])));
+    const show=(skin==='all'||skinTypes(c).includes(skin))&&(!check.checked||skinTypes(c).includes('sensitive'))&&(step==='all'||tokens(c,'type').includes(step))&&(!concern.value||concernMatch(c,concern.value))&&(!vendor.value||c.dataset.scfVendor===vendor.value)&&priceOK;
+    c.hidden=!show;if(show)count++;
+   }
+   root.querySelector('[data-scf-count]').textContent=ar?count.toLocaleString('ar-EG')+' منتج':count+' products';
+   root.querySelector('[data-scf-empty]').hidden=count!==0;
+   root.querySelector('[data-scf-reset]').hidden=skin==='all'&&step==='all'&&!check.checked&&!concern.value&&!vendor.value&&!price.value;
+  }
+  root.querySelectorAll('[data-scf-skin]').forEach(b=>b.addEventListener('click',()=>{skin=b.dataset.scfSkin;apply();}));
+  root.querySelectorAll('[data-scf-step]').forEach(b=>b.addEventListener('click',()=>{step=b.dataset.scfStep;apply();}));
+  [check,concern,vendor,price].forEach(el=>el.addEventListener('change',apply));
+  root.querySelector('[data-scf-reset]').addEventListener('click',()=>{skin='all';step='all';check.checked=false;concern.value=vendor.value=price.value='';apply();});
+  root.hidden=false;apply();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+{% stylesheet %}
+.m-scf{grid-column:1/-1;width:100%;max-width:var(--page-width);margin-inline:auto;padding-inline:var(--page-margin,16px);color:#3B1E3A;scroll-margin-top:100px}
+.m-scf [hidden],[data-scf-product][hidden]{display:none!important}
+.scf-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 18px;background:#F1E8DD;border-radius:12px;padding:clamp(16px,2.5vw,30px)}
+.m-scf h1,.m-scf h2,.m-scf p{margin:0;color:inherit}
+.m-scf h1{font-size:clamp(26px,3vw,40px);line-height:1.15}
+html[lang^=en] .m-scf h1{font-family:"Sora",system-ui,sans-serif}
+.scf-intro-copy p{font-size:14px;margin-top:6px}
+.scf-portraits img{width:clamp(66px,8vw,100px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;display:block}
+.scf-skin-options{display:flex;gap:6px;flex-wrap:wrap}
+.m-scf button,.scf-more summary{font:inherit;color:inherit;cursor:pointer}
+.scf-skin-options button{border:1px solid #b9a99e;border-radius:999px;background:#FCFAF7;padding:8px 17px;min-height:44px}
+.scf-skin-options button[aria-pressed=true],.scf-steps button[aria-pressed=true]{background:#3B1E3A;color:#fff;border-color:#3B1E3A}
+.scf-sensitive{display:flex;align-items:center;gap:6px;font-size:13px;min-height:44px}.scf-sensitive input{accent-color:#3B1E3A;width:18px;height:18px}
+.scf-routine{margin-top:18px}.scf-routine h2,.scf-results h2{font-size:18px;font-weight:600}
+.scf-steps{display:flex;gap:8px;overflow-x:auto;padding:8px 0 5px;scrollbar-width:thin}
+.scf-steps button{flex:1 0 78px;min-width:78px;min-height:76px;border:1px solid #ded5ce;border-radius:9px;background:#F5F1EC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px;font-size:13px}
+.scf-steps svg{width:28px;height:28px}
+.scf-results{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #ded5ce;margin-top:16px;padding-top:12px}
+.scf-results>div:first-child{flex:1}.scf-results p{font-size:12px;margin-top:3px}
+.scf-more summary{list-style:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid #c7b9b3;border-radius:8px}
+.scf-more summary::-webkit-details-marker{display:none}
+.scf-fields{position:absolute;z-index:5;inset-inline:0;top:100%;background:#FCFAF7;border:1px solid #d9d0ca;border-radius:10px;padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;box-shadow:0 6px 20px #3b1e3a12}
+.scf-fields label{display:grid;gap:4px;font-size:13px}.scf-fields select{font:inherit;color:inherit;background:white;border:1px solid #c7b9b3;border-radius:6px;min-height:44px;padding:8px;width:100%}
+[data-scf-reset]{background:none;border:0;text-decoration:underline;min-height:44px;font-size:12px}.scf-empty{padding:24px 0;text-align:center}
+.m-scf :is(button,summary,select,input):focus-visible{outline:2px solid #3B1E3A;outline-offset:2px}
+@media(max-width:749px){.scf-intro{padding:14px;gap:8px}.scf-skin-options{grid-column:1/-1;flex-wrap:nowrap;overflow-x:auto;padding:2px}.scf-skin-options button{flex:0 0 auto;padding:6px 12px;font-size:13px}.scf-sensitive{grid-column:1/-1;min-height:32px}.scf-routine{margin-top:14px}.scf-routine h2,.scf-results h2{font-size:16px}.scf-steps button{flex:0 0 68px;min-width:68px;min-height:68px;font-size:12px}.scf-steps svg{width:24px;height:24px}.scf-results{margin-top:10px;padding-top:8px}.scf-fields{grid-template-columns:1fr}.scf-intro-copy p{font-size:12px}}
+.m-scf .scf-more:not([open]) > .scf-fields{display:none!important}
+.m-scf .scf-empty:not([hidden]){display:block!important;min-height:80px;background:#F5F1EC;border-radius:8px;margin-top:12px}
+.m-scf .scf-intro-copy h1{font-size:clamp(26px,3vw,40px)}
+.m-scf .scf-intro{grid-template-columns:minmax(0,1fr) auto;column-gap:24px;row-gap:10px;max-width:100%;padding:20px clamp(16px,3vw,40px)}
+.m-scf .scf-intro-copy{grid-column:1;grid-row:1}
+.m-scf .scf-portraits{grid-column:2;grid-row:1/3;align-self:center}
+.m-scf .scf-portraits img{width:clamp(110px,13vw,156px)}
+.m-scf .scf-skin-options{grid-column:1;grid-row:2;align-items:center;overflow:visible;flex-wrap:wrap;gap:8px}
+.m-scf .scf-sensitive{grid-column:auto;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-height:44px;padding-inline:8px;cursor:pointer}
+.m-scf .scf-sensitive input{position:absolute;opacity:0;width:1px;height:1px}
+.scf-switch{direction:ltr;display:flex;align-items:center;width:38px;height:22px;border:1px solid #3B1E3A;border-radius:20px;padding:3px;flex-shrink:0}
+.scf-switch:before{content:'';width:14px;height:14px;background:#81717c;border-radius:50%}
+.scf-sensitive input:checked+.scf-switch{background:#3B1E3A;justify-content:flex-end}
+.scf-sensitive input:checked+.scf-switch:before{background:#fff}
+.scf-sensitive input:focus-visible+.scf-switch{outline:2px solid #3B1E3A;outline-offset:3px}
+.m-scf .scf-steps svg{width:34px;height:34px}
+.m-scf .scf-steps button{font-size:14px;min-height:82px}
+.m-scf .scf-results h2{font-size:clamp(18px,2vw,26px)}
+@media(max-width:749px){.m-scf .scf-intro{padding:14px;gap:10px}.m-scf .scf-portraits{grid-row:1;grid-column:2}.m-scf .scf-portraits img{width:78px}.m-scf .scf-skin-options{grid-column:1/-1;grid-row:2;gap:5px}.m-scf .scf-sensitive{padding-inline:4px;font-size:12px;min-height:44px}.m-scf .scf-steps svg{width:30px;height:30px}.m-scf .scf-steps button{font-size:12px;min-height:72px}}
+@media(min-width:750px){
+ .m-scf .scf-intro{grid-template-columns:minmax(0,max-content) auto;justify-content:center;column-gap:clamp(24px,4vw,56px);row-gap:10px}
+ .m-scf .scf-intro-copy{min-width:0;text-align:start}
+ .m-scf .scf-skin-options{max-width:720px;justify-content:flex-start}
+ .m-scf .scf-portraits img{width:clamp(120px,13vw,156px)}
+}
+{% endstylesheet %}

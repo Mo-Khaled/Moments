@@ -1,0 +1,33 @@
+<div data-cro-recent-results>
+{% assign products = search.results | where: 'object_type', 'product' %}
+{% assign ids = search.terms | remove: 'id:' | split: ' OR ' %}
+{% for id in ids %}
+  {% assign numeric_id = id | plus: 0 %}
+  {% assign p = products | where: 'id', numeric_id | first %}
+  {% if p != blank %}
+    <a class="cro-recent__card" href="{{ p.url }}" aria-label="{{ p.title | escape }}">
+      <span class="cro-recent__image">
+        {% if p.featured_image != blank %}
+          {{ p.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '180,240,360,480', sizes: '(max-width:749px) 45vw, 20vw', alt: p.title }}
+        {% endif %}
+      </span>
+      <span class="cro-recent__details">
+        <span class="cro-recent__name">{% render 'product-name', product: p, plain: true, hide_size: true %}</span>
+        {% capture recent_size %}{% render 'product-name', product: p, size_only: true %}{% endcapture %}
+        {% assign recent_size = recent_size | strip %}
+        {% if p.vendor != blank or recent_size != blank %}
+          <span class="cro-recent__meta">
+            {% if p.vendor != blank %}{{ p.vendor | escape }}{% endif %}
+            {% if p.vendor != blank and recent_size != blank %}<span aria-hidden="true"> ✦ </span>{% endif %}
+            {% if recent_size != blank %}{{ recent_size | escape }}{% endif %}
+          </span>
+        {% endif %}
+        <strong class="cro-recent__price">{{ p.price | money }}</strong>
+      </span>
+    </a>
+  {% endif %}
+{% endfor %}
+</div>
+{% schema %}
+{"name":"Recent search results","settings":[]}
+{% endschema %}

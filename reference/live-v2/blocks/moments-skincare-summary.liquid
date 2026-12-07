@@ -1,0 +1,34 @@
+{% liquid
+  assign p = closest.product
+  assign ar = false
+  if request.locale.iso_code == 'ar'
+    assign ar = true
+  endif
+  capture size
+    render 'moments-product-size', product: p
+  endcapture
+  assign size = size | strip
+  assign subtype = p.metafields.custom.skin_product_type.value | default: p.metafields.custom.type.value
+  assign benefits = p.metafields.custom.skin_benefits.value | newline_to_br | split: '<br />'
+%}
+<div class="m-skin-summary" {{ block.shopify_attributes }}>
+  {% if size != blank or subtype != blank %}<p class="m-skin-spec">{{ size | escape }}{% if size != blank and subtype != blank %} · {% endif %} {% render 'moments-skin-filter-label', value: subtype, ar: ar %}</p>{% endif %}
+  {% if p.metafields.custom.skin_benefits.value != blank %}
+  <h3>{% if ar %}أهم الفوائد{% else %}Key benefits{% endif %}</h3>
+  <ul role="list">{% for benefit in benefits %}{% assign clean = benefit | strip %}{% if clean != blank %}<li><span aria-hidden="true">✓</span>{{ clean | escape }}</li>{% endif %}{% endfor %}</ul>
+  {% endif %}
+  <div class="m-skin-grid">
+  {% if p.metafields.custom.skin_needs.value != blank %}<div><small>{% if ar %}مناسب لمشاكل{% else %}Best for{% endif %}</small><strong>{% for value in p.metafields.custom.skin_needs.value %}{% unless forloop.first %} · {% endunless %}{% render 'moments-skin-filter-label', value: value, ar: ar %}{% endfor %}</strong></div>{% endif %}
+  {% if p.metafields.custom.skin_types.value != blank %}<div><small>{% if ar %}نوع البشرة{% else %}Skin type{% endif %}</small><strong>{% for value in p.metafields.custom.skin_types.value %}{% unless forloop.first %} · {% endunless %}{% render 'moments-skin-filter-label', value: value, ar: ar %}{% endfor %}</strong></div>{% endif %}
+  {% if p.metafields.custom.texture.value != blank %}<div><small>{% if ar %}القوام{% else %}Texture{% endif %}</small><strong>{{ p.metafields.custom.texture.value | escape }}</strong></div>{% endif %}
+  {% if p.metafields.custom.spf.value != blank %}<div><small>SPF</small><strong>{{ p.metafields.custom.spf.value | escape }}</strong></div>{% endif %}
+  {% assign time = p.metafields.custom.skin_usage_time.value | upcase | strip %}
+  {% if time == 'AM' or time == 'PM' or time == 'AM / PM' %}<div><small>{% if ar %}وقت الاستخدام{% else %}When to use{% endif %}</small><strong>{% case time %}{% when 'AM' %}☀ {% if ar %}صباحًا{% else %}Morning{% endif %}{% when 'PM' %}☾ {% if ar %}مساءً{% else %}Evening{% endif %}{% else %}☀ / ☾ {% if ar %}صباحًا ومساءً{% else %}Morning &amp; evening{% endif %}{% endcase %}</strong></div>{% endif %}
+  </div>
+</div>
+{% stylesheet %}
+.m-skin-summary{display:grid;gap:10px;width:100%}.m-skin-summary h3,.m-skin-spec{margin:0;font-size:.9rem}.m-skin-spec{color:var(--m-text-muted)}.m-skin-summary ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}.m-skin-summary li{display:flex;gap:8px;align-items:baseline;font-size:.9rem;line-height:1.5}.m-skin-summary li span{color:var(--m-plum)}.m-skin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.m-skin-grid>div{border:1px solid var(--m-hairline,#e6dde3);border-radius:12px;padding:10px;display:grid;gap:4px;align-content:start}.m-skin-grid small{font-size:.75rem;color:var(--m-text-muted)}.m-skin-grid strong{font-size:.85rem;line-height:1.45;font-weight:500}
+{% endstylesheet %}
+{% schema %}
+{"name":"Skincare summary","tag":null,"settings":[],"presets":[{"name":"Skincare summary"}]}
+{% endschema %}

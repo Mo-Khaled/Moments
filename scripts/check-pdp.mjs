@@ -2,7 +2,7 @@
 // and above the threshold (test carts are cleared), the bundle choice, sold out. Never opens checkout.
 // usage: node scripts/check-pdp.mjs [theme id]
 import { chromium, devices } from 'playwright-core';
-const THEME = process.argv[2] || '162401091775';
+const THEME = process.argv[2] || '162986098879';
 const b = await chromium.launch({ channel: 'chrome', headless: true });
 for (const lang of ['en', 'ar']) {
   const ctx = await b.newContext({ ...devices['iPhone SE'] });

@@ -1,0 +1,49 @@
+{% liquid
+ capture size
+   render 'moments-product-size', product: product
+ endcapture
+ assign size = size | strip
+ if size == blank
+   capture size
+     render 'product-name', product: product, size_only: true
+   endcapture
+   assign size = size | strip
+ endif
+ capture name
+   render 'product-name', product: product, plain: true
+ endcapture
+ assign name = name | strip
+ assign vendor_length = product.vendor | size
+ assign prefix = name | slice: 0, vendor_length | downcase
+ assign vendor_lower = product.vendor | downcase
+ if prefix == vendor_lower and vendor_length > 0
+   assign next_char = name | slice: vendor_length, 1
+   if next_char == ' '
+     assign name = name | slice: vendor_length, 999 | strip
+   endif
+ endif
+ assign type = product.metafields.custom.type.value
+ assign concerns = product.metafields.custom.skin_concerns.value | replace: '،', ',' | split: ','
+ if request.locale.iso_code contains 'ar'
+   assign size = size | replace: ' ml', ' مل' | replace: ' g', ' جم'
+ endif
+%}
+<div class="m-skin-card-copy">
+ {% if product.vendor != blank %}<span class="m-skin-card-brand">{% render 'vendor-name', vendor: product.vendor %}</span>{% endif %}
+ <span class="m-skin-card-name">{{ name }}</span>
+ {% if type != blank or size != blank %}<span class="m-skin-card-size">{{ type | escape }}{% if type != blank and size != blank %} <span aria-hidden="true">✦</span> {% endif %}{{ size | escape }}</span>{% endif %}
+ {% if concerns.size > 0 %}<span class="m-skin-card-concerns">{% for concern in concerns limit: 2 %}{% unless forloop.first %} · {% endunless %}{{ concern | strip | escape }}{% endfor %}</span>{% endif %}
+</div>
+{% stylesheet %}
+.m-skin-card-copy{display:flex;flex-direction:column;gap:4px;min-width:0;text-align:start;width:100%}
+.m-skin-card-brand{font-size:12px;font-weight:600;line-height:1.3;color:#75665F}
+.m-skin-card-name{font-size:16px;font-weight:600;line-height:1.35;color:#3B1E3A;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.m-skin-card-size,.m-skin-card-concerns{font-size:12px;color:#75665F;line-height:1.4}
+.m-skin-card-concerns{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+[data-scf-product] product-price{width:100%!important;text-align:start!important}
+[data-scf-product] .price-container{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:5px;justify-content:flex-start}
+[data-scf-product] .price{font-size:17px!important;font-weight:700!important;color:#3B1E3A}
+[data-scf-product] .compare-at-price{font-size:12px!important;color:#75665F}
+[data-scf-product] .card-gallery .product-media>img.product-media__image{object-fit:contain!important}
+@media(max-width:749px){.m-skin-card-name{font-size:14px}.m-skin-card-brand,.m-skin-card-size,.m-skin-card-concerns{font-size:11px}[data-scf-product] .price{font-size:16px!important}}
+{% endstylesheet %}

@@ -1,0 +1,51 @@
+{%- doc -%}
+  One note on the product page: its round picture and name; a button that opens the note card when the note has one.
+  The picture is the theme's note-<handle>-512.webp, otherwise the store file note-<handle>.webp (Shopify Files; the names
+  are in docs/note-images-prompts.md), so an uploaded picture appears by itself. Without either: the first letter (of an
+  Arabic name, after the article «ال»).
+
+  @param {string} name - The name shown.
+  @param {string} slug - The note's picture/card handle (already through the aliases), or blank.
+{%- enddoc -%}
+
+{%- liquid
+  assign known = ',akigalawood,aldehydes,almond,amber,ambergris,amberwood,ambroxan,apple,apricot,aquatic-notes,artemisia,basil,benzoin,bergamot,birch,black-pepper,black-tea,blackcurrant,caramel,cardamom,cashmeran,cedarwood,cherry,cherry-blossom,cinnamon,citrus,clary-sage,clove,cocoa,coconut,coffee,cognac,coumarin,cypress,dates,davana,elemi,fig,floral-notes,freesia,fruity-notes,gardenia,geranium,ginger,grapefruit,green-notes,guaiac-wood,heliotrope,herbal,honey,incense,iris,jasmine,juniper,labdanum,lavender,leather,lemon,lily,lily-of-the-valley,lime,lychee,magnolia,mandarin,mango,marshmallow,milk,mint,musk,myrrh,nagarmotha,neroli,nutmeg,oakmoss,orange,orange-blossom,orchid,oriental-notes,osmanthus,oud,patchouli,peach,pear,peony,pineapple,pink-pepper,pistachio,plum,praline,raspberry,red-berries,rhubarb,rose,rosemary,saffron,sage,sandalwood,sea-salt,smoke,spicy-notes,strawberry,suede,sugar,tagete,thyme,tobacco,toffee,tonka-bean,tuberose,vanilla,vetiver,violet,violet-leaf,white-flowers,woody-notes,ylang-ylang,'
+  assign probe = ',' | append: slug | append: ','
+  assign pictured = false
+  if slug != blank and known contains probe
+    assign pictured = true
+  endif
+  capture card_handles
+    render 'notes-card-handles'
+  endcapture
+  assign clickable = false
+  if slug != blank and card_handles contains probe
+    assign clickable = true
+  endif
+  assign upload = blank
+  if slug != blank and pictured == false
+    assign upload_name = 'note-' | append: slug | append: '.webp'
+    assign upload = images[upload_name]
+  endif
+  assign letter = name | strip | slice: 0, 1
+  assign article = name | strip | slice: 0, 2
+  if article == 'ال' and name.size > 3
+    assign letter = name | strip | slice: 2, 1
+  endif
+-%}
+
+<li class="m-note-tile">
+  {%- if clickable -%}<button type="button" class="m-note-tile__in" data-note-open="{{ slug }}" aria-haspopup="dialog">{%- else -%}<span class="m-note-tile__in">{%- endif -%}
+    <span class="m-note-tile__picture" aria-hidden="true">
+      {%- if pictured -%}
+        {%- assign file = 'note-' | append: slug | append: '-512.webp' -%}
+        <img src="{{ file | asset_url }}" alt="" width="72" height="72" loading="lazy" decoding="async">
+      {%- elsif upload != blank -%}
+        <img src="{{ upload | image_url: width: 216 }}" alt="" width="72" height="72" loading="lazy" decoding="async">
+      {%- else -%}
+        <span>{{ letter | upcase }}</span>
+      {%- endif -%}
+    </span>
+    <span class="m-note-tile__name">{{ name }}</span>
+  {%- if clickable -%}</button>{%- else -%}</span>{%- endif -%}
+</li>

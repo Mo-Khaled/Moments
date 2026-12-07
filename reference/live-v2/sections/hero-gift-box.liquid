@@ -1,0 +1,352 @@
+{%- comment -%}
+  Homepage hero: a MOMENTS gift box that opens on scroll while one bottle rises out of it (docs/hero-gift-box.md).
+
+  First paint is the static poster: the closed box (CSS faces, the pattern, the logo inline), the first headline and the two buttons,
+  all in the HTML and inline CSS, so nothing waits for a script, a stylesheet or an image and nothing shifts. The bottle photos are lazy
+  and low priority (hidden until the lid opens), so they never compete with the first paint.
+  Scroll linking: a tall track with a sticky stage and one progress value --p (0 to 1). CSS scroll-driven animations where supported;
+  otherwise assets/hero-gift-box.js writes --p from the scroll position (passive listener, one rAF per frame, only while visible).
+  Every moving part reads --p: transform and opacity only. Reduced motion or the setting off: --p is 1 (open box, last headline), no track.
+  Phones: no tilt, the lid lifts and the bottle rises with simple translate and scale.
+  Two photos exist (front and three-quarter), so the bottle crossfades between them with a few degrees of rotateY. It is not a turntable.
+{%- endcomment -%}
+
+{%- liquid
+  assign product = section.settings.product
+  if product == blank
+    assign product = all_products['9-pm-night-out']
+  endif
+
+  assign headline_1 = 'hero_box.headline_1' | t
+  assign line_1 = 'hero_box.line_1' | t
+  assign headline_2 = 'hero_box.headline_2' | t
+  assign headline_3 = 'hero_box.headline_3' | t
+  assign button_count = 0
+  for block in section.blocks
+    case block.type
+      when 'headline'
+        case block.settings.stage
+          when '1'
+            if block.settings.text != blank
+              assign headline_1 = block.settings.text
+            endif
+            if block.settings.line != blank
+              assign line_1 = block.settings.line
+            endif
+          when '2'
+            if block.settings.text != blank
+              assign headline_2 = block.settings.text
+            endif
+          when '3'
+            if block.settings.text != blank
+              assign headline_3 = block.settings.text
+            endif
+        endcase
+      when 'button'
+        assign button_count = button_count | plus: 1
+    endcase
+  endfor
+
+  assign gifts_url = collections['gifts'].url | default: routes.all_products_collection_url
+  assign moments_url = routes.root_url | append: 'pages/moments'
+
+  assign bottle_alt = product.title | default: '9 PM Night Out'
+  assign bottle_brand = product.vendor | default: 'AFNAN'
+  assign bottle_alt = 'hero_box.bottle_alt' | t: title: bottle_alt, brand: bottle_brand
+
+  comment
+    The rising bottle. Default: the generic MOMENTS bottle, a 3D model ("Fancy Perfume Bottle" by Jamie McFarlane, CC BY 4.0, compressed by
+    scripts/build-hero-3d.mjs), shown as two stills and, on desktop, as the live model. Uploaded cut-outs (front and three-quarter)
+    replace it; then the product picker gives the image description.
+  endcomment
+  assign front_image = section.settings.front_image
+  assign angle_image = section.settings.angle_image
+  assign generic = true
+  if front_image != blank
+    assign generic = false
+  endif
+  assign live_model = false
+  if generic and section.settings.model_3d
+    assign live_model = true
+  endif
+
+  assign animate = section.settings.animate
+  assign phones = section.settings.show_on_phones
+  assign box_tone = section.settings.box_tone | default: 'plum'
+-%}
+
+{%- comment -%} The hero's CSS is inlined: a separate stylesheet was the last render-blocking request before the headline (the LCP) could paint. {%- endcomment -%}
+{% render 'hero-gift-box-styles' %}
+{%- unless phones -%}
+  {%- comment -%}
+    Desktop only (the owner's choice, 2026-10-30): under 750px this hero is not shown, and the page's previous hero (moments-hero), if it is
+    on the page, takes its place; on wider screens the previous hero is hidden. Both stay in the template, so either can be switched back.
+  {%- endcomment -%}
+  <style>
+    @media screen and (max-width: 749px) { .shopify-section:has(> .hgb) { display: none; } }
+    @media screen and (min-width: 750px) { .shopify-section:has(> .m-hero) { display: none; } }
+  </style>
+{%- endunless -%}
+{%- if animate -%}
+  <script src="{{ 'hero-gift-box.js' | asset_url }}" type="module" fetchpriority="low"></script>
+{%- endif -%}
+
+<section
+  class="hgb hgb--{{ box_tone }}"
+  data-hgb
+  {% unless animate %}data-static{% endunless %}
+  {% if live_model and animate %}data-model="{{ 'hero-bottle.glb' | asset_url }}" data-module="{{ 'hero-bottle-3d.js' | asset_url }}"{% endif %}
+  aria-labelledby="hgb-title-{{ section.id }}"
+  style="--hgb-pattern: url('{{ 'hero-box-pattern.svg' | asset_url }}'); --hgb-logo: var(--m-{{ section.settings.logo_tone | default: 'white' }});"
+>
+  {%- render 'hero-box-logo', part: 'defs' -%}
+  <div class="hgb__track">
+    <div class="hgb__stage">
+      <div class="hgb__pattern" aria-hidden="true"></div>
+      <div class="hgb__glow" aria-hidden="true"></div>
+      <div class="hgb__inner m-wrap">
+        <div class="hgb__copy">
+          <div class="hgb__lines">
+            <div class="hgb__line hgb__line--1">
+              <h1 class="hgb__title" dir="auto" id="hgb-title-{{ section.id }}">{{ headline_1 }}</h1>
+              <p class="hgb__text" dir="auto">{{ line_1 }}</p>
+              {%- comment -%} the six moments as colour chips: a way in before scrolling, and the moment colours against the plum (owner 2026-10-30) {%- endcomment -%}
+              <nav class="hgb__moments" aria-label="{{ 'hero_box.moments_label' | t | escape }}">
+                <ul class="hgb__chips" role="list">
+                  {%- capture chip_handles -%}{% render 'moments-config', part: 'handles' %}{%- endcapture -%}
+                  {%- assign chip_handles = chip_handles | strip | split: ',' -%}
+                  {%- capture chip_tones -%}{% render 'moments-config', part: 'keys' %}{%- endcapture -%}
+                  {%- assign chip_tones = chip_tones | strip | split: ',' -%}
+                  {%- capture chip_names -%}{% render 'moments-config', part: 'labels' %}{%- endcapture -%}
+                  {%- assign chip_names = chip_names | strip | split: ',' -%}
+                  {%- for handle in chip_handles -%}
+                    {%- assign chip_collection = collections[handle] -%}
+                    {%- if chip_collection != blank -%}
+                      <li>
+                        <a class="hgb-chip" href="{{ chip_collection.url }}" style="--chip: var(--moment-{{ chip_tones[forloop.index0] }}-field);">
+                          <span class="hgb-chip__dot" aria-hidden="true"></span>
+                          {{- chip_names[forloop.index0] | t -}}
+                        </a>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              </nav>
+            </div>
+            <p class="hgb__line hgb__line--2 hgb__title" dir="auto" aria-hidden="true">{{ headline_2 }}</p>
+            <p class="hgb__line hgb__line--3 hgb__title" dir="auto" aria-hidden="true">{{ headline_3 }}</p>
+          </div>
+        </div>
+
+        <div class="hgb__scene">
+          <div class="hgb__ground" aria-hidden="true"></div>
+          <div class="hgb-box">
+            <div class="hgb-face hgb-face--inner-back" aria-hidden="true"></div>
+            <div class="hgb-face hgb-face--inner-floor" aria-hidden="true"></div>
+            <div class="hgb-face hgb-face--inner-left" aria-hidden="true"></div>
+            <div class="hgb-face hgb-face--inner-right" aria-hidden="true"></div>
+            <div class="hgb-face hgb-face--back" aria-hidden="true"></div>
+            <div class="hgb-face hgb-face--left" aria-hidden="true"></div>
+            <div class="hgb-face hgb-face--right" aria-hidden="true"></div>
+
+            <div class="hgb-bottle{% if generic %} hgb-bottle--model{% endif %}">
+              {%- if generic -%}
+                {%- comment -%} Stills of the 3D bottle at the start and end of its turn (scripts/render-hero-posters.mjs); the live model replaces them on desktop. {%- endcomment -%}
+                <img
+                  class="hgb-bottle__img hgb-bottle__img--front"
+                  src="{{ 'hero-bottle-start.webp' | asset_url }}"
+                  srcset="{{ 'hero-bottle-start-sm.webp' | asset_url }} 372w, {{ 'hero-bottle-start.webp' | asset_url }} 744w"
+                  sizes="(min-width: 750px) 240px, 150px"
+                  width="372"
+                  height="600"
+                  alt="{{ 'hero_box.bottle_alt_generic' | t | escape }}"
+                  loading="lazy"
+                  fetchpriority="low"
+                  decoding="async"
+                >
+                <img
+                  class="hgb-bottle__img hgb-bottle__img--angle"
+                  src="{{ 'hero-bottle-end.webp' | asset_url }}"
+                  srcset="{{ 'hero-bottle-end-sm.webp' | asset_url }} 372w, {{ 'hero-bottle-end.webp' | asset_url }} 744w"
+                  sizes="(min-width: 750px) 240px, 150px"
+                  width="372"
+                  height="600"
+                  alt=""
+                  loading="lazy"
+                  fetchpriority="low"
+                  decoding="async"
+                >
+              {%- else -%}
+                {{ front_image | image_url: width: 600 | image_tag: class: 'hgb-bottle__img hgb-bottle__img--front', alt: bottle_alt, widths: '300, 450, 600', sizes: '(min-width: 750px) 200px, 120px', loading: 'lazy', fetchpriority: 'low', decoding: 'async' }}
+                {%- if angle_image != blank -%}
+                  {%- assign angle_alt = angle_image.alt | default: bottle_alt -%}
+                  {{ angle_image | image_url: width: 600 | image_tag: class: 'hgb-bottle__img hgb-bottle__img--angle', alt: angle_alt, widths: '300, 450, 600', sizes: '(min-width: 750px) 200px, 120px', loading: 'lazy', fetchpriority: 'low', decoding: 'async' }}
+                {%- endif -%}
+              {%- endif -%}
+            </div>
+
+            <div class="hgb-face hgb-face--front" aria-hidden="true"></div>
+
+            {%- comment -%} the wrapper only carries the closed lid's small "peek" (an invitation to scroll); the lid itself stays a 3D group {%- endcomment -%}
+            <div class="hgb-lid-peek">
+            <div class="hgb-lid" aria-hidden="true">
+              <div class="hgb-lid__face hgb-lid__top">{% render 'hero-box-logo' %}</div>
+              <div class="hgb-lid__face hgb-lid__under"></div>
+              <div class="hgb-lid__face hgb-lid__front">{% render 'hero-box-logo' %}</div>
+              <div class="hgb-lid__face hgb-lid__side hgb-lid__side--left"></div>
+              <div class="hgb-lid__face hgb-lid__side hgb-lid__side--right"></div>
+              {%- comment -%} the rim's back band and its four inside walls: an open lid shows them, so none may be missing {%- endcomment -%}
+              <div class="hgb-lid__face hgb-lid__band hgb-lid__band--back"></div>
+              <div class="hgb-lid__face hgb-lid__band hgb-lid__band--inner-front"></div>
+              <div class="hgb-lid__face hgb-lid__band hgb-lid__band--inner-back"></div>
+              <div class="hgb-lid__face hgb-lid__side hgb-lid__side--inner-left"></div>
+              <div class="hgb-lid__face hgb-lid__side hgb-lid__side--inner-right"></div>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hgb__actions">
+          {%- if button_count > 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'button' and block.settings.label != blank -%}
+                <a class="hgb-btn hgb-btn--{{ block.settings.style }}" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            <a class="hgb-btn hgb-btn--primary" href="{{ gifts_url }}">{{ 'hero_box.shop_gifts' | t }}</a>
+            <a class="hgb-btn hgb-btn--secondary" href="{{ moments_url }}">{{ 'hero_box.find_moment' | t }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+      {%- if animate -%}
+        {%- comment -%} the scroll cue: a mouse with a rolling dot beside the words, in the bottom-start corner (the credit holds the other) {%- endcomment -%}
+        <p class="hgb__cue" aria-hidden="true">
+          <span class="hgb__mouse"></span>
+          <span>{{ 'hero_box.scroll_cue' | t }}</span>
+        </p>
+      {%- endif -%}
+      {%- if generic -%}
+        {%- comment -%} Licence condition of the 3D model (CC BY 4.0): credit, link, licence, and that it was changed. Shown wherever the bottle is. {%- endcomment -%}
+        {%- capture model_link -%}<a href="https://sketchfab.com/3d-models/fancy-perfume-bottle-bde185bddefc4016b13021da5d1269ec" rel="noopener" target="_blank">Fancy Perfume Bottle</a>{%- endcapture -%}
+        {%- capture licence_link -%}<a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>{%- endcapture -%}
+        <p class="hgb__credit">{{ 'hero_box.credit_html' | t: model: model_link, author: 'Jamie McFarlane', license: licence_link }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MOMENTS gift-box hero",
+  "tag": "div",
+  "class": "hgb-section",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "animate",
+      "label": "Open the box on scroll",
+      "info": "Off: the open box with the bottle and the last headline, no scroll animation. Visitors who ask for reduced motion always get that version.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_phones",
+      "label": "Show on phones",
+      "info": "Off: phones (under 750px) see the previous hero section instead, when it is on the page. Wider screens always see this one.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "model_3d",
+      "label": "3D bottle on desktop",
+      "info": "The generic MOMENTS bottle turns in 3D as the box opens (loaded after the page, desktop only). Off: two still images. Not used when you upload your own bottle images below.",
+      "default": true
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Rising bottle (product)",
+      "info": "Only with your own bottle images below: gives their description."
+    },
+    {
+      "type": "image_picker",
+      "id": "front_image",
+      "label": "Bottle, front view (transparent cut-out)",
+      "info": "Optional: a cut-out with a transparent background (no white box), the bottle filling the image. Leave empty for the generic 3D MOMENTS bottle."
+    },
+    {
+      "type": "image_picker",
+      "id": "angle_image",
+      "label": "Bottle, three-quarter view (transparent cut-out)",
+      "info": "The same bottle turned about 30 degrees, same size and framing as the front view."
+    },
+    {
+      "type": "select",
+      "id": "box_tone",
+      "label": "Box colour",
+      "options": [
+        { "value": "plum", "label": "Plum" },
+        { "value": "deep", "label": "Deep plum" }
+      ],
+      "default": "plum"
+    },
+    {
+      "type": "select",
+      "id": "logo_tone",
+      "label": "Logo colour on the lid",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "nude", "label": "Nude" }
+      ],
+      "default": "white"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "headline",
+      "name": "Headline",
+      "settings": [
+        {
+          "type": "select",
+          "id": "stage",
+          "label": "When it shows",
+          "options": [
+            { "value": "1", "label": "1: box closed" },
+            { "value": "2", "label": "2: box opening" },
+            { "value": "3", "label": "3: box open" }
+          ],
+          "default": "1"
+        },
+        { "type": "text", "id": "text", "label": "Headline", "info": "Leave empty for the default wording." },
+        { "type": "text", "id": "line", "label": "Line below (stage 1 only)" }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 2,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "url", "id": "link", "label": "Link" },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "options": [
+            { "value": "primary", "label": "Primary (berry)" },
+            { "value": "secondary", "label": "Secondary (outline)" }
+          ],
+          "default": "primary"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MOMENTS gift-box hero"
+    }
+  ]
+}
+{% endschema %}

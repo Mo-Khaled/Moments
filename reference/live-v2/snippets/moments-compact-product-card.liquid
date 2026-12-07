@@ -1,0 +1,11 @@
+{%- comment -%} Compact presentation uses shared Product Card tokens and product-name data. {%- endcomment -%}
+<a class="m-pc-compact{% if card_context == 'occasion' %} m-pc-compact--occasion{% endif %}" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+  <span class="m-pc-compact__media">
+    {% if product.featured_image != blank %}
+      {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '160,240,360,480', sizes: '(max-width:749px) 38vw, 250px', alt: product.title, draggable: 'false' }}
+    {% endif %}
+  </span>
+  <span class="m-pc-compact__name">{% render 'product-name', product: product, plain: true, hide_size: true %}</span>
+  <span class="m-pc-compact__meta">{{ product.vendor | escape }}</span>
+  <span class="m-pc-compact__price">{{ product.price | money }}{% if product.compare_at_price > product.price %}<s>{{ product.compare_at_price | money }}</s>{% endif %}</span>
+</a>

@@ -1,0 +1,74 @@
+{%- comment -%}
+  MOMENTS Product Card V2 — verified, category-aware microcopy.
+  Uses the product's Shopify product.type, not the current collection.
+  All values are taken from existing product metafields or tags.
+  Missing attributes render nothing; product data is never manufactured.
+{%- endcomment -%}
+{%- if product != blank -%}
+  {%- liquid
+    assign category = product.type | downcase | strip
+    assign detail = product.metafields.custom.type.value
+    assign kind = 'general'
+    if category contains 'skin' or category contains 'cosmetic'
+      assign kind = 'skincare'
+    elsif category contains 'incense' or category contains 'bukhoor' or category contains 'bakhoor' or category contains 'mamoul'
+      assign kind = 'incense'
+    elsif category contains 'freshener' or category contains 'home fragrance' or category contains 'fabric spray'
+      assign kind = 'home'
+    elsif category contains 'perfume' or category contains 'fragrance' or category contains 'cologne' or category contains 'body mist'
+      assign kind = 'perfume'
+    elsif category contains 'gift set' or category contains 'gift box'
+      assign kind = 'gift'
+    endif
+  -%}
+  {%- case kind -%}
+    {%- when 'perfume' -%}
+      {%- render 'moments-card-notes', product: product -%}
+    {%- when 'skincare' -%}
+      {%- liquid
+        assign concern_text = product.metafields.custom.skin_concerns.value | default: ''
+        assign skin_text = product.metafields.custom.skin_type.value | default: ''
+        assign skin_product_type = product.metafields.custom.skin_product_type.value | default: detail
+        assign display_text = concern_text
+        if display_text == blank
+          assign display_text = skin_text
+        endif
+        assign display_parts = display_text | replace: '،', ',' | split: ','
+      -%}
+      {%- if skin_product_type != blank or display_text != blank -%}
+        <p class="cro-card-notes m-card-adaptive" data-m-card-detail="skincare">
+          {%- if skin_product_type != blank -%}
+            <span class="m-card-adaptive__type">{{ skin_product_type | escape }}</span>
+          {%- endif -%}
+          {%- if display_text != blank -%}
+            {%- if skin_product_type != blank -%}<span aria-hidden="true"> · </span>{%- endif -%}
+            {%- for part in display_parts limit: 2 -%}
+              {%- assign clean_part = part | strip -%}
+              {%- if clean_part != blank -%}{%- unless forloop.first -%} · {%- endunless -%}{{ clean_part | escape }}{%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+    {%- when 'incense' or 'home' -%}
+      {%- assign family_count = 0 -%}
+      {%- capture family_line -%}
+        {%- for tag in product.tags -%}
+          {%- assign family_prefix = tag | slice: 0, 7 -%}
+          {%- if family_prefix == 'family:' -%}
+            {%- assign family_name = tag | remove_first: 'family:' | strip -%}
+            {%- if family_name != blank -%}
+              {%- if family_count > 0 -%} · {%- endif -%}
+              {{- family_name | escape -}}
+              {%- assign family_count = family_count | plus: 1 -%}
+              {%- if family_count == 2 -%}{%- break -%}{%- endif -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if family_count > 0 -%}
+        <p class="cro-card-notes m-card-adaptive" data-m-card-detail="scent-family">{{ family_line | strip }}</p>
+      {%- endif -%}
+    {%- when 'gift' -%}
+      {%- comment -%} Gift details should be sourced from verified bundle metadata. {%- endcomment -%}
+  {%- endcase -%}
+{%- endif -%}

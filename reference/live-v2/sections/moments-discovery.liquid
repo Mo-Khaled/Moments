@@ -1,0 +1,310 @@
+{% liquid
+ assign ar = false
+ if request.locale.iso_code == 'ar'
+  assign ar = true
+ endif
+ assign heading = section.settings.heading
+ assign desc = section.settings.text
+ assign cta = section.settings.cta
+ if ar
+  assign heading = section.settings.heading_ar | default: heading
+  assign desc = section.settings.text_ar | default: desc
+  assign cta = section.settings.cta_ar | default: cta
+ endif
+ assign target = section.settings.link
+ assign root = routes.root_url
+ if root == '/'
+  assign root = ''
+ endif
+%}
+{% if section.settings.layout != 'reviews' or section.blocks.size > 0 or request.design_mode %}
+<section class="mdis mdis--{{ section.settings.layout }}{% if request.page_type == 'index' and section.settings.layout == 'notes' %} mdis--compact-notes{% endif %}" style="--mdis-bg:{{ section.settings.bg }};--mdis-space:{{ section.settings.spacing }}px" aria-labelledby="mdis-{{ section.id }}">
+<div class="m-wrap mdis__inner">
+{% if section.settings.show_heading %}
+<header class="mdis__head"><div><h2 id="mdis-{{ section.id }}">{{ heading | escape }}</h2>{% if desc != blank %}<p>{{ desc | escape }}</p>{% endif %}</div>{% if target != blank and cta != blank and section.settings.layout != 'banner' %}<a class="mdis__link" href="{{ target }}">{{ cta | escape }} <span aria-hidden="true">↗</span></a>{% endif %}</header>
+{% else %}<h2 class="visually-hidden" id="mdis-{{ section.id }}">{{ heading | escape }}</h2>{% endif %}
+{% if section.settings.layout == 'banner' %}
+<div class="mdis__banner">
+<div class="mdis__banner-copy">{% if cta != blank and target != blank %}<a class="m-btn" href="{{ target }}">{{ cta | escape }}</a>{% endif %}</div>
+{% if section.settings.image != blank %}{{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '360,600,900,1200', sizes: '(min-width: 750px) 50vw, 90vw', alt: '' }}{% else %}<div class="mdis__bundle-art" aria-hidden="true"><svg viewBox="0 0 260 120" fill="none"><rect x="28" y="44" width="55" height="65" rx="9" fill="#D8B8B2"/><rect x="42" y="28" width="27" height="20" rx="4" fill="#542747"/><rect x="100" y="27" width="60" height="82" rx="9" fill="#E0D4C6"/><rect x="116" y="9" width="28" height="22" rx="4" fill="#827460"/><rect x="177" y="51" width="56" height="58" rx="9" fill="#B4BD83"/><rect x="191" y="35" width="28" height="20" rx="4" fill="#542747"/><path d="M88 69h8m-4-4v8M165 69h8m-4-4v8" stroke="#542747" stroke-width="2" stroke-linecap="round"/></svg></div>{% endif %}
+</div>
+{% else %}
+<div class="mdis__grid">
+{% for block in section.blocks %}
+{% liquid
+ assign name = block.settings.title
+ assign body = block.settings.body
+ if ar
+  assign name = block.settings.title_ar | default: name
+  assign body = block.settings.body_ar | default: body
+ endif
+ assign url = block.settings.link
+ if block.settings.collection != blank
+  assign url = block.settings.collection.url
+ endif
+%}
+{% if block.type == 'review' %}
+{% if body != blank %}<article class="mdis__tile" {{ block.shopify_attributes }}><p>“{{ body | escape }}”</p><strong>{{ name | escape }}</strong>{% if url != blank %}<a href="{{ url }}">{% if ar %}المصدر{% else %}Source{% endif %}</a>{% endif %}</article>{% endif %}
+{% else %}
+{% if url != blank %}<a class="mdis__tile" href="{{ url }}" style="--tile-bg:{{ block.settings.bg }}" {{ block.shopify_attributes }}>{% else %}<div class="mdis__tile" style="--tile-bg:{{ block.settings.bg }}" {{ block.shopify_attributes }}>{% endif %}
+{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 480 | image_tag: widths: '160,240,360,480', sizes: '25vw', loading: 'lazy', alt: '' }}{% elsif block.settings.asset != blank %}<img src="{{ block.settings.asset | asset_url }}" width="200" height="200" loading="lazy" alt="">{% elsif block.settings.symbol != 'none' %}<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{% case block.settings.symbol %}{% when 'men' %}<circle cx="20" cy="28" r="10"/><path d="M27 21l13-13m-10 0h10v10"/>{% when 'women' %}<circle cx="24" cy="18" r="10"/><path d="M24 28v14m-6-6h12"/>{% when 'unisex' %}<circle cx="17" cy="24" r="10"/><circle cx="31" cy="24" r="10"/>{% when 'shield' %}<path d="M24 5l15 6v12c0 9-7 15-15 20C16 38 9 32 9 23V11zM17 24l5 5 10-11"/>{% when 'truck' %}<path d="M5 12h25v22H5zM30 20h8l5 7v7H30"/><circle cx="13" cy="36" r="4"/><circle cx="35" cy="36" r="4"/>{% when 'card' %}<rect x="5" y="11" width="38" height="26" rx="5"/><path d="M5 20h38M12 29h8"/>{% else %}<rect x="8" y="19" width="32" height="23" rx="3"/><path d="M5 13h38v8H5zM24 13v29M24 13C7 13 10 0 18 6l6 7c17 0 14-13 6-7z"/>{% endcase %}</svg>{% endif %}
+<span class="mdis__name">{{ name | escape }}</span>{% unless request.page_type == 'index' and section.settings.layout == 'trust' and section.settings.show_heading == false %}{% if body != blank %}<span class="mdis__body">{{ body | escape }}</span>{% endif %}{% endunless %}
+{% if url != blank %}</a>{% else %}</div>{% endif %}
+{% endif %}
+{% endfor %}
+</div>
+{% endif %}
+</div></section>
+{% endif %}
+{% stylesheet %}
+.mdis{background:var(--mdis-bg);padding-block:var(--mdis-space);color:var(--m-text);}
+.mdis__inner{display:grid;gap:16px;}
+.mdis__head{display:flex;justify-content:space-between;align-items:end;gap:12px;}
+.mdis__head h2{font-family:var(--font-heading--family);font-size:clamp(22px,2.4vw,32px);line-height:1.3;margin:0;color:var(--m-plum);}
+.mdis__head p{font-size:14px;margin:4px 0 0;line-height:1.5;}
+.mdis__link{font-size:13px;color:var(--m-plum);white-space:nowrap;text-decoration:underline;text-underline-offset:4px;}
+.mdis__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.mdis__tile{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:16px 8px;background:var(--tile-bg,#F8F4ED);border-radius:12px;color:var(--m-plum);text-decoration:none;border:1px solid #5427470d;}
+.mdis__tile svg{width:42px;height:42px;}
+.mdis__tile img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px;}
+.mdis__name{font-size:16px;line-height:1.35;font-weight:500;}
+.mdis__body{font-size:12px;line-height:1.5;color:var(--m-text-muted);}
+.mdis--notes .mdis__grid{grid-template-columns:repeat(6,minmax(0,1fr));}
+.mdis--notes .mdis__tile{padding:0 0 10px;overflow:hidden;gap:8px;}
+.mdis--notes .mdis__tile img{border-radius:0;aspect-ratio:5/4;}
+.mdis--trust .mdis__tile{background:transparent;border:0;}
+.mdis__banner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:16px;padding:20px;border-radius:14px;background:#EEE7DD;}
+.mdis__banner>img{width:100%;max-height:220px;object-fit:cover;border-radius:10px;}
+.mdis__bundle-art svg{width:100%;height:120px;}
+.mdis__tile:focus-visible,.mdis__link:focus-visible{outline:2px solid #542747;outline-offset:3px;}
+@media(max-width:749px){.mdis__inner{gap:12px;}.mdis__grid{gap:8px;}.mdis__tile{padding:12px 5px;}.mdis__name{font-size:13px;}.mdis__body{font-size:11px;}.mdis__tile svg{width:34px;height:34px;}.mdis--notes .mdis__grid{grid-template-columns:repeat(3,minmax(0,1fr));}.mdis__banner{padding:12px;gap:8px;}.mdis__head p{font-size:13px;}.mdis__bundle-art svg{height:90px;}}
+.mdis--compact-notes .mdis__tile img{max-height:84px;object-fit:cover}
+.mdis--compact-notes .mdis__tile{gap:5px;padding-bottom:7px}
+@media(max-width:749px){.mdis--compact-notes .mdis__tile img{max-height:52px}.mdis--compact-notes .mdis__grid{gap:6px}}
+@media(min-width:750px){html:root:root body main[data-template="index"] .mdis--trust{background:#F8F4ED!important;border-block:0!important;margin-block:0!important}html:root:root body main[data-template="index"] > .shopify-section:has(> .mdis--trust){background:#F8F4ED!important;border-block:0!important}}
+@media(min-width:750px){html:root:root body main[data-template="index"] > .shopify-section > .mdis.mdis--trust{background-color:#F8F4ED!important}html:root:root body main[data-template="index"] > .shopify-section:has(> .mdis.mdis--trust){background-color:#F8F4ED!important}}
+{% endstylesheet %}
+{% render 'moments-responsive-padding', section: section, selector: '.mdis' %}
+{% schema %}
+{
+  "name": "Moments discovery",
+  "settings": [{"type":"header","content":"Homepage responsive padding"},{"type":"checkbox","id":"m_padding_enabled","label":"Use responsive homepage padding","default":true},{"type":"range","id":"m_padding_mobile_top","label":"Mobile - Padding top","min":0,"max":100,"step":1,"unit":"px","default":12},{"type":"range","id":"m_padding_mobile_bottom","label":"Mobile - Padding bottom","min":0,"max":100,"step":1,"unit":"px","default":12},{"type":"range","id":"m_padding_desktop_top","label":"Desktop - Padding top","min":0,"max":100,"step":1,"unit":"px","default":12},{"type":"range","id":"m_padding_desktop_bottom","label":"Desktop - Padding bottom","min":0,"max":100,"step":1,"unit":"px","default":12},
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "English heading"
+    },
+    {
+      "type": "text",
+      "id": "heading_ar",
+      "label": "Arabic heading"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "English description"
+    },
+    {
+      "type": "textarea",
+      "id": "text_ar",
+      "label": "Arabic description"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "English button"
+    },
+    {
+      "type": "text",
+      "id": "cta_ar",
+      "label": "Arabic button"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#FCFCFA"
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Vertical spacing",
+      "min": 12,
+      "max": 64,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "tiles",
+          "label": "Cards"
+        },
+        {
+          "value": "notes",
+          "label": "Notes"
+        },
+        {
+          "value": "banner",
+          "label": "Banner"
+        },
+        {
+          "value": "trust",
+          "label": "Trust"
+        },
+        {
+          "value": "reviews",
+          "label": "Reviews"
+        }
+      ],
+      "default": "tiles"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Banner image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show section heading",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "English title"
+        },
+        {
+          "type": "text",
+          "id": "title_ar",
+          "label": "Arabic title"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "English description"
+        },
+        {
+          "type": "textarea",
+          "id": "body_ar",
+          "label": "Arabic description"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Existing theme image filename"
+        },
+        {
+          "type": "color",
+          "id": "bg",
+          "label": "Card color",
+          "default": "#F3EDE2"
+        },
+        {
+          "type": "select",
+          "id": "symbol",
+          "label": "Symbol",
+          "options": [
+            {
+              "value": "none",
+              "label": "none"
+            },
+            {
+              "value": "men",
+              "label": "men"
+            },
+            {
+              "value": "women",
+              "label": "women"
+            },
+            {
+              "value": "unisex",
+              "label": "unisex"
+            },
+            {
+              "value": "shield",
+              "label": "shield"
+            },
+            {
+              "value": "truck",
+              "label": "truck"
+            },
+            {
+              "value": "card",
+              "label": "card"
+            },
+            {
+              "value": "gift",
+              "label": "gift"
+            }
+          ],
+          "default": "none"
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Verified customer quote",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Customer display name"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Actual customer quote"
+        },
+        {
+          "type": "textarea",
+          "id": "body_ar",
+          "label": "Arabic translation"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Review source link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Moments discovery"
+    }
+  ]
+}
+{% endschema %}

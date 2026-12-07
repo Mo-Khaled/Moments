@@ -1,0 +1,146 @@
+{% liquid
+  assign ar = false
+  if request.locale.iso_code == 'ar'
+    assign ar = true
+  endif
+  assign banner = section.settings.desktop_image
+  assign mobile = section.settings.mobile_image | default: banner
+  assign gender_filter = collection.filters | where: 'param_name', 'filter.p.m.filter.gender' | first
+  assign type_filter = collection.filters | where: 'param_name', 'filter.p.product_type' | first
+  assign price_filter = collection.filters | where: 'param_name', 'filter.v.price' | first
+%}
+<section class="m-gift-header m-wrap{% if section.settings.show_campaign_hero %}{% if banner != blank or mobile != blank %} m-gift-header--photo{% endif %}{% else %} m-gift-header--compact{% endif %}" style="--gift-h:{{ section.settings.desktop_height }}px;--gift-m:{{ section.settings.mobile_height }}px;--gift-focus:{{ section.settings.photo_focus | default: 50 }}%">
+  <div class="m-gift-hero">
+  {% if section.settings.show_campaign_hero %}{% if banner != blank or mobile != blank %}<div class="m-gift-banner">
+  {% if banner != blank or mobile != blank %}
+    <picture>{% if mobile != blank %}<source media="(max-width:749px)" srcset="{{ mobile | image_url: width: 900 }}">{% endif %}{% assign image = banner | default: mobile %}{{ image | image_url: width: 2000 | image_tag: loading: 'eager', widths: '750,1200,1600,2000' }}</picture>
+  {% endif %}
+  </div>
+  {% endif %}
+  {% endif %}
+  <div class="m-gift-intro"><h1>{% if section.settings.show_campaign_hero %}{% if ar %}{{ section.settings.title_ar | escape }}{% else %}{{ section.settings.title | escape }}{% endif %}{% else %}{% if ar %}{{ section.settings.compact_title_ar | escape }}{% else %}{{ section.settings.compact_title | escape }}{% endif %}{% endif %}</h1>{% if section.settings.show_campaign_hero %}<p>{% if ar %}{{ section.settings.text_ar | escape }}{% else %}{{ section.settings.text | escape }}{% endif %}</p>{% else %}{% if ar %}{% if section.settings.compact_text_ar != blank %}<p>{{ section.settings.compact_text_ar | escape }}</p>{% endif %}{% else %}{% if section.settings.compact_text != blank %}<p>{{ section.settings.compact_text | escape }}</p>{% endif %}{% endif %}{% endif %}{% if section.settings.show_campaign_hero %}<a class="m-gift-hero__cta" href="#GiftShoppingPaths">{% if ar %}اختار هديتك{% else %}Find your gift{% endif %}</a>{% endif %}</div>
+  </div>
+</section>
+{% stylesheet %}
+.m-gift-header{padding-block:18px 8px}
+.m-gift-hero{overflow:hidden;border-radius:14px;background:#F4E7E3;display:grid}
+.m-gift-header--photo .m-gift-hero{grid-template-columns:55% 45%;min-height:var(--gift-h)}
+.m-gift-banner{min-width:0;overflow:hidden;height:var(--gift-h)}
+.m-gift-banner picture,.m-gift-banner img{width:100%;height:100%;display:block;object-fit:cover;object-position:center var(--gift-focus,50%)}
+.m-gift-intro{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(20px,3vw,38px);gap:8px;color:#3B1E3A}
+.m-gift-intro h1,.m-gift-intro p{margin:0}
+html body .m-gift-intro h1{font-size:clamp(27px,3vw,43px)!important;line-height:1.15!important;font-weight:600!important}
+.m-gift-intro p{font-size:15px;color:#5E5048;line-height:1.6}
+@media(max-width:749px){.m-gift-header{padding-block:12px 6px}.m-gift-header--photo .m-gift-hero{grid-template-columns:1fr;min-height:0}.m-gift-banner{height:var(--gift-m)}.m-gift-intro{padding:18px 14px}.m-gift-intro p{font-size:13px}}
+ .m-gift-hero__cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#3B1E3A;color:#FCFCFA!important;border-radius:6px;text-decoration:none;padding:8px 18px;font-size:14px;margin-block-start:4px}
+.m-gift-header--compact{padding-block:22px 10px}
+.m-gift-header--compact .m-gift-hero{background:transparent;border-radius:0;overflow:visible}
+.m-gift-header--compact .m-gift-intro{padding:0;align-items:flex-start;text-align:start;gap:5px}
+html body .m-gift-header--compact .m-gift-intro h1{font-size:clamp(26px,2.7vw,38px)!important;line-height:1.3!important}
+.m-gift-header--compact .m-gift-intro p{font-size:14px;line-height:1.5}
+@media(max-width:749px){.m-gift-header--compact{padding-block:16px 8px}.m-gift-header--compact .m-gift-intro p{font-size:13px}}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Gift moments header",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_campaign_hero",
+      "label": "Show campaign hero",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "compact_title",
+      "label": "Page title",
+      "default": "Gift Moments"
+    },
+    {
+      "type": "text",
+      "id": "compact_title_ar",
+      "label": "Arabic page title",
+      "default": "لحظات تهادي"
+    },
+    {
+      "type": "text",
+      "id": "compact_text",
+      "label": "Page description",
+      "default": "Find the perfect gift, or make it your own."
+    },
+    {
+      "type": "text",
+      "id": "compact_text_ar",
+      "label": "Arabic page description",
+      "default": "اختار هدية مناسبة أو كوّنها بطريقتك."
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile banner"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "label": "Desktop banner height",
+      "min": 120,
+      "max": 500,
+      "step": 10,
+      "default": 260
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Mobile banner height",
+      "min": 80,
+      "max": 400,
+      "step": 10,
+      "default": 140
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "title",
+      "default": "Gifts for every moment."
+    },
+    {
+      "type": "text",
+      "id": "title_ar",
+      "label": "title ar",
+      "default": "هدية لكل لحظة"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "text",
+      "default": "Find something meaningful for someone special."
+    },
+    {
+      "type": "text",
+      "id": "text_ar",
+      "label": "text ar",
+      "default": "اختار هدية تعبّر عن اهتمامك."
+    },
+    {
+      "type": "range",
+      "id": "photo_focus",
+      "label": "Photo vertical focal point",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift moments header"
+    }
+  ]
+}
+{% endschema %}

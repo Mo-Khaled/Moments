@@ -1,0 +1,111 @@
+<!doctype html>
+<html
+  class="no-js{% if request.design_mode %} shopify-design-mode{% endif %}"
+  lang="{{ request.locale.iso_code }}"
+  {% if request.locale.iso_code == 'ar' %}dir="rtl"{% else %}dir="ltr"{% endif %}
+  style="color-scheme: only light;"
+>
+  <head>
+    <meta name="google-site-verification" content="Ym_gwUTJ5ppM3CJl1aq9jZoj4CRCmkypjt_8eGiLKXE">
+    {%- comment -%}
+      Always light (owner 2026-11-24: an Android phone in dark mode showed the site dark). The strongest signals a site can send:
+      color-scheme "only light" here, inline on <html> and in assets/moments.css; the older "supported-color-schemes" for older
+      browsers; a light theme-color (snippets/meta-tags). Chrome's auto-dark respects these; some browsers (Samsung Internet's
+      own dark mode) may still darken pages from their own settings.
+      Never give <html> a background colour: body's background would then paint above every .section-background (z-index -2)
+      and the plum footer disappears (2026-11-26).
+    {%- endcomment -%}
+    <meta name="color-scheme" content="only light">
+    <meta name="supported-color-schemes" content="light only">
+    {%- if settings.favicon != blank -%}
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
+      >
+    {%- endif -%}
+
+    {% comment %} This a way to wait for main content to load when navigating to a new page so that the view transitions can work consistently. It blocks first paint, so it is only output when a view transition is switched on. {% endcomment %}
+    {%- if settings.page_transition_enabled or settings.transition_to_main_product -%}
+      <link
+        rel="expect"
+        href="#MainContent"
+        blocking="render"
+        id="view-transition-render-blocker"
+      >
+    {%- endif -%}
+
+    {%- render 'meta-tags' -%}
+    {%- render 'seo-structured-data' -%}
+    {%- render 'stylesheets' -%}
+    {%- render 'fonts' -%}
+    {%- render 'brand-fonts' -%}
+    {% comment %}MOMENTS English typography: Sora site-wide (self-hosted in snippets/brand-fonts); Arabic font system stays unchanged.{% endcomment %}
+    {% unless request.locale.iso_code == 'ar' %}{{ 'moments-typography.css' | asset_url | stylesheet_tag }}{% endunless %}
+    {%- render 'scripts' -%}
+    {%- render 'theme-styles-variables' -%}
+    {%- render 'color-schemes' -%}
+
+    {% if request.design_mode %}
+      {%- render 'theme-editor' -%}
+    {% endif %}
+
+    {{ content_for_header }}
+
+    {% if request.locale.iso_code == 'ar' %}
+      {{ 'rtl.css' | asset_url | stylesheet_tag }}
+    {% endif %}
+    {% if request.page_type == 'index' %}{{ 'home-product-card.css' | asset_url | stylesheet_tag }}{% endif %}
+    {{ 'moments-product-card-system.css' | asset_url | stylesheet_tag }}
+    {{ 'moments-cart-v3.css' | asset_url | stylesheet_tag }}
+    {{ 'moments-fixes.css' | asset_url | stylesheet_tag }}
+  </head>
+
+  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+    {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
+
+    {%- render 'moment-marks-sprite' -%}
+    {%- render 'moment-pointer' -%}
+    {%- render 'moment-toast' -%}
+    {%- render 'moment-card-diagnostic' -%}
+    {%- render 'moments-carousel-controls' -%}
+    {%- render 'language-bar' -%}
+
+    <div id="header-group">
+      {% sections 'header-group' %}
+    </div>
+
+    <script
+      src="{{ 'critical.js' | asset_url }}"
+      type="module"
+      async
+      blocking="render"
+    ></script>
+
+    <main
+      id="MainContent"
+      class="content-for-layout"
+      role="main"
+      data-page-transition-enabled="{{ settings.page_transition_enabled }}"
+      data-product-transition="{{ settings.transition_to_main_product }}"
+      data-template="{{ template }}"
+    >
+      {{ content_for_layout }}
+    </main>
+
+    {% if request.page_type == "index" %}
+      <style>@media(min-width:750px){html:root:root body main + .shopify-section-group-footer-group::before{content:none!important;display:none!important;block-size:0!important}html:root:root body main + .shopify-section-group-footer-group{margin-block-start:0!important;border-block-start:0!important}}</style>
+    {% endif %}
+    {% sections 'footer-group' %}
+    {%- render 'moments-tabbar' -%}
+
+    {% render 'search-modal' %}
+
+    {% if settings.quick_add or settings.mobile_quick_add %}
+      {% render 'quick-add-modal' %}
+    {% endif %}
+
+    {%- render 'moments-arabic-digits' -%}
+
+  </body>
+</html>

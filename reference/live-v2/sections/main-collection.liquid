@@ -1,0 +1,553 @@
+
+
+<script
+  src="{{ 'results-list.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+{% javascript %}
+  const url = new URL(window.location.href);
+  if (url.hash) {
+    document.addEventListener(
+      'DOMContentLoaded',
+      () => {
+        const card = document.getElementById(url.hash.slice(1));
+        if (card) {
+          card.scrollIntoView({ behavior: 'instant' });
+        }
+      },
+      { once: true }
+    );
+  }
+{% endjavascript %}
+
+{% comment %} We always render this full-width, as the child blocks have width: page/full settings {% endcomment %}
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<results-list
+  class="section product-grid-container color-{{ section.settings.color_scheme }}"
+  style="--padding-block-start: {{ section.settings.padding-block-start }}px; --padding-block-end: {{ section.settings.padding-block-end }}px; --home-results-desktop-top:{{ section.settings.home_desktop_padding_top }}px; --home-results-mobile-top:{{ section.settings.home_mobile_padding_top }}px; --home-results-mobile-bottom:{{ section.settings.home_mobile_padding_bottom }}px;"
+  section-id="{{ section.id }}"
+  infinite-scroll="{{ section.settings.enable_infinite_scroll }}"
+>
+  {% if collection.handle == 'home-and-ambiance' %}
+    <div id="HomeCollectionResults" class="m-wrap m-ho-results">
+      {% liquid
+        assign filtered = false
+        for f in collection.filters
+          if f.active_values.size > 0 or f.min_value.value != nil or f.max_value.value != nil
+            assign filtered = true
+          endif
+        endfor
+      %}
+      <div><h2><span class="m-ho-results__desktop-title">{% if request.locale.iso_code == 'ar' %}{{ section.settings.home_results_title_ar | escape }}{% else %}{{ section.settings.home_results_title | escape }}{% endif %}</span><span class="m-ho-results__mobile-title">{% if request.locale.iso_code == 'ar' %}{{ section.settings.home_mobile_results_ar | default: 'جميع المنتجات' | escape }}{% else %}{{ section.settings.home_mobile_results | default: 'All products' | escape }}{% endif %}</span></h2>
+      {% if section.settings.home_show_count %}<p>{{ collection.products_count }} {% if request.locale.iso_code == 'ar' %}منتج{% else %}products{% endif %}</p>{% endif %}</div>
+      {% if filtered %}<a href="{{ collection.url }}#HomeCollectionResults">{% if request.locale.iso_code == 'ar' %}{{ section.settings.home_clear_ar | escape }}{% else %}{{ section.settings.home_clear | escape }}{% endif %}</a>{% endif %}
+    </div>
+  {% endif %}
+  {% render 'skip-to-content-link', href: '#ResultsList', text: 'accessibility.skip_to_results_list' %}
+  {% if template.suffix == 'moment' or collection.handle == 'gift-moment' %}{% assign cro_ar = false %}{% if request.locale.iso_code == 'ar' %}{% assign cro_ar = true %}{% endif %}{% render 'moments-cro-budget', is_ar: cro_ar %}{% endif %}
+
+  <div
+    class="collection-wrapper grid gap-style"
+  >
+    {% if template.suffix == 'skincare' %}{% render 'moments-skincare-filters', section: section %}{% endif %}
+    {% content_for 'block',
+      type: 'filters',
+      id: 'filters',
+      results: collection,
+      results_size: collection.products_count
+    %}
+
+    {% assign products_per_page = 24 %}
+
+    {% if section.settings.enable_infinite_scroll == false %}
+      {% assign products_per_page = section.settings.products_per_page %}
+      {% if collection.handle == 'home-and-ambiance' %}
+        {% assign products_per_page = section.settings.home_products_per_page | default: 48 %}
+      {% endif %}
+    {% endif %}
+
+    {%- comment -%}
+      /collections/all (every product): Shopify names it "Products"; it gets its own H1 and a short description
+      (seo.all_title / seo.all_description), and the template's title line is hidden so the page keeps one H1 (2026-11-22).
+    {%- endcomment -%}
+    {%- comment -%}
+      collections on the default template (e.g. Home & Bakhoor): its title block is switched off in the theme editor, so the
+      page had no H1. A hidden H1 with the collection name keeps the look (brand and moment templates have their own H1).
+    {%- endcomment -%}
+    {%- if template.suffix == blank and collection.handle != 'all' -%}
+      <h1 class="visually-hidden">{{ collection.title }}</h1>
+    {%- endif -%}
+    {%- if collection.handle == 'all' -%}
+      <div class="m-all-intro">
+        <h1 class="m-all-intro__title">{{ 'seo.all_title' | t }}</h1>
+        <p class="m-all-intro__text">{{ 'seo.all_description' | t }}</p>
+        {%- if section.settings.catalog_show_shortcuts -%}
+          <nav class="m-all-intro__shortcuts" aria-label="{{ 'seo.all_title' | t }}">
+            {%- assign c1 = section.settings.catalog_collection_1 | default: collections['for-him'] -%}
+            {%- assign c2 = section.settings.catalog_collection_2 | default: collections['for-her'] -%}
+            {%- assign c3 = section.settings.catalog_collection_3 | default: collections['home-and-ambiance'] -%}
+            {%- assign c4 = section.settings.catalog_collection_4 | default: collections['best-sellers'] -%}
+            {%- if c1 != blank -%}<a href="{{ c1.url }}">{% if request.locale.iso_code == 'ar' %}للرجال{% else %}For Him{% endif %}<span aria-hidden="true">↗</span></a>{%- endif -%}
+            {%- if c2 != blank -%}<a href="{{ c2.url }}">{% if request.locale.iso_code == 'ar' %}للنساء{% else %}For Her{% endif %}<span aria-hidden="true">↗</span></a>{%- endif -%}
+            {%- if c3 != blank -%}<a href="{{ c3.url }}">{% if request.locale.iso_code == 'ar' %}روائح البيت{% else %}Home Scents{% endif %}<span aria-hidden="true">↗</span></a>{%- endif -%}
+            {%- if c4 != blank -%}<a href="{{ c4.url }}">{% if request.locale.iso_code == 'ar' %}الأكثر مبيعًا{% else %}Best Sellers{% endif %}<span aria-hidden="true">↗</span></a>{%- endif -%}
+          </nav>
+        {%- endif -%}
+      </div>
+      <style>
+        [class*='__text_tqQTNE'] { display: none !important; }
+        .m-all-intro { display: grid; gap: 8px; max-inline-size: 720px; margin-block: 8px 24px; }
+        /* its own row above the filters bar: left to auto-placement it took a one-column cell beside the filters, which stacked the title
+           one word per line and pushed the products ~1,600px down the page */
+        .collection-wrapper > .m-all-intro { grid-column: column-1 / column-12; grid-row: 1; }
+        .m-all-intro__title { margin: 0; font-family: var(--font-heading--family); font-weight: 400; font-size: clamp(1.75rem, 4vw, 2.5rem); color: var(--m-plum); }
+        .m-all-intro__text { margin: 0; color: var(--m-text-muted); }
+        .m-all-intro__shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
+        .m-all-intro__shortcuts a { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 9px 14px; border-radius: 999px; border: 1px solid #3B1E3A30; background: #F8F4ED; color: #3B1E3A; text-decoration: none; font-size: 13px; font-weight: 500; }
+        .m-all-intro__shortcuts a:hover { background: #EEE7DD; border-color: #3B1E3A60; }
+        .m-all-intro__shortcuts a:focus-visible { outline: 2px solid #B54878; outline-offset: 3px; }
+        @media (max-width: 749px) { .m-all-intro__shortcuts { gap: 7px; } .m-all-intro__shortcuts a { font-size: 12px; min-height: 42px; padding-inline: 12px; } }
+
+        /* Collection intro: match product grid's mobile gutters in LTR and RTL. */
+        @media (max-width: 749px) {
+          .collection-wrapper > .m-all-intro {
+            min-inline-size: 0;
+            padding-inline: max(16px, var(--m-gutter, 16px));
+            box-sizing: border-box;
+          }
+        }
+      </style>
+    {%- endif -%}
+
+    {% paginate collection.products by products_per_page %}
+      {%- liquid
+        assign sorted_page_products = collection.products
+        assign sort_now = collection.sort_by | default: collection.default_sort_by
+        assign pin_on = false
+        if collection.sort_by == blank
+          assign in_stock_products = collection.products | where: 'available', true
+          assign sold_out_products = collection.products | where: 'available', false
+          assign sorted_page_products = in_stock_products | concat: sold_out_products
+          if paginate.current_page == 1 and collection.current_vendor == blank and collection.current_type == blank and current_tags == blank
+            assign pin_on = true
+            for f in collection.filters
+              if f.active_values.size > 0 or f.min_value.value != nil or f.max_value.value != nil
+                assign pin_on = false
+              endif
+            endfor
+          endif
+        endif
+        assign pinned = ''
+        if pin_on
+          assign pin_lines = settings.moment_pinned | newline_to_br | split: '<br />'
+          assign pin_key = collection.handle | append: ':'
+          for pl in pin_lines
+            assign pl = pl | strip
+            assign pl_start = pl | slice: 0, pin_key.size
+            if pl_start == pin_key
+              assign pinned = pl | remove_first: pin_key | remove: ' '
+            endif
+          endfor
+        endif
+        assign ordered = sorted_page_products
+        if pinned != blank
+          assign pinned_list = pinned | split: ','
+          assign lead = sorted_page_products | first
+          assign head = sorted_page_products | slice: 0, 1
+          assign rest = sorted_page_products | slice: 0, 0
+          assign promoted = rest
+          for p in sorted_page_products offset: 1
+            if p.available and pinned_list contains p.handle
+              assign item = sorted_page_products | where: 'id', p.id
+              assign promoted = promoted | concat: item
+            else
+              assign item = sorted_page_products | where: 'id', p.id
+              assign rest = rest | concat: item
+            endif
+          endfor
+          assign ordered = head | concat: promoted | concat: rest
+        endif
+      -%}
+      {% capture children %}
+        {% for product in ordered %}
+          <li id="{{ section.id }}-{{ product.id }}" class="product-grid__item product-grid__item--{{ forloop.index0 }}" data-page="{{ paginate.current_page }}" data-product-id="{{ product.id }}" {% if template.suffix == "skincare" %}data-scf-product data-scf-type="{{ product.metafields.custom.type.value | escape }}" data-scf-skin_type="{{ product.metafields.custom.skin_type.value | escape }}" data-scf-skin_concerns="{{ product.metafields.custom.skin_concerns.value | escape }}" data-scf-vendor="{{ product.vendor | escape }}" data-scf-price="{{ product.price }}"{% endif %} ref="cards[]">
+            {% content_for 'block', type: '_product-card', id: 'product-card', closest.product: product, from_collection: collection %}
+          </li>
+        {% endfor %}
+      {% endcapture %}
+
+      {% render 'product-grid',
+        section: section,
+        children: children,
+        products: sorted_page_products,
+        paginate: paginate,
+        enable_infinite_scroll: section.settings.enable_infinite_scroll
+      %}
+    {% endpaginate %}
+  </div>
+</results-list>
+
+{% stylesheet %}
+  .m-ho-results {display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:0 12px;scroll-margin-top:120px;}
+  .m-ho-results h2 {margin:0;color:var(--m-plum);font-size:clamp(1.2rem,2.5vw,1.65rem);font-family:var(--font-heading--family);}
+  .m-ho-results p {margin:4px 0 0;font-size:.85rem;}
+  .m-ho-results a {color:var(--m-plum);font-size:.85rem;text-decoration:underline;}
+  .m-ho-results__mobile-title {display:none;}
+  @media(min-width:1000px){results-list:has(> .m-ho-results){--padding-block-start:var(--home-results-desktop-top,12px)!important;}}
+  @media(max-width:749px){
+    results-list:has(> .m-ho-results) {--padding-block-start:var(--home-results-mobile-top,12px)!important;--padding-block-end:var(--home-results-mobile-bottom,32px)!important;}
+    .m-ho-results {padding-block:0 8px;gap:8px;flex-wrap:wrap;align-items:center;}
+    .m-ho-results > div {display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;}
+    .m-ho-results h2 {font-size:18px;line-height:1.35;}
+    .m-ho-results p {margin:0;font-size:12px;color:var(--m-text-muted,#75665F);}
+    .m-ho-results a {font-size:12px;}
+    .m-ho-results__desktop-title {display:none;}
+    .m-ho-results__mobile-title {display:inline;}
+  }
+
+  .main-collection-grid {
+    grid-column: var(--grid-column--mobile);
+
+    @media screen and (min-width: 750px) {
+      grid-column: var(--grid-column--desktop);
+    }
+  }
+
+  .collection-wrapper {
+    @media screen and (min-width: 750px) {
+      grid-template-columns:
+        1fr repeat(
+          var(--centered-column-number),
+          minmax(0, calc((var(--page-width) - var(--page-margin) * 2) / var(--centered-column-number)))
+        )
+        1fr;
+    }
+  }
+
+  .collection-wrapper:has(.facets-block-wrapper--full-width),
+  .collection-wrapper:has(.collection-wrapper--full-width) {
+    @media screen and (min-width: 750px) {
+      grid-column: 1 / -1;
+      grid-template-columns:
+        minmax(var(--page-margin), 1fr) repeat(
+          var(--centered-column-number),
+          minmax(0, calc((var(--page-width) - var(--page-margin) * 2) / var(--centered-column-number)))
+        )
+        minmax(var(--page-margin), 1fr);
+    }
+  }
+
+  .collection-wrapper:has(.facets--vertical) .facets-block-wrapper--vertical:not(.hidden) ~ .main-collection-grid {
+    @media screen and (min-width: 750px) {
+      grid-column: var(--facets-vertical-col-width) / var(--full-width-column-number);
+    }
+  }
+
+  .collection-wrapper:has(.facets-block-wrapper--vertical:not(#filters-drawer)):has(.collection-wrapper--full-width) {
+    @media screen and (min-width: 750px) {
+      grid-column: 1 / -1;
+      grid-template-columns: 0fr repeat(var(--centered-column-number), minmax(0, 1fr)) 0fr;
+    }
+  }
+
+  :is(.collection-wrapper--full-width, .collection-wrapper--full-width-on-mobile)
+    [product-grid-view='default']
+    .product-grid__card {
+    @media screen and (max-width: 749px) {
+      padding-inline-start: max(var(--padding-xs), var(--padding-inline-start));
+      padding-inline-end: max(var(--padding-xs), var(--padding-inline-end));
+    }
+  }
+
+  :is(.collection-wrapper--full-width, .collection-wrapper--full-width-on-mobile)
+    [product-grid-view='mobile-single']
+    .product-grid__card {
+    @media screen and (max-width: 749px) {
+      padding-inline-start: max(var(--padding-xs), var(--padding-inline-start));
+      padding-inline-end: max(var(--padding-xs), var(--padding-inline-end));
+    }
+  }
+
+  /* Make product media go edge-to-edge by using negative margins */
+  :is(.collection-wrapper--full-width) .card-gallery,
+  :is(.collection-wrapper--full-width-on-mobile) .card-gallery {
+    @media screen and (max-width: 749px) {
+      margin-inline-start: calc(-1 * max(var(--padding-xs), var(--padding-inline-start)));
+      margin-inline-end: calc(-1 * max(var(--padding-xs), var(--padding-inline-end)));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.collection_container",
+  "enabled_on": {
+    "templates": [
+      "collection"
+    ]
+  },
+  "settings": [
+    {"type":"header","content":"All Products landing (collections/all)"},
+    {"type":"checkbox","id":"catalog_show_shortcuts","label":"Show category shortcuts","default":true},
+    {"type":"collection","id":"catalog_collection_1","label":"Shortcut: For Him"},
+    {"type":"collection","id":"catalog_collection_2","label":"Shortcut: For Her"},
+    {"type":"collection","id":"catalog_collection_3","label":"Shortcut: Home Scents"},
+    {"type":"collection","id":"catalog_collection_4","label":"Shortcut: Best Sellers"},
+    {
+      "type": "select",
+      "id": "layout_type",
+      "label": "t:settings.type",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:options.grid"
+        },
+        {
+          "value": "organic",
+          "label": "t:options.editorial"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
+      "id": "product_card_size",
+      "label": "t:settings.card_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:options.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:options.large"
+        },
+        {
+          "value": "extra-large",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "medium",
+      "visible_if": "{{ section.settings.layout_type == 'grid' }}"
+    },
+    {
+      "type": "select",
+      "id": "mobile_product_card_size",
+      "label": "t:settings.mobile_card_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:options.small"
+        },
+        {
+          "value": "large",
+          "label": "t:options.large"
+        }
+      ],
+      "default": "small"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_infinite_scroll",
+      "label": "t:settings.auto_load_products",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "t:settings.products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24,
+      "visible_if": "{{ section.settings.enable_infinite_scroll == false }}"
+    },
+    {
+      "type": "range",
+      "id": "home_products_per_page",
+      "label": "Home Moments products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 48,
+      "info": "Applies only to Home Moments when automatic loading is off."
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "select",
+      "id": "product_grid_width",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "centered",
+          "label": "t:options.page"
+        },
+        {
+          "value": "full-width",
+          "label": "t:options.full"
+        }
+      ],
+      "default": "centered"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width_on_mobile",
+      "label": "t:settings.full_width_on_mobile",
+      "default": true,
+      "visible_if": "{{ section.settings.product_grid_width != 'full-width' }}"
+    },
+    {
+      "type": "range",
+      "id": "columns_gap_horizontal",
+      "label": "t:settings.horizontal_gap",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "columns_gap_vertical",
+      "label": "t:settings.vertical_gap",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:content.section_layout"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "home_results_title",
+      "label": "Home Moments results heading (English)",
+      "default": "Shop all home fragrances"
+    },
+    {
+      "type": "range",
+      "id": "home_desktop_padding_top",
+      "label": "Home Moments desktop products padding — top",
+      "min": 0,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "home_mobile_padding_top",
+      "label": "Home Moments mobile products padding — top",
+      "min": 0,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "home_mobile_padding_bottom",
+      "label": "Home Moments mobile products padding — bottom",
+      "min": 0,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "text",
+      "id": "home_mobile_results",
+      "label": "Home Moments mobile results heading (English)",
+      "default": "All products"
+    },
+    {
+      "type": "text",
+      "id": "home_mobile_results_ar",
+      "label": "Home Moments mobile results heading (Arabic)",
+      "default": "جميع المنتجات"
+    },
+    {
+      "type": "text",
+      "id": "home_results_title_ar",
+      "label": "Home Moments results heading (Arabic)",
+      "default": "التشكيلة الكاملة"
+    },
+    {
+      "type": "checkbox",
+      "id": "home_show_count",
+      "label": "Show Home Moments results count",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "home_clear",
+      "label": "Clear filters (English)",
+      "default": "View all products"
+    },
+    {
+      "type": "text",
+      "id": "home_clear_ar",
+      "label": "Clear filters (Arabic)",
+      "default": "عرض جميع المنتجات"
+    }
+  ],
+  "presets": []
+}
+{% endschema %}

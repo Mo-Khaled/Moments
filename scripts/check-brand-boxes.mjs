@@ -3,7 +3,7 @@
 // usage: node scripts/check-brand-boxes.mjs [theme id] [screenshot folder]
 import { chromium, devices } from 'playwright-core';
 import fs from 'node:fs';
-const THEME = process.argv[2] || '162401091775';
+const THEME = process.argv[2] || '162986098879';
 const OUT = process.argv[3] || 'docs/review-shots/brand-boxes';
 fs.mkdirSync(OUT, { recursive: true });
 const PHONE = { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 };

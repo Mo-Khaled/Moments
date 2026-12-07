@@ -1,7 +1,7 @@
 // Measures the two bundle choice cards on a product page (staging by default): padding and where each price ends.
 // usage: node scripts/check-choice.mjs [theme id]
 import { chromium, devices } from 'playwright-core';
-const THEME = process.argv[2] || '162401091775';
+const THEME = process.argv[2] || '162986098879';
 const b = await chromium.launch({ channel: 'chrome', headless: true });
 for (const [name, opts, root] of [['phone en', devices['iPhone 13'], ''], ['desktop ar', { viewport: { width: 1440, height: 900 } }, '/ar']]) {
   const ctx = await b.newContext(opts);

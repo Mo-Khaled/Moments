@@ -3,7 +3,7 @@
 // is never opened. usage: node scripts/check-pdp-offer.mjs <layout|cart|addon> [theme id]
 import { chromium, devices } from 'playwright-core';
 const MODE = process.argv[2] || 'layout';
-const THEME = process.argv[3] || '162401091775';
+const THEME = process.argv[3] || '162986098879';
 const OUT = 'Claude outputs/pdp-gap';
 const PRODUCTS = { sale: '9-pm-night-out', nosale: 'eclair', soldout: 'afeef', set: 'khamrah-gift-set' };
 const SIZES = { small: { ...devices['iPhone SE'] }, desktop: { viewport: { width: 1440, height: 900 } } };

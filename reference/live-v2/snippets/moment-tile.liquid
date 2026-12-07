@@ -1,0 +1,199 @@
+{%- doc -%}
+  One Moment tile: a full-colour field, the large Moment mark and a label. Used by the homepage and /pages/moments
+  through sections/moments-shop-by-moment.liquid, so both always look the same.
+
+  Every tile has the same aspect ratio, padding, mark size and mark position. All of it is measured against the
+  tile's own width (container units), so the layout holds at any column width:
+    mark box: 66% of the tile width, 4% from the top and the end edge; the art inside it keeps 12.5% padding, so the art is
+              50% of the tile width and 12% from the edges. Tiles are 5:6 so the label never meets the mark.
+    label: 12% from the start and bottom edges
+  No photograph is ever cropped in a tile. Colours come from the moment tokens in assets/moments.css
+  (--moment-night, --moment-night-ink, and so on); there is no photograph setting on purpose.
+
+  @param {object} collection - The collection the tile links to.
+  @param {string} mark - daily, night, love, fresh, occasions or winter (also gift, allday). It also picks the colours.
+  @param {string} [label] - Overrides the default label (the moment name from the locale files).
+  @param {image} [packshot] - Optional normalised bottle image, shown uncropped (object-fit contain) at the bottom end.
+  @param {string} [class] - Extra classes.
+
+  @example
+  {% render 'moment-tile', collection: collection, mark: 'night' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign tone = mark | downcase | remove: '-' | remove: '_'
+  assign tile_label = label
+  if tile_label == blank
+    case tone
+      when 'night'
+        assign tile_label = 'moments.night' | t
+      when 'gift'
+        assign tile_label = 'moments.gift' | t
+      when 'allday'
+        assign tile_label = 'moments.all_day' | t
+      when 'daily'
+        assign tile_label = 'moments.daily' | t
+      when 'fresh'
+        assign tile_label = 'moments.fresh' | t
+      when 'love'
+        assign tile_label = 'moments.love' | t
+      when 'occasions'
+        assign tile_label = 'moments.occasions' | t
+      when 'winter'
+        assign tile_label = 'moments.winter' | t
+      else
+        assign tile_label = collection.title
+    endcase
+  endif
+-%}
+
+<a class="m-tile m-tone--{{ tone }} {{ class }}" href="{{ collection.url }}" data-moment-host>
+  <span class="m-tile__art">
+    {% render 'moment-mark', mark: tone, size: 'lg' %}
+  </span>
+  {%- if packshot != blank -%}
+    {%- assign tile_alt = packshot.alt | default: tile_label -%}
+    {{ packshot | image_url: width: 500 | image_tag: class: 'm-tile__packshot', alt: tile_alt, loading: 'lazy', widths: '200, 300, 500', sizes: '30vw' }}
+  {%- endif -%}
+  <span class="m-tile__label">
+    <span class="m-tile__name">{{ tile_label }}</span>
+    <span class="m-tile__count">{{ 'homepage.moments.count' | t: count: collection.products_count }}</span>
+  </span>
+</a>
+
+{% stylesheet %}
+  .m-tile-item {
+    container-type: inline-size;
+    min-inline-size: 0;
+  }
+
+  .m-tile {
+    --m-mark-ink: var(--tile-ink);
+    --m-mark-body: var(--tile-body);
+    --m-mark-accent: var(--tile-accent);
+    --m-mark-gold: var(--tile-gold);
+
+    position: relative;
+    display: block;
+    aspect-ratio: 5 / 6;
+    border-radius: var(--m-radius-card);
+    overflow: clip;
+    box-shadow: inset 0 0 0 1px rgb(250 246 242 / 0.12);
+    background: var(--tile-bg);
+    background-size: 100% 140%;
+    background-position: 0 0;
+    color: var(--tile-ink);
+    text-decoration: none;
+    transition: background-position var(--m-dur-3) var(--m-ease), transform var(--m-dur-1) var(--m-ease);
+  }
+
+  .m-tile:hover {
+    background-position: 0 100%;
+  }
+
+  /* Press feedback: transform only. */
+  .m-tile:active {
+    transform: scale(0.985);
+  }
+
+  .m-tile:focus-visible {
+    outline: 2px solid var(--tile-ink);
+    outline-offset: -8px;
+  }
+
+  /* The mark box is fixed. The drawing sits inside 12.5% of padding in its own viewBox, so the art is 13% from the
+     tile edges and the gesture has room to move inside the tile. */
+  .m-tile__art {
+    position: absolute;
+    inset-block-start: 4cqi;
+    inset-inline-end: 4cqi;
+    inline-size: 66cqi;
+    block-size: 66cqi;
+  }
+
+  .m-tile__art moment-mark {
+    --mm-size: 100%;
+    --mm-amp: 1.2;
+  }
+
+  .m-tile__packshot {
+    position: absolute;
+    inset-block-end: 12cqi;
+    inset-inline-end: 12cqi;
+    inline-size: 26cqi;
+    block-size: 34cqi;
+    object-fit: contain;
+  }
+
+  .m-tile__label {
+    position: absolute;
+    inset-inline-start: 12cqi;
+    inset-block-end: 12cqi;
+    display: grid;
+    gap: 4px;
+  }
+
+  /* Gold hairline above the label: the only accent in a tile. */
+  .m-tile__label::before {
+    content: '';
+    inline-size: 32px;
+    block-size: 1px;
+    margin-block-end: 8px;
+    background: var(--tile-gold);
+  }
+
+  .m-tile__name {
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.5rem, 9cqi, 2.5rem);
+    line-height: 1.1;
+  }
+
+  .m-tile__count {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  html[lang='ar'] .m-tile__name {
+    line-height: 1.35;
+  }
+
+  /* The wide tile (Home & Bakhoor): a full-width band under the six, sized by fixed lengths, not by its own width */
+  .m-tile-item--home {
+    grid-column: 1 / -1;
+  }
+
+  .m-tile--wide {
+    --wide-art: clamp(88px, 18vw, 152px);
+
+    aspect-ratio: auto;
+    block-size: calc(var(--wide-art) + 24px);
+  }
+
+  .m-tile--wide .m-tile__art {
+    inset-block-start: 12px;
+    inset-inline-end: clamp(12px, 3vw, 32px);
+    inline-size: var(--wide-art);
+    block-size: var(--wide-art);
+  }
+
+  .m-tile--wide .m-tile__label {
+    inset-inline-start: clamp(18px, 3vw, 36px);
+    inset-block-end: auto;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+  }
+
+  .m-tile--wide .m-tile__name {
+    font-size: clamp(1.5rem, 5vw, 2.25rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m-tile {
+      transition: none;
+    }
+
+    .m-tile:hover {
+      background-position: 0 0;
+    }
+  }
+{% endstylesheet %}

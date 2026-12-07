@@ -1,0 +1,90 @@
+{%- comment -%}
+  About v2, part 2: "Original bottles from N fragrance houses." The brands and N come from the theme setting "Brands", the
+  same list as the Brands page, A to Z. A calm, static row of logos (or the name where there is no logo file), each linking to
+  its brand collection. No awards, no distributor claims. Logos are the derived pearl files (assets/brand-<handle>.png),
+  shown here in plum.
+{%- endcomment -%}
+
+{%- liquid
+  assign known = 'afnan,khadlaj,lattafa,faan,assaf,rasasi-perfumes,laverne,nabeel-perfumes,ibraq,le-falcone,lattafa-pride,armaf,zimaya,dkhoon-emirates' | split: ','
+  assign brands = settings.moments_brands | sort: 'title'
+-%}
+
+{%- if brands.size > 0 -%}
+  <section class="m-brow" aria-labelledby="m-brow-title-{{ section.id }}">
+    <div class="m-wrap">
+      <h2 class="m-brow__title" id="m-brow-title-{{ section.id }}">{{ 'about2.brands' | t: count: brands.size }}</h2>
+      <ul class="m-brow__list">
+        {%- for c in brands -%}
+          <li>
+            <a href="{{ c.url }}">
+              {%- if known contains c.handle -%}
+                {%- assign logo = 'brand-' | append: c.handle | append: '.png' -%}
+                <img src="{{ logo | asset_url }}" alt="{{ c.title | escape }}" width="120" height="24" loading="lazy" decoding="async">
+              {%- else -%}
+                <span>{{ c.title }}</span>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .m-brow {
+    padding-block: var(--m-space-s);
+    background: var(--m-surface);
+    color: var(--m-text);
+  }
+
+  .m-brow__title {
+    margin: 0 0 24px;
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    line-height: 1.15;
+  }
+
+  .m-brow__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .m-brow__list a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .m-brow__list img {
+    display: block;
+    inline-size: auto;
+    block-size: 26px;
+    /* pearl logo files shown in plum on the light band */
+    filter: brightness(0) saturate(100%) invert(12%) sepia(23%) saturate(1432%) hue-rotate(264deg) brightness(92%);
+  }
+
+  .m-brow__list a:focus-visible {
+    outline: 2px solid var(--m-plum);
+    outline-offset: 4px;
+  }
+
+  html[lang='ar'] .m-brow__title {
+    line-height: 1.4;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "MOMENTS brands row",
+  "limit": 1,
+  "settings": [],
+  "presets": [{ "name": "MOMENTS brands row" }]
+}
+{% endschema %}

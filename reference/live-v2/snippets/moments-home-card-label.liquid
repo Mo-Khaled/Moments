@@ -1,0 +1,13 @@
+{% if editorial_cards %}
+  <span class="m-home-edit__art-label" aria-hidden="true">
+    {% if is_ar and wordmark != blank %}
+      {{ wordmark | image_url: width: 920 | image_tag: widths: '320,480,640,920', sizes: '(min-width:750px) 20vw, 36vw', loading: 'lazy', class: 'm-home-edit__wordmark', alt: '' }}
+    {% elsif is_ar %}
+      {% render 'moments-home-wordmark', category: category %}
+    {% else %}
+      <span class="m-home-edit__art-label-text">{{ name | escape }}</span>
+    {% endif %}
+  </span>
+{% else %}
+  <span class="m-home-edit__label{% unless show_card_arrows %} m-home-edit__label--center{% endunless %}">{{ name | escape }}{% if show_card_arrows %} <span aria-hidden="true">{% if is_ar %}↖{% else %}↗{% endif %}</span>{% endif %}</span>
+{% endif %}

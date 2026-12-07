@@ -1,0 +1,768 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "section": {
+      "type": "section",
+      "blocks": {
+        "text_tqQTNE": {
+          "type": "text",
+          "name": "Title",
+          "disabled": true,
+          "settings": {
+            "text": "<h1>{{ closest.collection.title }}</h1>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "h3",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "group_KwyQPe": {
+          "type": "group",
+          "name": "t:names.group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "custom",
+            "custom_width": 35,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "image_dYcqKa": {
+              "type": "image",
+              "name": "t:names.image",
+              "disabled": true,
+              "settings": {
+                "image": "{{ closest.collection.image }}",
+                "link": "",
+                "image_ratio": "adapt",
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_fkD4XY": {
+              "type": "text",
+              "name": "Description",
+              "disabled": true,
+              "settings": {
+                "text": "{{ closest.collection.description }}",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "paragraph",
+                "font": "var(--font-primary--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground-heading)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image_dYcqKa",
+            "text_fkD4XY"
+          ]
+        }
+      },
+      "block_order": [
+        "text_tqQTNE",
+        "group_KwyQPe"
+      ],
+      "disabled": true,
+      "name": "Collection heading",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "scheme-1",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 20,
+        "padding-block-end": 0
+      }
+    },
+    "section_RHh3pA": {
+      "type": "section",
+      "blocks": {
+        "image_HGkcLR": {
+          "type": "image",
+          "settings": {
+            "link": "",
+            "image_ratio": "portrait",
+            "width": "custom",
+            "custom_width": 50,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "group_dMMDgi": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 61,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_dHXCyL": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "text": "<h2>Deep winter expert pick.</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "paragraph",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_3L7gBT": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "text": "<p><strong>HIS CONFESSION</strong></p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h4",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_wkHNXb": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Crafted with precision and confidently chosen by our experts, this deep winter signature delivers warmth, intensity, and a lasting presence.</p>",
+                "width": "fit-content",
+                "max_width": "narrow",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "button_enP4yj": {
+              "type": "button",
+              "settings": {
+                "label": "View Details",
+                "link": "shopify://products/his-confession-black",
+                "open_in_new_tab": false,
+                "style_class": "button",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_dHXCyL",
+            "text_3L7gBT",
+            "text_wkHNXb",
+            "button_enP4yj"
+          ]
+        }
+      },
+      "block_order": [
+        "image_HGkcLR",
+        "group_dMMDgi"
+      ],
+      "disabled": true,
+      "name": "t:names.image_with_text",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 32,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "scheme-8",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 40,
+        "padding-block-end": 40
+      }
+    },
+    "brand_slideshow": {
+      "type": "moments-brand-slideshow",
+      "settings": {
+        "background_color": "#3b1e3a",
+        "new_count": 4,
+        "top_count": 4,
+        "autoplay": 5
+      }
+    },
+    "home_occasions": {
+      "type": "moments-home-occasions",
+      "blocks": {
+        "category_air": {
+          "type": "category",
+          "settings": {
+            "title": "Air Fresheners",
+            "title_ar": "معطرات الجو",
+            "kind": "freshener",
+            "link": "",
+            "enabled": true
+          }
+        },
+        "category_bukhoor": {
+          "type": "category",
+          "settings": {
+            "title": "Bukhoor",
+            "title_ar": "البخور",
+            "kind": "incense",
+            "link": "",
+            "enabled": true
+          }
+        },
+        "category_mjqkXx": {
+          "type": "category",
+          "settings": {
+            "title": "Fabric Fresheners",
+            "title_ar": "معطرات الفراش",
+            "kind": "fabric",
+            "link": "",
+            "enabled": true
+          }
+        },
+        "friday": {
+          "type": "occasion",
+          "settings": {
+            "label": "Friday Moments",
+            "label_ar": "لحظات الجمعة",
+            "description": "Fresh, clean and soft scents.",
+            "description_ar": "روائح منعشة وناعمة.",
+            "products": [
+              "nasaem-incense",
+              "ocean-dry-air-freshener",
+              "oud-muattar-oud-al-saada",
+              "farfasha-320ml",
+              "oudh-nabeel-black-incense",
+              "azraq-40gm"
+            ],
+            "occasion_link": "",
+            "enabled": true,
+            "bg": "#EBEAE3",
+            "ink": "#4A3C32",
+            "symbol": "sun",
+            "short": "Fresh & clean",
+            "short_ar": "انتعاش ونظافة"
+          }
+        },
+        "ramadan": {
+          "type": "occasion",
+          "settings": {
+            "label": "Ramadan Moments",
+            "label_ar": "لحظات رمضان",
+            "description": "Warm oud, amber and oriental scents.",
+            "description_ar": "عود وعنبر وروائح شرقية دافئة.",
+            "products": [
+              "rimaal-40gm",
+              "al-majalis-320ml",
+              "taiba-58gm",
+              "irth-dry-air-freshener",
+              "oud-muattar-oud-al-maqaam",
+              "oudh-tajebni-incense",
+              "oody-woody-air-freshener"
+            ],
+            "occasion_link": "",
+            "enabled": true,
+            "bg": "#EFE5D6",
+            "ink": "#4A3C32",
+            "symbol": "moon",
+            "short": "Warm gatherings",
+            "short_ar": "دفء ولمة"
+          }
+        },
+        "eid": {
+          "type": "occasion",
+          "settings": {
+            "label": "Eid Moments",
+            "label_ar": "لحظات العيد",
+            "description": "Rich scents for celebrations and guests.",
+            "description_ar": "روائح فاخرة للاحتفال والضيافة.",
+            "products": [
+              "assaf-eid-bakhur-collection-340-ml",
+              "crown-of-emirates-dry-air-freshener",
+              "samou-al-oud-40gm",
+              "gold-24k-dry-air-freshener",
+              "bakhoor-amir-al-oud-special-edition",
+              "al-khanjar-incense",
+              "al-bahaar-gold-55gm"
+            ],
+            "occasion_link": "",
+            "enabled": true,
+            "bg": "#EFE5E8",
+            "ink": "#4A3C32",
+            "symbol": "sparkle",
+            "short": "Joy & hospitality",
+            "short_ar": "فرحة وضيافة"
+          }
+        }
+      },
+      "block_order": [
+        "category_bukhoor",
+        "category_air",
+        "category_mjqkXx",
+        "friday",
+        "ramadan",
+        "eid"
+      ],
+      "settings": {
+        "show": true,
+        "show_categories": true,
+        "show_occasions": true,
+        "show_all": true,
+        "eyebrow": "Home Moments",
+        "eyebrow_ar": "لحظات البيت",
+        "hero_title": "A scent that feels like home.",
+        "hero_title_ar": "بيتك ريحته حلوة.",
+        "hero_text": "Bukhoor and home fragrances for everyday moments.",
+        "hero_text_ar": "بخور ومعطرات لكل لحظة في بيتك.",
+        "all_label": "Shop all products",
+        "all_label_ar": "تسوّق التشكيلة الكاملة",
+        "heading": "Moments for every occasion",
+        "heading_ar": "لحظات لكل مناسبة",
+        "category_heading": "Shop by category",
+        "category_heading_ar": "تسوّق حسب النوع",
+        "header_image": "shopify://shop_images/Luxury_Bakhoor_Ritual_on_a_Marble_Table.png",
+        "header_mobile": "shopify://shop_images/Luxury_Bakhoor_Ritual_on_a_Marble_Table.png",
+        "desktop_layout": "split",
+        "desktop_full_width": true,
+        "desktop_image_share": 60,
+        "desktop_split_height": 220,
+        "header_height": 180,
+        "desktop_column_gap": 24,
+        "desktop_align": "start",
+        "mobile_align": "center",
+        "mobile_height": 120,
+        "show_mobile_title": false,
+        "mobile_title_size": 22,
+        "mobile_banner_gap": 10,
+        "desktop_content_width": 1440,
+        "desktop_heading_size": 20,
+        "desktop_nav_height": 80,
+        "tile_height": 110,
+        "occasion_desktop_height": 80,
+        "icon_size": 24,
+        "desktop_card_gap": 10,
+        "section_gap": 12,
+        "desktop_panel_padding": 14,
+        "mobile_heading_size": 16,
+        "tile_mobile": 72,
+        "occasion_mobile_height": 72,
+        "icon_mobile": 22,
+        "mobile_card_gap": 6,
+        "mobile_group_gap": 12,
+        "mobile_panel_padding": 10,
+        "mobile_category_heading": true,
+        "mobile_occasion_subtitle": false,
+        "top_space": 8,
+        "bottom_space": 8,
+        "desktop_gutter": 32,
+        "mobile_padding_top": 14,
+        "mobile_padding_bottom": 8,
+        "mobile_gutter": 16,
+        "tile_color": "#F0EAE1",
+        "tile_ink": "#4A3C32",
+        "active_bg": "#542747",
+        "active_ink": "#fcfcfa",
+        "desktop_compact_nav": true
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "filters": {
+          "type": "filters",
+          "static": true,
+          "settings": {
+            "enable_filtering": true,
+            "filter_style": "vertical",
+            "filter_width": "centered",
+            "text_label_case": "default",
+            "show_swatch_label": false,
+            "show_filter_label": false,
+            "enable_sorting": true,
+            "enable_grid_density": true,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "facets_margin_bottom": 8,
+            "facets_margin_right": 20
+          },
+          "blocks": {}
+        },
+        "product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 0,
+            "inherit_color_scheme": false,
+            "color_scheme": "scheme-1",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 10,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "card-gallery": {
+              "type": "_product-card-gallery",
+              "settings": {
+                "image_ratio": "square",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "group": {
+              "type": "_product-card-group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 4,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "padding-block-start": 24,
+                "padding-block-end": 24,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24
+              },
+              "blocks": {
+                "product_title_NzQUxN": {
+                  "type": "product-title",
+                  "name": "t:names.product_title",
+                  "settings": {
+                    "split_name": true,
+                    "show_moment": true,
+                    "show_brand": true,
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "price": {
+                  "type": "price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "paragraph",
+                    "width": "fit-content",
+                    "alignment": "center",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "color": "var(--color-foreground)",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "swatches_4339Te": {
+                  "type": "swatches",
+                  "name": "t:names.swatches",
+                  "settings": {
+                    "product_swatches_alignment": "flex-start",
+                    "product_swatches_alignment_mobile": "flex-start",
+                    "hide_padding": false,
+                    "product_swatches_padding_top": 4,
+                    "product_swatches_padding_bottom": 0,
+                    "product_swatches_padding_left": 0,
+                    "product_swatches_padding_right": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "product_title_NzQUxN",
+                "price",
+                "swatches_4339Te"
+              ]
+            }
+          },
+          "block_order": [
+            "card-gallery",
+            "group"
+          ]
+        }
+      },
+      "settings": {
+        "layout_type": "grid",
+        "product_card_size": "medium",
+        "mobile_product_card_size": "small",
+        "enable_infinite_scroll": false,
+        "products_per_page": 24,
+        "home_products_per_page": 48,
+        "product_grid_width": "centered",
+        "full_width_on_mobile": false,
+        "columns_gap_horizontal": 16,
+        "columns_gap_vertical": 16,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0,
+        "color_scheme": "",
+        "padding-block-start": 32,
+        "padding-block-end": 32,
+        "home_results_title": "Shop all home fragrances",
+        "home_mobile_padding_top": 12,
+        "home_mobile_padding_bottom": 32,
+        "home_mobile_results": "All products",
+        "home_mobile_results_ar": "جميع المنتجات",
+        "home_results_title_ar": "التشكيلة الكاملة",
+        "home_show_count": true,
+        "home_clear": "View all products",
+        "home_clear_ar": "عرض جميع المنتجات",
+        "home_desktop_padding_top": 12
+      }
+    }
+  },
+  "order": [
+    "section",
+    "section_RHh3pA",
+    "brand_slideshow",
+    "home_occasions",
+    "main"
+  ]
+}

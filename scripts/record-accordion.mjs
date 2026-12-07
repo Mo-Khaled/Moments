@@ -3,7 +3,7 @@
 // Judge.me downloads and which layout shifts happen. Two page loads. usage: node scripts/record-accordion.mjs [theme id]
 import { chromium, devices } from 'playwright-core';
 import fs from 'node:fs';
-const THEME = process.argv[2] || '162401091775';
+const THEME = process.argv[2] || '162986098879';
 const OUT = 'Claude outputs/step1/gif';
 const b = await chromium.launch({ channel: 'chrome', headless: true });
 for (const [name, query] of [['before', ''], ['after', `&preview_theme_id=${THEME}`]]) {

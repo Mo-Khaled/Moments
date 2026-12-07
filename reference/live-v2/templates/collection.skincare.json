@@ -1,0 +1,340 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "moment_header": {
+      "type": "moments-self-care-moments",
+      "settings": {
+        "show": true,
+        "heading": "Shop by routine",
+        "heading_ar": "تسوّق حسب الروتين",
+        "all_label": "Shop all skincare",
+        "all_label_ar": "تسوّق جميع المنتجات",
+        "eyebrow": "Self-Care Moments",
+        "eyebrow_ar": "لحظات العناية بالنفس",
+        "hero_title": "A moment for your skin.",
+        "hero_title_ar": "لحظة لبشرتك",
+        "hero_text": "Find the right care for your daily skincare routine.",
+        "hero_text_ar": "اكتشف العناية المناسبة لبشرتك في كل خطوة من روتينك.",
+        "header_height": 180,
+        "mobile_height": 120,
+        "show_categories": true,
+        "show_occasions": false,
+        "show_all": true,
+        "tile_color": "#efe9cf",
+        "tile_ink": "#542747",
+        "tile_height": 110,
+        "tile_mobile": 80,
+        "desktop_align": "start",
+        "mobile_align": "center",
+        "section_gap": 8,
+        "icon_size": 30,
+        "icon_mobile": 26,
+        "top_space": 12,
+        "bottom_space": 4,
+        "active_bg": "#542747",
+        "active_ink": "#fcfcfa",
+        "desktop_content_width": 960,
+        "occasion_mobile_height": 88,
+        "occasion_desktop_height": 96,
+        "desktop_layout": "split",
+        "desktop_image_share": 60,
+        "desktop_split_height": 260,
+        "desktop_column_gap": 24,
+        "desktop_full_width": true,
+        "desktop_gutter": 32,
+        "desktop_nav_height": 84,
+        "category_heading": "Shop by category",
+        "category_heading_ar": "تسوّق حسب النوع",
+        "mobile_gutter": 16,
+        "mobile_title_size": 24,
+        "mobile_group_gap": 14,
+        "mobile_category_heading": true,
+        "mobile_occasion_subtitle": true
+      },
+      "blocks": {
+        "cleanser": {
+          "type": "category",
+          "settings": {
+            "title": "Cleanser",
+            "title_ar": "غسول",
+            "kind": "custom",
+            "enabled": true
+          }
+        },
+        "toner": {
+          "type": "category",
+          "settings": {
+            "title": "Toner",
+            "title_ar": "تونر",
+            "kind": "custom",
+            "enabled": true
+          }
+        },
+        "serum": {
+          "type": "category",
+          "settings": {
+            "title": "Serum",
+            "title_ar": "سيروم",
+            "kind": "custom",
+            "enabled": true
+          }
+        },
+        "essence": {
+          "type": "category",
+          "settings": {
+            "title": "Essence",
+            "title_ar": "إيسنس",
+            "kind": "custom",
+            "enabled": true
+          }
+        },
+        "moisturizer": {
+          "type": "category",
+          "settings": {
+            "title": "Moisturizer",
+            "title_ar": "مرطب",
+            "kind": "custom",
+            "enabled": true
+          }
+        },
+        "sunscreen": {
+          "type": "category",
+          "settings": {
+            "title": "Sunscreen",
+            "title_ar": "واقي شمس",
+            "kind": "custom",
+            "enabled": true
+          }
+        }
+      },
+      "block_order": [
+        "cleanser",
+        "toner",
+        "serum",
+        "essence",
+        "moisturizer",
+        "sunscreen"
+      ],
+      "disabled": true
+    },
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "filters": {
+          "type": "filters",
+          "static": true,
+          "settings": {
+            "enable_filtering": false,
+            "filter_style": "horizontal",
+            "filter_width": "centered",
+            "text_label_case": "default",
+            "show_swatch_label": false,
+            "show_filter_label": false,
+            "enable_sorting": false,
+            "enable_grid_density": false,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "facets_margin_bottom": 8,
+            "facets_margin_right": 20
+          },
+          "blocks": {}
+        },
+        "product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 0,
+            "inherit_color_scheme": false,
+            "color_scheme": "scheme-1",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 10,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "card-gallery": {
+              "type": "_product-card-gallery",
+              "settings": {
+                "image_ratio": "square",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "group": {
+              "type": "_product-card-group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 4,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "padding-block-start": 10,
+                "padding-block-end": 10,
+                "padding-inline-start": 8,
+                "padding-inline-end": 8
+              },
+              "blocks": {
+                "product_title_NzQUxN": {
+                  "type": "product-title",
+                  "name": "t:names.product_title",
+                  "settings": {
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "price": {
+                  "type": "price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "paragraph",
+                    "width": "fit-content",
+                    "alignment": "center",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "color": "var(--color-foreground)",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "swatches_4339Te": {
+                  "type": "swatches",
+                  "name": "t:names.swatches",
+                  "settings": {
+                    "product_swatches_alignment": "flex-start",
+                    "product_swatches_alignment_mobile": "flex-start",
+                    "hide_padding": false,
+                    "product_swatches_padding_top": 4,
+                    "product_swatches_padding_bottom": 0,
+                    "product_swatches_padding_left": 0,
+                    "product_swatches_padding_right": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "product_title_NzQUxN",
+                "price",
+                "swatches_4339Te"
+              ]
+            }
+          },
+          "block_order": [
+            "card-gallery",
+            "group"
+          ]
+        }
+      },
+      "settings": {
+        "layout_type": "grid",
+        "product_card_size": "medium",
+        "mobile_product_card_size": "small",
+        "enable_infinite_scroll": false,
+        "products_per_page": 36,
+        "home_products_per_page": 48,
+        "product_grid_width": "centered",
+        "full_width_on_mobile": false,
+        "columns_gap_horizontal": 16,
+        "columns_gap_vertical": 16,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0,
+        "color_scheme": "",
+        "padding-block-start": 12,
+        "padding-block-end": 32,
+        "home_results_title": "Shop all skincare",
+        "home_results_title_ar": "جميع منتجات العناية بالبشرة",
+        "home_show_count": true,
+        "home_clear": "View all products",
+        "home_clear_ar": "عرض جميع المنتجات"
+      }
+    },
+    "cro_recent": {
+      "type": "moments-recently-viewed",
+      "settings": {}
+    },
+    "skin_discovery": {
+      "type": "moments-skincare-discovery",
+      "settings": {
+        "color_scheme": "scheme-1"
+      },
+      "disabled": true
+    }
+  },
+  "order": [
+    "moment_header",
+    "main",
+    "skin_discovery",
+    "cro_recent"
+  ]
+}

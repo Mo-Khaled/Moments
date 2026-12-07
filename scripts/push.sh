@@ -1,22 +1,39 @@
 #!/usr/bin/env bash
-# Pushes SPECIFIC files to the LIVE theme (environment "live" in shopify.theme.toml, #161651720383). Owner approved live edits
-# on 2026-10-26 under the live-safety rules (docs/decisions-log.md). A whole-theme push is refused: --only is required.
-# Refuses when the store's published theme is not the theme in shopify.theme.toml (on 2026-11-06 a different theme had been
-# published and a push meant for #161294745791 went to #161651720383): update the toml after checking, then push.
-#   scripts/push.sh --only sections/hero.liquid --only locales/en.default.json
+# Pushes SPECIFIC files to the unpublished work copy of V2 (environment "work" in shopify.theme.toml), never to the live
+# theme: scripts/theme-guard.sh refuses the published theme (owner rule 2026-12-05). --only is required.
+# Refuses when the work copy's file is no longer the repo's version at <base> (default HEAD): it was changed in the theme
+# editor or by someone else, or the repo is behind. Pull it, merge, commit, then push. JSON files are compared as data.
+#   bash scripts/push.sh --only sections/hero.liquid --only locales/en.default.json
+#   bash scripts/push.sh --base <commit> --only <file> ...
 set -e
 cd "$(dirname "$0")/.."
-case " $* " in *" --only "*|*" -o "*) ;; *) echo "refusing: pass --only <file> (never push the whole live theme)"; exit 1;; esac
-expected=$(sed -n '/^\[environments.live\]/,/^\[/{s/^theme = "\([0-9]*\)"/\1/p}' shopify.theme.toml)
-published=$(shopify theme list --store dezrva-2z.myshopify.com --role live --json | grep -o '"id": *[0-9]*' | grep -o '[0-9]*' | head -1)
-if [ -z "$published" ] || [ "$published" != "$expected" ]; then
-  echo "refusing: the published theme is #${published:-unknown}, shopify.theme.toml names #$expected"
-  exit 1
-fi
-# Template JSON, section group JSON and settings_data.json hold theme-editor work (app embeds such as Judge.me and
-# Wishlist Guru live in settings_data.json). They go live only through push-commit.sh, which refuses when the live copy
-# differs from the commit's parent: pull the live copy, merge, commit, then push that commit (owner 2026-11-28).
-case " $* " in *config/settings_data.json*|*templates/*.json*|*sections/*.json*)
-  echo "refusing: JSON theme files go live only through scripts/push-commit.sh (pull and merge the live copy first)"; exit 1;; esac
+STORE=dezrva-2z.myshopify.com
+base=HEAD
+if [ "$1" = "--base" ]; then base=$2; shift 2; fi
+case " $* " in *" --only "*) ;; *) echo "refusing: pass --only <file> (never push a whole theme)"; exit 1;; esac
+THEME=$(bash scripts/theme-guard.sh) || exit 1
+files=(); prev=""; for a in "$@"; do [ "$prev" = "--only" ] && files+=("$a"); prev=$a; done
+TMP=$(mktemp -d)
+shopify theme pull --store "$STORE" --theme "$THEME" --path "$(cygpath -w "$TMP")" --nodelete "$@" >/dev/null 2>&1
+BASE=$base TMPD="$(cygpath -w "$TMP")" python - "${files[@]}" <<'PY'
+import json, os, re, subprocess, sys
+bad = []
+strip = lambda t: re.sub(r'^\s*/\*.*?\*/', '', t.replace('\r\n', '\n'), flags=re.S).strip()
+for f in sys.argv[1:]:
+    old = subprocess.run(['git', 'show', f"{os.environ['BASE']}:{f}"], capture_output=True)
+    path = os.path.join(os.environ['TMPD'], f)
+    if old.returncode:
+        if os.path.exists(path): bad.append(f + ' (the copy has it, the repo does not)')
+        continue
+    if not os.path.exists(path): bad.append(f + ' (missing on the copy)'); continue
+    a, b = old.stdout.decode('utf-8'), open(path, encoding='utf-8').read()
+    try:
+        same = json.loads(strip(a)) == json.loads(strip(b)) if f.endswith('.json') else a.replace('\r\n', '\n').rstrip() == b.replace('\r\n', '\n').rstrip()
+    except ValueError:
+        same = False
+    if not same: bad.append(f)
+if bad:
+    sys.exit('refusing: the work copy differs from the repo, nothing pushed: ' + ', '.join(bad))
+PY
 bash scripts/check-traces.sh
-shopify theme push -e live --path . --theme "$expected" --allow-live "$@"
+shopify theme push --store "$STORE" --theme "$THEME" --nodelete "$@" 2>&1 | grep -iE "success|error|warning|pushed" | head -8

@@ -1,0 +1,17 @@
+{%- liquid
+  assign currency = cart.currency.iso_code | default: shop.currency
+  if currency == 'EGP'
+    assign amount = cents | money_without_currency
+    assign remainder = cents | modulo: 100
+    if remainder == 0
+      assign amount = amount | remove: '.00'
+    endif
+    if request.locale.iso_code == 'ar'
+      echo amount | remove: ',' | append: ' ج.م'
+    else
+      echo amount | prepend: 'EGP '
+    endif
+  else
+    echo cents | money_with_currency
+  endif
+-%}

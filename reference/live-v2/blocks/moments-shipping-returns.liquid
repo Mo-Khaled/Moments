@@ -1,0 +1,21 @@
+{%- doc -%}
+  The product page "Shipping & Returns" text, from the translations (both languages live in the theme, so a change here changes
+  Arabic and English together). Used by the product templates' accordion row.
+{%- enddoc -%}
+
+{%- capture days_min -%}{%- render 'moments-delivery-days', part: 'min' -%}{%- endcapture -%}
+{%- capture days_max -%}{%- render 'moments-delivery-days', part: 'max' -%}{%- endcapture -%}
+
+<div class="rte moments-shipping" {{ block.shopify_attributes }}>
+  <p>{{ 'moments_shipping.delivery_range_html' | t: min: days_min, max: days_max }}</p>
+  <p>{{ 'moments_shipping.returns_html' | t }}</p>
+</div>
+
+{% schema %}
+{
+  "name": "Moments shipping text",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Moments shipping text" }]
+}
+{% endschema %}

@@ -1,16 +1,14 @@
 #!/usr/bin/env bash
-# One prepared live push (run only after the owner's yes): pushes the files that were saved from live when it was
-# prepared, as they are in the given commit. Refuses when the published theme is not the one in shopify.theme.toml, or
-# when a live file is no longer the saved copy (JSON files are compared as data: the theme editor rewrites them).
+# One prepared push to the unpublished work copy of V2 (never the live theme: scripts/theme-guard.sh, owner rule
+# 2026-12-05): pushes the files that were saved from the copy when it was prepared, as they are in the given commit.
+# Refuses when a file on the copy is no longer the saved copy (JSON files are compared as data: the theme editor rewrites them).
 #   bash scripts/push-set.sh <commit> <saved-live-folder>              push
 #   bash scripts/push-set.sh <commit> <saved-live-folder> --rollback   put the saved files back (live must equal <commit>)
 set -e
 cd "$(dirname "$0")/.."
 commit=$1; saved=$2
 files=$(cd "$saved" && find . -type f | sed 's#^\./##' | sort)
-expected=$(sed -n '/^\[environments.live\]/,/^\[/{s/^theme = "\([0-9]*\)"/\1/p}' shopify.theme.toml)
-published=$(shopify theme list --store dezrva-2z.myshopify.com --role live --json | grep -o '"id": *[0-9]*' | grep -o '[0-9]*' | head -1)
-[ "$published" = "$expected" ] || { echo "refusing: published #$published, toml #$expected"; exit 1; }
+expected=$(bash scripts/theme-guard.sh) || exit 1   # the unpublished work copy; never the live theme
 L=$(mktemp -d); T=$(mktemp -d); only=""
 for f in $files; do only="$only --only $f"; mkdir -p "$T/$(dirname "$f")"; done
 shopify theme pull --store dezrva-2z.myshopify.com --theme "$expected" --path "$L" $only >/dev/null 2>&1
@@ -38,5 +36,5 @@ for f in sys.argv[1:]:
         sys.exit(f'refusing: live {f} is not the expected version')
     open(os.path.join(env['OUT'], f), 'wb').write(read('SAVED', f) if back else committed(f))
 PY
-shopify theme push --store dezrva-2z.myshopify.com --path "$T" --theme "$expected" --allow-live --nodelete $only 2>&1 | grep -iE "success|error" | head -3
+shopify theme push --store dezrva-2z.myshopify.com --path "$T" --theme "$expected" --nodelete $only 2>&1 | grep -iE "success|error" | head -3
 echo "done: $(echo $files | wc -w) files"

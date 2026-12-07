@@ -1,0 +1,458 @@
+[
+ {
+  "type": "SHOP_POLICY",
+  "id": "gid://shopify/ShopPolicy/45645234367",
+  "key": "body",
+  "lang": "en",
+  "found": [
+   "+20 10 42517296"
+  ]
+ },
+ {
+  "type": "SHOP_POLICY",
+  "id": "gid://shopify/ShopPolicy/45645234367",
+  "key": "body",
+  "lang": "ar",
+  "found": [
+   "+20 10 42517296"
+  ]
+ },
+ {
+  "type": "SHOP_POLICY",
+  "id": "gid://shopify/ShopPolicy/45646020799",
+  "key": "body",
+  "lang": "en",
+  "found": [
+   "+20 10 42517296"
+  ]
+ },
+ {
+  "type": "SHOP_POLICY",
+  "id": "gid://shopify/ShopPolicy/45646020799",
+  "key": "body",
+  "lang": "ar",
+  "found": [
+   "+20 10 42517296"
+  ]
+ },
+ {
+  "type": "METAFIELD",
+  "id": "gid://shopify/Metafield/191247692988607",
+  "key": "value",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386433454271",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386433781951",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386434830527",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386436993215",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386437419199",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386439614655",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386439647423",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386439647423",
+  "key": "meta_title",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386439712959",
+  "key": "meta_title",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386439778495",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386439909567",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386440040639",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386441253055",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386441777343",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386442367167",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386442563775",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448429247",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386448920767",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386449182911",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386450723007",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386452459711",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386452885695",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386453180607",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386453606591",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386454458559",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386457440447",
+  "key": "meta_description",
+  "lang": "en",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386457440447",
+  "key": "meta_description",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386457702591",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386459078847",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386459144383",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386459406527",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386460160191",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386460618943",
+  "key": "meta_description",
+  "lang": "en",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386460618943",
+  "key": "body_html",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PRODUCT",
+  "id": "gid://shopify/Product/15386460618943",
+  "key": "meta_description",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "ONLINE_STORE_THEME",
+  "id": "gid://shopify/OnlineStoreTheme/162968961215",
+  "key": "section.collection.for-her.json.section_iTA9in.group_cYcw63__text_8BXJQm.text:2gh15x689n3n4",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "ONLINE_STORE_THEME",
+  "id": "gid://shopify/OnlineStoreTheme/162968961215",
+  "key": "section.page.for-women-2.json.section_bcfJgn.group_hBBEr4__text_DypRzj.text:1qbx1uai3kkfq",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "ONLINE_STORE_THEME_JSON_TEMPLATE",
+  "id": "gid://shopify/OnlineStoreThemeJsonTemplate/collection?theme_id=162968961215",
+  "key": "section.collection.for-her.json.section_iTA9in.group_cYcw63__text_8BXJQm.text:2gh15x689n3n4",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "ONLINE_STORE_THEME_JSON_TEMPLATE",
+  "id": "gid://shopify/OnlineStoreThemeJsonTemplate/collection.for-her?theme_id=162968961215",
+  "key": "section.collection.for-her.json.section_iTA9in.group_cYcw63__text_8BXJQm.text:2gh15x689n3n4",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "ONLINE_STORE_THEME_JSON_TEMPLATE",
+  "id": "gid://shopify/OnlineStoreThemeJsonTemplate/page?theme_id=162968961215",
+  "key": "section.page.for-women-2.json.section_bcfJgn.group_hBBEr4__text_DypRzj.text:1qbx1uai3kkfq",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "ONLINE_STORE_THEME_JSON_TEMPLATE",
+  "id": "gid://shopify/OnlineStoreThemeJsonTemplate/page.for-women-2?theme_id=162968961215",
+  "key": "section.page.for-women-2.json.section_bcfJgn.group_hBBEr4__text_DypRzj.text:1qbx1uai3kkfq",
+  "lang": "ar",
+  "found": [
+   "خالد"
+  ]
+ },
+ {
+  "type": "PAYMENT_GATEWAY",
+  "id": "gid://shopify/PaymentGateway/112264708287",
+  "key": "message",
+  "lang": "en",
+  "found": [
+   "01151694394"
+  ]
+ },
+ {
+  "type": "PAYMENT_GATEWAY",
+  "id": "gid://shopify/PaymentGateway/112264708287",
+  "key": "before_payment_instructions",
+  "lang": "en",
+  "found": [
+   "01151694394"
+  ]
+ },
+ {
+  "type": "SHOP_FIELD",
+  "id": "shop",
+  "key": "contactEmail",
+  "lang": "-",
+  "found": [],
+  "value": "moments.tunnel@gmail.com"
+ },
+ {
+  "type": "SHOP_FIELD",
+  "id": "shop",
+  "key": "email",
+  "lang": "-",
+  "found": [],
+  "value": "<hidden>"
+ },
+ {
+  "type": "SHOP_FIELD",
+  "id": "shop",
+  "key": "billingAddress.phone",
+  "lang": "-",
+  "found": [],
+  "value": ""
+ }
+]

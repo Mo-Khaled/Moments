@@ -1,0 +1,617 @@
+{%- doc -%}
+  Mobile shopping drawer: direct categories, collapsible shopping groups and compact moments. Preserves the existing search handoff, utility bar and drawer controls.
+  @param {object} linklist - The header menu link list.
+{%- enddoc -%}
+
+{%- liquid
+  assign step = 0
+-%}
+
+<div class="mm">
+  <div class="mm__head mm-reveal" style="--i: 0;">
+    <a class="mm__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">{% render 'moments-logo' %}</a>
+    <button class="mm__close" type="button" aria-label="{{ 'actions.close' | t }}" on:click="/close">
+      <span class="svg-wrapper" aria-hidden="true">{{- 'icon-close.svg' | inline_asset_content -}}</span>
+    </button>
+  </div>
+
+  <div class="mm__scroll" data-mm-scroll>
+    <button class="mm__search mm-reveal" type="button" data-mm-search style="--i: 1;">
+      <span>{{ 'mobile_menu.search' | t }}</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    </button>
+    {% assign ar = false %}{% if request.locale.iso_code == 'ar' %}{% assign ar = true %}{% endif %}
+    {% assign all_links = linklist.links %}
+    {% assign perfume_url = collections['bundle-perfumes'].url %}
+    <nav class="mm-shop" aria-label="{% if ar %}تسوّق{% else %}Shop{% endif %}">
+      <div class="mm-shop__quick">
+        {% if collections['best-sellers'] != blank %}<a href="{{ collections['best-sellers'].url }}">{% if ar %}الأكثر مبيعًا{% else %}Best Sellers{% endif %}</a>{% endif %}
+        {% if collections['new-arrivals'] != blank %}<a href="{{ collections['new-arrivals'].url }}">{% if ar %}وصل حديثًا{% else %}New Arrivals{% endif %}</a>{% endif %}
+        {% if collections['special-offers'] != blank %}<a class="mm-shop__offer" href="{{ collections['special-offers'].url }}">{% if ar %}العروض{% else %}Offers{% endif %}</a>{% else %}<span class="mm-shop__offer" aria-disabled="true">{% if ar %}العروض{% else %}Offers{% endif %}<small>{% if ar %}قريبًا{% else %}Soon{% endif %}</small></span>{% endif %}
+      </div>
+      <section class="mm-shop__group mm-shop__group--categories">
+<h2 class="mm-shop__heading">{% if ar %}الفئات{% else %}Categories{% endif %}</h2><ul class="mm-shop__items mm-shop__items--categories">
+        {% if perfume_url != blank %}<li class="mm-shop__primary"><a href="{{ perfume_url }}">{% if ar %}عطور{% else %}Perfumes{% endif %}</a></li>{% endif %}
+        {%- assign category_handles = 'self-care-moment,insence,air-fresheners-1,gift-moment' | split: ',' -%}
+        {%- assign category_en = 'Skin Care|Bukhoor|Air Fresheners|Gifts' | split: '|' -%}
+        {%- assign category_ar = 'سكين كير|بخور|معطرات الجو|الهدايا' | split: '|' -%}
+        {%- for handle in category_handles -%}
+          {%- if collections[handle] != blank -%}<li><a href="{{ collections[handle].url }}">{% if ar %}{{ category_ar[forloop.index0] }}{% else %}{{ category_en[forloop.index0] }}{% endif %}</a></li>{%- endif -%}
+        {%- endfor -%}
+      </ul>
+</section>
+      <section class="mm-shop__group">
+<button type="button" class="mm-shop__toggle" aria-expanded="false" aria-controls="mm-shop-fragrances" data-mm-shop-toggle><span>{% if ar %}العطور{% else %}Fragrances{% endif %}</span><span class="mm-expand-mark" aria-hidden="true"></span></button><ul class="mm-shop__items" id="mm-shop-fragrances" hidden>
+        {%- assign fragrance_handles = 'for-him,for-her,scent-amber-oriental,strong-projection,intoxicating,scent-citrus,limited-editions' | split: ',' -%}
+        {%- assign fragrance_en = 'For Him|For Her|Oriental|Strong Projection|Intoxicating|Citrus|Limited Editions' | split: '|' -%}
+        {%- assign fragrance_ar = 'رجالي|حريمي|شرقي|فواح|مُسكر|حمضيات|إصدارات خاصة ومحدودة' | split: '|' -%}
+        {%- for handle in fragrance_handles -%}
+          {%- assign destination = collections[handle].url -%}
+          <li{% if forloop.last %} class="mm-shop__limited"{% endif %}>
+            {%- if destination != blank -%}
+              <a href="{{ destination }}">{% if ar %}{{ fragrance_ar[forloop.index0] }}{% else %}{{ fragrance_en[forloop.index0] }}{% endif %}</a>
+            {%- else -%}
+              <span class="mm-shop__unavailable" aria-disabled="true">{% if ar %}{{ fragrance_ar[forloop.index0] }}{% else %}{{ fragrance_en[forloop.index0] }}{% endif %}<small>{% if ar %}قريبًا{% else %}Soon{% endif %}</small></span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+</section>
+          {%- for item in all_links -%}
+            {%- assign item_key = item.url | split: '?' | first | split: '/' | last | downcase -%}
+            {%- if item_key == 'brands' -%}
+              <div class="mm-shop__group"><a class="mm-shop__toggle mm-shop__direct" href="{{ item.url }}">{% if ar %}البراندات{% else %}Brands{% endif %}</a></div>
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+      <section class="mm-shop__group">
+<button type="button" class="mm-shop__toggle" aria-expanded="false" aria-controls="mm-shop-highlights" data-mm-shop-toggle><span>{% if ar %}الرائج والعروض{% else %}Trending &amp; Offers{% endif %}</span><span class="mm-expand-mark" aria-hidden="true"></span></button><ul class="mm-shop__items" id="mm-shop-highlights" hidden>
+        {% assign deal_handles = 'special-offers,trending-now,exclusive-deals,back-in-stock,discovery-sets' | split: ',' %}
+        {% assign deal_en = 'Offers|Trending Now|Exclusive Deals|Back in Stock|Discovery Sets' | split: '|' %}
+        {% assign deal_ar = 'العروض|الأكثر رواجًا|عروض حصرية|متوفر من جديد|مجموعات التجربة' | split: '|' %}
+        {% for h in deal_handles %}
+          {% if collections[h] != blank %}<li><a href="{{ collections[h].url }}">{% if ar %}{{ deal_ar[forloop.index0] }}{% else %}{{ deal_en[forloop.index0] }}{% endif %}</a></li>
+          {% else %}<li><span class="mm-shop__unavailable" aria-disabled="true">{% if ar %}{{ deal_ar[forloop.index0] }}{% else %}{{ deal_en[forloop.index0] }}{% endif %}<small>{% if ar %}قريبًا{% else %}Soon{% endif %}</small></span></li>{% endif %}
+        {% endfor %}
+        <li><a href="{{ routes.all_products_collection_url }}/gift-set">{% if ar %}أطقم هدايا{% else %}Gift Sets{% endif %}</a></li>
+
+        <li><a href="{{ routes.all_products_collection_url }}">{% if ar %}كل المنتجات{% else %}All Products{% endif %}</a></li>
+      </ul>
+</section>
+      {% if perfume_url != blank %}<section class="mm-shop__group">
+<button type="button" class="mm-shop__toggle" aria-expanded="false" aria-controls="mm-shop-price" data-mm-shop-toggle><span>{% if ar %}تسوّق حسب السعر{% else %}Shop by Price{% endif %}</span><span class="mm-expand-mark" aria-hidden="true"></span></button><ul class="mm-shop__items" id="mm-shop-price" hidden>
+        {%- assign limits = '1000,2000,3000' | split: ',' -%}
+        {%- assign labels = '1,000|2,000|3,000' | split: '|' -%}
+        {%- assign arabic_labels = '١٬٠٠٠|٢٬٠٠٠|٣٬٠٠٠' | split: '|' -%}
+        {%- for limit in limits -%}
+          <li><a href="{{ perfume_url }}?filter.v.price.lte={{ limit }}">{% if ar %}حتى {{ arabic_labels[forloop.index0] }} جنيه{% else %}Under EGP {{ labels[forloop.index0] }}{% endif %}</a></li>
+        {%- endfor -%}
+        <li><a href="{{ perfume_url }}?filter.v.price.gte=3000">{% if ar %}ميزانية مفتوحة (٣٬٠٠٠+){% else %}Open Budget (EGP 3,000+){% endif %}</a></li>
+      </ul>
+</section>{% endif %}
+      <section class="mm-shop__group mm-shop__group--moments">
+<button type="button" class="mm-shop__toggle" aria-expanded="false" aria-controls="mm-shop-moments" data-mm-shop-toggle><span>✦ {% if ar %}تسوّق حسب اللحظة{% else %}Shop by Moment{% endif %}</span><span class="mm-expand-mark" aria-hidden="true"></span></button>
+<ul class="mm-shop__items" id="mm-shop-moments" hidden>
+{% assign moment_handles = 'night-moment,love-moment,winter-moment,self-care-moment,fresh-moment,home-and-ambiance,luxury-moment,gift-moment' | split: ',' %}
+{% assign moment_en = 'Night Moments|Love Moments|Winter Moments|Skin Care|Fresh Moments|Home Moments|Luxury Moments|Gift Moments' | split: '|' %}
+{% assign moment_ar = 'ليالي السهر|لحظات الحب|لحظات شتوية|لحظة لبشرتك|لحظة انتعاش|لحظات للبيت|لحظة فخامة|لحظات تهادي' | split: '|' %}
+{% for h in moment_handles %}{% if collections[h] != blank %}<li><a href="{{ collections[h].url }}">{% if ar %}{{ moment_ar[forloop.index0] }}{% else %}{{ moment_en[forloop.index0] }}{% endif %}</a></li>{% endif %}{% endfor %}
+</ul></section>
+    </nav>
+
+    {%- liquid
+      assign about_pairs = 'moments_page_about|about_menu.about_us,moments_page_refer|about_menu.refer,moments_page_contact|about_menu.contact,moments_page_faq|about_menu.faq' | split: ','
+      assign has_about = false
+      for pair in about_pairs
+        assign parts = pair | split: '|'
+        if settings[parts[0]] != blank
+          assign has_about = true
+        endif
+      endfor
+    -%}
+    <nav class="mm__links" aria-label="{{ 'mobile_menu.more' | t }}">
+      <section class="mm__group mm__group--direct">
+        <ul role="list">
+
+          {%- if pages['notes'] != blank -%}
+            <li><a class="mm-link" href="{{ pages['notes'].url }}"{% if request.path contains '/pages/notes' %} aria-current="page"{% endif %}>{{ 'notes_nav.label' | t }}</a></li>
+          {%- endif -%}
+          {%- if settings.moments_page_bundle != blank -%}
+            <li><a class="mm-link mm-link--accent" href="{{ settings.moments_page_bundle.url }}">{% if ar %}{{ 'bundle.nav' | t }}{% else %}Make a Bundle{% endif %}</a></li>
+          {%- endif -%}
+        </ul>
+      </section>
+
+      {%- if has_about -%}
+        <section class="mm__group mm__group--about">
+          <ul role="list">
+              <li class="mm-reveal" style="--i: {{ step | plus: 6 }};">
+                <button class="mm-link mm-acc" type="button" aria-expanded="false" aria-controls="mm-about" data-mm-acc>
+                  <span>{{ 'mobile_menu.about' | t }}</span>
+                  <span class="mm-expand-mark" aria-hidden="true"></span>
+                </button>
+                <div class="mm-panel" id="mm-about" data-mm-panel>
+                  <ul role="list">
+                    {%- for pair in about_pairs -%}
+                      {%- assign parts = pair | split: '|' -%}
+                      {%- assign page_setting = settings[parts[0]] -%}
+                      {%- if page_setting != blank -%}
+                        <li><a class="mm-sublink" href="{{ page_setting.url }}">{{ parts[1] | t }}</a></li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              </li>
+          </ul>
+        </section>
+      {%- endif -%}
+    </nav>
+  </div>
+
+  <div class="mm__bar">
+    {%- comment -%} the free-shipping line was removed from the menu (owner 2026-11-23: out of place; it is in the ticker) {%- endcomment -%}
+    <div class="mm__bar-row">
+      <a class="mm__util" href="{{ routes.account_url }}">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>
+        <span>{{ 'mobile_menu.account' | t }}</span>
+      </a>
+      <a class="mm__util" href="{{ routes.cart_url }}">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h13l-1 11h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
+        <span>{{ 'mobile_menu.cart' | t }}</span>
+        <span class="mm__count" data-mm-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+      {%- if localization.available_languages.size > 1 -%}
+        {%- form 'localization', id: 'MobileMenuLangForm', class: 'mm__lang', return_to: request.path -%}
+          {%- if request.locale.iso_code == 'ar' -%}
+            <span class="mm__lang-current" lang="ar">ع</span><span class="mm__lang-sep" aria-hidden="true">|</span>
+            <button class="mm__lang-switch" type="submit" name="language_code" value="en" lang="en" aria-label="{{ 'accessibility.switch_to_english' | t }}">EN</button>
+          {%- else -%}
+            <span class="mm__lang-current" lang="en">EN</span><span class="mm__lang-sep" aria-hidden="true">|</span>
+            <button class="mm__lang-switch" type="submit" name="language_code" value="ar" lang="ar" aria-label="{{ 'accessibility.switch_to_arabic' | t }}">ع</button>
+          {%- endif -%}
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    if (!root || root.dataset.mmReady) return;
+    root.dataset.mmReady = 'true';
+    const sheet = root.closest('.menu-drawer');
+    const details = root.closest('details');
+    const closeBtn = root.querySelector('.mm__close');
+    const acc = root.querySelector('[data-mm-acc]');
+    const panel = root.querySelector('[data-mm-panel]');
+    const scroller = root.querySelector('[data-mm-scroll]');
+    const shopToggles = [...root.querySelectorAll('[data-mm-shop-toggle]')];
+    const setShop = (button, open) => {
+      const target = root.querySelector('#' + button.getAttribute('aria-controls'));
+      if (!target) return;
+      button.setAttribute('aria-expanded', String(open));
+      target.hidden = !open;
+    };
+    shopToggles.forEach(button => button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      shopToggles.forEach(other => setShop(other, other === button && open));
+    }));
+    const behind = () => [document.getElementById('MainContent'), ...document.querySelectorAll('.shopify-section-group-footer-group')].filter(Boolean);
+
+    // the page behind is inert while the menu is open (screen readers and keyboard stay in the sheet)
+    const sync = () => {
+      const open = details.classList.contains('menu-open');
+      behind().forEach((el) => { if (open) { el.setAttribute('inert', ''); } else { el.removeAttribute('inert'); } });
+      if (open) {
+        fetch('{{ routes.cart_url }}.js').then((r) => r.json()).then((c) => setCount(c.item_count)).catch(() => {});
+      } else {
+        shopToggles.forEach(button => setShop(button, false));
+        if (acc && acc.getAttribute('aria-expanded') === 'true') { setAcc(false); panel.inert = true; }
+        // focus goes back to the menu button when the sheet closes (the theme's trap does not always restore it)
+        const summary = details.querySelector('summary');
+        requestAnimationFrame(() => { const a = document.activeElement; if (summary && (!a || a === document.body || sheet.contains(a))) summary.focus({ preventScroll: true }); });
+      }
+    };
+    new MutationObserver(sync).observe(details, { attributes: true, attributeFilter: ['class', 'open'] });
+
+    const countEl = root.querySelector('[data-mm-count]');
+    const setCount = (n) => { if (!countEl) return; countEl.textContent = n; countEl.hidden = !n; };
+    document.addEventListener('cart:update', (e) => { const n = e.detail && e.detail.resource && e.detail.resource.item_count; if (typeof n === 'number') setCount(n); });
+
+    // About accordion: the panel animates its height (grid rows 0fr to 1fr) and is never clipped: it scrolls into view when it opens
+    const setAcc = (open) => {
+      acc.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('is-open', open);
+      // once the panel has finished growing, scroll so its last link sits above the bottom bar (the transition end is reliable across browsers)
+      if (open) {
+        const toEnd = () => scroller.scrollTo({ top: scroller.scrollHeight - scroller.clientHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        const onEnd = (e) => { if (e.propertyName !== 'grid-template-rows') return; panel.removeEventListener('transitionend', onEnd); toEnd(); };
+        panel.addEventListener('transitionend', onEnd);
+        setTimeout(() => { panel.removeEventListener('transitionend', onEnd); toEnd(); }, 900);
+      }
+    };
+    if (acc) { panel.inert = true; acc.addEventListener('click', () => { const open = acc.getAttribute('aria-expanded') !== 'true'; panel.inert = !open; setAcc(open); }); }
+
+    // search: close the sheet, then open the existing search overlay
+    root.querySelector('[data-mm-search]').addEventListener('click', () => {
+      closeBtn.click();
+      setTimeout(() => { const m = document.getElementById('search-modal'); if (m && typeof m.showDialog === 'function') m.showDialog(); }, 220);
+    });
+
+    // swipe toward the inline-start edge closes the sheet
+    let sx = 0, sy = 0, tracking = false;
+    sheet.addEventListener('touchstart', (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; tracking = true; }, { passive: true });
+    sheet.addEventListener('touchend', (e) => {
+      if (!tracking) return; tracking = false;
+      const t = e.changedTouches[0]; const dx = t.clientX - sx, dy = t.clientY - sy;
+      const toStart = document.documentElement.dir === 'rtl' ? dx > 70 : dx < -70;
+      if (toStart && Math.abs(dx) > Math.abs(dy) * 1.6) closeBtn.click();
+    }, { passive: true });
+    scroller.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+  })();
+</script>
+
+{% stylesheet %}
+  /* ---- the sheet itself ---- */
+  .menu-drawer.menu-drawer--moments {
+    --mm-pad: 20px;
+    --mm-dur: 300ms;
+
+    inset-block: 0;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: var(--m-pearl);
+    color: var(--m-plum);
+    box-shadow: none;
+    overscroll-behavior: contain;
+    color-scheme: only light;
+    transition: transform var(--mm-dur) var(--m-ease), visibility var(--mm-dur) var(--m-ease);
+  }
+
+  @media screen and (min-width: 600px) {
+    .menu-drawer.menu-drawer--moments {
+      max-inline-size: 420px;
+      box-shadow: 0 0 60px rgb(37 18 36 / 0.25);
+    }
+  }
+
+  html[dir='rtl'] .menu-drawer.menu-drawer--moments {
+    left: auto;
+    right: 0;
+    transform: translateX(100%);
+  }
+
+  .menu-open > .menu-drawer.menu-drawer--moments,
+  html[dir='rtl'] .menu-open > .menu-drawer.menu-drawer--moments {
+    transform: translateX(0);
+  }
+
+  /* leaving is quicker than arriving (about 65%) */
+  details:not(.menu-open) > .menu-drawer.menu-drawer--moments {
+    transition-duration: 195ms;
+  }
+
+  .menu-drawer--moments .mm {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    min-block-size: 0;
+    padding-block-start: env(safe-area-inset-top);
+  }
+
+  .mm__head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px var(--mm-pad);
+    background: var(--m-pearl);
+  }
+
+  .mm__logo {
+    display: block;
+    inline-size: min(210px, 56vw);
+    color: var(--m-plum);
+  }
+
+  .mm__logo .m-logo {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .mm__close {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--m-plum);
+    cursor: pointer;
+  }
+
+  .mm__close:hover {
+    background: color-mix(in srgb, var(--m-nude) 50%, var(--m-pearl));
+  }
+
+  .mm__close .svg-wrapper,
+  .mm__close svg {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+
+  .mm__scroll {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px var(--mm-pad) 24px;
+  }
+
+  .mm__search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    inline-size: 100%;
+    min-block-size: 48px;
+    justify-content: space-between;
+    padding-inline: 20px;
+    border: 0;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--m-nude) 38%, var(--m-pearl));
+    color: var(--m-text-muted);
+    font: inherit;
+    font-size: 1rem;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .mm__group { margin-block-start: 10px; padding-block-start: 0; }
+  .mm__group--about { border-block-start: 1px solid #E7E0D8; }
+  .mm-shop { margin-block-start: 14px; }
+  .mm-shop__quick { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-block-end:16px; }
+  .mm-shop__quick > * { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; align-content:center; gap:3px; min-block-size:44px; padding:5px 4px; border:1px solid #DED3CA; border-radius:8px; font-size:.78rem; line-height:1.25; text-align:center; color:var(--m-plum); text-decoration:none; }
+  .mm-shop__quick .mm-shop__offer { color:#A2385D; border-color:#D8B8B2; background:#F4E9E9; }
+  .mm-shop__quick small { font-size:.65rem; font-weight:400; }
+  .mm-shop__direct { text-decoration:none; }
+  .mm-shop__quick a:focus-visible, .mm-shop__direct:focus-visible { outline:2px solid var(--m-berry); outline-offset:2px; }
+  .mm-shop__group { border-block-end: 1px solid #E7E0D8; }
+  .mm-shop__group--categories { padding-block-end: 12px; }
+  .mm-shop__heading, .mm-shop__toggle { font-family: var(--font-body--family); font-size: 1.125rem; font-weight: 600; color: var(--m-plum); }
+  .mm-shop__heading { margin: 0 0 8px; }
+  .mm-shop__toggle { display:flex; align-items:center; justify-content:space-between; gap:12px; min-block-size:54px; width:100%; padding:0; border:0; background:none; text-align:start; cursor:pointer; }
+  .mm-expand-mark { position:relative; display:block; flex:0 0 16px; inline-size:16px; block-size:16px; color:#75665F; }
+  .mm-expand-mark::before, .mm-expand-mark::after { content:""; position:absolute; inset-block-start:50%; inset-inline-start:50%; inline-size:12px; block-size:1.5px; border-radius:1px; background:currentColor; transform:translate(-50%,-50%); }
+  html[dir='rtl'] .mm-expand-mark::before, html[dir='rtl'] .mm-expand-mark::after { transform:translate(50%,-50%); }
+  .mm-expand-mark::after { inline-size:1.5px; block-size:12px; }
+  [aria-expanded="true"] > .mm-expand-mark::after { display:none; }
+  .mm-shop__items { margin:0; padding:0 0 12px; list-style:none; }
+  .mm-shop__items[hidden] { display:none!important; }
+  .mm-shop__items li { margin:0; padding:0; }
+  .mm-shop__items a, .mm-shop__unavailable { display:flex; align-items:center; gap:8px; min-block-size:44px; padding:6px 10px; font-size:1rem; color:var(--m-plum); text-decoration:none; }
+  .mm-shop__items--categories { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:0; }
+  .mm-shop__items--categories a { min-block-size:46px; background:#F0EBE4; border-radius:8px; padding-inline:12px; }
+  .mm-shop__items--categories .mm-shop__primary { grid-column:1/-1; }
+  .mm-shop__items--categories .mm-shop__primary a { background:#E5DCD1; font-weight:600; justify-content:space-between; }
+  .mm-shop__unavailable { color:var(--m-text-muted); }
+  .mm-shop__unavailable small { font-size:11px; }
+  .mm-shop__limited a, .mm-shop__limited .mm-shop__unavailable { color:#A2385D; font-weight:600; }
+  .mm-shop__group--moments { margin-block-start:12px; padding-inline:12px; background:#EEE7DD; border-radius:8px; border:0; }
+  .mm-shop__toggle:focus-visible, .mm-shop__items a:focus-visible, .mm-link:focus-visible, .mm-sublink:focus-visible, .mm__search:focus-visible, .mm__close:focus-visible, .mm__util:focus-visible, .mm__lang-switch:focus-visible { outline:2px solid var(--m-berry); outline-offset:2px; }
+  .menu-drawer .mm__search svg { inline-size:20px; block-size:20px; }
+  .menu-drawer .mm__util svg { inline-size:22px; block-size:22px; }
+  .menu-drawer .mm__close svg { inline-size:20px; block-size:20px; }
+
+  /* ---- primary links ---- */
+  .mm__links {
+    margin-block-start: 10px;
+  }
+
+  .mm__links ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mm-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    inline-size: 100%;
+    min-block-size: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--m-plum);
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[dir='rtl'] .mm-link {
+    padding: 0;
+  }
+
+  .mm-link--accent {
+    color: var(--m-berry-ink);
+  }
+
+  .mm-link:active {
+    opacity: 0.7;
+  }
+
+
+  .mm-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 260ms var(--m-ease);
+  }
+
+  .mm-panel.is-open {
+    grid-template-rows: 1fr;
+  }
+
+  .mm-panel > ul {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  /* "About" is a collapsible section of its own: it reads like a title, and what opens under it hangs on the guide line */
+  .mm__group--about .mm-acc {
+    min-block-size: 44px;
+    padding-inline: 0;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  html:root .menu-drawer--moments .mm .mm__group--about .mm-acc {
+    font-weight: 500;
+  }
+
+  html[lang='ar']:root body .menu-drawer--moments .mm .mm__group--about .mm-acc {
+    font-weight: 500 !important;
+  }
+
+  .mm__group--about .mm-panel > ul {
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  .mm-sublink {
+    display: flex;
+    align-items: center;
+    min-block-size: 48px;
+    padding-inline-start: 10px;
+    color: var(--m-taupe-ink);
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  /* ---- bottom bar ---- */
+  .mm__bar {
+    flex: none;
+    padding: 10px var(--mm-pad) calc(10px + env(safe-area-inset-bottom));
+    border-block-start: 1px solid var(--m-rule-quiet);
+    background: var(--m-pearl);
+  }
+
+  .mm__ship {
+    margin: 0 0 6px;
+    font-size: 0.8125rem;
+    color: var(--m-text-muted);
+  }
+
+  .mm__bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mm__util {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 44px;
+    padding-inline: 12px;
+    border-radius: 9999px;
+    color: var(--m-plum);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .mm__count {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 20px;
+    block-size: 20px;
+    padding-inline: 5px;
+    border-radius: 9999px;
+    background: var(--m-berry-ink);
+    color: var(--m-white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .mm__count[hidden] {
+    display: none;
+  }
+
+  .mm__lang {
+    margin: 0;
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 44px;
+    font-size: 0.9375rem;
+  }
+
+  .mm__lang-current {
+    font-weight: 600;
+  }
+
+  .mm__lang-sep {
+    color: var(--m-taupe-ink);
+  }
+
+  .mm__lang-switch {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding: 0 6px;
+    border: 0;
+    background: transparent;
+    color: var(--m-plum);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  /* ---- motion: items rise 8px and fade in, 40ms apart; only transform and opacity ---- */
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-drawer--moments .mm-reveal {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .menu-open > .menu-drawer--moments .mm-reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 280ms var(--m-ease) calc(var(--i, 0) * 40ms + 120ms), transform 280ms var(--m-ease) calc(var(--i, 0) * 40ms + 120ms);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-drawer.menu-drawer--moments,
+    details:not(.menu-open) > .menu-drawer.menu-drawer--moments,
+    .mm-panel {
+      transition: none;
+    }
+  }
+
+
+  /* on phones the sheet covers the screen: no scrim, no header strip beside it */
+  @media screen and (max-width: 599px) {
+    .menu-drawer--moments ~ .menu-drawer__backdrop {
+      display: none;
+    }
+  }
+{% endstylesheet %}

@@ -1,0 +1,223 @@
+{%- doc -%}
+  Product page, under Add to cart: a three-step timeline (ordered today, shipped the next business day, delivered in the
+  date range), then free shipping (the offer for an empty cart, otherwise progress for the current cart) (threshold: theme setting moments_free_shipping), cash
+  on delivery (theme setting moments_show_cod) and the returns policy. Dates follow the theme's delivery range in
+  business days from today in Cairo; Fridays and the listed holidays are not business days, and orders from the cut-off
+  time count from the next business day. The progress redraws when the cart changes.
+{%- enddoc -%}
+
+{%- capture days_min -%}{%- render 'moments-delivery-days', part: 'min' -%}{%- endcapture -%}
+{%- capture days_max -%}{%- render 'moments-delivery-days', part: 'max' -%}{%- endcapture -%}
+
+{%- liquid
+  assign threshold = settings.moments_free_shipping | times: 100
+  assign remaining = threshold | minus: cart.total_price
+  assign percent = 100
+  if threshold > 0 and remaining > 0
+    assign percent = cart.total_price | times: 100 | divided_by: threshold
+  endif
+  assign returns_url = routes.root_url | append: '/policies/refund-policy' | replace: '//', '/'
+-%}
+
+<div class="m-delivery" data-m-delivery data-section="{{ section.id }}">
+  {%- if closest.product.available -%}
+    <ol class="m-steps" data-m-eta data-min="{{ days_min }}" data-max="{{ days_max }}" data-cutoff="{{ settings.moments_cutoff_time | escape }}" data-holidays="{{ settings.moments_holidays | escape }}" data-today="{{ 'moments_pdp.step_today' | t | escape }}">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <strong>{{ 'moments_pdp.step_ordered' | t }}</strong>
+        <span data-m-step="ordered"><bdi>{{ 'moments_pdp.step_today' | t }}</bdi></span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3.2v2.8h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+        <strong>{{ 'moments_pdp.step_shipped' | t }}</strong>
+        <span data-m-step="shipped"><bdi>{{ 'moments_pdp.step_next' | t }}</bdi></span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 11 8.5-7 8.5 7"/><path d="M5.5 10v10h13V10"/><path d="m9 14.5 2.2 2.2 4-4"/></svg>
+        <strong>{{ 'moments_pdp.step_delivered' | t }}</strong>
+        <span data-m-step="delivered"><bdi>{{ 'moments_pdp.eta_range' | t: min: days_min, max: days_max }}</bdi></span>
+      </li>
+    </ol>
+  {%- endif -%}
+  {%- if threshold > 0 -%}
+    <div class="m-delivery__ship" data-m-ship role="status">
+      {%- if cart.item_count == 0 -%}
+        {%- assign amount = threshold | money_without_trailing_zeros -%}
+        <p class="m-delivery__offer">{{ 'moments_pdp.ship_empty' | t: amount: amount }}</p>
+      {%- else -%}
+      <p>
+        {%- if remaining > 0 -%}
+          {%- assign amount = remaining | money_without_trailing_zeros -%}
+          {{ 'moments_pdp.ship_more' | t: amount: amount }}
+        {%- else -%}
+          {{ 'moments_pdp.ship_done' | t }}
+        {%- endif -%}
+      </p>
+      <span class="m-delivery__track" aria-hidden="true"><span style="inline-size: {{ percent }}%"></span></span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <ul role="list">
+    {%- if settings.moments_show_cod -%}
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="1.5"/><circle cx="12" cy="12" r="2.6"/></svg>
+        <span>{{ 'moments_pdp.cod' | t }}</span>
+      </li>
+    {%- endif -%}
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.5 7"/><path d="M4 4.5V10h5.5"/></svg>
+      <a href="{{ returns_url }}">{{ 'moments_pdp.returns' | t }}</a>
+    </li>
+  </ul>
+</div>
+
+<script>
+  (() => {
+    const box = document.currentScript.previousElementSibling;
+    const eta = box.querySelector('[data-m-eta]');
+    if (eta) {
+      // Cairo date and time now. Business days are every day except Friday and the listed holidays, so neither date is
+      // ever one of those. From the cut-off time (or on a day off) the order counts from the next business day.
+      const now = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((p) => [p.type, Number(p.value)]));
+      const holidays = new Set(eta.dataset.holidays.match(/\d{4}-\d{2}-\d{2}/g) || []);
+      const cut = /^\s*(\d{1,2}):(\d{2})/.exec(eta.dataset.cutoff) || [0, 15, 0];
+      const off = (d) => d.getUTCDay() === 5 || holidays.has(d.toISOString().slice(0, 10));
+      const next = (d) => {
+        do d.setUTCDate(d.getUTCDate() + 1); while (off(d));
+        return d;
+      };
+      const start = new Date(Date.UTC(now.year, now.month - 1, now.day));
+      if (off(start) || now.hour * 60 + now.minute >= Number(cut[1]) * 60 + Number(cut[2])) next(start);
+      const after = (days) => {
+        const d = new Date(start);
+        for (let i = 0; i < days; i += 1) next(d);
+        return d;
+      };
+      const ar = document.documentElement.lang.startsWith('ar');
+      const format = new Intl.DateTimeFormat(ar ? 'ar-EG' : 'en-GB', { timeZone: 'UTC', weekday: ar ? 'long' : 'short', day: 'numeric', month: ar ? 'long' : 'short' });
+      const words = (d) => {
+        const get = Object.fromEntries(format.formatToParts(d).map((p) => [p.type, p.value]));
+        // the day and month stay together: a narrow column breaks only after the weekday
+        return `${get.weekday} ${get.day} ${get.month}`;
+      };
+      const put = (name, ...lines) => {
+        eta.querySelector(`[data-m-step="${name}"]`).replaceChildren(...lines.map((text) => Object.assign(document.createElement('bdi'), { textContent: text })));
+      };
+      put('ordered', eta.dataset.today, words(new Date(Date.UTC(now.year, now.month - 1, now.day))));
+      put('shipped', words(after(1)));
+      const from = after(Number(eta.dataset.min));
+      const to = after(Number(eta.dataset.max));
+      put('delivered', ...(from < to ? [`${words(from)} –`, words(to)] : [words(to)]));
+    }
+    if (window.__mDelivery) return;
+    window.__mDelivery = true;
+    let timer;
+    document.addEventListener('cart:update', () => {
+      clearTimeout(timer);
+      timer = setTimeout(async () => {
+        const target = document.querySelector('[data-m-delivery]');
+        if (!target) return;
+        try {
+          const res = await fetch(`${location.pathname}?section_id=${target.dataset.section}`);
+          if (!res.ok) return;
+          const next = new DOMParser().parseFromString(await res.text(), 'text/html').querySelector('[data-m-ship]');
+          const now = target.querySelector('[data-m-ship]');
+          if (next && now) now.innerHTML = next.innerHTML;
+        } catch (err) { /* the old figure stays until the next page load */ }
+      }, 250);
+    });
+  })();
+</script>
+
+{% stylesheet %}
+  .m-delivery {
+    display: grid;
+    gap: 12px;
+    inline-size: 100%;
+    padding: 14px;
+    border: 1px solid var(--m-hairline, #E6DDE3);
+    border-radius: var(--m-radius-box, 12px);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .m-delivery .m-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0 0 12px;
+    border-block-end: 1px solid var(--m-hairline, #E6DDE3);
+    list-style: none;
+    text-align: center;
+  }
+
+  .m-steps li { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; padding-inline: 6px; }
+  /* the Arabic list style aligns text to the right: each step's words and dates sit centred under its circle */
+  .m-delivery .m-steps li { text-align: center; }
+
+  /* the line from one step to the next */
+  .m-steps li + li::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 18px;
+    inset-inline-end: calc(50% + 24px);
+    inline-size: calc(100% - 48px);
+    border-block-start: 1px solid var(--m-plum);
+    opacity: 0.35;
+  }
+
+  .m-delivery .m-steps svg { inline-size: 36px; block-size: 36px; margin: 0; padding: 7px; border: 1px solid var(--m-plum); border-radius: 50%; }
+  .m-steps strong { font-size: 0.8125rem; color: var(--m-plum); }
+  .m-steps span { display: grid; font-size: 0.75rem; line-height: 1.5; color: var(--m-text-muted); }
+
+  .m-delivery p { margin: 0 0 8px; font-weight: 600; color: var(--m-plum); }
+  .m-delivery p.m-delivery__offer { margin: 0; }
+
+  .m-delivery__track {
+    display: block;
+    block-size: 6px;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--m-plum) 14%, transparent);
+  }
+
+  .m-delivery__track span {
+    display: block;
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--m-berry);
+  }
+
+  .m-delivery ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .m-delivery ul li { display: flex; align-items: flex-start; gap: 10px; }
+
+  .m-delivery ul li a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+  .m-delivery svg {
+    flex: none;
+    inline-size: 18px;
+    block-size: 18px;
+    margin-block-start: 1px;
+    fill: none;
+    stroke: var(--m-plum);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments delivery",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Moments delivery" }]
+}
+{% endschema %}

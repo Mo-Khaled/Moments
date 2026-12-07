@@ -1,0 +1,65 @@
+{%- doc -%}
+  A floating "Scent story" pill that leads to the scent notes. (The card under the buy buttons was removed, owner 2026-11-28.)
+
+  @param {string} anchor - The section id used in the guide's id (ScentGuide-<anchor>).
+{%- enddoc -%}
+
+  <template data-m-hint-tpl>
+    <a class="m-hintpill" href="#ScentGuide-{{ anchor }}" data-m-hint-pill hidden>
+      {{- 'scent.hint_pill' | t -}}
+    </a>
+  </template>
+  <script>
+    (() => {
+      const tpl = document.currentScript.previousElementSibling;
+      const guide = document.getElementById('ScentGuide-{{ anchor }}');
+      if (!guide) return;
+      const frag = tpl.content.cloneNode(true);
+      const pill = frag.querySelector('[data-m-hint-pill]');
+      // scroll to whichever comes first on the page: the Scent Notes chips or this guide
+      const sn = document.querySelector('.sn');
+      const target = sn && sn.compareDocumentPosition(guide) & Node.DOCUMENT_POSITION_FOLLOWING ? sn : guide;
+      const go = (e) => {
+        e.preventDefault();
+        // inside a product tab the accordion opens the row and does the scrolling
+        const row = target.closest('[data-m-tab]');
+        if (row) row.dispatchEvent(new CustomEvent('m-tabs:show'));
+        else target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      };
+      {
+        // shown until the visitor reaches the notes; gone for good after that
+        pill.addEventListener('click', go);
+        document.body.append(pill);
+        // sit above the sticky add-to-cart bar when it is showing (owner 2026-11-22: they overlapped on phone)
+        const lift = () => {
+          if (pill.hidden) return;
+          const bar = document.querySelector('[data-sticky-atc]');
+          const r = bar && !bar.hidden && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect() : null;
+          const up = r && r.height && r.top < innerHeight ? innerHeight - r.top + 20 : 0;
+          // moved with translate, not its position: a moving position counts as layout shift
+          base ??= parseFloat(getComputedStyle(pill).bottom) || 0;
+          pill.style.translate = up > base ? `0 ${base - up}px` : '';
+        };
+        let raf = 0;
+        let base;
+        const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; lift(); }); };
+        addEventListener('scroll', queue, { passive: true });
+        addEventListener('resize', queue);
+        // the bar slides in: measure again once its animation has finished
+        const later = () => { queue(); setTimeout(queue, 350); setTimeout(queue, 800); };
+        const bar = document.querySelector('[data-sticky-atc]');
+        if (bar) {
+          new MutationObserver(later).observe(bar, { attributes: true });
+          bar.addEventListener('transitionend', queue);
+          bar.addEventListener('animationend', queue);
+        }
+        later();
+        setInterval(queue, 1000);
+        new IntersectionObserver(([e], io) => {
+          const reached = e.isIntersecting || e.boundingClientRect.top < 0;
+          pill.hidden = reached;
+          if (reached) io.disconnect();
+        }).observe(target);
+      }
+    })();
+  </script>

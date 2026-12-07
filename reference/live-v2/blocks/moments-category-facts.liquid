@@ -1,0 +1,48 @@
+{% liquid
+  assign p = closest.product
+  assign ar = false
+  if request.locale.iso_code == 'ar'
+    assign ar = true
+  endif
+  assign kind = block.settings.kind
+  capture volume
+    render 'moments-product-size', product: p
+  endcapture
+  assign volume = volume | strip
+  assign product_type = p.type
+  assign family = p.metafields.filter.family.value | join: ' · '
+  assign notes = p.metafields.filter.notes.value | join: ' · '
+  assign skin = p.metafields.custom.skin_types.value
+  assign texture = p.metafields.custom.texture.value
+  assign spf = p.metafields.custom.spf.value
+  assign recipient = p.metafields.moments.gift_who.value | join: ' · '
+  assign occasion = p.metafields.moments.gift_occasion.value | join: ' · '
+%}
+<div class="m-category-facts" {{ block.shopify_attributes }}>
+  {% if volume != blank or product_type != blank %}
+    <p class="m-category-facts__spec">{{ volume | escape }}{% if volume != blank and product_type != blank %} ✦ {% endif %}{{ product_type | escape }}</p>
+  {% endif %}
+  <div class="m-category-facts__grid">
+    {% case kind %}
+      {% when 'home' %}
+        {% if family != blank %}<div><small>{% if ar %}العائلة العطرية{% else %}Scent family{% endif %}</small><strong>{{ family | escape }}</strong></div>{% endif %}
+        {% if notes != blank %}<div><small>{% if ar %}النوتات{% else %}Key notes{% endif %}</small><strong>{{ notes | escape }}</strong></div>{% endif %}
+        {% if p.metafields.custom.home_use.value != blank %}<div><small>{% if ar %}مناسب لـ{% else %}Perfect for{% endif %}</small><strong>{{ p.metafields.custom.home_use.value | escape }}</strong></div>{% endif %}
+      {% when 'skincare' %}
+        {% if skin != blank %}<div><small>{% if ar %}نوع البشرة{% else %}Skin type{% endif %}</small><strong>{% for value in p.metafields.custom.skin_types.value %}{% unless forloop.first %} · {% endunless %}{% render 'moments-skin-filter-label', value: value, ar: ar %}{% endfor %}</strong></div>{% endif %}
+        {% if texture != blank %}<div><small>{% if ar %}القوام{% else %}Texture{% endif %}</small><strong>{{ texture | escape }}</strong></div>{% endif %}
+        {% if spf != blank %}<div><small>SPF</small><strong>{{ spf | escape }}</strong></div>{% endif %}
+      {% when 'gift' %}
+        {% if recipient != blank %}<div><small>{% if ar %}مناسبة لمن{% else %}Perfect for{% endif %}</small><strong>{{ recipient | escape }}</strong></div>{% endif %}
+        {% if occasion != blank %}<div><small>{% if ar %}المناسبة{% else %}Occasion{% endif %}</small><strong>{{ occasion | escape }}</strong></div>{% endif %}
+        {% if p.metafields.custom.set_pieces.value != blank %}<div><small>{% if ar %}عدد القطع{% else %}Pieces{% endif %}</small><strong>{{ p.metafields.custom.set_pieces.value | escape }}</strong></div>{% endif %}
+    {% endcase %}
+  </div>
+</div>
+{% stylesheet %}
+.m-category-facts{display:grid;gap:12px;width:100%}.m-category-facts__spec{margin:0;color:var(--m-plum);font-size:.875rem}.m-category-facts__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.m-category-facts__grid:empty{display:none}.m-category-facts__grid>div{border:1px solid var(--m-hairline,#e6dde3);border-radius:12px;padding:12px;display:grid;gap:5px}.m-category-facts__grid small{color:var(--m-text-muted);font-size:.75rem}.m-category-facts__grid strong{font-size:.875rem;color:var(--m-plum);font-weight:600}
+{% endstylesheet %}
+{% schema %}
+{"name":"Category product facts","tag":null,"settings":[{"type":"select","id":"kind","label":"Product category","options":[{"value":"home","label":"Home fragrance"},{"value":"skincare","label":"Skincare"},{"value":"gift","label":"Gift set"}],"default":"home"}],"presets":[{"name":"Category product facts"}]}
+{% endschema %}
+

@@ -1,0 +1,116 @@
+{%- doc -%}
+  Renders the product badge for a card: the saving when there is a compare-at price, "Sold out" when there is no stock.
+  One badge style for the whole theme: the saving is a solid berry tag with a small tag icon (no gold); sold out is a muted outline. A product that is on sale and in stock shows the saving; a sold-out product shows
+  "Sold out" in muted ink. A product with no compare-at price and in stock shows nothing.
+
+  @param {object} product - The product object.
+  @param {object} settings - The theme settings object.
+
+  @example
+  {% render 'product-card-badges', product: product, settings: settings %}
+{%- enddoc -%}
+
+{%- liquid
+  assign on_sale = false
+  if product.available and product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+  assign saving = product.compare_at_price | minus: product.price
+  assign saving_text = saving | money_without_trailing_zeros
+  if request.page_type == 'index' and request.locale.iso_code != 'ar'
+    assign saving_text = saving | money_without_currency
+    assign saving_remainder = saving | modulo: 100
+    if saving_remainder == 0
+      assign saving_text = saving_text | remove: '.00'
+    endif
+    assign saving_text = saving_text | prepend: 'EGP '
+  endif
+  # Arabic: "وفر 301 ج.م", the same price style as snippets/price.liquid
+  if request.locale.iso_code == 'ar'
+    assign saving_text = saving | money_without_currency | remove: '.00' | append: ' ج.م'
+  endif
+-%}
+
+<div class="product-badges product-badges--{{ settings.badge_position }}">
+  {%- if product.available == false -%}
+    <div class="product-badges__badge product-badges__badge--muted">
+      {{- 'content.product_badge_sold_out' | t -}}
+    </div>
+  {%- elsif on_sale -%}
+    <div class="product-badges__badge product-badges__badge--save">
+      <span class="product-badges__icon" aria-hidden="true">{{ 'icon-tag.svg' | inline_asset_content }}</span>
+      {{- 'content.product_badge_save' | t: amount: saving_text -}}
+    </div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .product-badges {
+    --badge-inset: var(--padding-xs);
+
+    position: absolute;
+    z-index: var(--layer-flat);
+  }
+
+  .product-badges--bottom-left {
+    bottom: calc(var(--badge-inset) + var(--padding-block-start));
+    inset-inline-start: calc(var(--badge-inset) + var(--padding-inline-start));
+  }
+
+  .product-badges--top-left {
+    top: calc(var(--badge-inset) + var(--padding-block-start));
+    inset-inline-start: calc(var(--badge-inset) + var(--padding-inline-start));
+  }
+
+  .product-badges--top-right {
+    top: calc(var(--badge-inset) + var(--padding-block-start));
+    inset-inline-end: calc(var(--badge-inset) + var(--padding-inline-start));
+  }
+
+  .product-badges__badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 3px;
+    padding-inline: 9px;
+    border-radius: var(--m-badge-radius);
+    background: var(--m-badge-bg);
+    box-shadow: inset 0 0 0 1px var(--m-badge-ink);
+    color: var(--m-badge-ink);
+    font-family: var(--font-body--family);
+    font-size: var(--font-size--xs);
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .product-badges__badge--save {
+    gap: 5px;
+    border-radius: 9999px;
+    padding-block: 4px;
+    padding-inline: 9px 11px;
+    background: var(--m-berry-600, #9E385D);
+    box-shadow: none;
+    color: var(--m-pearl, #FCFCFA);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .product-badges__icon {
+    display: inline-flex;
+    inline-size: 14px;
+    block-size: 14px;
+    flex: none;
+    --icon-stroke-width: 1.6px;
+  }
+
+  .product-badges__icon svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .product-badges__badge--muted {
+    box-shadow: inset 0 0 0 1px var(--m-badge-ink-muted);
+    color: var(--m-badge-ink-muted);
+  }
+{% endstylesheet %}

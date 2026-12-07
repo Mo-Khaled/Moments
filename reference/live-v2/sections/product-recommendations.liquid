@@ -1,0 +1,739 @@
+<script
+  src="{{ 'product-recommendations.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+{% liquid
+  case section.settings.layout_type
+    when 'grid'
+      assign classes = 'resource-list--grid'
+    when 'carousel'
+      assign classes = 'resource-list__carousel'
+  endcase
+
+  capture styles
+    echo '--column-count-mobile: ' | append: section.settings.mobile_columns | append: ';'
+    echo '--resource-list-column-gap-desktop: ' | append: section.settings.columns_gap | append: 'px;'
+    echo '--resource-list-row-gap-desktop: ' | append: section.settings.rows_gap | append: 'px;'
+    echo '--resource-list-columns: repeat(' | append: section.settings.columns | append: ', 1fr);'
+    echo '--resource-list-columns-mobile: repeat(' | append: section.settings.mobile_columns | append: ', 1fr);'
+    echo '--resource-list-column-gap-desktop: ' | append: section.settings.columns_gap | append: 'px;'
+    echo '--column-count: ' | append: section.settings.columns | append: ';'
+    echo '--column-count-mobile: ' | append: section.settings.mobile_columns | append: ';'
+  endcapture
+%}
+
+<product-recommendations
+  id="product-recommendations-{{ section.id }}"
+  class="product-recommendations"
+  data-url="{{ routes.product_recommendations_url }}?limit={{ section.settings.max_products }}"
+  data-section-id="{{ section.id }}"
+  data-product-id="{{ section.settings.product.id | default: product.id }}"
+  data-intent="{{ section.settings.recommendation_type }}"
+  data-testid="product-recommendations-section"
+  data-recommendations-performed="{{ recommendations.performed }}"
+  {{ section.shopify_attributes }}
+>
+  <div class="section-background color-{{ section.settings.color_scheme }}"></div>
+  <div
+    class="
+      section
+      section--{{ section.settings.section_width }}
+      color-{{ section.settings.color_scheme }}
+      section-resource-list
+      spacing-style
+      gap-style
+    "
+    style="
+      {%  render 'spacing-style', settings: section.settings %}
+      {%  render 'gap-style', value: section.settings.gap %}
+      --m-rel-cols: {{ section.settings.columns | default: 4 }};
+      {{ styles }}
+    "
+  >
+    <div class="section-resource-list__content">
+    {% content_for 'blocks' %}
+    </div>
+
+    {%- if recommendations.performed or section.settings.product == blank -%}
+      {% liquid
+        if section.settings.product == blank
+          assign products = null
+          # Onboarding mode: Show placeholder products
+          for i in (1..section.settings.max_products)
+            assign products = products | append: ', '
+            assign products = products | split: ','
+          endfor
+        elsif recommendations.performed and recommendations.products_count == 0
+          # No recommendations found, pull from catalog
+          if section.settings.recommendation_type == 'related'
+            assign products = collections.all.products | reject: 'id', section.settings.product.id
+          elsif section.settings.recommendation_type == 'complementary'
+            # Do not recommend the All collection as complementary products
+            assign products = null
+          endif
+
+        else
+          assign products = recommendations.products
+        endif
+        assign category_type = section.settings.product.type | downcase
+        assign category_types = category_type | split: "|"
+        assign category_specific = false
+        if category_type == "incense" or category_type == "air freshener" or category_type == "fabric freshener" or category_type == "bukhoor"
+          assign category_types = "incense|air freshener|fabric freshener|room spray|bukhoor" | split: "|"
+          assign category_specific = true
+        elsif category_type == "gift set" or category_type == "perfume set"
+          assign category_types = "gift set|perfume set" | split: "|"
+          assign category_specific = true
+        elsif template.suffix == "skincare" or category_type == "sunscreen" or category_type == "cleanser" or category_type == "skincare"
+          assign category_specific = true
+        endif
+        if section.settings.recommendation_type == "related" and section.settings.product != blank and category_specific == false
+          assign original_products = products
+          assign source = section.settings.product
+          assign pool = products
+          assign notes = '|'
+          assign moments = '|'
+          assign families = '|'
+          assign note_col_count = 0
+          assign family_col_count = 0
+          for t in source.tags
+            assign prefix = t | split: ':' | first
+            assign value = t | split: ':' | last | handleize
+            if prefix == 'note'
+              assign notes = notes | append: value | append: '|'
+              if note_col_count < 5
+                assign h = 'note-' | append: value
+                assign col = collections[h]
+                if col != blank
+                  assign pool = pool | concat: col.products
+                  assign note_col_count = note_col_count | plus: 1
+                endif
+              endif
+            elsif prefix == 'family'
+              assign families = families | append: value | append: '|'
+              if family_col_count < 2
+                assign h = 'scent-' | append: value
+                assign col = collections[h]
+                if col != blank
+                  assign pool = pool | concat: col.products
+                  assign family_col_count = family_col_count | plus: 1
+                endif
+              endif
+            endif
+          endfor
+          assign moment_col_count = 0
+          for col in source.collections
+            assign suffix = col.handle | slice: -7, 7
+            if suffix == '-moment'
+              assign moments = moments | append: col.handle | append: '|'
+              if moment_col_count < 4
+                assign pool = pool | concat: col.products
+                assign moment_col_count = moment_col_count | plus: 1
+              endif
+            endif
+          endfor
+          capture source_note_values
+            render 'moments-note-values', product: source
+          endcapture
+          assign source_notes = source_note_values | strip | split: '|||'
+          for note in source_notes
+            assign value = note | handleize
+            if value != blank
+              assign marker = value | prepend: '|' | append: '|'
+              unless notes contains marker
+                assign notes = notes | append: value | append: '|'
+              endunless
+            endif
+          endfor
+          assign top_matches = products | slice: 0, 0
+          assign strong_matches = products | slice: 0, 0
+          assign medium_matches = products | slice: 0, 0
+          assign light_matches = products | slice: 0, 0
+          assign seen = '|'
+          for candidate in pool limit: 220
+            if candidate.available and candidate.id != source.id
+              assign key = candidate.id | append: '' | prepend: '|' | append: '|'
+              unless seen contains key
+                assign seen = seen | append: candidate.id | append: '|'
+                assign matched_notes = '|'
+                assign n = 0
+                assign m = 0
+                assign f = 0
+                for tag in candidate.tags
+                  assign prefix = tag | split: ':' | first
+                  assign value = tag | split: ':' | last | handleize
+                  assign marker = value | prepend: '|' | append: '|'
+                  if prefix == 'note'
+                    if notes contains marker
+                      unless matched_notes contains marker
+                        assign matched_notes = matched_notes | append: value | append: '|'
+                        assign n = n | plus: 1
+                      endunless
+                    endif
+                  elsif prefix == 'family'
+                    if families contains marker
+                      assign f = f | plus: 1
+                    endif
+                  endif
+                endfor
+                capture candidate_note_values
+                  render 'moments-note-values', product: candidate
+                endcapture
+                assign candidate_notes = candidate_note_values | strip | split: '|||'
+                for note in candidate_notes
+                  assign value = note | handleize
+                  assign marker = value | prepend: '|' | append: '|'
+                  if value != blank
+                    if notes contains marker
+                      unless matched_notes contains marker
+                        assign matched_notes = matched_notes | append: value | append: '|'
+                        assign n = n | plus: 1
+                      endunless
+                    endif
+                  endif
+                endfor
+                for col in candidate.collections
+                  assign marker = col.handle | prepend: '|' | append: '|'
+                  if moments contains marker
+                    assign m = m | plus: 1
+                  endif
+                endfor
+                if n > 0 or m > 0 or f > 0
+                  assign one = pool | slice: forloop.index0, 1
+                  if n >= 2 and m > 0
+                    assign top_matches = top_matches | concat: one
+                  elsif n > 0 and m > 0
+                    assign strong_matches = strong_matches | concat: one
+                  elsif n >= 2
+                    assign strong_matches = strong_matches | concat: one
+                  elsif n > 0 and f > 0
+                    assign strong_matches = strong_matches | concat: one
+                  elsif n > 0
+                    assign medium_matches = medium_matches | concat: one
+                  elsif m > 0
+                    assign medium_matches = medium_matches | concat: one
+                  else
+                    assign light_matches = light_matches | concat: one
+                  endif
+                endif
+              endunless
+            endif
+          endfor
+          assign ranked_products = top_matches | concat: strong_matches | concat: medium_matches | concat: light_matches
+          if ranked_products.size > 0
+            assign products = ranked_products
+          endif
+        endif
+      %}
+      {% if section.settings.recommendation_type == "related" and category_specific %}
+        {% assign pool = products | concat: collections.all.products %}
+        {% assign filtered = products | slice: 0, 0 %}
+        {% assign seen = "|" %}
+        {% for candidate in pool limit: 100 %}
+          {% assign candidate_type = candidate.type | downcase %}
+          {% assign marker = candidate.id | prepend: "|" | append: "|" %}
+          {% if category_types contains candidate_type and candidate.available and candidate.id != section.settings.product.id %}
+            {% unless seen contains marker %}
+              {% assign one = pool | slice: forloop.index0, 1 %}
+              {% assign filtered = filtered | concat: one %}
+              {% assign seen = seen | append: candidate.id | append: "|" %}
+            {% endunless %}
+          {% endif %}
+          {% if filtered.size >= section.settings.max_products %}{% break %}{% endif %}
+        {% endfor %}
+        {% assign products = filtered %}
+      {% endif %}
+      {% capture list_items %}
+        {% for product in products limit: section.settings.max_products %}
+          <div class="resource-list__item">
+            {% content_for 'block', type: '_product-card', id: 'static-product-card', closest.product: product %}
+          </div>
+          {% unless forloop.last %}
+            <!--@list/split-->
+          {% endunless %}
+        {% endfor %}
+      {% endcapture %}
+
+      {% liquid
+        # Create an array from the list items to be used in the carousel
+        assign slide_content = list_items | strip
+        assign slides = slide_content | split: '<!--@list/split-->'
+
+        if products != blank and products.size > 0
+          assign has_recommendations = 'true'
+        else
+          assign has_recommendations = 'false'
+        endif
+      %}
+
+      <div
+        class="
+          resource-list
+          {% if section.settings.layout_type == 'carousel' %}
+            force-full-width
+          {% endif %}
+          {% if section.settings.carousel_on_mobile and section.settings.layout_type != 'carousel' %}
+            hidden--mobile
+          {% endif %}
+          {{ classes }}
+        "
+        {% if section.settings.layout_type == 'grid' %}
+          data-testid="resource-list-grid"
+        {% endif %}
+        data-has-recommendations="{{ has_recommendations }}"
+      >
+        {% case section.settings.layout_type %}
+          {% when 'grid' %}
+            {{ list_items }}
+          {% when 'carousel' %}
+            {% render 'resource-list-carousel',
+              ref: 'resourceListCarousel',
+              slides: slides,
+              slide_count: slides.size,
+              settings: section.settings
+            %}
+        {% endcase %}
+      </div>
+
+      {% if section.settings.carousel_on_mobile and section.settings.layout_type != 'carousel' %}
+        {% liquid
+          assign mobile_carousel_gap = section.settings.columns_gap
+        %}
+        <div
+          class="
+            resource-list
+            hidden--desktop
+            force-full-width
+          "
+          style="
+            --resource-list-gap: {{ mobile_carousel_gap }}px;
+            --column-count: {{ section.settings.columns }};
+          "
+        >
+          {% render 'resource-list-carousel',
+            ref: 'resourceListCarouselMobile',
+            slides: slides,
+            slide_count: slides.size,
+            settings: section.settings
+          %}
+        </div>
+      {% endif %}
+    {%- else -%}
+      <div
+        class="resource-list resource-list--grid"
+      >
+        {% for i in (1..section.settings.columns) %}
+          <div
+            class="product-recommendations__skeleton-item"
+            aria-label="{{ 'accessibility.loading_product_recommendations' | t }}"
+          ></div>
+        {% endfor %}
+      </div>
+    {%- endif -%}
+  </div>
+</product-recommendations>
+
+{% stylesheet %}
+  /* 2026-12-07 (owner: related products looked cropped). Cards were fixed at 208 px, so a wide screen showed 6½ cards with the
+     last one cut at the page edge and no arrows. Desktop now shows whole cards, as many as the section's Columns setting
+     (3 on small laptops), and the previous/next arrows sit beside the heading (snippets/moments-carousel-controls). */
+  product-recommendations .section-resource-list .resource-list__carousel slideshow-slide.resource-list__slide { --slide-width:calc((100% - (var(--m-rel-cols,4) - 1) * var(--m-card-gap,16px)) / var(--m-rel-cols,4)); flex:0 0 var(--slide-width); inline-size:var(--slide-width); max-inline-size:none; min-inline-size:0; scroll-snap-align:start; }
+  @media(min-width:750px) and (max-width:1099px) { product-recommendations .section-resource-list { --m-rel-cols:3 !important; } }
+  product-recommendations .section-resource-list__content:has(.m-carousel-end) { flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+  product-recommendations .section-resource-list__content .m-carousel-end { margin-inline-start:auto; }
+  @media(max-width:749px) {
+    product-recommendations .resource-list__carousel { --resource-list-column-gap:10px; }
+    product-recommendations .section-resource-list .resource-list__carousel slideshow-slide.resource-list__slide { --slide-width:calc((100% - 2 * var(--m-gutter, 20px) - 14px) / 2); flex:0 0 var(--slide-width); inline-size:var(--slide-width); max-inline-size:none; min-inline-size:0; }
+  }
+  .product-recommendations__skeleton-item {
+    aspect-ratio: 3 / 4;
+    background-color: var(--color-foreground);
+    opacity: var(--skeleton-opacity);
+    border-radius: 4px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .product-recommendations__skeleton-item:nth-child(2n + 1) {
+      display: none;
+    }
+  }
+
+  product-recommendations:has([data-has-recommendations='false']) {
+    display: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.product_recommendations",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "icon"
+    },
+    {
+      "type": "image"
+    },
+    {
+      "type": "button"
+    },
+    {
+      "type": "video"
+    },
+    {
+      "type": "group"
+    },
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "_divider"
+    }
+  ],
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:settings.product"
+    },
+    {
+      "type": "select",
+      "id": "recommendation_type",
+      "label": "t:settings.type",
+      "options": [
+        {
+          "value": "related",
+          "label": "t:options.related"
+        },
+        {
+          "value": "complementary",
+          "label": "t:options.complementary"
+        }
+      ],
+      "default": "related"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:content.complementary_products"
+    },
+    {
+      "type": "header",
+      "content": "t:content.cards_layout"
+    },
+    {
+      "type": "select",
+      "id": "layout_type",
+      "label": "t:settings.layout_style",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:options.grid"
+        },
+        {
+          "value": "carousel",
+          "label": "t:options.carousel"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "checkbox",
+      "id": "carousel_on_mobile",
+      "label": "t:settings.carousel_on_mobile",
+      "default": false,
+      "visible_if": "{{ section.settings.layout_type == 'grid' }}"
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "label": "t:settings.product_count",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:settings.columns",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "t:settings.mobile_columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:options.one_number"
+        },
+        {
+          "value": "2",
+          "label": "t:options.two_number"
+        }
+      ],
+      "default": "2",
+      "visible_if": "{{ section.settings.layout_type == 'grid' and section.settings.carousel_on_mobile == false }}"
+    },
+    {
+      "type": "range",
+      "id": "columns_gap",
+      "label": "t:settings.horizontal_gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ section.settings.layout_type == 'grid' or section.settings.layout_type == 'carousel' }}"
+    },
+    {
+      "type": "range",
+      "id": "rows_gap",
+      "label": "t:settings.vertical_gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ section.settings.layout_type == 'grid' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.carousel_navigation",
+      "visible_if": "{{ section.settings.layout_type == 'carousel' or section.settings.carousel_on_mobile == true }}"
+    },
+    {
+      "type": "select",
+      "id": "icons_style",
+      "label": "t:settings.icon",
+      "options": [
+        {
+          "value": "arrow",
+          "label": "t:options.arrows"
+        },
+        {
+          "value": "chevron",
+          "label": "t:options.chevrons"
+        },
+        {
+          "value": "arrows_large",
+          "label": "t:options.arrows_large"
+        },
+        {
+          "value": "chevron_large",
+          "label": "t:options.chevron_large"
+        },
+        {
+          "value": "none",
+          "label": "t:options.none"
+        }
+      ],
+      "default": "arrow",
+      "visible_if": "{{ section.settings.layout_type == 'carousel' or section.settings.carousel_on_mobile == true }}"
+    },
+    {
+      "type": "select",
+      "id": "icons_shape",
+      "label": "t:settings.icon_background",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.none"
+        },
+        {
+          "value": "circle",
+          "label": "t:options.circle"
+        },
+        {
+          "value": "square",
+          "label": "t:options.square"
+        }
+      ],
+      "default": "none",
+      "visible_if": "{{ section.settings.icons_style != 'none' and section.settings.layout_type == 'carousel' or section.settings.carousel_on_mobile == true }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.section_layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:options.page"
+        },
+        {
+          "value": "full-width",
+          "label": "t:options.full"
+        }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.product_recommendations",
+      "category": "t:categories.products",
+      "settings": {
+        "product": "{{ closest.product }}",
+        "recommendation_type": "related",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 4,
+        "columns": 4,
+        "mobile_columns": "2",
+        "columns_gap": 12,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "gap": 28,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      },
+      "blocks": {
+        "header": {
+          "type": "text",
+          "name": "t:names.header",
+          "settings": {
+            "text": "t:html_defaults.related_product"
+          }
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4
+          },
+          "blocks": {
+            "product-card-gallery": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            },
+            "product_title": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            },
+            "price": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            }
+          },
+          "block_order": ["product-card-gallery", "product_title", "price"]
+        }
+      },
+      "block_order": ["header"]
+    }
+  ]
+}
+{% endschema %}

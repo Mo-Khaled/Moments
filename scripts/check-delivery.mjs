@@ -1,7 +1,7 @@
 // Delivery dates on the product page for fixed Cairo times (cut-off, Friday, holiday), the Google delivery data, and that
 // the removed hint card and old wording are gone. usage: node scripts/check-delivery.mjs [theme id] [expected min max]
 import { chromium, devices } from 'playwright-core';
-const THEME = process.argv[2] || '162401091775';
+const THEME = process.argv[2] || '162986098879';
 const [MIN, MAX] = [process.argv[3] || '2', process.argv[4] || '5'];
 // UTC instants; Cairo is UTC+2 from November to April. Expected dates assume the default range 2-5 and cut-off 15:00.
 const cases = [

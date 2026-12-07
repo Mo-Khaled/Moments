@@ -1,0 +1,16 @@
+<div id="predictive-search-results" class="predictive-search-dropdown" role="listbox" aria-expanded="true">
+<div class="predictive-search-results__inner" data-search-results>
+{% assign matches = search.results | where: 'object_type', 'product' %}
+{% if matches.size > 0 %}
+{% assign available_matches = matches | where: 'available', true %}
+{% assign unavailable_matches = matches | where: 'available', false %}
+{% assign ordered_matches = available_matches | concat: unavailable_matches %}
+{% assign result_title = 'content.search_results_resource_products' | t %}{% render 'predictive-search-products-list', title: result_title, products: ordered_matches, limit: 8 %}
+{% else %}
+<p class="predictive-search-results__no-results">{% if request.locale.iso_code == 'ar' %}لم نجد منتجات مطابقة. جرّب اسمًا آخر أو تصفّح الاختيارات التالية.{% else %}No matching products. Try another name or explore below.{% endif %}</p>
+{% render 'moments-search-chips' %}
+{% endif %}
+</div></div>
+{% schema %}
+{"name":"Live search fallback","settings":[]}
+{% endschema %}

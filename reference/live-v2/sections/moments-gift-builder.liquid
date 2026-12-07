@@ -1,0 +1,115 @@
+{% liquid
+  assign ar = false
+  if request.locale.iso_code == 'ar'
+    assign ar = true
+  endif
+  assign pool = section.settings.product_pool
+  assign boxes = section.settings.box_pool
+%}
+{{ 'moments-gift-builder.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'moments-gift-builder.js' | asset_url }}" defer></script>
+<section class="m-gb m-wrap" data-gift-builder data-ar="{{ ar }}" data-root="{{ routes.root_url }}" data-money="{{ shop.money_format | escape }}" data-min="{{ section.settings.min_items }}" data-max="{{ section.settings.max_items }}" data-enabled="{{ section.settings.enable_checkout }}">
+  <header class="m-gb-head"><h1>{% if ar %}كوّن هديتك{% else %}Make it yours.{% endif %}</h1><p>{% if ar %}اختار محتويات هديتك، وغلفها بطريقتك، واكتب كلماتك الخاصة.{% else %}Choose the products, pick a box and make it personal.{% endif %}</p></header>
+  <nav class="m-gb-steps" aria-label="{% if ar %}خطوات تكوين الهدية{% else %}Gift builder steps{% endif %}">
+    <button type="button" data-step="0" aria-current="step"><span class="m-gb-step-number">1</span><span>{% if ar %}المنتجات{% else %}Products{% endif %}</span></button>
+    <button type="button" data-step="1"><span class="m-gb-step-number">2</span><span>{% if ar %}البوكس{% else %}Box{% endif %}</span></button>
+    <button type="button" data-step="2"><span class="m-gb-step-number">3</span><span>{% if ar %}الكارت{% else %}Card{% endif %}</span></button>
+    <button type="button" data-step="3"><span class="m-gb-step-number">4</span><span>{% if ar %}المراجعة{% else %}Review{% endif %}</span></button>
+  </nav>
+  <div class="m-gb-layout">
+    <div class="m-gb-main">
+      <div data-panel="0">
+        <h2>{% if ar %}اختار محتويات هديتك{% else %}Choose their favorites{% endif %}</h2>
+        {% if pool != blank %}
+          <label class="m-gb-search">{% if ar %}ابحث عن منتج{% else %}Search products{% endif %}<input type="search" data-search placeholder="{% if ar %}اسم المنتج أو البراند{% else %}Product or brand{% endif %}"></label>
+          <div class="m-gb-category-filters" role="group" aria-label="{% if ar %}فلترة المنتجات{% else %}Product categories{% endif %}">
+            <button type="button" data-category-filter="all" aria-pressed="true">{% if ar %}الكل{% else %}All{% endif %}</button>
+            <button type="button" data-category-filter="perfume" aria-pressed="false">{% if ar %}عطور{% else %}Perfumes{% endif %}</button>
+            <button type="button" data-category-filter="skincare" aria-pressed="false">{% if ar %}عناية بالبشرة{% else %}Skincare{% endif %}</button>
+            <button type="button" data-category-filter="home" aria-pressed="false">{% if ar %}للبيت{% else %}Home{% endif %}</button>
+          </div>
+          <div class="m-gb-products" data-products>
+            {% for product in pool.products limit: 50 %}
+              {% if product.available %}
+                {% render 'moments-gift-builder-product', product: product, ar: ar %}
+              {% endif %}
+            {% endfor %}
+          </div>
+          <p data-no-results hidden>{% if ar %}لا توجد نتائج مطابقة.{% else %}No matching products.{% endif %}</p>
+          {% if pool.products_count > 50 %}<a href="{{ pool.url }}">{% if ar %}عرض الكتالوج الكامل{% else %}View full collection{% endif %}</a>{% endif %}
+        {% else %}
+          <p class="m-gb-notice">{% if ar %}جاري تجهيز مجموعة منتجات الهدايا.{% else %}The gift product selection is being prepared.{% endif %}</p>
+        {% endif %}
+      </div>
+      <div data-panel="1" hidden>
+        <h2>{% if ar %}اختار البوكس{% else %}Pick your gift box{% endif %}</h2>
+        <p>{% if ar %}السعر والسعة حسب البوكس المتاح.{% else %}Choose an available box; price and capacity depend on the option.{% endif %}</p>
+        <div class="m-gb-products" data-boxes>
+          {% if boxes != blank %}
+            {% for product in boxes.products limit: 30 %}
+              {% if product.available %}
+                {% for variant in product.variants %}
+                  {% if variant.available %}
+                    <article class="m-gb-product">
+                      {% if product.featured_image != blank %}{{ product.featured_image | image_url: width: 360 | image_tag: loading: 'lazy', alt: product.title }}{% endif %}
+                      <h3>{{ product.title | escape }}{% unless product.has_only_default_variant %} — {{ variant.title | escape }}{% endunless %}</h3>
+                      <p>{{ variant.price | money }}</p>
+                      <button type="button" data-box-id="{{ variant.id }}" data-title="{{ product.title | append: ' ' | append: variant.title | escape }}" data-price="{{ variant.price }}" data-capacity="{{ variant.metafields.custom.gift_capacity.value | default: product.metafields.custom.gift_capacity.value | default: 0 }}">{% if ar %}اختار البوكس{% else %}Choose box{% endif %}</button>
+                    </article>
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            <p class="m-gb-notice">{% if ar %}البوكسات لسه في مرحلة التجهيز.{% else %}Gift boxes are being prepared.{% endif %}</p>
+          {% endif %}
+        </div>
+      </div>
+      <div data-panel="2" hidden>
+        <h2>{% if ar %}كلمات منك{% else %}A note from you{% endif %}</h2>
+        <div class="m-gb-note-layout">
+          <div class="m-gb-fields">
+            <label>{% if ar %}إلى{% else %}To{% endif %}<input data-note="to" maxlength="60" autocomplete="off"></label>
+            <label>{% if ar %}رسالتك{% else %}Your message{% endif %}<textarea data-note="message" maxlength="250" rows="5"></textarea></label>
+            <label>{% if ar %}من{% else %}From{% endif %}<input data-note="from" maxlength="60" autocomplete="off"></label>
+            <small>{% if ar %}اختياري — حتى 250 حرفًا للرسالة.{% else %}Optional — up to 250 characters for the message.{% endif %}</small>
+          </div>
+          <div class="m-gb-card" aria-label="{% if ar %}معاينة الكارت{% else %}Card preview{% endif %}"><strong>MOMENTS ✧</strong><span data-preview="to"></span><p data-preview="message"></p><span data-preview="from"></span><small>Find your moment.</small></div>
+        </div>
+      </div>
+      <div data-panel="3" hidden>
+        <h2>{% if ar %}راجع هديتك{% else %}Review your gift{% endif %}</h2>
+        <div data-review></div>
+        <p class="m-gb-notice" data-checkout-notice></p>
+        <button type="button" class="m-gb-primary" data-add-cart disabled>{% if ar %}أضف الهدية للسلة{% else %}Add gift to bag{% endif %}</button>
+      </div>
+      <div class="m-gb-nav"><button type="button" data-prev disabled>{% if ar %}السابق{% else %}Back{% endif %}</button><button type="button" class="m-gb-primary" data-next>{% if ar %}التالي{% else %}Next{% endif %}</button></div>
+      <p data-error role="alert" hidden></p>
+    </div>
+    <aside class="m-gb-summary"><h2>{% if ar %}هديتك{% else %}Your gift{% endif %}</h2><div data-selected></div><p data-box-summary></p><div class="m-gb-total"><span>{% if ar %}الإجمالي{% else %}Subtotal{% endif %}</span><strong data-total></strong></div><small>{% if ar %}الشحن والخصومات النهائية في السلة.{% else %}Shipping and final discounts at checkout.{% endif %}</small></aside>
+  </div>
+  <div class="m-gb-sticky" data-gb-sticky>
+    <button type="button" class="m-gb-fab" data-gb-fab aria-expanded="false" aria-controls="GiftBuilderQuickPanel-{{ section.id }}" aria-label="{% if ar %}افتح هديتك وملخص الاختيارات{% else %}Open your gift and selection summary{% endif %}">
+      <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M2 6.5h20V10H2zM12 6.5V21M12 6.5C7.4 6.5 5.8 4.8 6.2 3c.5-2.4 4.5-2.3 5.8 3.5Zm0 0C16.6 6.5 18.2 4.8 17.8 3c-.5-2.4-4.5-2.3-5.8 3.5Z"/></svg>
+      <span class="m-gb-fab__badge" data-gb-fab-count hidden>0</span>
+    </button>
+    <div class="m-gb-fab-panel" id="GiftBuilderQuickPanel-{{ section.id }}" data-gb-fab-panel hidden>
+    <details class="m-gb-sticky__details" data-gb-mini-summary><summary><strong data-gb-sticky-count></strong><span data-gb-sticky-total></span><span aria-hidden="true">⌃</span></summary><div class="m-gb-sticky__items" data-gb-sticky-items></div></details>
+    <div class="m-gb-sticky__actions"><button type="button" data-gb-sticky-back>{% if ar %}السابق{% else %}Back{% endif %}</button><button type="button" data-gb-sticky-next class="m-gb-primary">{% if ar %}التالي{% else %}Continue{% endif %} →</button></div>
+    </div>
+  </div>
+  <noscript>{% if ar %}فعّل JavaScript لتكوين الهدية.{% else %}Enable JavaScript to build your gift.{% endif %}</noscript>
+</section>
+{% schema %}
+{
+ "name":"MOMENTS Gift Builder",
+ "settings":[
+ {"type":"collection","id":"product_pool","label":"Eligible gift products"},
+ {"type":"collection","id":"box_pool","label":"Gift box products"},
+ {"type":"range","id":"min_items","label":"Minimum products","min":1,"max":6,"step":1,"default":1},
+ {"type":"range","id":"max_items","label":"Maximum products","min":1,"max":12,"step":1,"default":6},
+ {"type":"checkbox","id":"enable_checkout","label":"Enable add to cart after operational QA","default":false,"info":"Requires real packaging variants, capacity metafields, and confirmed card fulfillment."}
+ ],
+ "presets":[{"name":"MOMENTS Gift Builder"}]
+}
+{% endschema %}

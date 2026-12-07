@@ -1,0 +1,331 @@
+{%- liquid
+  assign is_ar = false
+  if request.locale.iso_code == 'ar'
+    assign is_ar = true
+  endif
+  assign eyebrow = section.settings.eyebrow
+  assign cta = section.settings.cta
+  assign heading = section.settings.heading
+  assign description = section.settings.description
+  if is_ar
+    assign eyebrow = section.settings.eyebrow_ar
+    assign cta = section.settings.cta_ar
+    assign heading = section.settings.heading_ar
+    assign description = section.settings.description_ar
+  endif
+  if heading == blank
+    assign heading = 'home_bakhoor.headline' | t
+  endif
+  if description == blank
+    assign description = 'home_bakhoor.text' | t
+  endif
+-%}
+<section class="m-home-edit m-wrap m-home-edit--v2 m-home-edit--{{ section.settings.heading_alignment }}{% if section.settings.editorial_cards %} m-home-edit--editorial-cards{% endif %}" style="--home-photo-height:{{ section.settings.desktop_image_height }}px;--home-label-bg:{{ section.settings.label_bg }};--home-ink:{{ section.settings.label_ink }};--home-wordmark-width:{{ section.settings.wordmark_width }}%;--home-overlay-space:{{ section.settings.overlay_padding }}px;--audit-home-desktop:{{ section.settings.audit_pad_desktop }}px;--audit-home-mobile:{{ section.settings.audit_pad_mobile }}px;--audit-home-title:{{ section.settings.audit_title_size }}px;--audit-home-gap:{{ section.settings.audit_gap }}px" aria-labelledby="home-title-{{ section.id }}">
+  <header class="m-home-edit__head">
+    {% if section.settings.show_intro %}<p>{{ eyebrow | escape }}</p>{% endif %}
+    <h2 id="home-title-{{ section.id }}">{{ heading | escape }}</h2>
+    {% if section.settings.show_intro %}<p>{{ description | escape }}</p>{% endif %}
+  </header>
+  <div class="m-home-edit__grid">
+    {%- for category in (1..2) -%}
+      {%- liquid
+        if category == 1
+          assign group = section.settings.bukhoor
+          assign image = section.settings.bukhoor_image
+          assign name = section.settings.bukhoor_label
+          assign link = section.settings.bukhoor_link
+          assign wordmark = section.settings.bukhoor_wordmark
+          if is_ar
+            assign name = section.settings.bukhoor_label_ar
+          endif
+        else
+          assign group = section.settings.air
+          assign image = section.settings.air_image
+          assign name = section.settings.air_label
+          assign link = section.settings.air_link
+          assign wordmark = section.settings.air_wordmark
+          if is_ar
+            assign name = section.settings.air_label_ar
+          endif
+        endif
+        if image == blank and request.page_type != 'index'
+          assign image = group.image
+        endif
+        if image == blank and request.page_type != 'index'
+          assign image = group.products.first.featured_image
+        endif
+      -%}
+      {%- if group != blank -%}
+        <a class="m-home-edit__card" href="{% if link != blank %}{{ link }}{% elsif section.settings.home != blank %}{{ section.settings.home.url }}?filter.p.m.filter.kind={% if category == 1 %}Incense{% else %}Home%20Fragrance{% endif %}#HomeCollectionResults{% else %}{{ group.url }}{% endif %}">
+          <div class="m-home-edit__image">
+            {%- if image != blank -%}
+              {{ image | image_url: width: 960 | image_tag: widths: '320,480,720,960', sizes: '(min-width: 750px) 40vw, 45vw', loading: 'lazy', alt: name }}
+            {%- else -%}
+              {% render 'moment-mark', mark: 'home', size: 'lg' %}
+            {%- endif -%}
+          </div>
+          {% render 'moments-home-card-label', editorial_cards: section.settings.editorial_cards, is_ar: is_ar, wordmark: wordmark, category: category, name: name, show_card_arrows: section.settings.show_card_arrows %}
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  {%- if section.settings.home != blank and section.settings.show_cta -%}
+    <a class="m-home-edit__cta" href="{{ section.settings.home.url }}"><span>{{ cta | escape }}</span><span aria-hidden="true">{% if is_ar %}←{% else %}→{% endif %}</span></a>
+  {%- endif -%}
+</section>
+{% stylesheet %}
+  .m-home-edit--v2{padding-block:24px;color:var(--home-ink,#3B1E3A);display:grid;gap:16px;justify-items:center}
+  .m-home-edit--v2 .m-home-edit__head{display:grid;gap:5px;text-align:center;justify-items:center;width:100%}
+  .m-home-edit--v2.m-home-edit--start .m-home-edit__head{text-align:start;justify-items:start}
+  .m-home-edit--v2 .m-home-edit__head p,.m-home-edit--v2 .m-home-edit__head h2{margin:0}
+  .m-home-edit--v2 .m-home-edit__head p{color:#75665E;font-size:14px;line-height:1.6}
+  .m-home-edit--v2 .m-home-edit__head p:first-child{font-size:14px;font-weight:600}
+  .m-home-edit--v2 .m-home-edit__head h2{font-family:var(--font-heading--family);font-size:clamp(25px,2.6vw,37px);line-height:1.3;color:var(--home-ink,#3B1E3A)}
+  .m-home-edit--v2 .m-home-edit__grid{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.5vw,18px)}
+  .m-home-edit--v2 .m-home-edit__card{display:grid;color:inherit;text-decoration:none;border:1px solid #3B1E3A12;border-radius:12px;overflow:hidden;min-width:0}
+  .m-home-edit--v2 .m-home-edit__image{display:grid;place-items:center;aspect-ratio:4/3;height:auto;background:var(--m-surface);overflow:hidden}
+  .m-home-edit--v2 .m-home-edit__image img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+  .m-home-edit--v2 .m-home-edit__label{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:46px;padding:10px 16px;background:var(--home-label-bg,#EEE7DD);color:var(--home-ink,#3B1E3A);font-size:18px;font-weight:600;line-height:1.4}
+  .m-home-edit__cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;color:var(--home-ink,#3B1E3A);font-size:16px;font-weight:600;text-decoration:none}
+  .m-home-edit__cta span:first-child{text-decoration:underline;text-underline-offset:4px}
+  .m-home-edit--v2 a:focus-visible{outline:2px solid #9C6B8A;outline-offset:2px}
+  html:root body main[data-template="index"] .m-home-edit--v2 .m-home-edit__head{margin-block-end:0!important}
+  @media(max-width:749px){.m-home-edit--v2{padding-block:20px;gap:12px}.m-home-edit--v2 .m-home-edit__image{height:auto;aspect-ratio:4/3}.m-home-edit--v2 .m-home-edit__label{padding:8px 10px;font-size:15px;min-height:44px}.m-home-edit--v2 .m-home-edit__head p{font-size:13px}.m-home-edit--v2 .m-home-edit__cta{font-size:15px}}
+  @media(min-width:750px){.m-home-edit--v2 .m-home-edit__grid{max-width:min(900px,calc(var(--home-photo-height,330px) * 8 / 3 + 18px));margin-inline:auto}}
+  .m-home-edit--v2 .m-home-edit__image img{min-height:0;min-width:0;object-fit:contain}
+  .m-home-edit--v2 .m-home-edit__image{grid-template-rows:minmax(0,1fr)}
+  .m-home-edit--v2 .m-home-edit__label--center{justify-content:center;text-align:center}
+
+/* Home Moments: photography-first editorial cards, compact and storefront-native. */
+.m-home-edit--v2.m-home-edit--editorial-cards .m-home-edit__card{position:relative;display:block;isolation:isolate;aspect-ratio:4/3;min-width:0;overflow:hidden;border:0;border-radius:13px;background:#EDE5DA;}
+.m-home-edit--v2.m-home-edit--editorial-cards .m-home-edit__image{position:absolute;inset:0;display:block;height:100%;aspect-ratio:auto;}
+.m-home-edit--v2.m-home-edit--editorial-cards .m-home-edit__image img{display:block;min-width:0;min-height:0;width:100%;height:100%;object-fit:cover;object-position:center;}
+.m-home-edit--v2.m-home-edit--editorial-cards .m-home-edit__card:after{content:"";position:absolute;inset:40% 0 0;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(248,244,237,.10) 35%,rgba(248,244,237,.78) 100%);}
+.m-home-edit--v2.m-home-edit--editorial-cards .m-home-edit__art-label{position:absolute;z-index:1;inset-inline:var(--home-overlay-space,12px);inset-block-end:var(--home-overlay-space,12px);min-height:36px;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.m-home-edit--v2.m-home-edit--editorial-cards .m-home-edit__wordmark{display:block;width:var(--home-wordmark-width,65%);max-height:82px;height:auto;object-fit:contain;}
+.m-home-edit--v2.m-home-edit--editorial-cards .m-home-edit__art-label-text{font-size:clamp(19px,2.1vw,31px);font-weight:700;line-height:1.4;color:var(--home-ink);text-align:center;text-wrap:balance;}
+@media(max-width:749px){.m-home-edit--v2.m-home-edit--editorial-cards .m-home-edit__card{aspect-ratio:3/4}.m-home-edit--v2.m-home-edit--editorial-cards .m-home-edit__wordmark{max-height:60px}.m-home-edit--v2.m-home-edit--editorial-cards .m-home-edit__art-label-text{font-size:clamp(17px,4.5vw,22px)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.m-home-edit--v2.m-home-edit--editorial-cards .m-home-edit__image img{transition:transform 250ms cubic-bezier(.16,1,.3,1)}.m-home-edit--v2.m-home-edit--editorial-cards .m-home-edit__card:hover .m-home-edit__image img{transform:scale(1.025)}}
+
+/* Editor controls. Defaults match the approved layout. */
+.m-home-edit--v2{padding-block:var(--audit-home-desktop,24px)}
+.m-home-edit--v2 .m-home-edit__head h2{font-size:clamp(25px,2.6vw,var(--audit-home-title,37px))}
+.m-home-edit--v2 .m-home-edit__grid{gap:clamp(10px,1.5vw,var(--audit-home-gap,18px))}
+@media(max-width:749px){.m-home-edit--v2{padding-block:var(--audit-home-mobile,20px)}}
+{% endstylesheet %}
+{% render 'moments-responsive-padding', section: section, selector: '.m-home-edit' %}
+{% schema %}
+{
+  "name": "Home Moments",
+  "settings": [{"type":"header","content":"Homepage responsive padding"},{"type":"checkbox","id":"m_padding_enabled","label":"Use responsive homepage padding","default":true},{"type":"range","id":"m_padding_mobile_top","label":"Mobile - Padding top","min":0,"max":100,"step":1,"unit":"px","default":30},{"type":"range","id":"m_padding_mobile_bottom","label":"Mobile - Padding bottom","min":0,"max":100,"step":1,"unit":"px","default":30},{"type":"range","id":"m_padding_desktop_top","label":"Desktop - Padding top","min":0,"max":100,"step":1,"unit":"px","default":30},{"type":"range","id":"m_padding_desktop_bottom","label":"Desktop - Padding bottom","min":0,"max":100,"step":1,"unit":"px","default":30},
+    {"type":"header","content":"Homepage layout controls"},
+    {"type":"range","id":"audit_pad_desktop","label":"Section spacing desktop","min":0,"max":80,"step":2,"unit":"px","default":24},
+    {"type":"range","id":"audit_pad_mobile","label":"Section spacing mobile","min":0,"max":80,"step":2,"unit":"px","default":20},
+    {"type":"range","id":"audit_title_size","label":"Heading maximum size","min":25,"max":60,"step":1,"unit":"px","default":37},
+    {"type":"range","id":"audit_gap","label":"Space between cards","min":10,"max":40,"step":1,"unit":"px","default":18},
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "English headline"
+    },
+    {
+      "type": "text",
+      "id": "heading_ar",
+      "label": "Arabic headline"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "English description"
+    },
+    {
+      "type": "textarea",
+      "id": "description_ar",
+      "label": "Arabic description"
+    },
+    {
+      "type": "collection",
+      "id": "bukhoor",
+      "label": "Bukhoor collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "bukhoor_image",
+      "label": "Bukhoor photo"
+    },
+    {
+      "type": "collection",
+      "id": "air",
+      "label": "Air fresheners collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "air_image",
+      "label": "Air fresheners photo"
+    },
+    {
+      "type": "collection",
+      "id": "home",
+      "label": "All home fragrances"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow (English)",
+      "default": "Home Moments"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_ar",
+      "label": "Eyebrow (Arabic)",
+      "default": "لحظات البيت"
+    },
+    {
+      "type": "text",
+      "id": "bukhoor_label",
+      "label": "Bukhoor label (English)",
+      "default": "Bukhoor"
+    },
+    {
+      "type": "text",
+      "id": "bukhoor_label_ar",
+      "label": "Bukhoor label (Arabic)",
+      "default": "البخور"
+    },
+    {
+      "type": "text",
+      "id": "air_label",
+      "label": "Freshener label (English)",
+      "default": "Air Fresheners"
+    },
+    {
+      "type": "text",
+      "id": "air_label_ar",
+      "label": "Freshener label (Arabic)",
+      "default": "معطرات الجو"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button (English)",
+      "default": "Shop now"
+    },
+    {
+      "type": "text",
+      "id": "cta_ar",
+      "label": "Button (Arabic)",
+      "default": "تسوّق الآن"
+    },
+    {
+      "type": "url",
+      "id": "bukhoor_link",
+      "label": "Bukhoor link override"
+    },
+    {
+      "type": "url",
+      "id": "air_link",
+      "label": "Fresheners link override"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show button",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "desktop_image_height",
+      "label": "Maximum desktop photo height",
+      "min": 220,
+      "max": 420,
+      "step": 10,
+      "default": 300
+    },
+    {
+      "type": "color",
+      "id": "label_bg",
+      "label": "Card label background",
+      "default": "#EEE7DD"
+    },
+    {
+      "type": "color",
+      "id": "label_ink",
+      "label": "Label and heading color",
+      "default": "#3B1E3A"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "start",
+          "label": "Start"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_intro",
+      "label": "Show introductory label and description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_card_arrows",
+      "label": "Show card arrows",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Home editorial cards"
+    },
+    {
+      "type": "checkbox",
+      "id": "editorial_cards",
+      "label": "Overlay category lettering on images",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "bukhoor_wordmark",
+      "label": "Bukhoor Arabic PNG"
+    },
+    {
+      "type": "image_picker",
+      "id": "air_wordmark",
+      "label": "Fresheners Arabic PNG"
+    },
+    {
+      "type": "range",
+      "id": "wordmark_width",
+      "label": "Lettering width",
+      "min": 30,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 65
+    },
+    {
+      "type": "range",
+      "id": "overlay_padding",
+      "label": "Lettering position from edge",
+      "min": 4,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Moments"
+    }
+  ]
+}
+{% endschema %}

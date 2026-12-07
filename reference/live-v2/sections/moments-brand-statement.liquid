@@ -1,0 +1,46 @@
+{%- liquid
+  assign ar = false
+  if request.locale.iso_code == 'ar'
+    assign ar = true
+  endif
+  assign title = section.settings.heading
+  assign copy = section.settings.copy
+  assign cta = section.settings.cta
+  if ar
+    assign title = section.settings.heading_ar
+    assign copy = section.settings.copy_ar
+    assign cta = section.settings.cta_ar
+  endif
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+-%}
+<section class="m-wrap m-experience-statement{% if section.settings.plain_heading %} m-experience-statement--plain{% endif %}" aria-labelledby="experience-title-{{ section.id }}" style="--ex-bg:{{ section.settings.bg }};--ex-ink:{{ section.settings.ink }};--ex-btn:{{ section.settings.button_bg }};--ex-btn-ink:{{ section.settings.button_ink }};--ex-gutter-d:{{ section.settings.gutter_d }}px;--ex-gutter-m:{{ section.settings.gutter_m }}px;--ex-width:{{ section.settings.width }}px;--ex-pad-d:{{ section.settings.pad_d }}px;--ex-pad-m:{{ section.settings.pad_m }}px;--ex-outer-d:{{ section.settings.outer_d }}px;--ex-outer-m:{{ section.settings.outer_m }}px;--ex-title-d:{{ section.settings.title_d }}px;--ex-title-m:{{ section.settings.title_m }}px;--ex-radius:{{ section.settings.radius }}px">
+  <div class="m-experience-statement__panel">
+    {% if section.settings.show_symbol %}
+      <div class="m-experience-statement__symbol" aria-hidden="true">
+        {% if section.settings.symbol != blank %}
+          {{ section.settings.symbol | image_url: width: 180 | image_tag: widths: '60,120,180', loading: 'eager', alt: '' }}
+        {% else %}
+          {% render 'moments-experience-emblem' %}
+        {% endif %}
+      </div>
+    {% endif %}
+    <{{ heading_tag }} id="experience-title-{{ section.id }}">{{ title | escape }}</{{ heading_tag }}>
+    {% if copy != blank %}<p>{{ copy | escape }}</p>{% endif %}
+    {% if cta != blank and section.settings.link != blank %}<a class="m-experience-statement__cta" href="{{ section.settings.link }}">{{ cta | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+  </div>
+</section>
+{% stylesheet %}
+.m-experience-statement.m-wrap{max-inline-size:calc(var(--ex-width) + var(--ex-gutter-d)*2);padding-inline:var(--ex-gutter-d);padding-block:var(--ex-outer-d);margin-inline:auto}
+.m-experience-statement__panel{display:grid;justify-items:center;text-align:center;gap:12px;background:var(--ex-bg);color:var(--ex-ink);border-radius:var(--ex-radius);padding:var(--ex-pad-d) clamp(16px,4vw,56px)}
+.m-experience-statement__symbol{width:38px;height:45px;color:var(--ex-ink)}
+.m-experience-statement__symbol svg,.m-experience-statement__symbol img{display:block;width:100%;height:100%;object-fit:contain}
+.m-experience-statement__panel h1,.m-experience-statement__panel h2{margin:0;font-size:var(--ex-title-d);line-height:1.22;font-weight:650;color:inherit;text-wrap:balance}
+.m-experience-statement__panel p{margin:0;max-width:58ch;font-size:16px;line-height:1.65;color:inherit;text-wrap:pretty}
+.m-experience-statement__cta{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 20px;border-radius:6px;background:var(--ex-btn);color:var(--ex-btn-ink);font-size:14px;font-weight:600;text-decoration:none;margin-top:4px}
+.m-experience-statement__cta:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:749px){.m-experience-statement.m-wrap{padding-inline:var(--ex-gutter-m);padding-block:var(--ex-outer-m)}.m-experience-statement__panel{padding:var(--ex-pad-m) 18px;gap:9px}.m-experience-statement__symbol{width:28px;height:35px}.m-experience-statement__panel h1,.m-experience-statement__panel h2{font-size:var(--ex-title-m)}.m-experience-statement__panel p{font-size:14px}}
+.m-experience-statement--plain .m-experience-statement__panel{background:transparent;gap:6px;padding-inline:0;border-radius:0}
+{% endstylesheet %}
+{% schema %}
+{"name":"Moments brand statement","settings":[{"type":"checkbox","id":"plain_heading","label":"Plain heading without panel","default":false},{"type":"select","id":"heading_tag","label":"Heading level","options":[{"value":"h1","label":"H1"},{"value":"h2","label":"H2"}],"default":"h2"},{"type":"checkbox","id":"show_symbol","label":"Show original Moments emblem","default":true},{"type":"image_picker","id":"symbol","label":"Custom emblem (optional)"},{"type":"text","id":"heading","label":"English heading","default":"Every Moment Has a Feeling."},{"type":"text","id":"heading_ar","label":"Arabic heading","default":"لكل لحظة إحساس."},{"type":"textarea","id":"copy","label":"English text","default":"Fragrance, care and thoughtful gifts. For every way you feel, and every moment you live."},{"type":"textarea","id":"copy_ar","label":"Arabic text","default":"عطور وعناية وهدايا بتناسب إحساسك، وكل لحظة بتعيشها."},{"type":"text","id":"cta","label":"English button"},{"type":"text","id":"cta_ar","label":"Arabic button"},{"type":"url","id":"link","label":"Button destination"},{"type":"color","id":"bg","label":"Panel background","default":"#F3ECE4"},{"type":"color","id":"ink","label":"Panel text","default":"#3B1E3A"},{"type":"color","id":"button_bg","label":"Button background","default":"#3B1E3A"},{"type":"color","id":"button_ink","label":"Button text","default":"#FCFCFA"},{"type":"range","id":"gutter_d","label":"Desktop side margin","min":16,"max":100,"step":4,"unit":"px","default":40},{"type":"range","id":"gutter_m","label":"Mobile side margin","min":8,"max":32,"step":2,"unit":"px","default":16},{"type":"range","id":"width","label":"Content maximum width","min":800,"max":1800,"step":40,"unit":"px","default":1440},{"type":"range","id":"pad_d","label":"Desktop panel vertical padding","min":16,"max":96,"step":4,"unit":"px","default":40},{"type":"range","id":"pad_m","label":"Mobile panel vertical padding","min":16,"max":64,"step":4,"unit":"px","default":28},{"type":"range","id":"outer_d","label":"Desktop outer vertical spacing","min":0,"max":64,"step":4,"unit":"px","default":20},{"type":"range","id":"outer_m","label":"Mobile outer vertical spacing","min":0,"max":40,"step":2,"unit":"px","default":12},{"type":"range","id":"title_d","label":"Desktop heading size","min":28,"max":64,"step":2,"unit":"px","default":44},{"type":"range","id":"title_m","label":"Mobile heading size","min":20,"max":40,"step":2,"unit":"px","default":28},{"type":"range","id":"radius","label":"Panel corner radius","min":0,"max":24,"step":2,"unit":"px","default":12}],"presets":[{"name":"Moments brand statement"}]}
+{% endschema %}

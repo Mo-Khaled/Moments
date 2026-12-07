@@ -3,7 +3,7 @@
 // cart request (429) stops the run and is reported. usage: node scripts/test-gift-cart.mjs [theme id] [screenshot folder]
 import { chromium, devices } from 'playwright-core';
 import fs from 'node:fs';
-const THEME = process.argv[2] || '162401091775';
+const THEME = process.argv[2] || '162986098879';
 const OUT = process.argv[3] || 'docs/review-shots/gift-test';
 fs.mkdirSync(OUT, { recursive: true });
 const b = await chromium.launch({ channel: 'chrome', headless: true });

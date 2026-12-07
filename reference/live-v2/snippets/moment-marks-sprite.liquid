@@ -1,0 +1,141 @@
+{%- doc -%}
+  SVG sprite for the Moment marks (placeholders until an illustrator delivers the final set). The grid set (2026-10-30):
+  daily = Office (briefcase), night = Evening out (lantern), love = Date night (rose), fresh = Summer heat (palm leaf),
+  occasions = Weddings & Eid (crescent and star), winter = Winter nights (steaming cup); gift and allday stay for the Gift block and older content.
+  Render it once per page in the layout; snippets/moment-mark.liquid points at the symbols with <use>.
+
+  Layer structure, the contract for the final artwork: every symbol has
+    <g class="mm-body">    the main shape (it moves in the gestures of Night and Fresh; Night's moon is nested inside it)
+    <g class="mm-accent">  the one small part that moves in the other gestures
+    <g class="mm-detail">  extra line work shown only at the large size (120 px and up)
+  Standalone files delivered by an illustrator use id="body", id="accent" and id="detail" for the same groups.
+  Colors come from the component tokens in assets/moments.css: one plum line weight, a nude body, a berry accent,
+  gold at most once per mark.
+
+  @example
+  {% render 'moment-marks-sprite' %}
+{%- enddoc -%}
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="moment-mark-night" viewBox="-8 -8 64 64">
+      <g class="mm-body">
+        <path class="mm-line mm-fill" d="M24 5v5M18 10h12l4 7v12l-5 7H19l-5-7V17z"/><path class="mm-line" d="M19 41h10"/>
+        <g class="mm-accent-static"><path class="mm-accent-fill" d="M24 16a6 6 0 1 0 5 9 5 5 0 1 1-5-9z"/></g>
+        <g class="mm-detail"><path class="mm-line" d="M18 10l-4 7M30 10l4 7M16.5 27h15M20 36l-2.5-9M28 36l2.5-9"/></g>
+      </g>
+      <g class="mm-accent"></g>
+    </symbol>
+    <symbol id="moment-mark-gift" viewBox="-8 -8 64 64">
+      <g class="mm-body">
+        <path class="mm-line mm-fill" d="M21.5 12v6.5c0 2.6-8.5 3.3-8.5 9.5v9a5 5 0 0 0 5 5h12a5 5 0 0 0 5-5v-9c0-6.2-8.5-6.9-8.5-9.5V12z"/><rect class="mm-line mm-fill" x="20" y="6" width="8" height="6" rx="1.8"/>
+        <g class="mm-detail"><path class="mm-line" d="M18.5 33h11M18.5 37h7"/></g>
+      </g>
+      <g class="mm-accent"><path class="mm-line mm-accent-fill" d="M24 17.5c-2-3.7-6.3-3.4-5.9.2.4 2.4 4 1.9 5.9-.2zM24 17.5c2-3.7 6.3-3.4 5.9.2-.4 2.4-4 1.9-5.9-.2z"/><path class="mm-line" d="M23 19l-2.8 5.4M25 19l2.8 5.4"/><circle class="mm-line mm-accent-fill" cx="24" cy="17.5" r="1.5"/></g>
+    </symbol>
+    <symbol id="moment-mark-allday" viewBox="-8 -8 64 64">
+      <g class="mm-accent">
+        <path class="mm-line mm-fill" d="M12 30a12 12 0 0 1 24 0z"/><path class="mm-line mm-gold" d="M24 9v4M11 16l3 3M37 16l-3 3"/>
+        <g class="mm-detail"><path class="mm-line mm-gold" d="M5 25h4M39 25h4"/></g>
+      </g>
+      <g class="mm-body"><path class="mm-line" d="M6 35q4-4 8 0t8 0 8 0 8 0 4 0M10 41q4-4 8 0t8 0 8 0 6 0"/></g>
+    </symbol>
+    <symbol id="moment-mark-daily" viewBox="-8 -8 64 64">
+      <g class="mm-body">
+        <rect class="mm-line mm-fill" x="8" y="17" width="32" height="21" rx="3"/><path class="mm-line" d="M19 17v-3.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2V17"/>
+        <g class="mm-detail"><path class="mm-line" d="M8 26h12M28 26h12M14 38v3M34 38v3"/></g>
+      </g>
+      <g class="mm-accent"><rect class="mm-line mm-accent-fill" x="20" y="23.5" width="8" height="5.5" rx="1.5"/></g>
+    </symbol>
+    <symbol id="moment-mark-fresh" viewBox="-8 -8 64 64">
+      <g class="mm-body">
+        <path class="mm-line mm-fill" d="M9 38C11 22 24 12 38 10c-1 14-9 26-24 29z"/><path class="mm-line" d="M12 36L34 14"/>
+        <g class="mm-detail"><path class="mm-line" d="M18 31l1-7M23 26l1-7M28 21l1-6M16 32l7 1M21 27l7 1"/></g>
+      </g>
+      <g class="mm-accent"><path class="mm-accent-fill" d="M39 27c-2 3-3 4-3 6a3 3 0 0 0 6 0c0-2-1-3-3-6z"/></g>
+    </symbol>
+    <symbol id="moment-mark-love" viewBox="-8 -8 64 64">
+      <g class="mm-body">
+        <circle class="mm-line mm-fill" cx="22" cy="21" r="9"/><path class="mm-line" d="M22 21c-3-3-6-1-5 2M22 21c3-3 6-1 5 2M22 21c0-3-2-5-5-4M22 30v11M22 36c-4-1-6-3-6-6M22 38c3-1 5-3 6-5"/>
+        <g class="mm-detail"><path class="mm-line" d="M14 20c1-4 5-7 8-7M30 22c-1 4-4 7-8 8"/></g>
+      </g>
+      <g class="mm-accent"><path class="mm-line mm-accent-fill" d="M36 13c3 2 4 6 1 9-3-1-5-5-1-9z"/></g>
+    </symbol>
+    <symbol id="moment-mark-occasions" viewBox="-8 -8 64 64">
+      <g class="mm-body">
+        <path class="mm-line mm-fill" d="M27 9A15 15 0 1 0 39 33 11.5 11.5 0 1 1 27 9z"/>
+        <g class="mm-detail"><path class="mm-line mm-gold" d="M40 26.5h4M42 24.5v4M30 37.5h3M31.5 36v3"/></g>
+      </g>
+      <g class="mm-accent"><path class="mm-line mm-accent-fill" d="M35 11.5l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/></g>
+    </symbol>
+    <symbol id="moment-mark-winter" viewBox="-8 -8 64 64">
+      <g class="mm-body">
+        <path class="mm-line mm-fill" d="M11 22h23v8a9 9 0 0 1-9 9h-5a9 9 0 0 1-9-9z"/><path class="mm-line" d="M34 24.5h2a4 4 0 0 1 0 8h-2.6M8 42.5h30"/>
+        <g class="mm-detail"><path class="mm-line" d="M11 27h23"/></g>
+      </g>
+      <g class="mm-accent"><path class="mm-line mm-gold" d="M18 17.5c-2-2 2-3.5 0-6M23 17.5c-2-2 2-3.5 0-6M28 17.5c-2-2 2-3.5 0-6"/></g>
+    </symbol>
+    <symbol id="moment-mark-home" viewBox="-8 -8 64 64">
+      <g class="mm-body">
+        <path class="mm-line mm-fill" d="M13 27a11 10 0 0 1 22 0z"/><path class="mm-line mm-fill" d="M11 27h26l-3.5 7h-19z"/>
+        <path class="mm-line" d="M21 34v4h6v-4M16 42h16M24 15.5v-2"/><circle class="mm-line mm-fill" cx="24" cy="12" r="1.6"/>
+        <g class="mm-detail"><path class="mm-line" d="M18.5 22.5h.5M24 20v.5M29 22.5h.5M15 30.5h18"/></g>
+      </g>
+      <g class="mm-accent"><path class="mm-line mm-gold" d="M20 8c-2.5-2.5 1.5-4.5-.5-7.5M28 8c2.5-2.5-1.5-4.5.5-7.5"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+{% stylesheet %}
+  symbol,
+  use {
+    overflow: visible;
+  }
+
+  .mm-line {
+    fill: none;
+    stroke: var(--m-mark-ink);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .mm-fill {
+    fill: var(--m-mark-body);
+  }
+
+  .mm-accent-fill {
+    fill: var(--m-mark-accent);
+  }
+
+  .mm-soft {
+    fill-opacity: 0.3;
+  }
+
+  .mm-gold {
+    stroke: var(--m-mark-gold);
+  }
+
+  /* The groups read their transform from variables set on the host element (see moment-mark.liquid).
+     Custom properties inherit through <use>, so the host can move one part of a shared symbol. */
+  .mm-body,
+  .mm-accent {
+    transform-box: fill-box;
+    transition: transform var(--m-dur-2, 240ms) var(--m-ease, ease-out);
+  }
+
+  .mm-body {
+    transform-origin: var(--mm-box, 50%) var(--mm-boy, 50%);
+    transform: translate(var(--mm-bx, 0px), var(--mm-by, 0px)) rotate(var(--mm-br, 0deg)) scale(var(--mm-bs, 1));
+  }
+
+  .mm-accent {
+    transform-origin: var(--mm-aox, 50%) var(--mm-aoy, 50%);
+    transform: translate(var(--mm-ax, 0px), var(--mm-ay, 0px)) rotate(var(--mm-ar, 0deg)) scale(var(--mm-as, 1));
+  }
+
+  /* A host selector cannot reach into a <use> clone, so the large size is switched on with a variable. */
+  .mm-detail {
+    display: var(--mm-detail-display, none);
+  }
+{% endstylesheet %}

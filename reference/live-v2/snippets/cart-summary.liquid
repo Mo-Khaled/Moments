@@ -1,0 +1,253 @@
+{%- doc -%}
+  Renders the cart summary totals.
+
+  @param {string} [accelerated_checkout_buttons_layout] - { 'vertical' } Forced layout of the additional checkout buttons, instead of relying on platform's layout.
+{%- enddoc -%}
+
+<div class="cart__summary-totals">
+  {% render 'moments-free-shipping-bar' %}
+
+{%- unless cart.empty? -%}
+  {%- liquid
+    assign is_ar = false
+    if request.locale.iso_code == 'ar'
+      assign is_ar = true
+    endif
+    assign sum_ids = ''
+    for item in cart.items
+      assign bp = item.properties['Bundle']
+      if bp contains 'MOMENTS bundle'
+        unless sum_ids contains bp
+          assign sum_ids = sum_ids | append: bp | append: '|'
+        endunless
+      endif
+    endfor
+    assign sum_list = sum_ids | split: '|'
+    assign ship_cents = settings.moments_free_shipping | times: 100
+  -%}
+  <ul class="m-sumlines" role="list">
+    {%- for bid in sum_list -%}
+      {%- liquid
+        assign s_count = 0
+        assign s_final = 0
+        for item in cart.items
+          if item.properties['Bundle'] == bid
+            assign s_count = s_count | plus: item.quantity
+            assign s_final = s_final | plus: item.final_line_price
+          endif
+        endfor
+        capture s_n
+          echo s_count
+        endcapture
+        if is_ar
+          assign s_n = s_n | replace: '0', '٠' | replace: '1', '١' | replace: '2', '٢' | replace: '3', '٣' | replace: '4', '٤' | replace: '5', '٥' | replace: '6', '٦' | replace: '7', '٧' | replace: '8', '٨' | replace: '9', '٩'
+        endif
+      -%}
+      {%- if s_count < 3 -%}{%- continue -%}{%- endif -%}
+      <li><span>{{ 'moments_cart.bundle_title' | t: count: s_count, n: s_n }}</span><span><bdi>{% render "moments-cart-money", cents: s_final %}</bdi></span></li>
+    {%- endfor -%}
+    {%- for item in cart.items -%}
+      {%- liquid
+        assign in_bundle = false
+        if item.properties['Bundle'] contains 'MOMENTS bundle'
+          assign group_count = 0
+          for other in cart.items
+            if other.properties['Bundle'] == item.properties['Bundle']
+              assign group_count = group_count | plus: other.quantity
+            endif
+          endfor
+          if group_count >= 3
+            assign in_bundle = true
+          endif
+        endif
+      -%}
+      {%- unless in_bundle -%}
+        <li><span>{%- render 'product-name', product: item.product, plain: true -%}{%- if item.quantity > 1 %} × {{ item.quantity }}{%- endif -%}</span><span><bdi>{% render "moments-cart-money", cents: item.final_line_price %}</bdi></span></li>
+      {%- endunless -%}
+    {%- endfor -%}
+    <li class="m-sumlines__ship">
+      <span>{{ 'moments_cart.shipping' | t }}</span>
+      {%- if ship_cents > 0 and cart.total_price >= ship_cents -%}
+        <span class="m-sumlines__free">{{ 'moments_cart.ship_free' | t }}</span>
+      {%- else -%}
+        <span class="m-sumlines__later">{{ 'moments_cart.ship_later' | t }}</span>
+      {%- endif -%}
+    </li>
+  </ul>
+{%- endunless -%}
+  {% # We need to keep this node in place to allow morphing to work properly # %}
+  <div class="cart__original-total-container cart-primary-typography">
+    {%- if cart.cart_level_discount_applications.size > 0 -%}
+      <span class="cart__summary-item cart__original-total">
+        <span class="cart__original-total-label">{{ 'content.cart_subtotal' | t }}</span>
+        <span class="cart__original-total-value cart-secondary-typography">
+          {% render "moments-cart-money", cents: cart.original_total_price %}
+        </span>
+      </span>
+      <div class="cart__summary-discounts">
+        <ul
+          class="discounts list-unstyled"
+          role="list"
+          aria-label="{{ 'content.discounts' | t }}"
+        >
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <li class="cart__summary-item cart__discount">
+              <span class="cart__discount-label">
+                {{- 'icon-discount.svg' | inline_asset_content -}}
+                {{ discount.title | escape }}
+              </span>
+              <span class="cart__discount-value cart-secondary-typography"
+                >-{% render "moments-cart-money", cents: discount.total_allocated_amount %}
+              </span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {% assign show_cart_discount = false %}
+  {% if settings.show_add_discount_code and compact_drawer != true %}{% assign show_cart_discount = true %}{% endif %}
+  {% if settings.show_cart_note or show_cart_discount %}
+    <div class="cart-actions">
+      {% if settings.show_cart_note %}
+        {% render 'cart-note' %}
+      {% endif %}
+      {% if settings.show_cart_note and show_cart_discount %}
+        <div class="cart-actions__divider"></div>
+      {% endif %}
+      {% if show_cart_discount %}
+        {% render 'cart-discount', section_id: section.id %}
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {%- liquid
+    if settings.currency_code_enabled_cart_total
+      assign total_price = cart.total_price | money_with_currency
+    else
+      assign total_price = cart.total_price | money
+    endif
+  -%}
+
+  {% capture total_price %}{% render "moments-cart-money", cents: cart.total_price %}{% endcapture %}
+  {% liquid
+    assign reference_total = 0
+    for item in cart.items
+      assign reference_line = item.original_line_price
+      if item.variant.compare_at_price > item.original_price
+        assign reference_line = item.variant.compare_at_price | times: item.quantity
+      endif
+      assign reference_total = reference_total | plus: reference_line
+    endfor
+    assign savings_total = reference_total | minus: cart.total_price
+  %}
+  {% if savings_total > 0 %}
+    <div class="m-cart-saving-row"><span>{% if request.locale.iso_code == 'ar' %}إجمالي التوفير{% else %}Total savings{% endif %}</span><strong>{% render 'moments-cart-money', cents: savings_total %}</strong></div>
+  {% endif %}
+  <div class="cart__total-container">
+    <span
+      class="cart__summary-item cart__total"
+      role="status"
+    >
+      <span class="cart__total-label cart-primary-typography">{{ 'content.cart_estimated_total' | t }}</span>
+      <text-component
+        ref="cartTotal"
+        value="{{ total_price | strip_html }}"
+        class="cart__total-value cart-secondary-typography"
+        {% comment %} Used by payment_terms web component {% endcomment %}
+        data-cart-subtotal
+      >
+        {{ total_price }}
+      </text-component>
+    </span>
+    {% if settings.show_installments %}
+      <span class="cart__summary-item cart__installments">
+        {% form 'cart', cart %}
+          {{ form | payment_terms }}
+        {% endform %}
+      </span>
+    {% endif %}
+    <div class="cart__summary-item tax-note cart-primary-typography">
+      {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
+    </div>
+  </div>
+</div>
+
+{% comment %}
+  Gift bag selector — temporarily disabled on live. The feature files
+  (snippets/gift-bag-selector.liquid, snippets/gift-bag-option.liquid,
+  assets/gift-bag-selector.js) are still in this theme, ready to go.
+  To re-enable, uncomment the render line below.
+  {% render 'gift-bag-selector' %}
+{% endcomment %}
+
+<div class="cart__ctas">
+  <button
+    type="submit"
+    id="checkout"
+    class="cart__checkout-button button"
+    name="checkout"
+    {% if cart == empty %}
+      disabled
+    {% endif %}
+    form="cart-form"
+  >
+    {{ 'content.checkout' | t }}
+  </button>
+
+  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons and compact_drawer != true %}
+    <div
+      class="
+        additional-checkout-buttons
+        {% if accelerated_checkout_buttons_layout == 'vertical' %}additional-checkout-buttons--vertical{% endif %}
+      "
+    >
+      {{ content_for_additional_checkout_buttons }}
+    </div>
+  {% endif %}
+</div>
+
+{%- unless cart.empty? -%}
+  {%- assign returns_url = routes.root_url | append: '/policies/refund-policy' | replace: '//', '/' -%}
+  <ul class="m-cart-claims" role="list" aria-label="{{ 'cart_page.claims_label' | t }}">
+    <li><span class="m-cart-claims__icon" aria-hidden="true">{{ 'icon-shield.svg' | inline_asset_content }}</span>{{ 'homepage.pillars.original_title' | t }}</li>
+    <li><span class="m-cart-claims__icon" aria-hidden="true">{{ 'icon-truck.svg' | inline_asset_content }}</span>{{ 'homepage.pillars.cod_title' | t }}</li>
+    {%- if shop.refund_policy.body != blank -%}
+      <li><span class="m-cart-claims__icon" aria-hidden="true">{{ 'icon-return.svg' | inline_asset_content }}</span><a href="{{ returns_url }}">{{ 'homepage.pillars.returns_title' | t }}</a></li>
+    {%- endif -%}
+  </ul>
+
+  <div class="m-cart-bar">
+    <div class="m-cart-bar__total">
+      <span>{{ 'content.cart_estimated_total' | t }}</span>
+      <strong>{% render "moments-cart-money", cents: cart.total_price %}</strong>
+    </div>
+    <button type="submit" name="checkout" form="cart-form" class="button m-cart-bar__button">{{ 'content.checkout' | t }}</button>
+  </div>
+{%- endunless -%}
+
+{% stylesheet %}
+  .cart-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+    border-block: 1px solid var(--color-border);
+    padding-block: var(--padding-sm);
+    margin-block-start: var(--margin-3xs);
+  }
+
+  .cart-actions__divider {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .cart__summary-totals:not(:has(.cart-actions)) {
+    margin-block-start: var(--margin-3xs);
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: var(--margin-xl);
+  }
+
+  .cart__installments {
+    color: var(--color-foreground);
+  }
+{% endstylesheet %}

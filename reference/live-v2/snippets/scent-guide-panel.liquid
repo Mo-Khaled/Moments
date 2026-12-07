@@ -1,0 +1,357 @@
+{%- doc -%}
+  One perfume's product-page scent panels (owner reference 20, 2026-11-28).
+  part 'story': a one-line story built from the layered notes, then the notes grouped Top / Heart / Base with their timing,
+  each a picture and name (a tap opens the note card). Without layered notes, the notes from the product's note: tags.
+  part 'explain': "In short" (one sentence from the data), "Smells like" (the scent families, each with a picture and three
+  examples), best season and best time as highlighted tiles. A row without data is left out.
+  Built from the family:, note:, season:, time: tags (scripts/fragrance-db.py), the custom.top_notes_N / heart_notes_N /
+  base_notes_N fields and the locales (moments_scent, scent). A perfume inside a set that has no product of its own
+  passes the same data as text (generated in moments-set-guide).
+
+  A family's picture is the store file family-<handle>.webp (Shopify Files, 800x800; owner 2026-11-29: families have
+  their own pictures, never a note picture). Until that file is uploaded the circle shows the family's first letter.
+
+  @param {object} [perfume] - The perfume's product.
+  @param {string} [name] - Shown above the panel when the perfume is one of several in a set.
+  @param {string} [name_ar] - The name on Arabic pages.
+  @param {string} [tags] - Comma list in the tag format ("family:Citrus,note:Orange,season:Summer,time:Day"), for a perfume without a product.
+  @param {string} [top] - Comma list of top notes, for a perfume without a product (English).
+  @param {string} [heart] - Heart notes, as top.
+  @param {string} [base] - Base notes, as top.
+  @param {string} [top_ar] - Arabic top notes (Arabic comma), for a perfume without a product.
+  @param {string} [heart_ar] - Arabic heart notes.
+  @param {string} [base_ar] - Arabic base notes.
+  @param {string} [part] - story or explain; blank for both.
+
+  @example
+  {% render 'scent-guide-panel', perfume: product, part: 'story' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign arabic = false
+  assign comma = ', '
+  if request.locale.iso_code == 'ar'
+    assign arabic = true
+    assign comma = '، '
+    if name_ar != blank
+      assign name = name_ar
+    endif
+  endif
+  if perfume != blank
+    assign tag_list = perfume.tags
+  else
+    assign tag_list = tags | split: ','
+  endif
+  assign note_aliases = 'white-musk:musk,warm-musk:musk,orange-flower:orange-blossom,oak-moss:oakmoss,moss:oakmoss,orris:iris,oud-wood:oud,tangerine:mandarin,muguet:lily-of-the-valley,dry-amber:amber,precious-woods:woody-notes,white-wood:woody-notes,cistus:labdanum,black-currant:blackcurrant,cassis:blackcurrant,cananga:ylang-ylang,guaiacwood:guaiac-wood,ambrofix:ambroxan,cashmere:cashmeran,marine:aquatic-notes,white-florals:white-flowers,litchi:lychee,spice:spicy-notes,cypriol:nagarmotha,florals:floral-notes,cacao:cocoa,cedar:cedarwood,virginia-cedar:cedarwood,virginia-cedarwood:cedarwood,chinese-cedarwood:cedarwood,spanish-cedar:cedarwood,white-cedarwood:cedarwood,agarwood:oud,natural-oud:oud,white-oud:oud,oud-oil:oud,pepper:black-pepper,pink-peppercorn:pink-pepper,olibanum:incense,frankincense:incense,luban:incense,turkish-rose:rose,bulgarian-rose:rose,damask-rose:rose,damascus-rose:rose,turkish-damask-rose:rose,red-rose:rose,white-rose:rose,jasmine-sambac:jasmine,egyptian-jasmine:jasmine,moroccan-jasmine:jasmine,indian-jasmine:jasmine,indian-jasmine-sambac:jasmine,green-apple:apple,red-apple:apple,golden-apple:apple,granny-smith-apple:apple,bourbon-vanilla:vanilla,madagascar-vanilla:vanilla,vanilla-absolute:vanilla,vanilla-bean:vanilla,vanilla-bourbon:vanilla,vanilla-caviar:vanilla,tonka:tonka-bean,roasted-tonka:tonka-bean,italian-bergamot:bergamot,calabrian-bergamot:bergamot,sicilian-lemon:lemon,italian-lemon:lemon,green-lemon:lemon,sweet-lemon:lemon,mandarin-orange:mandarin,green-mandarin:mandarin,green-tangerine:mandarin,blood-orange:orange,sweet-orange:orange,bitter-orange:orange,pink-grapefruit:grapefruit,haitian-vetiver:vetiver,haiti-vetiver:vetiver,bourbon-vetiver:vetiver,indonesian-patchouli:patchouli,patchouli-leaf:patchouli,wood:woody-notes,woods:woody-notes,woody:woody-notes,dry-woods:woody-notes,soft-woods:woody-notes,softwood:woody-notes,warm-woods:woody-notes,ancient-woods:woody-notes,woody-accords:woody-notes,spices:spicy-notes,spicy:spicy-notes,fresh-spices:spicy-notes,fresh-spicy:spicy-notes,warm-spicy:spicy-notes,oriental-spices:spicy-notes,dark-spices:spicy-notes,refreshing-spices:spicy-notes,floral:floral-notes,fresh-floral:floral-notes,fresh-florals:floral-notes,blooming-flowers:floral-notes,white-floral:white-flowers,white-blossom:white-flowers,fruity:fruity-notes,fruits:fruity-notes,fruity-accord:fruity-notes,fruity-accords:fruity-notes,citrus-notes:citrus,citruses:citrus,green-accords:green-notes,oriental:oriental-notes,sea-notes:aquatic-notes,marine-notes:aquatic-notes,marine-accord:aquatic-notes,iced-marine-accord:aquatic-notes,aquatic-accord:aquatic-notes,salt:sea-salt,salty-notes:sea-salt,cloves:clove,french-clary-sage:clary-sage,leather-accord:leather,saffiano-leather:leather,suede-leather:suede,grey-amber:ambergris,white-amber:amber,sweet-amber:amber,mineral-amber:amber,ambrox:ambroxan,cashmere-wood:cashmeran,cashmirwood:cashmeran,juniper-berries:juniper,violet-leaves:violet-leaf,siam-benzoin:benzoin,geranium-accord:geranium,cooked-sugar:sugar,brown-sugar:sugar,powdered-sugar:sugar,caramelized-sugar:sugar,dates-accord:dates,sweet-almond:almond,bitter-almond:almond,candied-almond:almond,coffee-arabica:coffee,ceylon-cardamom:cardamom,brazilian-tobacco:tobacco,spanish-tobacco:tobacco,green-french-tobacco:tobacco,thai-basil:basil,red-thyme:thyme,bark-saffron:saffron,japanese-cherry-blossom:cherry-blossom,black-cherry:cherry,sour-cherry:cherry,red-cherry:cherry,white-peach:peach,green-pear:pear,black-raspberry:raspberry,red-fruits:red-berries,tagetes:tagete,tagetes-flower:tagete,wild-lavender:lavender,marine-lavender:lavender,sandalwood-milk:sandalwood,coconut-milk:coconut,coconut-water:coconut,tropical-coconut:coconut,lavandin:lavender,ciste:labdanum,cashmere-musk:musk,orange-blossom-bud:orange-blossom,white-lily:lily,berries:red-berries,berry:red-berries,wild-berries:red-berries,pink-berries:red-berries,ambrette:musk,ambrette-absolute:musk,ambrettolide:musk,cotton-musk:musk,rum-musk:musk,pomegranate-musk:musk,caramel-cream:caramel,salted-caramel:caramel,gourmand:caramel,caramel-oud:oud,chocolate:cocoa,dark-chocolate:cocoa,white-chocolate:cocoa,cream:milk,creamy-notes:milk,cream-accord:milk,whipped-cream:milk,buttercream:milk,pastry-cream:milk,lactones:milk,mascarpone:milk,vanilla-cream:vanilla,vanilla-syrup:vanilla,almond-cream:almond,almond-milk:almond,amaretto:almond,pistachio-cream:pistachio,pistachio-gelato:pistachio,toasted-pistachio:pistachio,sweet-notes:sugar,sweet:sugar,sweet-accord:sugar,candy:sugar,cotton-candy:sugar,candied-fruits:fruity-notes,dried-fruits:fruity-notes,dry-fruits:fruity-notes,sweet-fruits:fruity-notes,tropical-fruits:fruity-notes,tropical-notes:fruity-notes,tutti-frutti:fruity-notes,candied-lemon:lemon,caramelized-lemon:lemon,lemon-zest:lemon,lemon-blossom:lemon,lemon-meringue-pie:lemon,limoncello:lemon,citrus-peel:citrus,orange-dew:orange,orange-essence:orange,egyptian-neroli:neroli,apple-shisha:apple,frozen-apple:apple,cherry-jam:cherry,cherry-liqueur:cherry,plum-liquor:plum,plum-blossom:plum,mirabelle-plum:plum,peach-blossom:peach,pear-blossom:pear,strawberry-fizz:strawberry,bourbon:cognac,whiskey:cognac,liquor:cognac,beeswax:honey,ozonic:aquatic-notes,ozonic-accord:aquatic-notes,ozonic-notes:aquatic-notes,ozonic-florals:aquatic-notes,calone:aquatic-notes,dewdrop:aquatic-notes,algae:aquatic-notes,aromatic:herbal,aromatic-notes:herbal,nepeta-notes:herbal,armoise:artemisia,mugwort:artemisia,wormwood:artemisia,fresh:green-notes,powdery-notes:iris,earthy-notes:patchouli,balsam:benzoin,balsamic:benzoin,resins:benzoin,opoponax:myrrh,crystal-moss:oakmoss,georgian-wood:woody-notes,georgywood:woody-notes,velvet-wood:woody-notes,maple-wood:woody-notes,driftwood:woody-notes,incense-wood:incense,birch-wood:birch,dry-birch:birch,birch-flower:birch,white-pepper:black-pepper,smoked-spices:spicy-notes,orange-rose:rose,peony-rose:rose,pomarose:rose,rose-milk:rose,hedione:jasmine,blue-coumarin:coumarin,petalia:floral-notes,tropical-flowers:floral-notes,flower-prism:floral-notes,blossom:white-flowers,tea:black-tea,white-tea:green-tea,matcha:green-tea,mate:green-tea,rooibos-tea:black-tea,star-anise:anise,chili:black-pepper,ea-water:aquatic-notes,aloe:green-notes,angelica-seeds:herbal,arabian-moringa:green-notes,bay-leaf:herbal,black-grape:fruity-notes,bougainvillea:floral-notes,cade:smoke,cannabis:green-notes,caraway:spicy-notes,celery-seed:herbal,cotton-accord:musk,cumin:spicy-notes,eucalyptus:herbal,frozen-rose-petals:rose,galbanum:green-notes,golden-marshmallow:marshmallow,gooseberry:fruity-notes,kumquat:orange,mahonia:floral-notes,maple-syrup:caramel,meringue:sugar,narcissus:white-flowers,nectarine:peach,passionflower:floral-notes,red-currant:red-berries,tomato-leaves:green-notes,turmeric:spicy-notes,sea-water:aquatic-notes,rum:rum,citron:citron,cedrat:citron,hazelnut:hazelnut,passion-fruit:passion-fruit,passionfruit:passion-fruit,sichuan-pepper:sichuan-pepper,timot-pepper:sichuan-pepper,coriander:coriander,fir-balsam:fir-balsam,fir-resin:fir-balsam,guava:guava,lemon-verbena:lemon-verbena,verbena:lemon-verbena,oak:oak,oakwood:oak,peru-balsam:peru-balsam,gurjan-balsam:peru-balsam,gurjum-balsam:peru-balsam,petitgrain:petitgrain,biscuit:biscuit,cookie:biscuit,cookie-accord:biscuit,blackberry:blackberry,blackberries:blackberry,butter:butter,carnation:carnation,frangipani:frangipani,green-tea:green-tea,honeysuckle:honeysuckle,ice-cream:ice-cream,sorbet:ice-cream,lotus:lotus,palo-santo:palo-santo,watermelon:watermelon,champagne-ros:champagne-ros,wine:champagne-ros,chestnut:chestnut,cookie-dough:cookie-dough,cranberry:cranberry,red-cranberry:cranberry,cyclamen:cyclamen,everlasting-flower:everlasting-flower,immortelle:everlasting-flower,fig-nectar:fig-nectar,lemongrass:lemongrass,licorice:licorice,liquorice:licorice,melon:melon,mimosa:mimosa,nuts:nuts,pecan:nuts,oregano:oregano,panna-cotta:panna-cotta,pimento:pimento,pine:pine,pine-tree:pine,pomegranate:pomegranate,water-lily:water-lily,yuzu:yuzu,anise:anise,champagne-rosé:champagne-ros,champagne-rose:champagne-ros' | split: ','
+  assign show_story = true
+  assign show_explain = true
+  if part == 'story'
+    assign show_explain = false
+  elsif part == 'explain'
+    assign show_story = false
+  endif
+-%}
+
+{%- capture story -%}
+  {%- if show_story -%}
+    {%- assign groups = '' -%}
+    {%- assign sentence = '' -%}
+    {%- for layer in (1..3) -%}
+      {%- liquid
+        case layer
+          when 1
+            assign key = 'top'
+            assign typed = top
+            if arabic
+              assign typed = top_ar
+            endif
+          when 2
+            assign key = 'heart'
+            assign typed = heart
+            if arabic
+              assign typed = heart_ar
+            endif
+          else
+            assign key = 'base'
+            assign typed = base
+            if arabic
+              assign typed = base_ar
+            endif
+        endcase
+        assign raw = ''
+        if perfume != blank
+          for i in (1..6)
+            assign field = key | append: '_notes_' | append: i
+            assign value = perfume.metafields.custom[field].value
+            if value != blank
+              assign raw = raw | append: value | append: ','
+            endif
+          endfor
+        else
+          assign raw = typed
+        endif
+        assign list = raw | replace: '،', ',' | split: ','
+      -%}
+      {%- assign tiles = '' -%}
+      {%- assign first = '' -%}
+      {%- assign second = '' -%}
+      {%- for entry in list -%}
+        {%- assign note = entry | strip -%}
+        {%- if note == blank -%}{%- continue -%}{%- endif -%}
+        {%- if first == blank -%}{%- assign first = note -%}{%- elsif second == blank -%}{%- assign second = note -%}{%- endif -%}
+        {%- capture slug -%}{%- render 'moments-note-lookup', name: note -%}{%- endcapture -%}
+        {%- capture tile -%}{%- render 'moments-note-tile', name: note, slug: slug -%}{%- endcapture -%}
+        {%- assign tiles = tiles | append: tile -%}
+      {%- endfor -%}
+      {%- if tiles == blank -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign words = first | downcase
+        if second != blank
+          assign and_word = 'moments_scent.and' | t
+          assign second_low = second | downcase
+          assign words = words | append: and_word | append: second_low
+        endif
+        assign phrase_key = 'moments_scent.story_' | append: key
+        assign phrase = phrase_key | t: notes: words
+        if sentence == blank
+          assign sentence = phrase
+        else
+          assign sentence = sentence | append: comma | append: phrase
+        endif
+        assign title_key = 'moments_scent.' | append: key
+        assign when_key = 'moments_scent.' | append: key | append: '_when'
+      -%}
+      {%- capture group -%}
+        <div class="m-layer m-layer--{{ key }}">
+          <h3><span class="m-layer__dot" aria-hidden="true"></span>{{ title_key | t }} <small>&middot; {{ when_key | t }}</small></h3>
+          <ul class="m-note-tiles" role="list">{{ tiles }}</ul>
+        </div>
+      {%- endcapture -%}
+      {%- assign groups = groups | append: group -%}
+    {%- endfor -%}
+
+    {%- if groups != blank -%}
+      {%- assign head = sentence | slice: 0, 1 | upcase -%}
+      {%- assign tail = sentence | remove_first: sentence -%}
+      {%- if sentence.size > 1 -%}{%- assign rest_length = sentence.size | minus: 1 -%}{%- assign tail = sentence | slice: 1, rest_length -%}{%- endif -%}
+      <p class="m-scent__line">{{ head }}{{ tail }}.</p>
+      {{ groups }}
+    {%- else -%}
+      {%- assign tiles = '' -%}
+      {%- assign count = 0 -%}
+      {%- for tag in tag_list -%}
+        {%- unless tag contains 'note:' -%}{%- continue -%}{%- endunless -%}
+        {%- if count >= 12 -%}{%- break -%}{%- endif -%}
+        {%- liquid
+          assign value = tag | remove_first: 'note:' | strip
+          assign slug = value | handleize
+          assign name_key = 'scent.note.' | append: slug | append: '.name'
+          assign label = name_key | t
+          if label contains 'ranslation missing'
+            assign label = value
+          endif
+          for pair in note_aliases
+            assign pp = pair | split: ':'
+            if pp[0] == slug
+              assign slug = pp[1]
+            endif
+          endfor
+          assign count = count | plus: 1
+        -%}
+        {%- capture tile -%}{%- render 'moments-note-tile', name: label, slug: slug -%}{%- endcapture -%}
+        {%- assign tiles = tiles | append: tile -%}
+      {%- endfor -%}
+      {%- if tiles != blank -%}
+        <div class="m-layer">
+          <h3>{{ 'scent.notes_title' | t }}</h3>
+          <ul class="m-note-tiles" role="list">{{ tiles }}</ul>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture explain -%}
+  {%- if show_explain -%}
+    {%- assign family_rows = '' -%}
+    {%- assign family_words = '' -%}
+    {%- assign seasons = '' -%}
+    {%- assign times = '' -%}
+    {%- for tag in tag_list -%}
+      {%- if tag contains 'family:' -%}
+        {%- liquid
+          assign value = tag | remove_first: 'family:' | strip
+          assign slug = value | handleize
+          assign name_key = 'scent.family.' | append: slug | append: '.name'
+          assign label = name_key | t
+          if label contains 'ranslation missing'
+            assign label = value
+          endif
+          assign example_key = 'moments_scent.examples.' | append: slug
+          assign examples = example_key | t
+          assign family_file = 'family-' | append: slug | append: '.webp'
+          assign family_image = images[family_file]
+          assign word = label | downcase
+          if family_words == blank
+            assign family_words = word
+          else
+            assign family_words = family_words | append: '|' | append: word
+          endif
+        -%}
+        {%- capture row -%}
+          <li class="m-family" data-family="{{ slug }}">
+            <span class="m-note-tile__picture" aria-hidden="true">
+              {%- if family_image != blank -%}
+                <img src="{{ family_image | image_url: width: 168 }}" alt="" width="56" height="56" loading="lazy" decoding="async">
+              {%- else -%}
+                <span>{{ label | slice: 0, 1 }}</span>
+              {%- endif -%}
+            </span>
+            <span class="m-family__text"><strong>{{ label }}</strong>{%- unless examples contains 'ranslation missing' -%}<span>{{ examples }}</span>{%- endunless -%}</span>
+          </li>
+        {%- endcapture -%}
+        {%- assign family_rows = family_rows | append: row -%}
+      {%- elsif tag contains 'season:' -%}
+        {%- assign slug = tag | split: ':' | last | strip | handleize -%}
+        {%- assign seasons = seasons | append: slug | append: ',' -%}
+      {%- elsif tag contains 'time:' -%}
+        {%- assign slug = tag | split: ':' | last | strip | handleize -%}
+        {%- assign times = times | append: slug | append: ',' -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- liquid
+      assign when_words = ''
+      assign and_word = 'moments_scent.and' | t
+      if seasons contains 'all-year'
+        assign when_words = 'moments_scent.when_all_year' | t
+      else
+        if seasons contains 'summer'
+          assign when_words = 'moments_scent.when_summer' | t
+        endif
+        if seasons contains 'winter'
+          assign w = 'moments_scent.when_winter' | t
+          if when_words == blank
+            assign when_words = w
+          else
+            assign when_words = when_words | append: and_word | append: w
+          endif
+        endif
+      endif
+      assign time_words = ''
+      if times contains 'day'
+        assign time_words = 'moments_scent.when_day' | t
+      endif
+      if times contains 'night'
+        assign w = 'moments_scent.when_night' | t
+        if time_words == blank
+          assign time_words = w
+        else
+          assign time_words = time_words | append: and_word | append: w
+        endif
+      endif
+      if time_words != blank
+        if when_words == blank
+          assign when_words = time_words
+        else
+          assign when_words = when_words | append: and_word | append: time_words
+        endif
+      endif
+    -%}
+
+    {%- liquid
+      comment
+        "citrus, gourmand and patchouli"; Arabic joins every word with «و».
+      endcomment
+      if family_words != blank
+        assign list = family_words | split: '|'
+        assign last_index = list.size | minus: 1
+        assign family_words = ''
+        assign and_word = 'moments_scent.and' | t
+        for word in list
+          if forloop.first
+            assign family_words = word
+          elsif forloop.index0 == last_index or arabic
+            assign family_words = family_words | append: and_word | append: word
+          else
+            assign family_words = family_words | append: ', ' | append: word
+          endif
+        endfor
+      endif
+    -%}
+    {%- if family_words != blank -%}
+      <p class="m-scent__short"><strong>{{ 'moments_scent.in_short' | t }}</strong>
+        {% if when_words != blank %}{{ 'moments_scent.short_when' | t: families: family_words, when: when_words }}{% else %}{{ 'moments_scent.short' | t: families: family_words }}{% endif %}</p>
+    {%- endif -%}
+    {%- if family_rows != blank -%}
+      <div class="m-block">
+        <h3>{{ 'moments_scent.smells_like' | t }}</h3>
+        <ul class="m-families" role="list">{{ family_rows }}</ul>
+      </div>
+    {%- endif -%}
+    {%- if seasons != blank -%}
+      <div class="m-block">
+        <h3>{{ 'moments_scent.best_season' | t }}</h3>
+        <ul class="m-picks" role="list">
+          {%- assign season_keys = 'spring,summer,autumn,winter' | split: ',' -%}
+          {%- for season in season_keys -%}
+            {%- liquid
+              assign on = false
+              if seasons contains 'all-year' or seasons contains season
+                assign on = true
+              endif
+              assign label_key = 'moments_scent.' | append: season
+            -%}
+            <li class="m-pick{% if on %} m-pick--on{% endif %}">
+              {% render 'moments-season-icon', name: season %}
+              <span>{{ label_key | t }}</span>
+              {%- if on -%}<span class="visually-hidden">{{ 'moments_scent.yes' | t }}</span>{%- else -%}<span class="visually-hidden">{{ 'moments_scent.no' | t }}</span>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+    {%- if times != blank -%}
+      <div class="m-block">
+        <h3>{{ 'moments_scent.best_time' | t }}</h3>
+        <ul class="m-picks m-picks--two" role="list">
+          {%- assign time_keys = 'day,night' | split: ',' -%}
+          {%- for time in time_keys -%}
+            {%- liquid
+              assign on = false
+              if times contains time
+                assign on = true
+              endif
+              assign label_key = 'moments_scent.' | append: time
+            -%}
+            <li class="m-pick{% if on %} m-pick--on{% endif %}">
+              {% render 'moments-season-icon', name: time %}
+              <span>{{ label_key | t }}</span>
+              {%- if on -%}<span class="visually-hidden">{{ 'moments_scent.yes' | t }}</span>{%- else -%}<span class="visually-hidden">{{ 'moments_scent.no' | t }}</span>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+    {%- if family_rows != blank or seasons != blank or times != blank -%}
+      <p class="m-guide__skin">{{ 'scent.skin_note' | t }}</p>
+    {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- assign story = story | strip -%}
+{%- assign explain = explain | strip -%}
+{%- if story != blank or explain != blank -%}
+  <div class="m-guide__perfume"{% if name != blank %} data-perfume="{{ name | escape }}"{% endif %}>
+    {%- if name != blank -%}
+      <h3 class="m-guide__perfume-name">{{ name }}</h3>
+    {%- endif -%}
+    <div class="m-scent">
+      {{ story }}
+      {%- if story != blank and story contains 'data-note-open' -%}
+        <p class="m-scent__hint">{{ 'moments_scent.tap_hint' | t }}</p>
+      {%- endif -%}
+      {{ explain }}
+    </div>
+  </div>
+{%- endif -%}

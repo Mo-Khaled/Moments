@@ -1,0 +1,54 @@
+{%- doc -%}
+  Compact product specifications using the product's existing metafields.
+  Keeps size, fragrance concentration, and orientation on one responsive row.
+{%- enddoc -%}
+{%- liquid
+  assign item = closest.product
+  capture volume
+    render 'moments-product-size', product: item
+  endcapture
+  assign volume = volume | strip
+  assign concentration = item.metafields.custom.type.value
+  assign orientation = item.metafields.filter.gender.value
+  if request.locale.iso_code == 'ar'
+    case orientation
+      when 'For Him', 'Pour Homme'
+        assign orientation = 'رجالي'
+      when 'For Her', 'Pour Femme'
+        assign orientation = 'نسائي'
+      when 'Unisex'
+        assign orientation = 'للجنسين'
+    endcase
+  endif
+-%}
+{%- if volume != blank or concentration != blank or orientation != blank -%}
+  <p class="m-pdp-specs" {{ block.shopify_attributes }}>
+    {%- assign separator = false -%}
+    {%- if volume != blank -%}
+      <span>{{ volume | escape }}</span>
+      {%- assign separator = true -%}
+    {%- endif -%}
+    {%- if concentration != blank -%}
+      {%- if separator -%}<span class="m-pdp-specs__sep" aria-hidden="true">✦</span>{%- endif -%}
+      <span>{{ concentration | escape }}</span>
+      {%- assign separator = true -%}
+    {%- endif -%}
+    {%- if orientation != blank -%}
+      {%- if separator -%}<span class="m-pdp-specs__sep" aria-hidden="true">✦</span>{%- endif -%}
+      <span>{{ orientation | escape }}</span>
+    {%- endif -%}
+  </p>
+{%- endif -%}
+{% stylesheet %}
+  .m-pdp-specs { display:flex; flex-wrap:wrap; align-items:center; column-gap:8px; row-gap:3px; margin:0; color:var(--m-plum); font-size:0.875rem; font-weight:500; line-height:1.5; inline-size:100%; }
+  .m-pdp-specs__sep { font-size:0.65rem; line-height:1; color:var(--m-berry); }
+  @media(max-width:749px) { .m-pdp-specs { font-size:0.8125rem; column-gap:6px; } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Moments product specs",
+  "tag": null,
+  "settings": [],
+  "presets": [{"name":"Moments product specs"}]
+}
+{% endschema %}

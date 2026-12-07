@@ -1,0 +1,292 @@
+[
+ {
+  "brand": "FAAN",
+  "tag": "فان",
+  "spelling": "arabic",
+  "brand_products": 20,
+  "to_add": 20,
+  "ids": [
+   "gid://shopify/Product/15386433421503",
+   "gid://shopify/Product/15386433454271",
+   "gid://shopify/Product/15386433487039",
+   "gid://shopify/Product/15386433519807",
+   "gid://shopify/Product/15386433552575",
+   "gid://shopify/Product/15386434175167",
+   "gid://shopify/Product/15386434240703",
+   "gid://shopify/Product/15386434339007",
+   "gid://shopify/Product/15386434371775",
+   "gid://shopify/Product/15386434404543",
+   "gid://shopify/Product/15386434437311",
+   "gid://shopify/Product/15386434470079",
+   "gid://shopify/Product/15386434797759",
+   "gid://shopify/Product/15386434830527",
+   "gid://shopify/Product/15386434863295",
+   "gid://shopify/Product/15386434896063",
+   "gid://shopify/Product/15386439352511",
+   "gid://shopify/Product/15386439385279",
+   "gid://shopify/Product/15386439418047",
+   "gid://shopify/Product/15386439450815"
+  ],
+  "failed": [
+   "ar: wrong results",
+   "en: wrong results"
+  ]
+ },
+ {
+  "brand": "LE BONHEUR",
+  "tag": "لو بونور",
+  "spelling": "arabic",
+  "brand_products": 17,
+  "to_add": 17,
+  "ids": [
+   "gid://shopify/Product/15386433585343",
+   "gid://shopify/Product/15386441744575",
+   "gid://shopify/Product/15386442989759",
+   "gid://shopify/Product/15386443022527",
+   "gid://shopify/Product/15386443088063",
+   "gid://shopify/Product/15386443120831",
+   "gid://shopify/Product/15386443153599",
+   "gid://shopify/Product/15386443186367",
+   "gid://shopify/Product/15386443776191",
+   "gid://shopify/Product/15386444562623",
+   "gid://shopify/Product/15386444595391",
+   "gid://shopify/Product/15386444628159",
+   "gid://shopify/Product/15386444660927",
+   "gid://shopify/Product/15386444726463",
+   "gid://shopify/Product/15386444759231",
+   "gid://shopify/Product/15386444791999",
+   "gid://shopify/Product/15386444824767"
+  ],
+  "failed": [
+   "ar: no results",
+   "en: wrong results"
+  ]
+ },
+ {
+  "brand": "ARABIYAT SUGAR",
+  "tag": "عربيات شوجر",
+  "spelling": "arabic",
+  "brand_products": 15,
+  "to_add": 15,
+  "ids": [
+   "gid://shopify/Product/15386445480127",
+   "gid://shopify/Product/15386445512895",
+   "gid://shopify/Product/15386445545663",
+   "gid://shopify/Product/15386445578431",
+   "gid://shopify/Product/15386445643967",
+   "gid://shopify/Product/15386445676735",
+   "gid://shopify/Product/15386445709503",
+   "gid://shopify/Product/15386445742271",
+   "gid://shopify/Product/15386445775039",
+   "gid://shopify/Product/15386445807807",
+   "gid://shopify/Product/15386445840575",
+   "gid://shopify/Product/15386445873343",
+   "gid://shopify/Product/15386445938879",
+   "gid://shopify/Product/15386445971647",
+   "gid://shopify/Product/15386446037183"
+  ],
+  "failed": [
+   "ar: no results",
+   "en: wrong results"
+  ]
+ },
+ {
+  "brand": "ASDAF",
+  "tag": "أصداف",
+  "spelling": "arabic",
+  "brand_products": 8,
+  "to_add": 8,
+  "ids": [
+   "gid://shopify/Product/15386441220287",
+   "gid://shopify/Product/15386448953535",
+   "gid://shopify/Product/15386448986303",
+   "gid://shopify/Product/15386449051839",
+   "gid://shopify/Product/15386449117375",
+   "gid://shopify/Product/15386449150143",
+   "gid://shopify/Product/15386449182911",
+   "gid://shopify/Product/15386449215679"
+  ],
+  "failed": [
+   "ar: mostly other products",
+   "en: mostly other products"
+  ]
+ },
+ {
+  "brand": "JEAN ANTOINE",
+  "tag": "جان أنطوان",
+  "spelling": "arabic",
+  "brand_products": 7,
+  "to_add": 7,
+  "ids": [
+   "gid://shopify/Product/15386433650879",
+   "gid://shopify/Product/15386442793151",
+   "gid://shopify/Product/15386443219135",
+   "gid://shopify/Product/15386443251903",
+   "gid://shopify/Product/15386443382975",
+   "gid://shopify/Product/15386443808959",
+   "gid://shopify/Product/15386443874495"
+  ],
+  "failed": [
+   "ar: no results"
+  ]
+ },
+ {
+  "brand": "MAISON ALHAMBRA",
+  "tag": "ميزون الحمراء",
+  "spelling": "arabic",
+  "brand_products": 7,
+  "to_add": 7,
+  "ids": [
+   "gid://shopify/Product/15386435059903",
+   "gid://shopify/Product/15386435190975",
+   "gid://shopify/Product/15386435223743",
+   "gid://shopify/Product/15386435256511",
+   "gid://shopify/Product/15386435289279",
+   "gid://shopify/Product/15386435322047",
+   "gid://shopify/Product/15386438533311"
+  ],
+  "failed": [
+   "ar: no results",
+   "en: wrong results"
+  ]
+ },
+ {
+  "brand": "AJMAL",
+  "tag": "أجمل",
+  "spelling": "arabic",
+  "brand_products": 6,
+  "to_add": 6,
+  "ids": [
+   "gid://shopify/Product/15386438271167",
+   "gid://shopify/Product/15386438336703",
+   "gid://shopify/Product/15386438369471",
+   "gid://shopify/Product/15386438402239",
+   "gid://shopify/Product/15386438435007",
+   "gid://shopify/Product/15386438467775"
+  ],
+  "failed": [
+   "ar: mostly other products",
+   "en: mostly other products"
+  ]
+ },
+ {
+  "brand": "Al Ezz for Oud",
+  "tag": "العز للعود",
+  "spelling": "arabic",
+  "brand_products": 5,
+  "to_add": 5,
+  "ids": [
+   "gid://shopify/Product/15386435387583",
+   "gid://shopify/Product/15386435420351",
+   "gid://shopify/Product/15386436862143",
+   "gid://shopify/Product/15386436927679",
+   "gid://shopify/Product/15386439090367"
+  ],
+  "failed": [
+   "ar: wrong results",
+   "en: wrong results"
+  ]
+ },
+ {
+  "brand": "BANAFA FOR OUD",
+  "tag": "بنافع للعود",
+  "spelling": "arabic",
+  "brand_products": 4,
+  "to_add": 4,
+  "ids": [
+   "gid://shopify/Product/15386440106175",
+   "gid://shopify/Product/15386440138943",
+   "gid://shopify/Product/15386440171711",
+   "gid://shopify/Product/15386440204479"
+  ],
+  "failed": [
+   "ar: no results",
+   "en: mostly other products"
+  ]
+ },
+ {
+  "brand": "French Avenue",
+  "tag": "فرنش أفينيو",
+  "spelling": "arabic",
+  "brand_products": 2,
+  "to_add": 2,
+  "ids": [
+   "gid://shopify/Product/15386434928831",
+   "gid://shopify/Product/15386439286975"
+  ],
+  "failed": [
+   "ar: no results",
+   "en: wrong results"
+  ]
+ },
+ {
+  "brand": "Maison Asrar",
+  "tag": "ميزون أسرار",
+  "spelling": "arabic",
+  "brand_products": 2,
+  "to_add": 2,
+  "ids": [
+   "gid://shopify/Product/15386438762687",
+   "gid://shopify/Product/15386438795455"
+  ],
+  "failed": [
+   "ar: wrong results",
+   "en: wrong results"
+  ]
+ },
+ {
+  "brand": "Arabiyat Prestige",
+  "tag": "عربيات بريستيج",
+  "spelling": "arabic",
+  "brand_products": 1,
+  "to_add": 1,
+  "ids": [
+   "gid://shopify/Product/15386439319743"
+  ],
+  "failed": [
+   "ar: no results",
+   "en: wrong results"
+  ]
+ },
+ {
+  "brand": "GULF ORCHID",
+  "tag": "جلف أوركيد",
+  "spelling": "arabic",
+  "brand_products": 1,
+  "to_add": 1,
+  "ids": [
+   "gid://shopify/Product/15386440073407"
+  ],
+  "failed": [
+   "ar: no results",
+   "en: no results"
+  ]
+ },
+ {
+  "brand": "SAINTE VALERE",
+  "tag": "سانت فاليري",
+  "spelling": "arabic",
+  "brand_products": 1,
+  "to_add": 1,
+  "ids": [
+   "gid://shopify/Product/15386443317439"
+  ],
+  "failed": [
+   "ar: no results"
+  ]
+ },
+ {
+  "brand": "AMARAH PERFUMES",
+  "tag": "أمارة",
+  "spelling": "arabic",
+  "brand_products": 1,
+  "to_add": 1,
+  "ids": [
+   "gid://shopify/Product/15386443514047"
+  ],
+  "failed": [
+   "ar: no results",
+   "en: no results"
+  ]
+ }
+]

@@ -1,0 +1,346 @@
+{% liquid
+ assign native_count = 0
+ for native_filter in collection.filters
+ if native_filter.param_name == 'filter.p.m.custom.skin_product_type' or native_filter.param_name == 'filter.p.m.custom.skin_types' or native_filter.param_name == 'filter.p.m.custom.skin_needs'
+ assign native_count = native_count | plus: 1
+ endif
+ endfor
+%}{%- if collection.handle == 'self-care-moment' and section.settings.show -%}
+  {%- liquid
+    assign kind_filter = collection.filters | where: 'param_name', 'filter.p.m.filter.kind' | first
+    assign active_kinds = kind_filter.active_values | map: 'value'
+    assign ar = false
+    if request.locale.iso_code == 'ar'
+      assign ar = true
+    endif
+    assign eyebrow = section.settings.eyebrow
+    assign hero_title = section.settings.hero_title
+    assign hero_text = section.settings.hero_text
+
+
+
+    assign heading = section.settings.heading
+    assign all_label = section.settings.all_label
+    if ar
+      assign eyebrow = section.settings.eyebrow_ar
+      assign hero_title = section.settings.hero_title_ar
+      assign hero_text = section.settings.hero_text_ar
+
+
+
+      assign heading = section.settings.heading_ar
+      assign all_label = section.settings.all_label_ar
+    endif
+  -%}
+  <section class="m-home-occasions m-wrap{% if section.settings.mobile_category_heading %} m-ho--mobile-heading{% endif %}{% unless section.settings.mobile_occasion_subtitle %} m-ho--mobile-no-subtitle{% endunless %} m-ho-layout--{{ section.settings.desktop_layout }}{% if section.settings.desktop_full_width %} m-ho--wide{% endif %}" {% if ar %}lang="ar" dir="rtl"{% else %}lang="en" dir="ltr"{% endif %} aria-labelledby="m-home-title-{{ section.id }}" style="--ho-mobile-gutter:{{ section.settings.mobile_gutter }}px;--ho-mobile-title:{{ section.settings.mobile_title_size }}px;--ho-mobile-gap:{{ section.settings.mobile_group_gap }}px;--ho-gutter:{{ section.settings.desktop_gutter }}px;--ho-nav-height:{{ section.settings.desktop_nav_height }}px;--ho-image-share:{{ section.settings.desktop_image_share }}%;--ho-split-height:{{ section.settings.desktop_split_height }}px;--ho-column-gap:{{ section.settings.desktop_column_gap }}px;--ho-content-width:{{ section.settings.desktop_content_width }}px;--ho-occasion-mobile:{{ section.settings.occasion_mobile_height }}px;--ho-occasion-desktop:{{ section.settings.occasion_desktop_height }}px;--ho-gap:{{ section.settings.section_gap }}px;--ho-top:{{ section.settings.top_space }}px;--ho-bottom:{{ section.settings.bottom_space }}px;--ho-icon:{{ section.settings.icon_size }}px;--ho-icon-mobile:{{ section.settings.icon_mobile }}px;--ho-active-bg:{{ section.settings.active_bg }};--ho-active-ink:{{ section.settings.active_ink }};--ho-align:{{ section.settings.desktop_align }};--ho-align-mobile:{{ section.settings.mobile_align }};--ho-height:{{ section.settings.header_height }}px;--ho-mobile-height:{{ section.settings.mobile_height }}px;--ho-tile:{{ section.settings.tile_color }};--ho-ink:{{ section.settings.tile_ink }};--ho-tile-height:{{ section.settings.tile_height }}px;--ho-tile-mobile:{{ section.settings.tile_mobile }}px;">
+    <div class="m-ho__hero">
+    {% assign banner = section.settings.header_image | default: section.settings.header_mobile %}
+    {% if banner != blank %}<picture class="m-ho__banner">{% if section.settings.header_mobile != blank %}<source media="(max-width:749px)" srcset="{{ section.settings.header_mobile | image_url: width: 800 }}">{% endif %}{{ banner | image_url: width: 1920 | image_tag: widths: "480,800,1200,1920", sizes: "100vw", loading: "eager" }}</picture>{% else %}<div class="m-ho__banner m-sc-empty-banner" aria-hidden="true"></div>{% endif %}
+    <header class="m-ho__header m-ho__header--{{ section.settings.desktop_align }} m-ho__mobile--{{ section.settings.mobile_align }}">
+      <div>
+        <p class="m-ho__eyebrow">{{ eyebrow | escape }}</p>
+        <h1 id="m-home-title-{{ section.id }}" class="m-sc-title">{{ hero_title | escape }}</h1>
+        <p>{{ hero_text | escape }}</p>
+      </div>
+      {% if section.settings.show_all %}<a class="m-btn m-ho__all" href="{{ collection.url }}#HomeCollectionResults"><span>{{ all_label | escape }}</span><span aria-hidden="true">↓</span></a>{% endif %}
+    </header>
+    </div>
+    <div class="m-ho__navigation m-sc-compact">
+    <div class="m-ho__primary">
+      
+    {% if section.settings.show_categories %}
+      {% assign category_blocks = section.blocks | where: 'type', 'category' %}
+      {% assign visible_count = 0 %}
+      {% for block in category_blocks %}
+        {% if block.settings.enabled %}
+          {% if block.settings.kind == 'custom' or block.settings.link != blank or request.design_mode %}
+            {% assign visible_count = visible_count | plus: 1 %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+      {% if visible_count > 0 %}
+        <nav class="m-ho__categories" style="--ho-columns:{{ visible_count | at_most: 3 }};--ho-mobile-columns:{{ visible_count | at_most: 3 }}" aria-label="{{ eyebrow | escape }}">
+          <a class="m-ho__category m-sc-all" href="{{ collection.url }}#HomeCollectionResults">{% if ar %}الكل{% else %}All{% endif %}</a>
+          {% for block in category_blocks %}
+            {% unless block.settings.enabled %}{% continue %}{% endunless %}
+            {% liquid
+              assign label = block.settings.title
+              if ar and block.settings.title_ar != blank
+                assign label = block.settings.title_ar
+              endif
+              assign target = block.settings.link
+              if target == blank and block.settings.kind == 'custom'
+                assign encoded_label = block.settings.title | url_encode
+                assign target = collection.url | append: '?sc_type=' | append: encoded_label | append: '#HomeCollectionResults'
+                if native_count == 3
+                  assign native_label = block.settings.title | url_encode
+                  assign target = collection.url | append: '?filter.p.m.custom.skin_product_type=' | append: native_label | append: '#HomeCollectionResults'
+                endif
+              endif
+              assign active = false
+              if target == blank
+                if block.settings.kind == 'incense' and active_kinds contains 'Incense'
+                  assign active = true
+                elsif block.settings.kind == 'freshener' and active_kinds contains 'Home Fragrance'
+                  assign active = true
+                endif
+              endif
+              if target == blank
+                case block.settings.kind
+                  when 'incense'
+                    assign target = collection.url | append: '?filter.p.m.filter.kind=Incense#HomeCollectionResults'
+                  when 'freshener'
+                    assign target = collection.url | append: '?filter.p.m.filter.kind=Home%20Fragrance#HomeCollectionResults'
+                endcase
+              endif
+              if target == blank and request.design_mode == false
+                continue
+              endif
+            %}
+            <a class="m-ho__category{% if active %} is-selected{% endif %}" {% if active %}aria-current="true"{% endif %} href="{{ target | default: '#HomeCollectionResults' | escape }}" {{ block.shopify_attributes }}>
+              {% if block.settings.image != blank %}
+                {{ block.settings.image | image_url: width: 96 | image_tag: class: 'm-ho__icon', alt: '' }}
+              {% else %}
+                {% case block.settings.kind %}
+                  {% when 'incense' %}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16l-3 6H7l-3-6Zm5 6-1 3h8l-1-3M8 9c-2-3 3-4 1-7m4 7c-2-3 3-4 1-7m3 7c-1-2 2-3 2-5"/></svg>
+                  {% when 'freshener' %}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6h5v4l2 3v8h-9v-8l2-3V6Zm0 4h5m-7 5 9-2m-9 6 9-2M13 6V3h5v3M9 4h.01M6 3h.01M8 7h.01M4 6h.01"/></svg>
+                  {% else %}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
+                {% endcase %}
+              {% endif %}
+              <span>{{ label | escape }}</span>
+            </a>
+          {% endfor %}
+        </nav>
+      {% endif %}
+    {% endif %}
+    </div>
+    <div class="m-ho__occasions">
+    {% if section.settings.show_occasions %}<h2 class="m-ho__heading">{{ heading | escape }}</h2>
+    <div class="m-ho__picks">
+      {%- for block in section.blocks -%}
+        {% unless block.type == 'occasion' %}{% continue %}{% endunless %}
+        {% unless block.settings.enabled %}{% continue %}{% endunless %}
+        {%- liquid
+          assign label = block.settings.label
+          assign desc = block.settings.description
+          assign short = block.settings.short
+          if ar
+            assign label = block.settings.label_ar
+            assign desc = block.settings.description_ar
+            assign short = block.settings.short_ar
+          endif
+        -%}
+        <details class="m-ho__item" style="--occasion-bg:{{ block.settings.bg }};--occasion-ink:{{ block.settings.ink }}" name="home-occasions-{{ section.id }}" {{ block.shopify_attributes }}>
+          <summary><span class="m-ho__occasion-copy">{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 64 | image_tag: class: "m-ho__occasion-icon", alt: "" }}{% else %}{% case block.settings.symbol %}{% when 'sun' %}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>{% when 'moon' %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z M18 3v6m-3-3h6"/></svg>{% when 'sparkle' %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg>{% endcase %}{% endif %}<span>{{ label | escape }}{% if short != blank %}<small>{{ short | escape }}</small>{% endif %}</span></span><span class="m-ho__plus" aria-hidden="true">+</span></summary>
+          <div class="m-ho__panel">
+            <p>{{ desc | escape }}</p>
+            <div class="m-ho__products">
+              {%- for product in block.settings.products -%}
+                {%- if product != blank -%}
+                  <a class="m-ho__product" href="{{ product.url }}">
+                    {%- if product.featured_image != blank -%}
+                      {{ product.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', widths: '100,200', sizes: '80px', alt: product.title }}
+                    {%- endif -%}
+                    <span>{{ product.title | escape }}<small>{{ product.price | money }}{% unless product.available %} · {% if ar %}غير متوفر{% else %}Sold out{% endif %}{% endunless %}</small></span>
+                  </a>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+    {% endif %}
+    </div>
+    </div>
+  </section>
+<script>
+(() => {
+ const nav=document.querySelector('#shopify-section-{{ section.id }} .m-sc-compact .m-ho__categories');
+ if(!nav)return;
+ const selected=new URLSearchParams(location.search).get('sc_type') || new URLSearchParams(location.search).get('filter.p.m.custom.skin_product_type');
+ for(const link of nav.querySelectorAll('a')){
+  const type=new URL(link.href,location.href).searchParams.get('sc_type') || new URL(link.href,location.href).searchParams.get('filter.p.m.custom.skin_product_type');
+  const active=type===selected;
+  const current=new URLSearchParams(location.search);
+  const next=new URL(link.href,location.href);
+  for(const key of ["sc_skin","sc_sensitive"]){if(current.has(key))next.searchParams.set(key,current.get(key));}
+  link.href=next.toString();
+  link.classList.toggle('is-selected',active);
+  if(active)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');
+ }
+})();
+</script>
+{% endif %}
+{% stylesheet %}
+  .m-home-occasions { padding-block: var(--ho-top) var(--ho-bottom); color: var(--m-text); }
+  .m-ho__header { display:flex; gap:12px; justify-content:space-between; align-items:center; }
+  .m-ho__header :is(h1,h2) { font-family:var(--font-heading--family); font-size:clamp(1.6rem,3vw,2.5rem); line-height:1.2; margin:4px 0; color:var(--m-plum); }
+  .m-ho__header p { margin:0; font-size:.875rem; line-height:1.5; }
+  .m-ho__eyebrow { font-weight:600; color:var(--moment-home-deep); }
+  .m-ho__all { white-space:nowrap; min-height:40px; }
+  .m-ho__categories { display:grid; grid-template-columns:repeat(var(--ho-columns,2),minmax(0,1fr)); gap:var(--ho-gap); max-inline-size:960px; margin:var(--ho-gap) auto; }
+  .m-ho__categories a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-block-size:var(--ho-tile-height); padding:14px 10px; border:1px solid var(--moment-home-soft); border-radius:12px; background:var(--ho-tile); text-decoration:none; color:var(--ho-ink); font-size:clamp(.95rem,1.5vw,1.2rem); font-weight:600; text-align:center; line-height:1.35; }
+  .m-ho__category svg { width:var(--ho-icon); height:var(--ho-icon); flex:none; }
+  .m-ho__categories a:hover { border-color:var(--moment-home-deep); }
+  .m-ho__categories a:focus-visible { outline:2px solid var(--m-plum); outline-offset:2px; }
+  @media(max-width:749px) { .m-ho__categories { gap:8px; margin:12px auto 14px; } .m-ho__categories a { min-block-size:var(--ho-tile-mobile); padding:10px 6px; gap:6px; font-size:.9rem; } .m-ho__category svg { width:var(--ho-icon-mobile); height:var(--ho-icon-mobile); } }
+  .m-ho__heading { font-size:1rem; margin:8px 0; }
+  .m-ho__picks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; align-items:start; }
+  .m-ho__item { border:1px solid var(--moment-home-soft); border-radius:10px; overflow:hidden; }
+  .m-ho__item summary { display:flex; align-items:center; justify-content:space-between; gap:4px; list-style:none; cursor:pointer; padding:10px 12px; min-height:44px; background:var(--occasion-bg); color:var(--occasion-ink); font-size:.875rem; }
+  .m-ho__item summary::-webkit-details-marker { display:none; }
+  .m-ho__item[open] .m-ho__plus { transform:rotate(45deg); }
+  .m-ho__panel { padding:10px; }
+  .m-ho__panel p { font-size:.85rem; margin:0 0 10px; }
+  .m-ho__products { display:grid; gap:8px; }
+  .m-ho__product { display:flex; gap:8px; align-items:center; color:inherit; text-decoration:none; font-size:.8rem; }
+  .m-ho__product img { width:64px; height:64px; object-fit:contain; flex:none; }
+  .m-ho__product small { display:block; margin-top:4px; }
+  .m-ho__all:focus-visible,.m-ho__item summary:focus-visible { outline:2px solid var(--m-plum); outline-offset:-2px; }
+  body:has(.m-home-occasions) #HomeCollectionResults { scroll-margin-top: 120px; }
+  @media(max-width:749px) {
+    .m-home-occasions { padding-block:var(--ho-top) var(--ho-bottom); }
+    .m-ho__header { display:grid; gap:8px; text-align:center; justify-items:center; justify-content:center; }
+    .m-ho__all { justify-self:center; font-size:.85rem; }
+    .m-ho__item summary { padding:7px 6px; font-size:.75rem; }
+    .m-ho__item[open] { grid-column:1/-1; grid-row:2; }
+    .m-ho__products { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .m-ho__product img { width:48px;height:48px; }
+  }
+  .m-ho__banner { display:block; margin-block-end:16px; overflow:hidden; border-radius:12px; height:var(--ho-height); }
+  .m-ho__banner img { width:100%;height:100%;object-fit:cover;display:block; }
+  .m-ho__icon { width:var(--ho-icon);height:var(--ho-icon);object-fit:contain; }
+  .m-ho__occasion-icon { width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-inline-end:4px; }
+  @media(max-width:749px) { .m-ho__banner { height:var(--ho-mobile-height);margin-block-end:10px; } .m-ho__heading {text-align:center;} .m-ho__icon {width:var(--ho-icon-mobile);height:var(--ho-icon-mobile);} }
+  @media(max-width:749px) { .m-ho__categories { grid-template-columns:repeat(var(--ho-mobile-columns,2),minmax(0,1fr)); } .m-ho__categories a { overflow-wrap:anywhere; } }
+  .m-ho__header--center { display:grid; justify-content:center; justify-items:center; text-align:center; }
+  .m-ho__category.is-selected { background:var(--ho-active-bg);color:var(--ho-active-ink);border-color:var(--ho-active-bg); }
+  .m-ho__occasion-copy { display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; text-align:center; }
+  .m-ho__occasion-copy svg { width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round; }
+  .m-ho__occasion-copy small { display:block;font-size:.75em;font-weight:400; }
+  .m-ho__picks { gap:var(--ho-gap); }
+  .m-ho__categories { display:flex;flex-wrap:wrap;justify-content:center; }
+  .m-ho__categories a { flex:0 1 calc((100% - (var(--ho-columns) - 1)*var(--ho-gap))/var(--ho-columns)); min-width:0; box-sizing:border-box; }
+  @media(max-width:749px) { .m-ho__categories { gap:8px; } .m-ho__categories a { flex-basis:calc((100% - (var(--ho-mobile-columns) - 1)*8px)/var(--ho-mobile-columns)); } .m-ho__mobile--start {text-align:start;justify-items:start;justify-content:start;} .m-ho__mobile--start .m-ho__all {justify-self:start;} .m-ho__mobile--center {text-align:center;justify-items:center;justify-content:center;} .m-ho__picks {gap:6px;} .m-ho__item summary {min-height:64px;} }
+  /* Final responsive alignment: local to Home Moments only. */
+  .m-home-occasions .m-ho__all { display:inline-flex;align-items:center;justify-content:center;gap:.45em; }
+  .m-home-occasions .m-ho__item summary {position:relative;box-sizing:border-box;padding-inline:20px;justify-content:center;}
+  .m-home-occasions .m-ho__plus {position:absolute;inset-inline-end:8px;top:50%;line-height:1;translate:0 -50%;}
+  .m-home-occasions .m-ho__occasion-copy {min-width:0;width:100%;flex:none;line-height:1.3;}
+  .m-home-occasions .m-ho__occasion-copy > span {display:block;width:100%;text-align:center;}
+  .m-home-occasions .m-ho__occasion-copy small {line-height:1.25;margin-top:3px;}
+  @media(min-width:750px) {
+    .m-home-occasions .m-ho__header {max-inline-size:var(--ho-content-width);margin:18px auto 20px;display:grid;gap:10px;justify-content:center;justify-items:center;text-align:center;}
+    .m-home-occasions .m-ho__header > div {width:100%;text-align:center;}
+    .m-home-occasions .m-ho__header :is(h1,h2) {font-size:clamp(1.8rem,2.7vw,2.5rem);margin:5px 0;}
+    .m-home-occasions .m-ho__header p {font-size:1rem;}
+    .m-home-occasions .m-ho__header--start {justify-items:start;text-align:start;}
+    .m-home-occasions .m-ho__header--start > div {text-align:start;}
+    .m-home-occasions .m-ho__categories {max-inline-size:var(--ho-content-width);margin:0 auto 20px;}
+    .m-home-occasions .m-ho__heading {max-inline-size:var(--ho-content-width);margin:0 auto 10px;text-align:center;font-size:clamp(1.3rem,2vw,1.65rem);}
+    .m-home-occasions .m-ho__picks {max-inline-size:var(--ho-content-width);margin-inline:auto;gap:var(--ho-gap);}
+    .m-home-occasions .m-ho__item summary {min-block-size:var(--ho-occasion-desktop);}
+  }
+  @media(max-width:749px) {
+    .m-home-occasions[lang="ar"] .m-ho__header.m-ho__mobile--center {width:100%;display:grid;justify-items:center;justify-content:stretch;text-align:center;}
+    .m-home-occasions[lang="ar"] .m-ho__header.m-ho__mobile--center > div {width:100%;text-align:center;}
+    .m-home-occasions[lang="ar"] .m-ho__header.m-ho__mobile--center p,
+    .m-home-occasions[lang="ar"] .m-ho__header.m-ho__mobile--center h2 {text-align:center;margin-inline:auto;}
+    .m-home-occasions[lang="ar"] .m-ho__heading {text-align:center;}
+    .m-home-occasions .m-ho__item summary {min-block-size:var(--ho-occasion-mobile);padding:8px 14px;}
+    .m-home-occasions[lang="en"] .m-ho__item summary {font-size:clamp(.68rem,2.8vw,.78rem);}
+    .m-home-occasions[lang="en"] .m-ho__occasion-copy {gap:4px;}
+    .m-home-occasions[lang="en"] .m-ho__occasion-copy > span {min-height:2.6em;display:flex;flex-direction:column;justify-content:center;}
+    .m-home-occasions .m-ho__plus {inset-inline-end:5px;}
+  }
+  .m-ho__hero,.m-ho__navigation,.m-ho__primary,.m-ho__occasions {display:contents;}
+  @media(min-width:1000px) {
+    .m-ho-layout--split .m-ho__hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc(var(--ho-image-share) - var(--ho-column-gap)));gap:var(--ho-column-gap);align-items:stretch;}
+    .m-ho-layout--split .m-ho__banner {grid-column:2;grid-row:1;height:var(--ho-split-height);margin:0;}
+    .m-ho-layout--split .m-ho__header {grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:start;gap:14px;margin:0;max-inline-size:none;padding:16px 0;min-width:0;}
+    .m-ho-layout--split .m-ho__header > div {text-align:start;}
+    .m-ho-layout--split .m-ho__header--center {align-items:center;text-align:center;}
+    .m-ho-layout--split .m-ho__header--center > div {text-align:center;}
+    .m-ho-layout--split .m-ho__header :is(h1,h2) {font-size:clamp(1.8rem,2.5vw,2.5rem);line-height:1.2;margin:8px 0;}
+    .m-ho-layout--split .m-ho__header p {font-size:1rem;line-height:1.6;}
+    .m-ho-layout--split .m-ho__header:only-child {grid-column:1/-1;}
+    .m-ho-layout--split .m-ho__navigation {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--ho-column-gap);align-items:start;margin-block:20px 0;}
+    .m-ho-layout--split .m-ho__primary,.m-ho-layout--split .m-ho__occasions {display:block;min-width:0;}
+    .m-ho-layout--split .m-ho__primary:empty,.m-ho-layout--split .m-ho__occasions:empty {display:none;}
+    .m-ho-layout--split .m-ho__navigation:has(.m-ho__primary:empty),.m-ho-layout--split .m-ho__navigation:has(.m-ho__occasions:empty) {grid-template-columns:1fr;}
+    .m-ho-layout--split .m-ho__categories {max-inline-size:none;margin:0;gap:10px;}
+    .m-ho-layout--split .m-ho__categories a {min-block-size:var(--ho-tile-height);flex-basis:calc((100% - (var(--ho-columns) - 1)*10px)/var(--ho-columns));font-size:1rem;}
+    .m-ho-layout--split .m-ho__heading {font-size:1.1rem;text-align:start;margin:0 0 8px;line-height:1.3;}
+    .m-ho-layout--split .m-ho__picks {max-inline-size:none;gap:10px;}
+    .m-ho-layout--split .m-ho__item summary {min-block-size:var(--ho-occasion-desktop);font-size:.95rem;}
+    .m-ho-layout--split .m-ho__primary {padding-top:calc(1.1rem * 1.3 + 8px);}
+    .m-ho-layout--split .m-ho__item[open] {grid-column:1/-1;grid-row:2;}
+    .m-ho-layout--split .m-ho__products {grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+  .m-ho__desktop-category-title {display:none;}
+  @media(min-width:1000px) {
+    .m-home-occasions.m-ho--wide {width:100%;max-width:none;max-inline-size:none;margin-inline:auto;padding-inline:var(--ho-gutter);box-sizing:border-box;}
+    .m-ho-layout--split .m-ho__hero {grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-columns:minmax(0,1fr) minmax(0,calc(var(--ho-image-share) - var(--ho-column-gap)));gap:var(--ho-column-gap);background:#f5f1e9;border-radius:14px;overflow:hidden;}
+    .m-ho-layout--split .m-ho__header {padding:24px clamp(24px,3vw,52px);gap:16px;}
+    .m-ho-layout--split .m-ho__banner {border-radius:0;min-height:var(--ho-split-height);height:100%;}
+    .m-ho-layout--split .m-ho__banner img {object-fit:cover;object-position:center;}
+    .m-ho-layout--split .m-ho__navigation {grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--ho-column-gap);margin-block:20px 0;}
+    .m-ho-layout--split .m-ho__primary {padding-top:0;}
+    .m-ho-layout--split .m-ho__desktop-category-title,.m-ho-layout--split .m-ho__heading {display:block;font-size:1.15rem;line-height:1.4;font-weight:500;text-align:start;margin:0 0 10px;max-inline-size:none;}
+    .m-ho-layout--split .m-ho__categories a,.m-ho-layout--split .m-ho__item summary {min-block-size:var(--ho-nav-height);box-sizing:border-box;}
+    .m-ho-layout--split .m-ho__categories a {gap:6px;padding:10px;}
+    .m-ho-layout--split .m-ho__item summary {padding-block:10px;}
+    .m-ho-layout--split .m-ho__picks,.m-ho-layout--split .m-ho__categories {gap:10px;margin:0;}
+    .m-ho-layout--split .m-ho__primary:not(:has(.m-ho__categories)),.m-ho-layout--split .m-ho__occasions:not(:has(.m-ho__picks)) {display:none;}
+    .m-ho-layout--split .m-ho__navigation:not(:has(.m-ho__categories)),.m-ho-layout--split .m-ho__navigation:not(:has(.m-ho__picks)) {grid-template-columns:1fr;}
+    body:has(.m-ho--wide) .m-ho-results {max-inline-size:none;width:100%;padding-inline:32px;box-sizing:border-box;}
+  }
+  @media(max-width:749px) {
+    .m-home-occasions.m-wrap {width:100%;max-inline-size:none;box-sizing:border-box;padding-inline:var(--ho-mobile-gutter);padding-block:8px 12px;}
+    .m-home-occasions .m-ho__hero,.m-home-occasions .m-ho__navigation {display:grid;gap:var(--ho-mobile-gap);min-width:0;}
+    .m-home-occasions .m-ho__navigation {margin-top:var(--ho-mobile-gap);}
+    .m-home-occasions .m-ho__primary,.m-home-occasions .m-ho__occasions {display:block;min-width:0;}
+    .m-home-occasions .m-ho__primary:not(:has(.m-ho__categories)),.m-home-occasions .m-ho__occasions:not(:has(.m-ho__picks)) {display:none;}
+    .m-home-occasions .m-ho__banner {margin:0;border-radius:12px;}
+    .m-home-occasions .m-ho__header {width:100%;margin:0;gap:10px;justify-content:stretch;justify-items:center;text-align:center;}
+    .m-home-occasions .m-ho__header > div {width:100%;max-width:34rem;text-align:inherit;}
+    .m-home-occasions .m-ho__header :is(h1,h2) {font-size:var(--ho-mobile-title);line-height:1.35;margin:4px 0 5px;text-wrap:balance;}
+    .m-home-occasions .m-ho__header p {font-size:14px;line-height:1.55;text-wrap:pretty;}
+    .m-home-occasions .m-ho__header .m-ho__eyebrow {font-size:12px;line-height:1.4;}
+    .m-home-occasions[lang="ar"] .m-ho__header.m-ho__mobile--center h2 {margin:4px auto 5px;}
+    .m-home-occasions .m-ho__header.m-ho__mobile--start {text-align:start;justify-items:start;}
+    .m-home-occasions .m-ho__all {min-height:44px;padding:8px 20px;font-size:14px;max-width:100%;white-space:normal;}
+    .m-home-occasions .m-ho__heading,.m-home-occasions .m-ho__desktop-category-title {font-size:18px;line-height:1.35;font-weight:500;margin:0 0 8px;text-align:center;}
+    .m-home-occasions.m-ho--mobile-heading .m-ho__desktop-category-title {display:block;}
+    .m-home-occasions .m-ho__categories {margin:0;gap:8px;align-items:stretch;--ho-mobile-columns:2!important;}
+    .m-home-occasions .m-ho__categories:has(>a:only-child) {--ho-mobile-columns:1!important;}
+    .m-home-occasions .m-ho__categories a {font-size:14px;line-height:1.35;padding:10px 8px;gap:6px;min-height:var(--ho-tile-mobile);overflow-wrap:normal;text-wrap:balance;}
+    .m-home-occasions .m-ho__picks {gap:6px;grid-template-columns:repeat(3,minmax(0,1fr));}
+    .m-home-occasions .m-ho__item summary,.m-home-occasions[lang="en"] .m-ho__item summary {height:var(--ho-occasion-mobile);min-height:var(--ho-occasion-mobile);padding:8px 5px 13px;font-size:12px;line-height:1.3;}
+    .m-home-occasions .m-ho__occasion-copy {display:grid;grid-template-rows:20px 1fr;gap:4px;align-items:center;justify-items:center;height:100%;width:100%;}
+    .m-home-occasions .m-ho__occasion-copy svg,.m-home-occasions .m-ho__occasion-icon {width:20px;height:20px;margin:0;}
+    .m-home-occasions .m-ho__occasion-copy > span,.m-home-occasions[lang="en"] .m-ho__occasion-copy > span {display:flex;flex-direction:column;justify-content:center;min-height:0;line-height:1.25;text-wrap:balance;}
+    .m-home-occasions .m-ho__occasion-copy small {font-size:10px;line-height:1.2;margin-top:3px;}
+    .m-home-occasions.m-ho--mobile-no-subtitle .m-ho__occasion-copy small {display:none;}
+    .m-home-occasions .m-ho__plus {inset-inline-end:5px;top:5px;translate:0 0;font-size:13px;}
+    .m-home-occasions .m-ho__item[open] {grid-column:1/-1;grid-row:2;}
+    .m-home-occasions .m-ho__product {min-width:0;font-size:12px;line-height:1.35;}
+    .m-home-occasions .m-ho__product > span {min-width:0;overflow-wrap:anywhere;}
+    body:has(.m-home-occasions) .m-ho-results {padding-block:4px 8px;}
+    body:has(.m-home-occasions) .m-ho-results h2 {font-size:20px;line-height:1.35;}
+  }
+
+  .m-home-occasions .m-sc-compact {display:block; margin-block:10px 0; min-width:0;}
+  .m-home-occasions .m-sc-compact .m-ho__primary {display:block;padding:0;min-width:0;}
+  .m-home-occasions .m-sc-compact .m-ho__categories {display:flex;flex-wrap:nowrap;justify-content:safe center;align-items:center;gap:8px;max-inline-size:100%;margin:0;padding:3px 2px 5px;overflow-x:auto;scrollbar-width:thin;}
+  .m-home-occasions .m-sc-compact .m-ho__categories a {flex:0 0 auto;min-block-size:40px;min-height:40px;flex-direction:row;white-space:nowrap;padding:8px 16px;gap:6px;font-size:14px;font-weight:500;border-radius:999px;background:transparent;border:1px solid var(--m-hairline,#d9d0ca);color:inherit;line-height:1.4;}
+  .m-home-occasions .m-sc-compact .m-ho__categories a svg,.m-home-occasions .m-sc-compact .m-ho__categories a .m-ho__icon {display:none;}
+  .m-home-occasions .m-sc-compact .m-ho__categories a.is-selected {background:var(--ho-active-bg);color:var(--ho-active-ink);border-color:var(--ho-active-bg);}
+  @media(max-width:749px){.m-home-occasions .m-sc-compact .m-ho__categories {justify-content:flex-start;gap:6px}.m-home-occasions .m-sc-compact .m-ho__categories a{min-block-size:44px;padding:7px 13px;font-size:13px}}
+@media(max-width:749px){.m-home-occasions .m-sc-empty-banner{display:block!important;height:var(--ho-mobile-height);min-height:var(--ho-mobile-height);margin:0;background:transparent}.m-home-occasions .m-ho__header .m-ho__all,.m-home-occasions .m-ho__header .m-ho__eyebrow,.m-home-occasions .m-ho__header div>p:not(.m-ho__eyebrow){display:none}.m-home-occasions .m-ho__header .m-sc-title{font-size:24px;margin:0}.m-home-occasions .m-ho__hero{gap:8px}.m-home-occasions .m-sc-compact{margin-block:6px 0}.m-home-occasions{padding-block:8px 4px}}
+{% endstylesheet %}
+{% schema %}
+{"name":"Self-care moments","settings":[{"type":"checkbox","id":"show","label":"Show occasion section","default":true},{"type":"text","id":"heading","label":"English heading","default":"A scent for every occasion."},{"type":"text","id":"heading_ar","label":"Arabic heading","default":"لكل مناسبة عطرها."},{"type":"text","id":"all_label","label":"English all products link","default":"Shop all products"},{"type":"text","id":"all_label_ar","label":"Arabic all products link","default":"تسوّق التشكيلة الكاملة"},{"type":"text","id":"eyebrow","label":"Eyebrow (English)","default":"Home Moments"},{"type":"text","id":"eyebrow_ar","label":"Eyebrow (Arabic)","default":"لحظات البيت"},{"type":"text","id":"hero_title","label":"Headline (English)","default":"A scent that feels like home."},{"type":"text","id":"hero_title_ar","label":"Headline (Arabic)","default":"بيتك دايمًا ريحته حلوة."},{"type":"text","id":"hero_text","label":"Description (English)","default":"Discover bukhoor and home fragrances for your everyday rituals."},{"type":"text","id":"hero_text_ar","label":"Description (Arabic)","default":"بخور ومعطرات تناسب كل تفاصيل يومك."},{"type":"image_picker","id":"header_image","label":"Header image (desktop)"},{"type":"image_picker","id":"header_mobile","label":"Header image (mobile)"},{"type":"range","id":"header_height","label":"Desktop image height","min":120,"max":360,"step":20,"unit":"px","default":180},{"type":"range","id":"mobile_height","label":"Mobile image height","min":80,"max":240,"step":10,"unit":"px","default":120},{"type":"checkbox","id":"show_categories","label":"Show primary categories","default":true},{"type":"checkbox","id":"show_occasions","label":"Show occasions","default":true},{"type":"checkbox","id":"show_all","label":"Show full collection button","default":true},{"type":"color","id":"tile_color","label":"Category background","default":"#EFE9CF"},{"type":"color","id":"tile_ink","label":"Category text and icon","default":"#542747"},{"type":"range","id":"tile_height","label":"Category height (desktop)","min":80,"max":180,"step":10,"unit":"px","default":110},{"type":"range","id":"tile_mobile","label":"Category height (mobile)","min":60,"max":130,"step":10,"unit":"px","default":90},{"type":"header","content":"Layout and spacing"},{"type":"select","id":"desktop_align","label":"Desktop text alignment","options":[{"value":"start","label":"Start"},{"value":"center","label":"Center"}],"default":"start"},{"type":"select","id":"mobile_align","label":"Mobile text alignment","options":[{"value":"start","label":"Start"},{"value":"center","label":"Center"}],"default":"center"},{"type":"range","id":"section_gap","label":"Space between elements","min":4,"max":32,"step":4,"default":12,"unit":"px"},{"type":"range","id":"icon_size","label":"Category icon size","min":20,"max":48,"step":2,"default":30,"unit":"px"},{"type":"range","id":"icon_mobile","label":"Mobile category icon size","min":18,"max":40,"step":2,"default":26,"unit":"px"},{"type":"range","id":"top_space","label":"Top spacing","min":0,"max":40,"step":4,"default":12,"unit":"px"},{"type":"range","id":"bottom_space","label":"Bottom spacing","min":0,"max":40,"step":4,"default":16,"unit":"px"},{"type":"color","id":"active_bg","label":"Selected category background","default":"#542747"},{"type":"color","id":"active_ink","label":"Selected category text","default":"#FCFCFA"},{"type":"range","id":"desktop_content_width","label":"Desktop content width","min":640,"max":1200,"step":40,"default":960,"unit":"px"},{"type":"range","id":"occasion_mobile_height","label":"Mobile occasion card height","min":72,"max":120,"step":4,"default":88,"unit":"px"},{"type":"range","id":"occasion_desktop_height","label":"Desktop occasion card height","min":72,"max":140,"step":4,"default":96,"unit":"px"},{"type":"select","id":"desktop_layout","label":"Desktop layout","options":[{"value":"split","label":"Side-by-side editorial"},{"value":"stacked","label":"Stacked"}],"default":"split"},{"type":"range","id":"desktop_image_share","label":"Desktop image width","min":45,"max":65,"step":5,"default":60,"unit":"%"},{"type":"range","id":"desktop_split_height","label":"Desktop hero height","min":180,"max":360,"step":20,"default":240,"unit":"px"},{"type":"range","id":"desktop_column_gap","label":"Desktop column gap","min":12,"max":48,"step":4,"default":24,"unit":"px"},{"type":"checkbox","id":"desktop_full_width","label":"Full-width desktop layout","default":true},{"type":"range","id":"desktop_gutter","label":"Desktop side margins","min":16,"max":64,"step":4,"default":32,"unit":"px"},{"type":"range","id":"desktop_nav_height","label":"Desktop navigation card height","min":64,"max":120,"step":4,"default":84,"unit":"px"},{"type":"text","id":"category_heading","label":"Desktop category heading (English)","default":"Shop by category"},{"type":"text","id":"category_heading_ar","label":"Desktop category heading (Arabic)","default":"تسوّق حسب النوع"},{"type":"header","content":"Mobile layout"},{"type":"range","id":"mobile_gutter","label":"Mobile side margins","min":8,"max":24,"step":2,"default":16,"unit":"px"},{"type":"range","id":"mobile_title_size","label":"Mobile headline size","min":20,"max":32,"step":1,"default":24,"unit":"px"},{"type":"range","id":"mobile_group_gap","label":"Mobile group spacing","min":8,"max":24,"step":2,"default":14,"unit":"px"},{"type":"checkbox","id":"mobile_category_heading","label":"Show category heading on mobile","default":true},{"type":"checkbox","id":"mobile_occasion_subtitle","label":"Show occasion subtitles on mobile","default":true}],"blocks":[{"type":"category","name":"Category button","limit":6,"settings":[{"type":"text","id":"title","label":"English title","default":"New category"},{"type":"text","id":"title_ar","label":"Arabic title","default":"قسم جديد"},{"type":"select","id":"kind","label":"Default filter and icon","options":[{"value":"incense","label":"Bukhoor"},{"value":"freshener","label":"Air & fabric fresheners"},{"value":"custom","label":"Custom link"}],"default":"custom"},{"type":"url","id":"link","label":"Link override"},{"type":"image_picker","id":"image","label":"Icon image (optional)"},{"type":"checkbox","id":"enabled","label":"Show button","default":true}]},{"type":"occasion","name":"Occasion","settings":[{"type":"text","id":"label","label":"English title"},{"type":"text","id":"label_ar","label":"Arabic title"},{"type":"text","id":"description","label":"English description"},{"type":"text","id":"description_ar","label":"Arabic description"},{"type":"product_list","id":"products","label":"Selected products","limit":8},{"type":"checkbox","id":"enabled","label":"Show occasion","default":true},{"type":"image_picker","id":"image","label":"Occasion icon (optional)"},{"type":"color","id":"bg","label":"Occasion background","default":"#EFE9CF"},{"type":"color","id":"ink","label":"Occasion text and icon","default":"#542747"},{"type":"select","id":"symbol","label":"Default icon","options":[{"value":"sun","label":"Sun"},{"value":"moon","label":"Moon"},{"value":"sparkle","label":"Sparkles"},{"value":"none","label":"None"}],"default":"none"},{"type":"text","id":"short","label":"Short subtitle (English)"},{"type":"text","id":"short_ar","label":"Short subtitle (Arabic)"}],"limit":3}],"max_blocks":9,"presets":[{"name":"Self-care moments","blocks":[{"type":"category","settings":{"title":"Bukhoor","title_ar":"البخور","kind":"incense","enabled":true}},{"type":"category","settings":{"title":"Air & Fabric Fresheners","title_ar":"معطرات الجو والفراش","kind":"freshener","enabled":true}}]}]}
+{% endschema %}
+

@@ -1,0 +1,45 @@
+{% liquid
+ assign review_data = shop.metafields.judgeme.reviews_grid.value
+ assign total = review_data.number_of_reviews | plus: 0
+ assign ar = false
+ if request.locale.iso_code == 'ar'
+   assign ar = true
+ endif
+%}
+{% if total > 0 or request.design_mode %}
+<section style="--audit-review-space:{{ section.settings.audit_space }}px;--audit-review-gap:{{ section.settings.audit_gap }}px;--audit-review-bg:{{ section.settings.audit_card_bg }}" class="m-wrap m-home-reviews" aria-labelledby="home-reviews-{{ section.id }}">
+ <h2 id="home-reviews-{{ section.id }}">{% if ar %}{{ section.settings.heading_ar | escape }}{% else %}{{ section.settings.heading | escape }}{% endif %}</h2>
+ {% if total > 0 %}
+  <p>{{ review_data.average_rating | escape }} / 5 · {{ total }} {% if ar %}تقييم{% else %}reviews{% endif %}</p>
+  <div class="m-home-reviews__grid">
+   {% for review in review_data.all_reviews.reviews limit: section.settings.review_limit %}
+    {% if review.body != blank %}
+     <article>
+      {% if review.rating != blank %}<p aria-label="{{ review.rating | escape }} / 5">{{ review.rating | escape }} / 5</p>{% endif %}
+      <p>{{ review.body | strip_html | escape }}</p>
+      {% if review.reviewer.name != blank %}<strong>{{ review.reviewer.name | escape }}</strong>{% endif %}
+     </article>
+    {% endif %}
+   {% endfor %}
+  </div>
+ {% elsif request.design_mode %}
+  <p>{% if ar %}سيظهر هذا القسم عند نشر تقييمات العملاء في Judge.me.{% else %}This section appears when customer reviews are published in Judge.me.{% endif %}</p>
+ {% endif %}
+</section>
+{% endif %}
+{% stylesheet %}
+.m-home-reviews{padding-block:24px;color:var(--m-text)}
+.m-home-reviews h2{font-family:var(--font-heading--family);font-size:clamp(22px,2.4vw,32px);margin:0 0 8px}
+.m-home-reviews__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.m-home-reviews__grid article{padding:16px;border:1px solid #54274720;border-radius:12px;background:#f8f4ed;overflow-wrap:anywhere}
+.m-home-reviews__grid article p{margin:0 0 8px}
+@media(max-width:749px){.m-home-reviews__grid{grid-template-columns:repeat(6,minmax(75%,1fr));overflow-x:auto;scroll-snap-type:x mandatory}.m-home-reviews__grid article{scroll-snap-align:start}}
+/* Homepage audit: editor values match previously hard-coded review styling. */
+.m-home-reviews{padding-block:var(--audit-review-space,24px)}
+.m-home-reviews__grid{gap:var(--audit-review-gap,12px)}
+.m-home-reviews__grid article{background:var(--audit-review-bg,#f8f4ed)}
+{% endstylesheet %}
+{% render 'moments-responsive-padding', section: section, selector: '.m-home-reviews' %}
+{% schema %}
+{"name":"Customer reviews","settings":[{"type":"header","content":"Homepage responsive padding"},{"type":"checkbox","id":"m_padding_enabled","label":"Use responsive homepage padding","default":true},{"type":"range","id":"m_padding_mobile_top","label":"Mobile - Padding top","min":0,"max":100,"step":1,"unit":"px","default":24},{"type":"range","id":"m_padding_mobile_bottom","label":"Mobile - Padding bottom","min":0,"max":100,"step":1,"unit":"px","default":24},{"type":"range","id":"m_padding_desktop_top","label":"Desktop - Padding top","min":0,"max":100,"step":1,"unit":"px","default":24},{"type":"range","id":"m_padding_desktop_bottom","label":"Desktop - Padding bottom","min":0,"max":100,"step":1,"unit":"px","default":24},{"type":"text","id":"heading","label":"English heading","default":"From our customers"},{"type":"text","id":"heading_ar","label":"Arabic heading","default":"آراء عملائنا"},{"type":"range","id":"review_limit","label":"Maximum reviews","min":1,"max":6,"step":1,"default":6},{"type":"range","id":"audit_space","label":"Section vertical spacing","min":0,"max":80,"step":2,"unit":"px","default":24},{"type":"range","id":"audit_gap","label":"Card gap","min":4,"max":32,"step":2,"unit":"px","default":12},{"type":"color","id":"audit_card_bg","label":"Review card background","default":"#f8f4ed"}],"presets":[{"name":"Customer reviews"}]}
+{% endschema %}

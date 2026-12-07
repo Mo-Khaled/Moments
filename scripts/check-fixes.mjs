@@ -3,7 +3,7 @@
 // payment button's frame are drawn. One load per 10 s; stops at a 429. usage: node scripts/check-fixes.mjs [theme id]
 import { chromium, devices } from 'playwright-core';
 import fs from 'node:fs';
-const THEME = process.argv[2] || '162401091775';
+const THEME = process.argv[2] || '162986098879';
 const OUT = 'docs/review-shots/fixes';
 fs.mkdirSync(OUT, { recursive: true });
 const PAGES = [['product', '/products/eclair'], ['bundle', '/pages/make-a-bundle'], ['about', '/pages/about-us']];

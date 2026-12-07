@@ -1,0 +1,318 @@
+{% liquid
+ assign ar = false
+ if request.locale.iso_code contains 'ar'
+  assign ar = true
+ endif
+ assign target = section.settings.collection | default: collections['self-care-moment']
+ assign heading = section.settings.heading
+ assign subtitle = section.settings.subtitle
+ assign cta = section.settings.cta
+ assign sensitive = section.settings.sensitive
+ assign all = section.settings.all
+ if ar
+  assign heading = section.settings.heading_ar
+  assign subtitle = section.settings.subtitle_ar
+  assign cta = section.settings.cta_ar
+  assign sensitive = section.settings.sensitive_ar
+  assign all = section.settings.all_ar
+ endif
+%}
+<section class="msf m-wrap" data-msf="{{ section.id }}" style="--msf-bg:{{ section.settings.bg }};--msf-ink:{{ section.settings.ink }};--audit-skin-space:{{ section.settings.audit_space }}px;--audit-skin-title:{{ section.settings.audit_title }}px;--audit-skin-panel-mobile:{{ section.settings.audit_panel_mobile }}px">
+ <div class="msf-panel">
+ <form action="{{ target.url }}#HomeCollectionResults" method="get">
+ <div class="msf-heading">
+ <p class="msf-desktop-title">{% if ar %}{{ section.settings.eyebrow_ar | escape }}{% else %}{{ section.settings.eyebrow | escape }}{% endif %}</p>
+ <h2 id="msf-title-{{ section.id }}">{{ heading | escape }}</h2>{% if section.settings.show_subtitle and subtitle != blank %}<p class="msf-intro">{{ subtitle | escape }}</p>{% endif %}
+ </div>
+ <div class="msf-visual">
+ <fieldset aria-labelledby="msf-title-{{ section.id }}">
+ <div class="msf-stage">
+ <button class="msf-arrow msf-prev" type="button" aria-label="{% if ar %}السابق{% else %}Previous{% endif %}">‹</button>
+ <div class="msf-options">
+ {% for block in section.blocks %}
+ {% assign label = block.settings.label %}
+ {% assign description = block.settings.description %}
+ {% if ar %}{% assign label = block.settings.label_ar %}{% assign description = block.settings.description_ar %}{% endif %}
+ <div class="msf-choice" data-short="{% if ar %}{{ label | remove_first: 'بشرة ' | escape }}{% else %}{{ label | escape }}{% endif %}" data-label="{{ label | escape }}" data-description="{{ description | escape }}" style="--position:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+ <input id="msf-{{ section.id }}-{{ block.id }}" type="radio" name="sc_skin" value="{{ block.settings.value }}" required {% if forloop.first %}checked{% endif %}>
+ <a class="msf-art" draggable="false" href="{{ target.url }}?sc_skin={{ block.settings.value | url_encode }}#HomeCollectionResults" aria-label="{{ label | escape }}">{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 640 | image_tag: widths: '200,400,640', sizes: '(max-width:749px) 150px, 240px', loading: 'lazy', draggable: 'false', alt: '' }}{% else %}<span class="msf-placeholder" aria-hidden="true">{{ label | escape }}</span>{% endif %}</a>
+ <label class="msf-choice-label" for="msf-{{ section.id }}-{{ block.id }}">{{ label | escape }}</label>
+ </div>
+ {% endfor %}
+ </div>
+ <button class="msf-arrow msf-next" type="button" aria-label="{% if ar %}التالي{% else %}Next{% endif %}">›</button>
+ </div>
+ </fieldset>
+ <div class="msf-details" aria-live="polite" aria-atomic="true"><p data-msf-description></p></div>
+ <div class="msf-pagination" role="group" aria-label="{{ heading | escape }}">{% for block in section.blocks %}<button type="button" data-msf-page="{{ forloop.index0 }}" aria-label="{% if ar %}{{ block.settings.label_ar | escape }}{% else %}{{ block.settings.label | escape }}{% endif %}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span></span></button>{% endfor %}</div>
+ </div>
+ <div class="msf-actions">
+ <button type="submit" class="msf-submit">{{ cta | escape }} <span aria-hidden="true">↗</span></button>
+ <a class="msf-all" href="{{ target.url }}#HomeCollectionResults">{{ all | escape }}</a>
+ </div>
+ </form>
+ </div>
+</section>
+<script>
+(() => {
+ const root=document.querySelector('[data-msf="{{ section.id }}"]');
+ if(!root||root.dataset.ready)return;
+ const choices=[...root.querySelectorAll('.msf-choice')], n=choices.length;
+ const stage=root.querySelector('.msf-options');
+ if(!n||!stage)return;
+ root.dataset.ready='1';
+ const rtl=getComputedStyle(root).direction==='rtl', sign=rtl?-1:1;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const mobile=matchMedia('(max-width:749px)');
+ const pages=[...root.querySelectorAll('[data-msf-page]')];
+ const description=root.querySelector('[data-msf-description]');
+ const mod=i=>((i%n)+n)%n;
+ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+ const step=()=>mobile.matches?clamp(innerWidth*.32,94,130):clamp(innerWidth*.17,112,230);
+ let selected=Math.max(0,choices.findIndex(c=>c.querySelector('input').checked));
+ let position=selected, targetPosition=selected, frame=0, gesture=null, suppressClickUntil=0;
+ function render(p){
+  position=p;
+  const spacing=step(), sideScale=mobile.matches?.72:.78;
+  choices.forEach((c,j)=>{
+   const offset=mod(j-p+n/2)-n/2;
+   const distance=Math.abs(offset);
+   const proximity=Math.min(distance,1);
+   const opacity=distance<=1?1-.25*proximity:Math.max(0,.75*(1-(distance-1)/.7));
+   c.style.setProperty('--msf-x',(offset*sign*spacing).toFixed(2)+'px');
+   c.style.setProperty('--msf-scale',String(1-(1-sideScale)*proximity));
+   c.style.setProperty('--msf-opacity',String(opacity));
+   c.style.setProperty('--msf-layer',String(Math.max(0,Math.round((2-distance)*100))));
+   c.style.visibility=distance>=1.7?'hidden':'visible';
+   c.style.pointerEvents=distance>=1.7?'none':'';
+  });
+ }
+ function syncSelection(i){
+  selected=mod(i);
+  choices.forEach((c,j)=>{
+   const active=j===selected;
+   const distance=Math.min(mod(j-selected),mod(selected-j));
+   c.dataset.active=String(active);
+   c.querySelector('.msf-choice-label').textContent=active?c.dataset.label:c.dataset.short;
+   c.querySelector('input').checked=active;
+   c.querySelector('input').tabIndex=distance<=1?0:-1;
+   c.querySelector('.msf-art').tabIndex=distance<=1?0:-1;
+  });
+  if(description)description.textContent=choices[selected].dataset.description;
+  pages.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selected)));
+ }
+ function stop(){if(frame){cancelAnimationFrame(frame);frame=0;}}
+ function settle(to){
+  stop();
+  targetPosition=to;
+  syncSelection(to);
+  const from=position, delta=to-from;
+  if(reduced.matches||Math.abs(delta)<.005){render(mod(to));targetPosition=mod(to);return;}
+  const start=performance.now(), duration=clamp(160+Math.abs(delta)*65,160,240);
+  function tick(now){
+   const t=clamp((now-start)/duration,0,1);
+   render(from+delta*(1-Math.pow(1-t,3)));
+   if(t<1)frame=requestAnimationFrame(tick);
+   else{frame=0;targetPosition=mod(to);render(targetPosition);}
+  }
+  frame=requestAnimationFrame(tick);
+ }
+ function choose(i){
+  const offset=mod(i-position+n/2)-n/2;
+  settle(Math.round(position+offset));
+ }
+ function advance(direction){settle(Math.round(targetPosition)+direction);}
+ choices.forEach((c,i)=>{
+  c.hidden=false;
+  c.querySelector('input').addEventListener('change',()=>choose(i));
+ });
+ root.querySelector('.msf-prev')?.addEventListener('click',()=>advance(rtl?1:-1));
+ root.querySelector('.msf-next')?.addEventListener('click',()=>advance(rtl?-1:1));
+ pages.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
+ stage.addEventListener('dragstart',e=>e.preventDefault());
+ function begin(id,x,y){
+  if(n<2)return;
+  suppressClickUntil=0;
+  gesture={id,x,y,axis:null,base:position,samples:[{x,t:performance.now()}]};
+ }
+ function move(id,x,y,event){
+  const g=gesture;
+  if(!g||g.id!==id)return;
+  const dx=x-g.x,dy=y-g.y;
+  if(!g.axis){
+   if(Math.max(Math.abs(dx),Math.abs(dy))<6)return;
+   if(Math.abs(dy)>Math.abs(dx)){gesture=null;return;}
+   g.axis='x';stop();g.base=position;
+   root.classList.add('msf-dragging');
+  }
+  if(event.cancelable)event.preventDefault();
+  const now=performance.now();
+  g.samples.push({x,t:now});
+  g.samples=g.samples.filter(s=>now-s.t<=120).slice(-10);
+  if(!reduced.matches)render(g.base-clamp(dx/step(),-1.08,1.08)*sign);
+ }
+ function finish(id,x,y,cancelled=false){
+  const g=gesture;
+  if(!g||g.id!==id)return;
+  gesture=null;
+  root.classList.remove('msf-dragging');
+  const dx=x-g.x,dy=y-g.y;
+  const horizontal=g.axis==='x'||(!cancelled&&Math.abs(dx)>=20&&Math.abs(dx)>Math.abs(dy)*1.2);
+  if(!horizontal)return;
+  suppressClickUntil=performance.now()+500;
+  if(cancelled){settle(targetPosition);return;}
+  const now=performance.now(),sample=g.samples.find(s=>now-s.t<=120);
+  const speed=sample?(x-sample.x)/Math.max(1,now-sample.t):0;
+  const enough=Math.abs(dx)>=clamp(step()*.18,18,26);
+  const flick=Math.abs(dx)>=10&&Math.abs(speed)>=.28&&Math.sign(speed)===Math.sign(dx);
+  settle(Math.round(g.base)+(enough||flick?-Math.sign(dx)*sign:0));
+ }
+ // Touch events use an explicit non-passive horizontal gesture handler for iOS Safari.
+ // Vertical gestures remain native. No capture transfer on image links.
+ stage.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1){if(gesture)finish(gesture.id,gesture.x,gesture.y,true);return;}
+  const t=e.changedTouches[0];begin('touch:'+t.identifier,t.clientX,t.clientY);
+ },{passive:true});
+ stage.addEventListener('touchmove',e=>{
+  if(e.touches.length!==1){if(gesture)finish(gesture.id,gesture.x,gesture.y,true);return;}
+  const t=e.changedTouches[0];if(t)move('touch:'+t.identifier,t.clientX,t.clientY,e);
+ },{passive:false});
+ stage.addEventListener('touchend',e=>{
+  for(const t of e.changedTouches)finish('touch:'+t.identifier,t.clientX,t.clientY);
+ },{passive:true});
+ stage.addEventListener('touchcancel',e=>{
+  for(const t of e.changedTouches)finish('touch:'+t.identifier,t.clientX,t.clientY,true);
+ },{passive:true});
+ // Pointer events are only for mouse/pen so a touch is never handled twice.
+ stage.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'||!e.isPrimary||e.button!==0)return;
+  begin('pointer:'+e.pointerId,e.clientX,e.clientY);
+ });
+ stage.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch')return;
+  move('pointer:'+e.pointerId,e.clientX,e.clientY,e);
+  if(gesture?.axis==='x'&&gesture.id==='pointer:'+e.pointerId){
+   try{if(!stage.hasPointerCapture(e.pointerId))stage.setPointerCapture(e.pointerId);}catch(err){}
+  }
+ });
+ stage.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')finish('pointer:'+e.pointerId,e.clientX,e.clientY);});
+ stage.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')finish('pointer:'+e.pointerId,e.clientX,e.clientY,true);});
+ stage.addEventListener('lostpointercapture',e=>{if(e.target===stage&&e.pointerType!=='touch')finish('pointer:'+e.pointerId,e.clientX,e.clientY,true);});
+ stage.addEventListener('pointerleave',e=>{
+  if(e.pointerType==='mouse'&&gesture?.id==='pointer:'+e.pointerId&&!gesture.axis)gesture=null;
+ });
+ stage.addEventListener('click',e=>{
+  if(e.detail!==0&&performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();return;}
+  const art=e.target.closest?.('.msf-art');
+  if(!art)return;
+  const i=choices.indexOf(art.closest('.msf-choice'));
+  if(i<0)return;
+  // A side portrait selects first; only a centered, settled portrait follows its original link.
+  if(i!==selected||Math.abs(mod(i-position+n/2)-n/2)>.025||frame){
+   e.preventDefault();e.stopImmediatePropagation();choose(i);
+  }
+ },true);
+ if(typeof ResizeObserver==='function'){
+  const observer=new ResizeObserver(()=>render(position));
+  observer.observe(stage);
+  document.addEventListener('shopify:section:unload',e=>{
+   if(e.target.contains(root)){stop();observer.disconnect();}
+  });
+ }
+ root.classList.add('msf-ready','msf-live-swipe');
+ syncSelection(selected);render(position);
+})();
+</script>
+{% stylesheet %}
+.msf{padding-block:26px}.msf-panel{background:var(--msf-bg);color:var(--msf-ink);border-radius:14px;padding:clamp(24px,3.5vw,46px) clamp(12px,3vw,32px);text-align:center;overflow:hidden}.msf h2{margin:0;color:inherit;font-size:clamp(29px,4vw,46px);line-height:1.1;font-weight:600;text-wrap:balance}html[lang^=en] .msf h2{font-family:"Sora",system-ui,sans-serif}.msf-eyebrow{font-size:11px;letter-spacing:.13em;font-weight:600;margin:0 0 10px}.msf-intro{margin:10px 0 20px;font-size:14px}.msf fieldset{border:0;padding:0;margin:0;min-width:0}.msf-stage{position:relative;max-width:980px;margin:auto}.msf-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative;min-height:250px;touch-action:pan-y}.msf-choice{display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;min-width:0;color:inherit}.msf-choice input{position:absolute;opacity:0;width:1px;height:1px}.msf-art{width:100%;aspect-ratio:1;display:block;overflow:hidden;border-radius:50%;background:#d7c3b2}.msf-art img{display:block;width:100%;height:100%;object-fit:cover}.msf-placeholder{display:grid;place-items:center;height:100%;font-size:14px}.msf-choice-label{font-size:14px;font-weight:500}.msf-choice:focus-within .msf-art{outline:2px solid var(--msf-ink);outline-offset:4px}.msf-ready .msf-options{display:block;height:clamp(180px,25vw,285px);min-height:0;overflow:hidden}.msf-ready .msf-choice{position:absolute;top:50%;left:50%;width:clamp(110px,19vw,225px);transform:translate(-50%,-50%) translateX(calc(var(--position)*clamp(115px,23vw,245px))) scale(.76);opacity:.55}.msf-ready .msf-choice[data-active=true]{transform:translate(-50%,-50%) scale(1);opacity:1;z-index:2}.msf-ready .msf-choice[data-active=true] .msf-choice-label{font-weight:700;text-decoration:underline;text-underline-offset:5px}.msf-arrow{display:none}.msf-ready .msf-arrow{display:grid;place-items:center;position:absolute;top:42%;z-index:4;width:44px;height:44px;border:1px solid var(--msf-ink);border-radius:50%;background:var(--msf-bg);color:var(--msf-ink);font-size:29px;line-height:1;cursor:pointer}.msf-prev{left:0}.msf-next{right:0}.msf-details{min-height:58px;margin:12px auto 0}.msf-details strong{font-size:20px}.msf-details p{font-size:14px;margin:4px 0 0;line-height:1.5}.msf-sensitive{display:flex;gap:10px;align-items:center;justify-content:center;min-height:44px;margin:4px auto 10px;font-size:14px;cursor:pointer}.msf-sensitive input{position:absolute;opacity:0;width:1px;height:1px}.msf-switch{width:40px;height:23px;border:1px solid var(--msf-ink);border-radius:20px;display:flex;align-items:center;padding:3px}.msf-switch:before{content:'';width:15px;height:15px;background:var(--msf-ink);border-radius:50%}.msf-sensitive input:checked+.msf-switch{background:var(--msf-ink);justify-content:flex-end}.msf-sensitive input:checked+.msf-switch:before{background:var(--msf-bg)}.msf-sensitive input:focus-visible+.msf-switch{outline:2px solid var(--msf-ink);outline-offset:3px}.msf-submit{min-height:48px;background:var(--msf-ink);color:#fff;border:0;border-radius:6px;padding:12px 24px;font:inherit;cursor:pointer;width:min(100%,340px)}.msf-all{display:inline-block;color:inherit;margin-top:14px;text-decoration:underline;font-size:13px}.msf :is(button,a):focus-visible{outline:2px solid var(--msf-ink);outline-offset:3px}@media(prefers-reduced-motion:no-preference){.msf-ready .msf-choice{transition:transform 240ms cubic-bezier(.16,1,.3,1),opacity 200ms cubic-bezier(.16,1,.3,1)}.msf button:active{transform:scale(.97)}}@media(max-width:749px){.msf-ready .msf-choice{width:136px;transform:translate(-50%,-50%) translateX(calc(var(--position)*135px)) scale(.72)}.msf-ready .msf-choice[data-active=true]{transform:translate(-50%,-50%) scale(1)}.msf-ready .msf-options{height:190px}.msf-ready .msf-arrow{width:40px;height:40px}.msf-choice-label{font-size:13px}.msf-intro{margin-bottom:12px}.msf-options{min-height:0}.msf-details strong{font-size:18px}}
+.msf .msf-panel{padding-block:clamp(22px,2.5vw,32px)}
+.msf .msf-panel :is(h2,p,.msf-choice-label){text-align:center!important}
+.msf .msf-eyebrow{margin:0 0 6px;font-size:12px;letter-spacing:.08em}
+.msf:lang(ar) .msf-eyebrow{letter-spacing:normal}
+.msf .msf-stage{max-width:850px;margin:12px auto 0}
+.msf-ready .msf-options{height:clamp(180px,21vw,248px)}
+.msf-ready .msf-choice{width:clamp(115px,17vw,208px);opacity:.75;transform:translate(-50%,-50%) translateX(calc(var(--position)*clamp(125px,21vw,225px))) scale(.79)}
+.msf-ready .msf-choice[data-active=true]{transform:translate(-50%,-50%) scale(1);opacity:1}
+.msf-ready .msf-choice[hidden]{display:none!important}
+.msf .msf-choice-label{font-size:16px;line-height:1.4}
+.msf-ready .msf-choice[data-active=true] .msf-choice-label{text-decoration:none;font-weight:700}
+.msf .msf-details{min-height:26px;margin:2px auto 0}
+.msf .msf-details p{margin:0;font-size:15px;line-height:1.5;text-align:center!important}
+.msf .msf-sensitive{margin:4px auto 6px;min-height:44px}
+.msf .msf-switch{direction:ltr;background:transparent;border-color:var(--msf-ink);width:42px;height:24px;justify-content:flex-start}
+.msf .msf-switch:before{background:var(--msf-ink);opacity:.6}
+.msf .msf-sensitive input:checked+.msf-switch{justify-content:flex-end;background:var(--msf-ink)}
+.msf .msf-sensitive input:checked+.msf-switch:before{background:#fff;opacity:1}
+.msf .msf-all{margin-top:10px}
+@media(max-width:749px){.msf .msf-panel{padding-block:22px}.msf .msf-stage{margin-top:10px}.msf-ready .msf-options{height:168px}.msf-ready .msf-choice{width:126px;transform:translate(-50%,-50%) translateX(calc(var(--position)*clamp(94px,32vw,130px))) scale(.72)}.msf-ready .msf-choice[data-active=true]{transform:translate(-50%,-50%) scale(1)}.msf .msf-choice-label{font-size:14px}.msf .msf-details p{font-size:13px}.msf .msf-sensitive{margin-top:2px}.msf .msf-arrow{width:44px;height:44px}}
+.msf .msf-panel{padding:clamp(20px,3vw,36px)}
+.msf form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:center}
+.msf form>h2{margin:0;text-align:center!important}
+.msf-visual{min-width:0}
+.msf .msf-stage{margin:0 auto;max-width:100%}
+.msf .msf-details{min-height:24px;margin:2px auto 0}
+.msf-pagination{display:none;justify-content:center;gap:0;margin:0 auto}
+.msf-ready .msf-pagination{display:flex}
+.msf-pagination button{width:26px;height:26px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--msf-ink);cursor:pointer}
+.msf-pagination button span{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.3}
+.msf-pagination button[aria-pressed=true] span{opacity:1;width:8px;height:8px}
+.msf-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.msf .msf-all{margin:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.msf .msf-submit{width:auto;max-width:100%;min-height:48px}
+@media(min-width:750px){
+ .msf form{grid-template-columns:minmax(0,35fr) minmax(0,65fr);grid-template-rows:auto auto;column-gap:24px;row-gap:14px}
+ .msf form>h2{grid-column:1;grid-row:1;align-self:end}
+ .msf .msf-visual{grid-column:2;grid-row:1/3}
+ .msf .msf-actions{grid-column:1;grid-row:2;align-self:start;flex-direction:column;gap:2px}
+ .msf-ready .msf-options{height:clamp(180px,20vw,270px)}
+ .msf-ready .msf-choice{width:clamp(100px,15vw,220px);transform:translate(-50%,-50%) translateX(calc(var(--position)*clamp(112px,17vw,230px))) scale(.78)}
+ .msf-ready .msf-choice[data-active=true]{transform:translate(-50%,-50%) scale(1)}
+ .msf .msf-details p{font-size:16px}
+}
+@media(max-width:749px){
+ .msf .msf-panel{padding:20px 10px}
+ .msf form{gap:8px}
+ .msf .msf-stage{margin:0 auto}
+ .msf-ready .msf-options{height:168px}
+ .msf .msf-actions{flex-direction:column;gap:0}
+ .msf .msf-submit{width:min(100%,340px)}
+ .msf .msf-all{font-size:13px}
+ .msf .msf-details{min-height:22px}
+}
+.msf .msf-desktop-title{display:none}
+.msf .msf-art{color:inherit;text-decoration:none;cursor:pointer}
+.msf .msf-art:focus-visible{outline:2px solid var(--msf-ink);outline-offset:4px}
+@media(min-width:750px){.msf .msf-heading{grid-column:1;grid-row:1;align-self:end;text-align:center}.msf .msf-desktop-title{display:block;font-size:15px;font-weight:600;margin:0 0 8px;text-align:center!important}.msf .msf-heading h2{margin:0}}
+@media(min-width:750px){.msf .msf-desktop-title{font-size:17px}}
+.msf-ready .msf-choice[data-active=true] .msf-choice-label{font-size:18px;line-height:1.4}
+@media(max-width:749px){.msf-ready .msf-choice[data-active=true] .msf-choice-label{font-size:16px}}
+.msf .msf-options,.msf .msf-art,.msf .msf-art img{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}.msf .msf-options{touch-action:pan-y}
+/* Mobile: unobstructed portraits; swipe and clickable pagination remain available. */
+@media(max-width:749px){
+  .msf.msf-ready .msf-arrow{display:none!important}
+  .msf .msf-pagination button{width:44px;min-height:36px;height:36px}
+  .msf .msf-pagination button:focus-visible{outline-offset:-3px;border-radius:6px}
+  .msf .msf-options{touch-action:pan-y}
+}
+/* Direct finger-following drag: transform-only updates, no native image drag.
+   The existing mobile/desktop portrait sizes and side-card spacing are preserved. */
+.msf.msf-live-swipe .msf-options{touch-action:pan-y;cursor:grab}
+.msf.msf-live-swipe .msf-choice,
+.msf.msf-live-swipe .msf-choice[data-active=true]{
+ transform:translate(-50%,-50%) translateX(var(--msf-x,0px)) scale(var(--msf-scale,1));
+ opacity:var(--msf-opacity,1);z-index:var(--msf-layer,1);transition:none;
+}
+.msf.msf-dragging .msf-options,.msf.msf-dragging .msf-art{cursor:grabbing}
+.msf.msf-live-swipe .msf-art img{-webkit-touch-callout:none;-webkit-user-drag:none}
+@media(prefers-reduced-motion:reduce){.msf.msf-live-swipe .msf-choice{transition:none!important}}
+
+/* Editor controls; swipe logic and card movement are unchanged. */
+.msf{padding-block:var(--audit-skin-space,26px)}
+.msf h2{font-size:clamp(29px,4vw,var(--audit-skin-title,46px))}
+@media(max-width:749px){.msf .msf-panel{padding:var(--audit-skin-panel-mobile,20px) 10px}}
+ .msf { isolation: isolate; position: relative; z-index: 0; }
+{% endstylesheet %}
+{% render 'moments-responsive-padding', section: section, selector: '.msf' %}
+{% schema %}
+{"name":"Skin type finder","settings":[{"type":"header","content":"Homepage responsive padding"},{"type":"checkbox","id":"m_padding_enabled","label":"Use responsive homepage padding","default":true},{"type":"range","id":"m_padding_mobile_top","label":"Mobile - Padding top","min":0,"max":100,"step":1,"unit":"px","default":30},{"type":"range","id":"m_padding_mobile_bottom","label":"Mobile - Padding bottom","min":0,"max":100,"step":1,"unit":"px","default":30},{"type":"range","id":"m_padding_desktop_top","label":"Desktop - Padding top","min":0,"max":100,"step":1,"unit":"px","default":30},{"type":"range","id":"m_padding_desktop_bottom","label":"Desktop - Padding bottom","min":0,"max":100,"step":1,"unit":"px","default":30},{"type":"header","content":"Homepage layout controls"},{"type":"range","id":"audit_space","label":"Section vertical spacing","min":0,"max":80,"step":2,"unit":"px","default":26},{"type":"range","id":"audit_title","label":"Heading maximum size","min":29,"max":60,"step":1,"unit":"px","default":46},{"type":"range","id":"audit_panel_mobile","label":"Mobile panel vertical padding","min":10,"max":50,"step":2,"unit":"px","default":20},{"type":"checkbox","id":"show_subtitle","label":"Show subtitle","default":false},{"type":"text","id":"eyebrow","label":"Eyebrow","default":"SELF-CARE MOMENTS"},{"type":"text","id":"eyebrow_ar","label":"Eyebrow Arabic","default":"لحظات العناية بالنفس"},{"type":"text","id":"heading","label":"Heading","default":"What’s your skin type?"},{"type":"text","id":"heading_ar","label":"Heading Arabic","default":"إيه نوع بشرتك؟"},{"type":"text","id":"subtitle","label":"Subtitle","default":"Find care that fits your skin."},{"type":"text","id":"subtitle_ar","label":"Subtitle Arabic","default":"اكتشف العناية المناسبة لبشرتك."},{"type":"text","id":"cta","label":"Button","default":"Explore your skincare"},{"type":"text","id":"cta_ar","label":"Button Arabic","default":"اكتشف المنتجات المناسبة لبشرتك"},{"type":"text","id":"sensitive","label":"Sensitive label","default":"My skin is sensitive"},{"type":"text","id":"sensitive_ar","label":"Sensitive Arabic","default":"بشرتي حساسة"},{"type":"text","id":"all","label":"Browse all","default":"Not sure? Shop all skincare"},{"type":"text","id":"all_ar","label":"Browse all Arabic","default":"مش عارف نوع بشرتك؟ تصفح كل المنتجات"},{"type":"color","id":"bg","label":"Background","default":"#EEE7DD"},{"type":"color","id":"ink","label":"Text","default":"#3B1E3A"},{"type":"collection","id":"collection","label":"Skincare collection"}],"blocks":[{"type":"skin","name":"Skin type","settings":[{"type":"select","id":"value","label":"Filter value","options":[{"value":"oily","label":"oily"},{"value":"dry","label":"dry"},{"value":"combination","label":"combination"},{"value":"normal","label":"normal"}],"default":"oily"},{"type":"text","id":"label","label":"English"},{"type":"text","id":"label_ar","label":"Arabic"},{"type":"text","id":"description","label":"Description"},{"type":"text","id":"description_ar","label":"Arabic description"},{"type":"image_picker","id":"image","label":"Artwork"},{"type":"product","id":"product","label":"Fallback product image"}]}],"max_blocks":4,"presets":[{"name":"Skin type finder"}]}
+{% endschema %}

@@ -1,0 +1,54 @@
+{%- comment -%}
+  Product reviews section is always present on all three product templates.
+  When there are no published reviews, show a truthful empty state, never fabricated ratings.
+  Real review content uses the configured app block or Judge.me widget when the count is positive.
+{%- endcomment -%}
+
+{%- liquid
+  assign count = product.metafields.reviews.rating_count.value | plus: 0
+-%}
+
+  <section class="m-reviews page-width" id="moments-reviews" aria-labelledby="MomentsReviews-{{ section.id }}">
+    <h2 id="MomentsReviews-{{ section.id }}">{{ 'moments_pdp.reviews' | t }}</h2>
+    {%- if count == 0 -%}
+      <div class="m-reviews__empty" role="status">{% if request.locale.iso_code == 'ar' %}لا توجد تقييمات منشورة لهذا المنتج حتى الآن.{% else %}No customer reviews have been published for this product yet.{% endif %}</div>
+    {%- else -%}
+    {%- if section.blocks.size > 0 -%}
+      {% content_for 'blocks' %}
+    {%- else -%}
+      <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget"
+        data-product-title="{{ product.title | escape }}" data-id="{{ product.id }}" data-product-id="{{ product.id }}"
+        data-widget="review" data-auto-install="false"
+        data-shop-reviews-count="{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}"
+        data-entry-point="review_widget.js" data-entry-key="review-widget/main.js">
+        {%- if product.metafields.judgeme.widget.size > 20 -%}
+          <div class="jdgm-legacy-widget-content">{{ product.metafields.judgeme.widget }}</div>
+        {%- endif -%}
+      </div>
+      {%- if product.metafields.judgeme.review_widget_data -%}
+        <script>
+          window.jdgm = window.jdgm || {};
+          jdgm.data = jdgm.data || {};
+          jdgm.data.reviewWidget = jdgm.data.reviewWidget || {};
+          jdgm.data.reviewWidget[{{ product.id }}] = {{ product.metafields.judgeme.review_widget_data }};
+        </script>
+      {%- endif -%}
+    {%- endif -%}
+    {%- endif -%}
+  </section>
+
+{% stylesheet %}
+  .m-reviews__empty {padding:16px 18px; border:1px solid var(--m-hairline,#e6dde3); border-radius:12px; background:transparent; font-size:0.875rem; line-height:1.55; color:var(--m-text-muted); max-width:100%;}
+  .m-reviews { padding-block:20px 28px; padding-inline:clamp(20px,4vw,56px) !important; scroll-margin-block-start:96px; }
+  .m-reviews h2 {font-size:clamp(1.5rem,2.5vw,2.15rem); line-height:1.2; margin:0 0 16px; text-align:start;}
+  @media(max-width:749px) { .m-reviews {padding-block:18px 24px; padding-inline:20px !important;} .m-reviews h2 {margin-bottom:12px;} .m-reviews__empty {padding:14px 16px;} }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments product reviews",
+  "blocks": [{ "type": "@app" }],
+  "settings": [],
+  "presets": [{ "name": "Moments product reviews" }]
+}
+{% endschema %}

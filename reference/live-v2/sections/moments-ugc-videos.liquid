@@ -1,0 +1,95 @@
+{%- comment -%}
+  Customer videos for a product, from the product metafield custom.ugc_videos (list of files). Nothing is rendered when
+  it is empty. Videos are muted, play in place and only while on screen, show a poster, and are fetched only when they
+  come near the screen. With reduced motion they wait for the visitor to press play.
+{%- endcomment -%}
+
+{%- liquid
+  assign videos = product.metafields.custom.ugc_videos.value
+  assign has_video = false
+  for video in videos
+    if video.sources != blank
+      assign has_video = true
+    endif
+  endfor
+-%}
+
+{%- if has_video -%}
+  <section class="m-ugc page-width" aria-labelledby="MomentsUgc-{{ section.id }}">
+    <h2 id="MomentsUgc-{{ section.id }}">{{ 'moments_pdp.videos' | t }}</h2>
+    <ul class="m-ugc__row" role="list">
+      {%- for video in videos -%}
+        {%- if video.sources != blank -%}
+          {%- liquid
+            assign chosen = nil
+            for source in video.sources
+              if source.format == 'mp4'
+                if chosen == nil or source.height <= 1280
+                  assign chosen = source
+                endif
+              endif
+            endfor
+          -%}
+          {%- if chosen != nil -%}
+            <li>
+              <video muted playsinline loop controls preload="none" poster="{{ video.preview_image | image_url: width: 540 }}" data-src="{{ chosen.url }}" aria-label="{{ video.alt | default: product.title | escape }}" data-m-ugc></video>
+            </li>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </section>
+  <script>
+    (() => {
+      const videos = document.currentScript.previousElementSibling.querySelectorAll('video[data-m-ugc]');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const load = (v) => { if (!v.src) { v.muted = true; v.src = v.dataset.src; } };
+      const watch = new IntersectionObserver((entries) => entries.forEach(({ target, intersectionRatio }) => {
+        if (intersectionRatio >= 0.5) {
+          load(target);
+          if (!still) target.play().catch(() => {});
+        } else if (!target.paused) {
+          target.pause();
+        }
+      }), { threshold: [0, 0.5] });
+      videos.forEach((v) => {
+        v.addEventListener('pointerdown', () => load(v));
+        v.addEventListener('keydown', () => load(v));
+        watch.observe(v);
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% stylesheet %}
+  .m-ugc { padding-block: 32px; }
+
+  .m-ugc__row {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+  }
+
+  .m-ugc__row li { flex: 0 0 min(70%, 260px); scroll-snap-align: start; }
+
+  .m-ugc__row video {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--m-radius-box, 12px);
+    background: #F7F3F5;
+    object-fit: cover;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments customer videos",
+  "settings": [],
+  "presets": [{ "name": "Moments customer videos" }]
+}
+{% endschema %}

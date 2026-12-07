@@ -1,0 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "bundle": {
+      "type": "moments-bundle",
+      "settings": {
+        "min_items": 3,
+        "max_items": 12,
+        "tiers_enabled": false,
+        "tier1_count": 3,
+        "tier1_label": "",
+        "tier2_count": 3,
+        "tier2_label": "",
+        "discount_confirmed": false,
+        "tier_percent": 0,
+        "enable_purchase": false
+      }
+    }
+  },
+  "order": [
+    "bundle"
+  ]
+}

@@ -1,0 +1,28 @@
+{%- if settings.m_search_keywords_enabled -%}
+  {%- liquid
+    assign keyword_text = settings.m_search_keywords_en
+    assign keyword_heading = settings.m_search_keywords_heading_en
+    if request.locale.iso_code == 'ar'
+      assign keyword_text = settings.m_search_keywords_ar
+      assign keyword_heading = settings.m_search_keywords_heading_ar
+    endif
+    assign keywords = keyword_text | newline_to_br | split: '<br />'
+  -%}
+  {%- capture keyword_links -%}
+    {%- for keyword in keywords limit: 12 -%}
+      {%- assign term = keyword | strip -%}
+      {%- if term != blank -%}
+        <a href="{{ routes.search_url }}?type=product&amp;q={{ term | url_encode }}&amp;options%5Bprefix%5D=last">{{ term | escape }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if keyword_links != blank -%}
+    <div class="cro-search-discovery">
+      <h3>{{ keyword_heading | escape }}</h3>
+      <div class="cro-chips">{{ keyword_links }}</div>
+    </div>
+  {%- endif -%}
+{%- endif -%}
+{% stylesheet %}
+.cro-search-discovery{padding:8px var(--padding-xl) 16px;display:grid;gap:9px}.cro-search-discovery h3{font-size:14px;font-weight:600;margin:4px 0 0;color:var(--m-plum)}.cro-chips{display:flex;flex-wrap:wrap;gap:6px}.cro-chips a{display:inline-flex;align-items:center;min-height:40px;padding:6px 13px;border:1px solid #54274720;border-radius:99px;background:#f8f4ed;color:#542747;font-size:13px;text-decoration:none}
+{% endstylesheet %}

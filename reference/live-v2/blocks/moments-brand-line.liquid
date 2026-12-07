@@ -1,0 +1,35 @@
+{%- doc -%}
+  Product page, the line above the name (owner 2026-11-29): the brand only, on every product, whatever the breadcrumb
+  shows. The brand is not underlined. Arabic pages show it in Arabic (snippets/moments-arabic-digits).
+{%- enddoc -%}
+
+{%- liquid
+  assign item = closest.product
+  assign vendor_handle = item.vendor | handleize
+  assign brand_col = collections[vendor_handle]
+-%}
+
+{%- if item.vendor != blank -%}
+  <p class="m-brandline" {{ block.shopify_attributes }}>
+    {%- if brand_col.handle != blank -%}
+      <a class="m-brandline__brand" href="{{ brand_col.url }}">{% render 'vendor-name', vendor: item.vendor %}</a>
+    {%- else -%}
+      <span class="m-brandline__brand">{% render 'vendor-name', vendor: item.vendor %}</span>
+    {%- endif -%}
+  </p>
+{%- endif -%}
+
+{% stylesheet %}
+  .m-brandline { inline-size: 100%; margin: 0; font-size: 0.875rem; color: var(--m-text-muted); }
+  .m-brandline a { display: inline-flex; align-items: center; min-block-size: 32px; color: inherit; text-decoration: none; }
+  .m-brandline a:hover { color: var(--m-plum); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments brand",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Moments brand" }]
+}
+{% endschema %}

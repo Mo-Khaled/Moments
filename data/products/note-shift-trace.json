@@ -1,0 +1,482 @@
+{
+ "gid://shopify/Metafield/191775300780223": {
+  "handle": "dunescape",
+  "status": "ACTIVE",
+  "key": "top_notes_2",
+  "en": "Mandarin",
+  "ar": "برغموت",
+  "outdated": true,
+  "created": "2026-10-19T04:08:17Z",
+  "updated": "2026-11-20T19:33:03Z",
+  "translated": "2026-11-20T19:33:03Z",
+  "nov6": [
+   "Bergamot",
+   "برغموت"
+  ]
+ },
+ "gid://shopify/Metafield/191775300845759": {
+  "handle": "dunescape",
+  "status": "ACTIVE",
+  "key": "base_notes_2",
+  "en": "Musk",
+  "ar": "خشب الصندل",
+  "outdated": true,
+  "created": "2026-10-19T04:08:17Z",
+  "updated": "2026-11-20T19:33:03Z",
+  "translated": "2026-11-20T19:33:03Z",
+  "nov6": [
+   "Sandalwood",
+   "خشب الصندل"
+  ]
+ },
+ "gid://shopify/Metafield/191775300059327": {
+  "handle": "dubai-nights-umbra",
+  "status": "ACTIVE",
+  "key": "base_notes_2",
+  "en": "Amberwood",
+  "ar": "خشب الغاياك",
+  "outdated": true,
+  "created": "2026-10-19T04:08:16Z",
+  "updated": "2026-11-20T19:32:56Z",
+  "translated": "2026-11-20T19:32:56Z",
+  "nov6": [
+   "Guaiac Wood",
+   "خشب الغاياك"
+  ]
+ },
+ "gid://shopify/Metafield/191775298683071": {
+  "handle": "infinity-silver",
+  "status": "ACTIVE",
+  "key": "base_notes_1",
+  "en": "Woody Notes",
+  "ar": "تبغ",
+  "outdated": true,
+  "created": "2026-10-19T04:08:14Z",
+  "updated": "2026-11-20T19:33:09Z",
+  "translated": "2026-11-20T19:33:09Z",
+  "nov6": [
+   "Tobacco",
+   "تبغ"
+  ]
+ },
+ "gid://shopify/Metafield/191775298715839": {
+  "handle": "infinity-silver",
+  "status": "ACTIVE",
+  "key": "base_notes_2",
+  "en": "Tobacco",
+  "ar": "عنبر",
+  "outdated": true,
+  "created": "2026-10-19T04:08:14Z",
+  "updated": "2026-11-20T19:33:09Z",
+  "translated": "2026-11-20T19:33:09Z",
+  "nov6": [
+   "Amber",
+   "عنبر"
+  ]
+ },
+ "gid://shopify/Metafield/191775297601727": {
+  "handle": "club-de-nuit-urban-man-elixir",
+  "status": "ACTIVE",
+  "key": "top_notes_2",
+  "en": "Pink Pepper",
+  "ar": "زعفران",
+  "outdated": true,
+  "created": "2026-10-19T04:08:12Z",
+  "updated": "2026-11-20T19:32:38Z",
+  "translated": "2026-11-20T19:32:38Z",
+  "nov6": [
+   "Saffron",
+   "زعفران"
+  ]
+ },
+ "gid://shopify/Metafield/191775297667263": {
+  "handle": "club-de-nuit-urban-man-elixir",
+  "status": "ACTIVE",
+  "key": "base_notes_2",
+  "en": "Amber",
+  "ar": "أرز",
+  "outdated": true,
+  "created": "2026-10-19T04:08:12Z",
+  "updated": "2026-11-20T19:32:38Z",
+  "translated": "2026-11-20T19:32:38Z",
+  "nov6": [
+   "Cedar",
+   "أرز"
+  ]
+ },
+ "gid://shopify/Metafield/191775296880831": {
+  "handle": "club-de-nuit-lionheart-man",
+  "status": "ACTIVE",
+  "key": "base_notes_2",
+  "en": "Tonka Bean",
+  "ar": "تبغ",
+  "outdated": true,
+  "created": "2026-10-19T04:08:11Z",
+  "updated": "2026-11-20T19:32:19Z",
+  "translated": "2026-11-20T19:32:19Z",
+  "nov6": [
+   "Tobacco",
+   "تبغ"
+  ]
+ },
+ "gid://shopify/Metafield/191775296553151": {
+  "handle": "odyssey-mandarin-sky-vintage-edition",
+  "status": "ACTIVE",
+  "key": "base_notes_1",
+  "en": "Vanilla",
+  "ar": "عنبر",
+  "outdated": true,
+  "created": "2026-10-19T04:08:11Z",
+  "updated": "2026-11-20T19:33:52Z",
+  "translated": "2026-11-20T19:33:52Z",
+  "nov6": [
+   "Amber",
+   "عنبر"
+  ]
+ },
+ "gid://shopify/Metafield/191775296028863": {
+  "handle": "odyssey-pink-pop",
+  "status": "ACTIVE",
+  "key": "top_notes_1",
+  "en": "Mandarin",
+  "ar": "فراولة",
+  "outdated": true,
+  "created": "2026-10-19T04:08:10Z",
+  "updated": "2026-11-20T19:34:03Z",
+  "translated": "2026-11-20T19:34:03Z",
+  "nov6": [
+   "Strawberry",
+   "فراولة"
+  ]
+ },
+ "gid://shopify/Metafield/191775296094399": {
+  "handle": "odyssey-pink-pop",
+  "status": "ACTIVE",
+  "key": "base_notes_2",
+  "en": "Sandalwood",
+  "ar": "عنبر",
+  "outdated": true,
+  "created": "2026-10-19T04:08:10Z",
+  "updated": "2026-11-20T19:34:03Z",
+  "translated": "2026-11-20T19:34:03Z",
+  "nov6": [
+   "Amber",
+   "عنبر"
+  ]
+ },
+ "gid://shopify/Metafield/191775295733951": {
+  "handle": "odyssey-lichi-lush",
+  "status": "ACTIVE",
+  "key": "top_notes_1",
+  "en": "Mandarin",
+  "ar": "ليتشي",
+  "outdated": true,
+  "created": "2026-10-19T04:08:10Z",
+  "updated": "2026-11-20T19:33:40Z",
+  "translated": "2026-11-20T19:33:40Z",
+  "nov6": [
+   "Litchi",
+   "ليتشي"
+  ]
+ },
+ "gid://shopify/Metafield/191775295439039": {
+  "handle": "odyssey-homme-white-edition",
+  "status": "ACTIVE",
+  "key": "base_notes_2",
+  "en": "Amberwood",
+  "ar": "فانيليا",
+  "outdated": true,
+  "created": "2026-10-19T04:08:09Z",
+  "updated": "2026-11-20T19:33:34Z",
+  "translated": "2026-11-20T19:33:34Z",
+  "nov6": [
+   "Vanilla",
+   "فانيليا"
+  ]
+ },
+ "gid://shopify/Metafield/191775292129471": {
+  "handle": "blu",
+  "status": "ACTIVE",
+  "key": "top_notes_1",
+  "en": "Watermelon",
+  "ar": "برغموت",
+  "outdated": true,
+  "created": "2026-10-19T04:08:03Z",
+  "updated": "2026-11-20T19:31:50Z",
+  "translated": "2026-11-20T19:31:51Z",
+  "nov6": [
+   "Bergamot",
+   "برغموت"
+  ]
+ },
+ "gid://shopify/Metafield/191775292162239": {
+  "handle": "blu",
+  "status": "ACTIVE",
+  "key": "base_notes_1",
+  "en": "Musk",
+  "ar": "خشب الأرز",
+  "outdated": true,
+  "created": "2026-10-19T04:08:03Z",
+  "updated": "2026-11-20T19:31:50Z",
+  "translated": "2026-11-20T19:31:51Z",
+  "nov6": [
+   "Cedarwood",
+   "خشب الأرز"
+  ]
+ },
+ "gid://shopify/Metafield/191775292195007": {
+  "handle": "blu",
+  "status": "ACTIVE",
+  "key": "base_notes_2",
+  "en": "Sandalwood",
+  "ar": "مسك",
+  "outdated": true,
+  "created": "2026-10-19T04:08:03Z",
+  "updated": "2026-11-20T19:31:50Z",
+  "translated": "2026-11-20T19:31:51Z",
+  "nov6": [
+   "Musk",
+   "مسك"
+  ]
+ },
+ "gid://shopify/Metafield/191775291801791": {
+  "handle": "wisal-dhahab",
+  "status": "ACTIVE",
+  "key": "top_notes_1",
+  "en": "Grapefruit",
+  "ar": "زعفران",
+  "outdated": true,
+  "created": "2026-10-19T04:08:02Z",
+  "updated": "2026-11-20T19:32:05Z",
+  "translated": "2026-11-20T19:32:05Z",
+  "nov6": [
+   "Saffron",
+   "زعفران"
+  ]
+ },
+ "gid://shopify/Metafield/191775291834559": {
+  "handle": "wisal-dhahab",
+  "status": "ACTIVE",
+  "key": "top_notes_2",
+  "en": "Mandarin",
+  "ar": "ورد",
+  "outdated": true,
+  "created": "2026-10-19T04:08:02Z",
+  "updated": "2026-11-20T19:32:05Z",
+  "translated": "2026-11-20T19:32:05Z",
+  "nov6": [
+   "Rose",
+   "ورد"
+  ]
+ },
+ "gid://shopify/Metafield/191775291900095": {
+  "handle": "wisal-dhahab",
+  "status": "ACTIVE",
+  "key": "base_notes_2",
+  "en": "Cedarwood",
+  "ar": "عنبر",
+  "outdated": true,
+  "created": "2026-10-19T04:08:02Z",
+  "updated": "2026-11-20T19:32:05Z",
+  "translated": "2026-11-20T19:32:05Z",
+  "nov6": [
+   "Amber",
+   "عنبر"
+  ]
+ },
+ "gid://shopify/Metafield/191775291146431": {
+  "handle": "neutron",
+  "status": "ACTIVE",
+  "key": "top_notes_1",
+  "en": "Lemon",
+  "ar": "برغموت",
+  "outdated": true,
+  "created": "2026-10-19T04:08:01Z",
+  "updated": "2026-11-20T19:31:56Z",
+  "translated": "2026-11-20T19:31:56Z",
+  "nov6": [
+   "Bergamot",
+   "برغموت"
+  ]
+ },
+ "gid://shopify/Metafield/191775291179199": {
+  "handle": "neutron",
+  "status": "ACTIVE",
+  "key": "top_notes_2",
+  "en": "Rosemary",
+  "ar": "فلفل",
+  "outdated": true,
+  "created": "2026-10-19T04:08:01Z",
+  "updated": "2026-11-20T19:31:56Z",
+  "translated": "2026-11-20T19:31:56Z",
+  "nov6": [
+   "Pepper",
+   "فلفل"
+  ]
+ },
+ "gid://shopify/Metafield/191775291211967": {
+  "handle": "neutron",
+  "status": "ACTIVE",
+  "key": "base_notes_1",
+  "en": "Musk",
+  "ar": "خشب الأرز",
+  "outdated": true,
+  "created": "2026-10-19T04:08:01Z",
+  "updated": "2026-11-20T19:31:56Z",
+  "translated": "2026-11-20T19:31:56Z",
+  "nov6": [
+   "Cedarwood",
+   "خشب الأرز"
+  ]
+ },
+ "gid://shopify/Metafield/191775291244735": {
+  "handle": "neutron",
+  "status": "ACTIVE",
+  "key": "base_notes_2",
+  "en": "Cedarwood",
+  "ar": "عنبر",
+  "outdated": true,
+  "created": "2026-10-19T04:08:01Z",
+  "updated": "2026-11-20T19:31:56Z",
+  "translated": "2026-11-20T19:31:56Z",
+  "nov6": [
+   "Amber",
+   "عنبر"
+  ]
+ },
+ "gid://shopify/Metafield/191775289737407": {
+  "handle": "ajwad",
+  "status": "ACTIVE",
+  "key": "base_notes_1",
+  "en": "Amber",
+  "ar": "مسك",
+  "outdated": true,
+  "created": "2026-10-19T04:07:59Z",
+  "updated": "2026-11-20T19:35:00Z",
+  "translated": "2026-11-20T19:35:01Z",
+  "nov6": [
+   "Musk",
+   "مسك"
+  ]
+ },
+ "gid://shopify/Metafield/191775288918207": {
+  "handle": "atlas",
+  "status": "ACTIVE",
+  "key": "top_notes_1",
+  "en": "Salt",
+  "ar": "نفحات بحرية",
+  "outdated": true,
+  "created": "2026-10-19T04:07:58Z",
+  "updated": "2026-11-20T19:35:07Z",
+  "translated": "2026-11-20T19:35:07Z",
+  "nov6": [
+   "Sea Notes",
+   "نفحات بحرية"
+  ]
+ },
+ "gid://shopify/Metafield/191775288950975": {
+  "handle": "atlas",
+  "status": "ACTIVE",
+  "key": "top_notes_2",
+  "en": "Sea Notes",
+  "ar": "ليمون",
+  "outdated": true,
+  "created": "2026-10-19T04:07:58Z",
+  "updated": "2026-11-20T19:35:07Z",
+  "translated": "2026-11-20T19:35:07Z",
+  "nov6": [
+   "Lemon",
+   "ليمون"
+  ]
+ },
+ "gid://shopify/Metafield/191775178326207": {
+  "handle": "club-de-nuit-precieux-1-extrait-de-parfum-55ml",
+  "status": "ACTIVE",
+  "key": "base_notes_1",
+  "en": "Amber",
+  "ar": "فانيليا",
+  "outdated": true,
+  "created": "2026-10-19T04:00:49Z",
+  "updated": "2026-11-20T19:32:25Z",
+  "translated": "2026-11-20T19:32:25Z",
+  "nov6": [
+   "Vanilla",
+   "فانيليا"
+  ]
+ },
+ "gid://shopify/Metafield/191775177277631": {
+  "handle": "island-breeze",
+  "status": "ACTIVE",
+  "key": "top_notes_1",
+  "en": "Peach",
+  "ar": "توت",
+  "outdated": true,
+  "created": "2026-10-19T04:00:47Z",
+  "updated": "2026-11-20T19:33:15Z",
+  "translated": "2026-11-20T19:33:15Z",
+  "nov6": [
+   "Berries",
+   "توت"
+  ]
+ },
+ "gid://shopify/Metafield/191775177343167": {
+  "handle": "island-breeze",
+  "status": "ACTIVE",
+  "key": "base_notes_1",
+  "en": "White Musk",
+  "ar": "فانيليا",
+  "outdated": true,
+  "created": "2026-10-19T04:00:47Z",
+  "updated": "2026-11-20T19:33:15Z",
+  "translated": "2026-11-20T19:33:15Z",
+  "nov6": [
+   "Vanilla",
+   "فانيليا"
+  ]
+ },
+ "gid://shopify/Metafield/191775176818879": {
+  "handle": "delights-island-bliss",
+  "status": "ACTIVE",
+  "key": "top_notes_1",
+  "en": "Wild Berries",
+  "ar": "توت",
+  "outdated": true,
+  "created": "2026-10-19T04:00:47Z",
+  "updated": "2026-11-20T19:32:45Z",
+  "translated": "2026-11-20T19:32:45Z",
+  "nov6": [
+   "Berries",
+   "توت"
+  ]
+ },
+ "gid://shopify/Metafield/191775176556735": {
+  "handle": "odyssey-mandarin-sky-man",
+  "status": "ACTIVE",
+  "key": "top_notes_1",
+  "en": "Sage",
+  "ar": "يوسفي",
+  "outdated": true,
+  "created": "2026-10-19T04:00:46Z",
+  "updated": "2026-11-20T19:33:46Z",
+  "translated": "2026-11-20T19:33:46Z",
+  "nov6": [
+   "Mandarin",
+   "يوسفي"
+  ]
+ },
+ "gid://shopify/Metafield/191775176589503": {
+  "handle": "odyssey-mandarin-sky-man",
+  "status": "ACTIVE",
+  "key": "base_notes_1",
+  "en": "Vetiver",
+  "ar": "خشب الأرز",
+  "outdated": true,
+  "created": "2026-10-19T04:00:46Z",
+  "updated": "2026-11-20T19:33:46Z",
+  "translated": "2026-11-20T19:33:46Z",
+  "nov6": [
+   "Cedarwood",
+   "خشب الأرز"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{% liquid
+ assign ar = false
+ if request.locale.iso_code == 'ar'
+  assign ar = true
+ endif
+%}
+<section class="m-sc-head color-{{ section.settings.color_scheme }}">
+<div class="m-wrap m-sc-head__inner">
+<div><h1>{% if ar %}{{ section.settings.title_ar | escape }}{% else %}{{ section.settings.title | escape }}{% endif %}</h1><p>{% if ar %}{{ section.settings.desc_ar | escape }}{% else %}{{ section.settings.desc | escape }}{% endif %}</p></div>
+{% if section.settings.image != blank %}{{ section.settings.image | image_url: width: 1200 | image_tag: widths: '400, 800, 1200', sizes: '(max-width: 749px) 100vw, 45vw', loading: 'eager' }}{% endif %}
+</div></section>
+{% stylesheet %}
+.m-sc-head__inner{padding-block:28px;display:flex;align-items:center;gap:24px}.m-sc-head h1{margin:0 0 8px;font-size:clamp(1.8rem,4vw,3rem)}.m-sc-head p{max-width:40rem;margin:0;line-height:1.6}.m-sc-head img{width:45%;height:auto;border-radius:12px;object-fit:cover}@media(max-width:749px){.m-sc-head__inner{flex-direction:column;text-align:center;gap:16px}.m-sc-head img{width:100%}}
+{% endstylesheet %}
+{% schema %}
+{"name":"Self-care introduction","settings":[{"type":"text","id":"title","label":"English title","default":"Self-Care Moments"},{"type":"text","id":"title_ar","label":"Arabic title","default":"لحظات العناية بالنفس"},{"type":"textarea","id":"desc","label":"English description","default":"Find the right skincare for your daily routine, from gentle cleansing to hydration and sun protection."},{"type":"textarea","id":"desc_ar","label":"Arabic description","default":"اختاري العناية المناسبة لبشرتك، من التنظيف اللطيف والترطيب إلى الحماية من الشمس."},{"type":"image_picker","id":"image","label":"Campaign image"},{"type":"color_scheme","id":"color_scheme","label":"Color scheme","default":"scheme-1"}],"presets":[{"name":"Self-care introduction"}]}
+{% endschema %}

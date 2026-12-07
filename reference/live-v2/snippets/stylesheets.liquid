@@ -1,0 +1,5 @@
+{{ 'overflow-list.css' | asset_url | preload_tag: as: 'style' }}
+{{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
+{%- comment -%} MOMENTS brand layer and favicon. Fonts are self-hosted in snippets/brand-fonts.liquid. {%- endcomment -%}
+{{ 'moments.css' | asset_url | stylesheet_tag }}
+<link rel="icon" type="image/svg+xml" href="{{ 'moments-favicon.svg' | asset_url }}">

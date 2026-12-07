@@ -1,0 +1,199 @@
+{% liquid
+ assign ar = false
+ if request.locale.iso_code == 'ar'
+   assign ar = true
+ endif
+ assign heading = section.settings.heading
+ assign subheading = section.settings.subheading
+ assign eyebrow = section.settings.eyebrow
+ assign cta = section.settings.cta
+ assign secondary = section.settings.secondary_label
+ if ar
+   assign heading = section.settings.heading_ar | default: heading
+   assign subheading = section.settings.subheading_ar | default: subheading
+   assign eyebrow = section.settings.eyebrow_ar | default: eyebrow
+   assign cta = section.settings.cta_ar | default: cta
+   assign secondary = section.settings.secondary_label_ar | default: secondary
+ endif
+ assign photo = section.settings.image | default: section.settings.image_mobile
+ assign mobile = section.settings.image_mobile | default: photo
+%}
+<section style="--banner-max-width:{{ section.settings.banner_max_width | default: 1440 }}px;--banner-desktop-ratio:{{ section.settings.banner_desktop_ratio | default: '2' }};--banner-mobile-ratio:{{ section.settings.banner_mobile_ratio | default: '1.7777778' }};--banner-desktop-focus:{{ section.settings.banner_desktop_focus | default: 35 }}%;--banner-mobile-focus:{{ section.settings.banner_mobile_focus | default: 50 }}%;--banner-radius:{{ section.settings.banner_radius | default: 16 }}px;--audit-gift-space:{{ section.settings.audit_space }}px;--audit-gift-title:{{ section.settings.audit_title }}px;--audit-gift-mobile-title:{{ section.settings.audit_mobile_title }}px" class="m-category-banner m-wrap{% if section.settings.tone == 'gift' %} m-category-banner--gift{% endif %}" aria-labelledby="category-banner-{{ section.id }}">
+ <div class="m-category-banner__inner m-category-banner__inner--{{ section.settings.tone }}">
+  {% if photo != blank %}
+   <picture class="m-category-banner__photo">
+    <source media="(max-width:749px)" srcset="{{ mobile | image_url: width: 640 }} 640w, {{ mobile | image_url: width: 1000 }} 1000w" sizes="100vw">
+    {{ photo | image_url: width: 1800 | image_tag: widths: '480,720,960,1200,1800', sizes: '(min-width: 1200px) 1200px, 100vw', loading: 'lazy', alt: '' }}
+   </picture>
+  {% endif %}
+  <div class="m-category-banner__copy{% if photo != blank %} m-category-banner__copy--photo{% endif %}">
+   {% if section.settings.show_eyebrow and eyebrow != blank %}<p>{{ eyebrow | escape }}</p>{% endif %}
+   <h2 id="category-banner-{{ section.id }}">{{ heading | escape }}</h2>
+   {% if subheading != blank %}<p class="m-category-banner__subheading">{{ subheading | escape }}</p>{% endif %}
+   {% if section.settings.link != blank and cta != blank %}
+    <a class="m-category-banner__cta" href="{{ section.settings.link }}">{{ cta | escape }} <span aria-hidden="true">{% if ar %}↖{% else %}↗{% endif %}</span></a>
+   {% endif %}
+   {% if section.settings.secondary_link != blank and secondary != blank %}
+    <a class="m-category-banner__secondary" href="{{ section.settings.secondary_link }}">{{ secondary | escape }}</a>
+   {% endif %}
+  </div>
+ </div>
+</section>
+{% stylesheet %}
+.m-category-banner{padding-block:clamp(12px,2vw,28px)}
+.m-category-banner__inner{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--m-radius-card,16px);min-height:clamp(200px,25vw,360px);display:flex;align-items:center;background:#eee7dd;color:#542747}
+.m-category-banner__inner--gift{background:#eadce1}
+.m-category-banner__photo{position:absolute;inset:0;z-index:-2;display:block}
+.m-category-banner__photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.m-category-banner__copy{width:100%;max-width:49%;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(24px,4vw,56px)}
+.m-category-banner__copy--photo::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(248,244,237,.97),rgba(248,244,237,.82) 28%,rgba(248,244,237,0) 68%)}
+html[dir=rtl] .m-category-banner__copy--photo::before{transform:scaleX(-1)}
+.m-category-banner__copy h2{margin:0;font-family:var(--font-heading--family);font-size:clamp(26px,3.4vw,46px);line-height:1.18;text-wrap:balance;color:inherit}
+.m-category-banner__copy p{margin:0;font-size:.8rem;letter-spacing:.04em;font-weight:600}
+.m-category-banner__cta{display:inline-flex;align-items:center;gap:12px;justify-content:center;min-height:44px;padding:10px 22px;border-radius:6px;background:#542747;color:#fff;font-weight:600;text-decoration:none}
+.m-category-banner__cta::after{content:'';position:absolute;inset:0;z-index:1}
+.m-category-banner__secondary{position:relative;z-index:2;color:inherit;font-size:.875rem;text-decoration:underline;text-underline-offset:3px;padding-block:6px}
+.m-category-banner__cta:focus-visible,.m-category-banner__secondary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:749px){.m-category-banner__inner{min-height:0;display:grid}.m-category-banner__photo{position:relative;inset:auto;aspect-ratio:16/9;z-index:auto}.m-category-banner__copy{max-width:none;padding:18px 20px 22px;align-items:center;text-align:center;gap:8px}.m-category-banner__copy--photo::before{display:none}.m-category-banner__copy h2{font-size:clamp(23px,6vw,30px)}}
+/* Gift editorial banner: independent photo and copy, no image scrim. */
+.m-category-banner--gift .m-category-banner__inner{background:var(--m-nude);color:var(--m-plum);display:grid;grid-template-columns:45% 55%;min-height:0;align-items:stretch}
+.m-category-banner--gift .m-category-banner__photo{position:relative;inset:auto;z-index:auto;grid-column:2;grid-row:1;aspect-ratio:2/1;min-width:0}
+.m-category-banner--gift .m-category-banner__photo img{object-position:center 35%}
+.m-category-banner--gift .m-category-banner__copy{grid-column:1;grid-row:1;max-width:none;min-width:0;justify-content:center;padding:clamp(24px,3vw,42px);gap:12px}
+.m-category-banner--gift .m-category-banner__copy--photo::before{display:none}
+ .m-category-banner__copy .m-category-banner__subheading{font-size:clamp(15px,1.35vw,18px);font-weight:400;line-height:1.55;letter-spacing:0;color:var(--m-taupe-ink,#5E5048);margin:0;max-width:36ch}
+html:root body main[data-template="index"] .m-category-banner--gift .m-category-banner__copy h2{font-size:clamp(30px,3.2vw,46px)!important;line-height:1.25!important}
+html:root body main[data-template="index"] .m-category-banner--gift .m-category-banner__cta{border-radius:6px!important;padding-inline:24px!important}
+@media(max-width:749px){
+.m-category-banner--gift .m-category-banner__inner{grid-template-columns:minmax(0,1fr)}
+.m-category-banner--gift .m-category-banner__photo{grid-column:1;grid-row:1;aspect-ratio:16/9}
+.m-category-banner--gift .m-category-banner__copy{grid-column:1;grid-row:2;padding:18px 20px 22px;gap:10px;align-items:center;text-align:center}
+html:root body main[data-template="index"] .m-category-banner--gift .m-category-banner__copy h2{font-size:clamp(24px,6vw,30px)!important}
+}
+/* Homepage editor layout controls; values preserve existing gift banner. */
+.m-category-banner{padding-block:clamp(12px,2vw,var(--audit-gift-space,28px))}
+html:root body main[data-template="index"] .m-category-banner--gift .m-category-banner__copy h2{font-size:clamp(30px,3.2vw,var(--audit-gift-title,46px))!important}
+@media(max-width:749px){html:root body main[data-template="index"] .m-category-banner--gift .m-category-banner__copy h2{font-size:clamp(24px,6vw,var(--audit-gift-mobile-title,30px))!important}}
+
+/* Merchant-editable banner media framing. */
+@media(min-width:750px){
+  .m-category-banner.m-wrap{max-inline-size:calc(var(--banner-max-width,1440px) + 2 * var(--m-gutter))}
+  .m-category-banner--gift .m-category-banner__photo{aspect-ratio:var(--banner-desktop-ratio,2)}
+  .m-category-banner--gift .m-category-banner__photo img{object-position:center var(--banner-desktop-focus,35%)}
+}
+.m-category-banner .m-category-banner__inner{border-radius:var(--banner-radius,16px)}
+@media(max-width:749px){
+  .m-category-banner .m-category-banner__photo{aspect-ratio:var(--banner-mobile-ratio,1.7777778)}
+  .m-category-banner .m-category-banner__photo img{object-position:center var(--banner-mobile-focus,50%)}
+}
+
+{% endstylesheet %}
+{% render 'moments-responsive-padding', section: section, selector: '.m-category-banner' %}
+{% schema %}
+{
+  "name": "Moments category banner",
+  "settings": [{"type":"header","content":"Responsive banner media"},{"type":"range","id":"banner_max_width","label":"Desktop maximum content width","min":800,"max":1800,"step":20,"default":1440,"unit":"px"},{"type":"select","id":"banner_desktop_ratio","label":"Desktop gift photo ratio","options":[{"value":"2","label":"2:1"},{"value":"1.7777778","label":"16:9"},{"value":"1","label":"1:1"}],"default":"2"},{"type":"select","id":"banner_mobile_ratio","label":"Mobile photo ratio","options":[{"value":"1.7777778","label":"16:9"},{"value":"2","label":"2:1"},{"value":"1","label":"1:1"},{"value":"0.8","label":"4:5"}],"default":"1.7777778"},{"type":"range","id":"banner_desktop_focus","label":"Desktop vertical crop position","min":0,"max":100,"step":5,"default":35,"unit":"%"},{"type":"range","id":"banner_mobile_focus","label":"Mobile vertical crop position","min":0,"max":100,"step":5,"default":50,"unit":"%"},{"type":"range","id":"banner_radius","label":"Banner corner radius","min":0,"max":24,"step":1,"default":16,"unit":"px"},{"type":"header","content":"Homepage responsive padding"},{"type":"checkbox","id":"m_padding_enabled","label":"Use responsive homepage padding","default":true},{"type":"range","id":"m_padding_mobile_top","label":"Mobile - Padding top","min":0,"max":100,"step":1,"unit":"px","default":14},{"type":"range","id":"m_padding_mobile_bottom","label":"Mobile - Padding bottom","min":0,"max":100,"step":1,"unit":"px","default":14},{"type":"range","id":"m_padding_desktop_top","label":"Desktop - Padding top","min":0,"max":100,"step":1,"unit":"px","default":24},{"type":"range","id":"m_padding_desktop_bottom","label":"Desktop - Padding bottom","min":0,"max":100,"step":1,"unit":"px","default":24},
+    {"type":"header","content":"Homepage layout controls"},
+    {"type":"range","id":"audit_space","label":"Section maximum spacing","min":12,"max":80,"step":2,"unit":"px","default":28},
+    {"type":"range","id":"audit_title","label":"Heading maximum size desktop","min":30,"max":60,"step":1,"unit":"px","default":46},
+    {"type":"range","id":"audit_mobile_title","label":"Heading maximum size mobile","min":24,"max":40,"step":1,"unit":"px","default":30},
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Tone",
+      "options": [
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "care",
+          "label": "Self-care"
+        }
+      ],
+      "default": "care"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile photo (16:9)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow (English)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_ar",
+      "label": "Eyebrow (Arabic)"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (English)"
+    },
+    {
+      "type": "text",
+      "id": "heading_ar",
+      "label": "Heading (Arabic)"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Supporting text (English)"
+    },
+    {
+      "type": "text",
+      "id": "subheading_ar",
+      "label": "Supporting text (Arabic)"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Main button (English)"
+    },
+    {
+      "type": "text",
+      "id": "cta_ar",
+      "label": "Main button (Arabic)"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Main destination"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Optional secondary button (English)"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label_ar",
+      "label": "Optional secondary button (Arabic)"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Optional secondary destination"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_eyebrow",
+      "label": "Show introductory label",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Moments category banner"
+    }
+  ]
+}
+{% endschema %}

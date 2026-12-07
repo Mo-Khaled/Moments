@@ -3,7 +3,7 @@
 // usage: node scripts/check-web-offer.mjs [videos|page] [theme id]   (a 429 stops the run)
 import { chromium, devices } from 'playwright-core';
 const MODE = process.argv[2] || 'page';
-const THEME = process.argv[3] || '162401091775';
+const THEME = process.argv[3] || '162986098879';
 const OUT = 'Claude outputs/web-offer';
 const b = await chromium.launch({ channel: 'chrome', headless: true });
 

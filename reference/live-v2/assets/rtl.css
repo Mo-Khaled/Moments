@@ -1,0 +1,406 @@
+/* =========================================================================
+   RTL stylesheet
+   Loaded only when request.locale.iso_code == 'ar'
+   Fonts come from --m-font (moments.css) and snippets/brand-fonts.liquid; no web font is imported here.
+   ========================================================================= */
+
+/* ------------------------------------------------------------------ */
+/* 0a. CRITICAL RTL overflow fix — skip-to-content link                */
+/* ------------------------------------------------------------------ */
+html[dir='rtl'] .skip-to-content-link:not(:focus) {
+  left: auto;
+  right: -99999px;
+}
+
+html[dir='rtl'] .skip-to-content-link:focus {
+  left: auto;
+  right: var(--margin-lg);
+}
+
+/* ------------------------------------------------------------------ */
+/* 0b. Overflow / zoom protection                                      */
+/* ------------------------------------------------------------------ */
+html[dir='rtl'],
+html[dir='rtl'] body {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip; /* 2026-11-20: clip, not hidden, so the body is not a scroll container and position: sticky works in Arabic */
+}
+
+html[dir='rtl'] body {
+  position: relative;
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. Arabic font (brand guide 2026): Arabic letters in El Messiri everywhere; Latin words inside Arabic pages follow the */
+/*    English rule (Marcellus in headings, Readex Pro in body and UI). El Messiri leads both stacks (Arabic-only file).  */
+/* ------------------------------------------------------------------ */
+:root {
+  --font-ar: var(--m-font, 'Marcellus', 'El Messiri Arabic', Georgia, serif);
+  --font-ar-body: var(--m-font-body, 'El Messiri Arabic', 'Readex Pro', system-ui, sans-serif);
+}
+
+html[dir='rtl'],
+html[dir='rtl'] body {
+  --font-body--family: var(--font-ar-body);
+  --font-heading--family: var(--font-ar);
+  --font-subheading--family: var(--font-ar-body);
+  --font-primary--family: var(--font-ar-body);
+  --font-secondary--family: var(--font-ar-body);
+  --font-accent--family: var(--font-ar-body);
+  --font-paragraph--family: var(--font-ar-body);
+  --font-h1--family: var(--font-ar);
+  --font-h2--family: var(--font-ar);
+  --font-h3--family: var(--font-ar);
+  --font-h4--family: var(--font-ar);
+  --font-h5--family: var(--font-ar);
+  --font-h6--family: var(--font-ar);
+  --button-font-family-primary: var(--font-ar-body);
+  --button-font-family-secondary: var(--font-ar-body);
+}
+
+html[dir='rtl'] body,
+html[dir='rtl'] p,
+html[dir='rtl'] a,
+html[dir='rtl'] li,
+html[dir='rtl'] label,
+html[dir='rtl'] summary,
+html[dir='rtl'] button,
+html[dir='rtl'] .button,
+html[dir='rtl'] .button-secondary,
+html[dir='rtl'] input,
+html[dir='rtl'] textarea,
+html[dir='rtl'] select {
+  font-family: var(--font-ar-body);
+}
+
+html[dir='rtl'] h1,
+html[dir='rtl'] h2,
+html[dir='rtl'] h3,
+html[dir='rtl'] h4,
+html[dir='rtl'] h5,
+html[dir='rtl'] h6,
+html[dir='rtl'] .h1,
+html[dir='rtl'] .h2,
+html[dir='rtl'] .h3,
+html[dir='rtl'] .h4,
+html[dir='rtl'] .h5,
+html[dir='rtl'] .h6 {
+  font-family: var(--font-ar);
+}
+
+html[dir='rtl'] {
+  --font-h1--letter-spacing: 0;
+  --font-h2--letter-spacing: 0;
+  --font-h3--letter-spacing: 0;
+  --font-h4--letter-spacing: 0;
+  --font-h5--letter-spacing: 0;
+  --font-h6--letter-spacing: 0;
+}
+
+html[dir='rtl'] p,
+html[dir='rtl'] .paragraph,
+html[dir='rtl'] li {
+  line-height: 1.85;
+}
+
+html[dir='rtl'] h1,
+html[dir='rtl'] h2,
+html[dir='rtl'] h3,
+html[dir='rtl'] h4,
+html[dir='rtl'] h5,
+html[dir='rtl'] h6,
+html[dir='rtl'] .h1,
+html[dir='rtl'] .h2,
+html[dir='rtl'] .h3,
+html[dir='rtl'] .h4,
+html[dir='rtl'] .h5,
+html[dir='rtl'] .h6,
+html[dir='rtl'] .button,
+html[dir='rtl'] .button-secondary {
+  text-transform: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Text alignment (scoped to text elements, NOT the whole body)     */
+/* ------------------------------------------------------------------ */
+html[dir='rtl'] p,
+html[dir='rtl'] h1,
+html[dir='rtl'] h2,
+html[dir='rtl'] h3,
+html[dir='rtl'] h4,
+html[dir='rtl'] h5,
+html[dir='rtl'] h6,
+html[dir='rtl'] li,
+html[dir='rtl'] .rte {
+  text-align: right;
+}
+
+html[dir='rtl'] .field__input {
+  text-align: right;
+}
+
+html[dir='rtl'] .field__label {
+  left: auto;
+  right: var(--input-padding-x);
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Drawer (mobile menu / cart)                                      */
+/* ------------------------------------------------------------------ */
+html[dir='rtl'] .drawer {
+  left: auto;
+  right: 0;
+  transform: translateX(120%);
+}
+
+html[dir='rtl'] .drawer[data-open='true'] {
+  transform: translateX(0);
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. WhatsApp widget — flip to the left in RTL                        */
+/* ------------------------------------------------------------------ */
+html[dir='rtl'] #wa-widget {
+  right: auto;
+  left: 48px;
+  align-items: flex-start;
+}
+
+html[dir='rtl'] #wa-tip {
+  right: auto;
+  left: calc(100% + 10px);
+  transform: translateY(-50%) translateX(-5px);
+}
+
+html[dir='rtl'] #wa-tip.wa-tip-on {
+  transform: translateY(-50%) translateX(0);
+}
+
+html[dir='rtl'] #wa-close {
+  left: auto;
+  right: 10px;
+}
+
+@media (max-width: 480px) {
+  html[dir='rtl'] #wa-widget {
+    left: 12px !important;
+    right: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Icon direction flips                                             */
+/* ------------------------------------------------------------------ */
+html[dir='rtl'] .icon-caret--forward svg {
+  transform: rotate(90deg);
+}
+
+html[dir='rtl'] .icon-caret--backward svg {
+  transform: rotate(-90deg);
+}
+
+html[dir='rtl'] .slideshow-control .icon-caret {
+  rotate: 90deg;
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Numbers, prices — keep them LTR                                  */
+/* ------------------------------------------------------------------ */
+/* prices read right to left on /ar: they are written "2,150 ج.م" (snippets/price.liquid), so the sign follows the number */
+html[dir='rtl'] .price,
+html[dir='rtl'] .compare-at-price {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+html[dir='rtl'] .unit-price,
+html[dir='rtl'] .quantity-selector input[type='number'],
+html[dir='rtl'] .cart-bubble__text,
+html[dir='rtl'] .slideshow-controls__counter {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir='rtl'] .price,
+html[dir='rtl'] .compare-at-price,
+html[dir='rtl'] .unit-price {
+  text-align: right;
+}
+
+/* ------------------------------------------------------------------ */
+/* 6b. Price block alignment in RTL                                    */
+/* ------------------------------------------------------------------ */
+/* prices are right to left now ("٢٬٢٥٠ ج.م"), so the block follows the page direction: the sale price at the start (right),
+   the old price under it, the Save pill after it. flex-end / row-reverse were for the old left-to-right "LE" prices and put
+   the old price on the far left (owner report 2026-10-31) */
+html[dir='rtl'] .price-container {
+  align-items: flex-start;
+}
+
+html[dir='rtl'] .price-wrapper--sale,
+html[dir='rtl'] .price-wrapper--single,
+html[dir='rtl'] .price-wrapper--original {
+  justify-content: flex-start;
+}
+
+html[dir='rtl'] .price-badge {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+/* ------------------------------------------------------------------ */
+/* 6c. Buy buttons — icon + label ordering                             */
+/* ------------------------------------------------------------------ */
+html[dir='rtl'] .add-to-cart-button,
+html[dir='rtl'] .product-form-buttons button {
+  flex-direction: row-reverse;
+}
+
+html[dir='rtl'] .add-to-cart-button .svg-wrapper {
+  margin-inline: 0 var(--gap-xs, 0.5rem);
+}
+
+html[dir='rtl'] .quantity-selector {
+  flex-direction: row-reverse;
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. Swatch / pill spacing fix                                        */
+/* ------------------------------------------------------------------ */
+html[dir='rtl'] .pills__pill--swatch .swatch {
+  margin-right: 0;
+  margin-left: -4px;
+}
+
+/* ------------------------------------------------------------------ */
+/* 9. Latin text inside Arabic (brand names, SKUs) stay LTR            */
+/* ------------------------------------------------------------------ */
+html[dir='rtl'] .latin,
+html[dir='rtl'] [lang='en'] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ------------------------------------------------------------------ */
+/* 10. Mobile overflow guard (RTL)                                     */
+/* ------------------------------------------------------------------ */
+@media (max-width: 749px) {
+  html[dir='rtl'] .product-information,
+  html[dir='rtl'] .product-details,
+  html[dir='rtl'] .group,
+  html[dir='rtl'] .price-container,
+  html[dir='rtl'] .fragrance-journey,
+  html[dir='rtl'] .pills,
+  html[dir='rtl'] section {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+}
+
+/* Arabic body font: match hero CTA, preserve the existing heading stack. */
+html:root[lang="ar"] {
+  --m-font-body: "IBM Plex Sans Arabic", "Readex Pro", system-ui, sans-serif;
+  --font-ar-body: var(--m-font-body);
+}
+
+/* Arabic body readability scale: one pixel at the usual 16px root. */
+html:root[lang="ar"] {
+  font-size: 106.25%;
+  --font-paragraph--size: 1rem;
+  --font-ar: "IBM Plex Sans Arabic", "Readex Pro", sans-serif;
+}
+
+/* Arabic medium body weight: readable UI without enlarging text further. */
+html:root[lang="ar"] {
+  --font-body--weight: 500;
+  --font-paragraph--weight: 500;
+  --font-subheading--weight: 500;
+  --font-accent--weight: 500;
+}
+html[lang="ar"] body :is(h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6,[role="heading"],.m-slide__title),
+html[lang="ar"] body :is(h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6,[role="heading"],.m-slide__title) * {
+  font-weight: 400 !important;
+}
+html[lang="ar"] body :is(button.button, .button, .m-btn, .button-primary, [type="submit"], strong, b),
+html[lang="ar"] body :is(button.button, .button, .m-btn, .button-primary, [type="submit"], strong, b) * {
+  font-weight: 600 !important;
+}
+
+/* Arabic bold heading standard — body remains Medium 500. */
+html:root[lang="ar"] {
+  --font-ar: "IBM Plex Sans Arabic", "Readex Pro", sans-serif;
+  --font-heading--weight: 700;
+}
+html[lang="ar"] body :is(h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6,[role="heading"],.m-slide__title),
+html[lang="ar"] body :is(h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6,[role="heading"],.m-slide__title) * {
+  font-family: var(--font-ar) !important;
+  font-weight: 700 !important;
+}
+
+/* Arabic mobile shopping polish — scope to the draft experience. */
+@media screen and (max-width:749px){
+  /* Product information is compact, images remain full 1:1 and uncropped
+     by card text tweaks; preserve two visible cards. */
+  html:root[lang^="ar"] body main[data-template="index"] .section-resource-list product-card .product-card__content {
+    gap:0!important;
+  }
+  html:root[lang^="ar"] body main[data-template="index"] .section-resource-list product-card .product-card__content product-price {
+    margin-block-start:8px!important;
+    padding-block-start:0!important;
+    padding-block-end:10px!important;
+  }
+  html:root[lang^="ar"] body main[data-template="index"] .section-resource-list product-card .card-meta--specs {
+    padding-block-start:3px;
+    padding-block-end:0;
+    margin-block-end:0;
+    gap:3px 4px;
+    font-size:11px;
+    line-height:1.45;
+    direction:rtl;
+  }
+  html:root[lang^="ar"] body main[data-template="index"] .section-resource-list product-card .cro-card-notes {
+    line-height:1.4;
+    font-size:10px;
+  }
+  /* Horizontal carousel edges: equal gutters, tap-safe arrows and RTL snap. */
+  html:root[lang^="ar"] body main[data-template="index"] .section-resource-list .resource-list__carousel > slideshow-component > slideshow-container > slideshow-slides {
+    scroll-padding-inline:var(--m-gutter,16px)!important;
+    scroll-snap-type:x mandatory;
+    direction:rtl;
+    overscroll-behavior-inline:contain;
+  }
+  html:root[lang^="ar"] body main[data-template="index"] .m-carousel-controls button {
+    min-width:40px;
+    min-height:40px;
+    touch-action:manipulation;
+  }
+  /* Keep the top navigation compact, don't crush logo or touch targets. */
+  html:root[lang^="ar"] body #header-component .header__row--mobile .header__columns {
+    --padding-block-start:6px;
+    --padding-block-end:6px;
+    min-height:54px;
+  }
+  /* Bottom navigation needs a distinct, compact row above iOS safe area. */
+  html:root[lang^="ar"] {
+    --m-tabbar-h:56px;
+  }
+  html:root[lang^="ar"] body .m-tabbar__tab{
+    min-height:44px;
+    gap:3px;
+    font-family:"IBM Plex Sans Arabic","Readex Pro",sans-serif;
+    font-size:11px;
+    line-height:1.25;
+  }
+  html:root[lang^="ar"] body .m-tabbar__tab svg,
+  html:root[lang^="ar"] body .m-tabbar__tab .m-tabbar__mark,
+  html:root[lang^="ar"] body .m-tabbar__tab .m-tabbar__mark svg {
+    width:22px;
+    height:22px;
+  }
+  html:root[lang^="ar"] body .m-tabbar__tab span:last-child {
+    max-width:100%;
+    overflow-wrap:normal;
+    white-space:nowrap;
+  }
+}

@@ -1,0 +1,32 @@
+<nav style="--quick-audit-space:{{ section.settings.audit_space }}px;--quick-audit-gap:{{ section.settings.audit_gap }}px;--quick-audit-icon-bg:{{ section.settings.audit_icon_bg }};--quick-audit-icon-ink:{{ section.settings.audit_icon_ink }}" class="m-wrap m-quick" aria-label="{% if request.locale.iso_code == 'ar' %}الأقسام الرئيسية{% else %}Shop categories{% endif %}">
+{% for block in section.blocks %}
+{% assign name = block.settings.title %}
+{% if request.locale.iso_code == 'ar' %}{% assign name = block.settings.title_ar | default: name %}{% endif %}
+{% if block.settings.link != blank %}
+<a href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+<span class="m-quick__icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{% case block.settings.icon %}
+{% when 'perfumes' %}<rect x="8" y="12" width="16" height="16" rx="4"/><path d="M12 12V8h8v4M13 8V4h6v4M12 19h8"/>
+{% when 'gifts' %}<rect x="5" y="13" width="22" height="15" rx="2"/><rect x="3" y="8" width="26" height="5" rx="1"/><path d="M16 8v20M16 8C4 8 9 0 13 4l3 4c12 0 7-8 3-4z"/>
+{% when 'home' %}<path d="M3 15 16 4l13 11M7 13v15h18V13M13 28v-9h6v9"/>
+{% else %}<path d="M16 3C13 9 7 15 7 20a9 9 0 0 0 18 0c0-5-6-11-9-17ZM12 22c0 2 2 3 4 3"/>
+{% endcase %}
+</svg></span><span>{{ name | escape }}</span></a>
+{% endif %}
+{% endfor %}
+</nav>
+{% stylesheet %}
+.m-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-block:16px;max-width:860px;margin-inline:auto}
+.m-quick a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-height:44px;color:var(--m-text);text-decoration:none;font-size:clamp(12px,1.5vw,15px);line-height:1.3;padding:4px}
+.m-quick__icon{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#eee7dd;color:#542747}
+.m-quick__icon svg{width:27px;height:27px}
+.m-quick a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:8px}
+/* Homepage audit editor controls with original presentation defaults. */
+.m-quick{padding-block:var(--quick-audit-space,16px);gap:var(--quick-audit-gap,8px)}
+.m-quick__icon{background:var(--quick-audit-icon-bg,#eee7dd);color:var(--quick-audit-icon-ink,#542747)}
+@media(max-width:749px){.m-quick{gap:var(--quick-audit-gap,8px)}}
+{% endstylesheet %}
+{% render 'moments-responsive-padding', section: section, selector: 'section' %}
+{% schema %}
+{"name":"Quick categories","max_blocks":4,"settings":[{"type":"header","content":"Homepage responsive padding"},{"type":"checkbox","id":"m_padding_enabled","label":"Use responsive homepage padding","default":true},{"type":"range","id":"m_padding_mobile_top","label":"Mobile - Padding top","min":0,"max":100,"step":1,"unit":"px","default":16},{"type":"range","id":"m_padding_mobile_bottom","label":"Mobile - Padding bottom","min":0,"max":100,"step":1,"unit":"px","default":16},{"type":"range","id":"m_padding_desktop_top","label":"Desktop - Padding top","min":0,"max":100,"step":1,"unit":"px","default":16},{"type":"range","id":"m_padding_desktop_bottom","label":"Desktop - Padding bottom","min":0,"max":100,"step":1,"unit":"px","default":16},{"type":"range","id":"audit_space","label":"Vertical section spacing","min":0,"max":80,"step":2,"unit":"px","default":16},{"type":"range","id":"audit_gap","label":"Gap between categories","min":4,"max":32,"step":2,"unit":"px","default":8},{"type":"color","id":"audit_icon_bg","label":"Icon background","default":"#eee7dd"},{"type":"color","id":"audit_icon_ink","label":"Icon color","default":"#542747"}],"blocks":[{"type":"category","name":"Category","settings":[{"type":"text","id":"title","label":"English label"},{"type":"text","id":"title_ar","label":"Arabic label"},{"type":"url","id":"link","label":"Destination"},{"type":"select","id":"icon","label":"Icon","options":[{"value":"perfumes","label":"Perfume"},{"value":"gifts","label":"Gift"},{"value":"home","label":"Home"},{"value":"skin","label":"Skincare"}],"default":"perfumes"}]}],"presets":[{"name":"Quick categories"}]}
+{% endschema %}

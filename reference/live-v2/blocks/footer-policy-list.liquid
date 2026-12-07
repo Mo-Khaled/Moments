@@ -1,0 +1,298 @@
+
+{%- comment -%}
+  Terms and policies. Phones: an accordion like the other footer groups (no white pop-up); desktop: the small menu.
+  Names from the locale files (moments_policies, the glossary), by the policy's own address.
+{%- endcomment -%}
+{% if shop.policies.size > 0 %}
+  {%- capture policy_links -%}
+    {%- for policy in shop.policies -%}
+      {%- if policy != blank -%}
+        {%- assign policy_key = policy.url | split: '/' | last -%}
+        {%- capture policy_name -%}{{ 'moments_policies.' | append: policy_key | t }}{%- endcapture -%}
+        {%- if policy_name contains 'translation missing' -%}{%- assign policy_name = policy.title -%}{%- endif -%}
+        <li><a href="{{ policy.url }}" class="footer-utilities__text">{{ policy_name | escape }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  <details class="m-policies footer-utilities__text" style="--m-policy-title-ink:{{ block.settings.mobile_title_color }};--m-policy-link-ink:{{ block.settings.mobile_link_color }}" {{ block.shopify_attributes }}>
+    <summary style="{% render 'typography-style', preset: 'custom', settings: block.settings %}">
+      <span>{{ 'content.terms_and_policies' | t }}</span>
+      <span class="m-policies__icon svg-wrapper icon-caret" aria-hidden="true">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+    </summary>
+    <ul class="list-unstyled m-policies__list">{{ policy_links }}</ul>
+  </details>
+  <anchored-popover-component
+    class="footer-utilities__policy-list footer-utilities__text m-policies-desktop"
+    data-hover-triggered="true"
+  >
+    <button
+      class="policy-list-trigger button-unstyled"
+      popovertarget="terms-policies-popover"
+      popovertargetaction="toggle"
+      ref="trigger"
+      style="{% render 'typography-style', preset: 'custom', settings: block.settings %}"
+    >
+      {{ 'content.terms_and_policies' | t }}
+    </button>
+    <div
+      class="terms-policies-popover color-{{ settings.popover_color_scheme }}"
+      id="terms-policies-popover"
+      popover="auto"
+      ref="popover"
+    >
+      <ul
+        class="
+          policy_list list-unstyled
+          custom-typography
+          {% if block.settings.font_size != "" %}custom-font-size{% endif %}
+        "
+      >
+        {{ policy_links }}
+      </ul>
+    </div>
+  </anchored-popover-component>
+{% endif %}
+
+<script>
+  if (!window.momentsFooterPolicyScroll) {
+    window.momentsFooterPolicyScroll = true;
+    document.addEventListener("toggle", function (event) {
+      const details = event.target;
+      if (!details.matches?.("details.m-policies") || !details.open || !matchMedia("(max-width: 749px)").matches) return;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (!details.open || !details.isConnected) return;
+        const list = details.querySelector(".m-policies__list");
+        if (!list) return;
+        const viewport = window.visualViewport;
+        const viewportBottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+        const tabbar = document.querySelector("[data-m-tabbar]");
+        const barTop = tabbar && tabbar.getClientRects().length ? tabbar.getBoundingClientRect().top : viewportBottom;
+        const visibleBottom = Math.min(viewportBottom, barTop) - 12;
+        const overflow = list.getBoundingClientRect().bottom - visibleBottom;
+        if (overflow > 1) window.scrollBy({top:Math.ceil(overflow),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+      }));
+    }, true);
+  }
+</script>
+{% stylesheet %}
+  /* phones: an accordion row like the footer's menu groups; desktop: the small menu */
+  .m-policies { inline-size: 100%; }
+  .m-policies summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: 44px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .m-policies summary::-webkit-details-marker { display: none; }
+  .m-policies__icon { inline-size: 12px; transition: rotate 200ms ease-out; }
+  .m-policies[open] .m-policies__icon { rotate: 180deg; }
+  .m-policies__list { display: grid; gap: 12px; padding-block: 4px 12px; }
+  .m-policies__list a { color: inherit; }
+  /* MOMENTS footer alignment: mobile policies follow the same logical text edge
+     in English (left) and Arabic (right), never the utilities center alignment. */
+  @media screen and (max-width: 749px) {
+    .utilities details.m-policies {
+      inline-size: 100%;
+      min-inline-size: 0;
+      text-align: start;
+      color: var(--m-policy-title-ink, #FAF6F2);
+    }
+    .utilities details.m-policies > summary {
+      inline-size: 100%;
+      color: var(--m-policy-title-ink, #FAF6F2);
+      text-align: start;
+      font-weight: 600;
+    }
+    .utilities details.m-policies .m-policies__list {
+      inline-size: 100%;
+      margin: 0;
+      padding-inline: 0;
+      list-style: none;
+      justify-items: stretch;
+      text-align: start;
+    }
+    .utilities details.m-policies .m-policies__list > li {
+      inline-size: 100%;
+      margin: 0;
+      padding: 0;
+      text-align: start;
+    }
+    .utilities details.m-policies .m-policies__list a {
+      display: block;
+      inline-size: 100%;
+      text-align: start;
+      color: var(--m-policy-link-ink, #E7DCE5);
+      text-decoration: none;
+    }
+    .utilities details.m-policies .m-policies__list a:hover,
+    .utilities details.m-policies .m-policies__list a:focus-visible {
+      color: var(--m-policy-title-ink, #FAF6F2);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .m-policies__icon { transition: none; } }
+  @media screen and (min-width: 750px) { .m-policies { display: none; } }
+  @media screen and (max-width: 749px) { .m-policies-desktop { display: none; } }
+
+  .policy-list-trigger {
+    anchor-name: --terms-policies-trigger;
+    cursor: pointer;
+    font-size: var(--font-size, 0.75rem);
+    text-transform: var(--text-transform, none);
+  }
+
+  .policy_list {
+    li {
+      border-radius: calc(var(--style-border-radius-popover) - 8px);
+
+      a {
+        color: var(--color-foreground);
+        display: inline-block;
+        padding: 8px;
+        text-align: start;
+        width: 100%;
+        outline-color: #0000;
+        font-size: var(--font-size, 0.75rem);
+        text-transform: var(--text-transform, none);
+      }
+
+      &:is(:hover, :focus-within) {
+        background: rgb(var(--color-foreground-rgb) / 0.15);
+      }
+    }
+  }
+
+  .terms-policies-popover {
+    position-anchor: --terms-policies-trigger;
+    inset: unset;
+    bottom: calc(anchor(top) + 1rem);
+    left: anchor(left);
+    border-radius: var(--style-border-radius-popover);
+    background: linear-gradient(var(--color-background) 0 100%),
+      linear-gradient(rgb(var(--color-background-rgb) / 0.15) 0 100%);
+    background-clip: padding-box, border-box;
+    border: 1px solid #0000;
+    box-shadow: var(--shadow-popover);
+    padding: 8px;
+    margin: 0;
+    opacity: 0;
+    scale: 0.94;
+    translate: 0 6px;
+    transform-origin: 6ch 100%;
+  }
+
+  .terms-policies-popover.\:popover-open,
+  .terms-policies-popover:popover-open {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  @media screen and (max-width: 750px) {
+    .terms-policies-popover {
+      left: anchor(center);
+      transform: translate(-50%, 0);
+      transform-origin: 0% 100%;
+    }
+  }
+
+  @supports not (position-anchor: --account-button-trigger) {
+    .terms-policies-popover {
+      bottom: unset;
+      top: calc(var(--anchor-top) * 1px);
+      left: calc(var(--anchor-left) * 1px);
+      transform: translate(0, calc(-100% - 1.25rem));
+    }
+    @media screen and (max-width: 750px) {
+      .terms-policies-popover {
+        left: calc((var(--anchor-left) + (var(--anchor-width) / 2)) * 1px);
+        transform: translate(-50%, calc(-100% - 1.25rem));
+      }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .terms-policies-popover {
+      transition-property: display, overlay, opacity, scale, translate;
+      transition-behavior: allow-discrete;
+      transition-duration: 0.3s;
+      transition-timing-function: var(--ease-out-quad);
+    }
+    @starting-style {
+      .terms-policies-popover.\:popover-open,
+      .terms-policies-popover:popover-open {
+        opacity: 0.7;
+        translate: 0 6px;
+        scale: 0.94;
+      }
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.policy_list",
+  "tag": null,
+  "settings": [
+    {"type":"header","content":"Mobile policy styling"},
+    {"type":"color","id":"mobile_title_color","label":"Policy heading color","default":"#FAF6F2"},
+    {"type":"color","id":"mobile_link_color","label":"Policy link color","default":"#E7DCE5"},
+    {
+      "type": "paragraph",
+      "content": "t:content.manage_policies"
+    },
+    {
+      "type": "select",
+      "id": "font_size",
+      "label": "t:settings.size",
+      "options": [
+        {
+          "value": "0.625rem",
+          "label": "10px"
+        },
+        {
+          "value": "0.75rem",
+          "label": "12px"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14px"
+        },
+        {
+          "value": "1rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18px"
+        }
+      ],
+      "default": "0.75rem"
+    },
+    {
+      "type": "select",
+      "id": "case",
+      "label": "t:settings.case",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.default"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        }
+      ],
+      "default": "none"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.policy_list",
+      "category": "t:categories.footer"
+    }
+  ]
+}
+{% endschema %}

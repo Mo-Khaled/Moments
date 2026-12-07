@@ -1,0 +1,66 @@
+{%- doc -%}
+  The small label row under a product name on a card (and on cart lines): the brand only (owner 2026-11-29: no moment on
+  cards any more). Arabic pages show the brand in Arabic (snippets/moments-arabic-digits).
+
+  @param {object} product - The product.
+  @param {boolean} [show_brand] - Show the vendor. Default true.
+
+  @example
+  {% render 'product-card-meta', product: product, show_brand: true %}
+{%- enddoc -%}
+
+{%- liquid
+  assign want_brand = show_brand | default: true, allow_false: true
+
+  comment
+    The brand is shown once: when the product title already starts with the brand (for example "Afnan Gift Bag"), the card does not repeat it.
+  endcomment
+  assign vendor_text = product.vendor | downcase | strip
+  assign title_text = product.title | downcase | strip
+  assign vendor_len = vendor_text | size
+  if want_brand and vendor_len > 0 and title_text contains vendor_text
+    assign title_start = title_text | slice: 0, vendor_len
+    if title_start == vendor_text
+      assign want_brand = false
+    endif
+  endif
+-%}
+
+{%- if card_specs -%}
+  {%- capture card_size -%}{%- render 'product-name', product: product, size_only: true -%}{%- endcapture -%}
+  {%- assign card_size = card_size | strip -%}
+  {%- if want_brand and product.vendor != blank or card_size != blank -%}
+    <div class="card-meta card-meta--specs">
+      {%- assign has_item = false -%}
+      {%- if want_brand and product.vendor != blank -%}
+        <span class="card-meta__brand">{% render 'vendor-name', vendor: product.vendor %}</span>
+        {%- assign has_item = true -%}
+      {%- endif -%}
+      {%- if card_size != blank -%}
+        {%- if has_item -%}<span class="card-meta__sep" aria-hidden="true">✦</span>{%- endif -%}
+        <span>{{ card_size | escape }}</span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- elsif want_brand and product.vendor != blank -%}
+  <div class="card-meta">
+    <span class="card-meta__brand">{% render 'vendor-name', vendor: product.vendor %}</span>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    margin-block-end: 6px;
+    color: var(--m-card-meta);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .card-meta__brand {
+    color: var(--m-card-meta);
+  }
+{% endstylesheet %}

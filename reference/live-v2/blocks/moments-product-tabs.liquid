@@ -1,0 +1,270 @@
+{%- doc -%}
+  Product page accordion: Scent story & notes, Understanding this scent, and Description.
+  Shipping & returns live in the compact delivery disclosure beside purchase, avoiding duplicate content.
+  Empty rows are omitted. The first available scent panel opens by default; animations respect reduced motion.
+  Opening a panel or following a scent explanation link scrolls its heading into view.
+  Closing a panel leaves the heading in place.
+{%- enddoc -%}
+
+
+{%- liquid
+  assign item = closest.product
+  assign group = 'm-pdp-' | append: block.id
+-%}
+{%- capture story -%}{%- render 'moments-scent-panels', product: item, part: 'story' -%}{%- endcapture -%}
+{%- capture explain -%}{%- render 'moments-scent-panels', product: item, part: 'explain' -%}{%- endcapture -%}
+{%- liquid
+  assign first = 'description'
+  if explain != blank
+    assign first = 'explain'
+  endif
+  if story != blank
+    assign first = 'story'
+  elsif item.description == blank and explain == blank
+    assign first = ''
+  endif
+-%}
+
+<div class="m-tabs" data-m-tabs {{ block.shopify_attributes }}>
+  {%- if story != blank -%}
+  <div class="m-tabs__row" data-m-tab{% if first == 'story' %} data-open{% endif %}>
+    <h2><button type="button" id="{{ group }}-story-tab" aria-controls="{{ group }}-story" aria-expanded="{% if first == 'story' %}true{% else %}false{% endif %}"><span>{{ 'moments_pdp.tab_story' | t }}</span><i class="m-tabs__icon" aria-hidden="true"></i></button></h2>
+    <div class="m-tabs__panel" id="{{ group }}-story" role="region" aria-labelledby="{{ group }}-story-tab">
+      <div class="m-tabs__clip"><div class="m-tabs__body">
+        <section class="m-guide" id="ScentGuide-{{ section.id }}">{{ story }}</section>
+      </div></div>
+    </div>
+  </div>
+  {%- endif -%}
+  {%- if explain != blank -%}
+  <div class="m-tabs__row" data-m-tab{% if first == 'explain' %} data-open{% endif %}>
+    <h2><button type="button" id="{{ group }}-explain-tab" aria-controls="{{ group }}-explain" aria-expanded="{% if first == 'explain' %}true{% else %}false{% endif %}"><span>{{ 'moments_pdp.tab_explain' | t }}</span><i class="m-tabs__icon" aria-hidden="true"></i></button></h2>
+    <div class="m-tabs__panel" id="{{ group }}-explain" role="region" aria-labelledby="{{ group }}-explain-tab">
+      <div class="m-tabs__clip"><div class="m-tabs__body">
+        <div class="m-guide">{{ explain }}</div>
+      </div></div>
+    </div>
+  </div>
+  {%- endif -%}
+  {%- if item.description != blank -%}
+  <div class="m-tabs__row" data-m-tab{% if first == 'description' %} data-open{% endif %}>
+    <h2><button type="button" id="{{ group }}-description-tab" aria-controls="{{ group }}-description" aria-expanded="{% if first == 'description' %}true{% else %}false{% endif %}"><span>{{ 'moments_pdp.tab_description' | t }}</span><i class="m-tabs__icon" aria-hidden="true"></i></button></h2>
+    <div class="m-tabs__panel" id="{{ group }}-description" role="region" aria-labelledby="{{ group }}-description-tab">
+      <div class="m-tabs__clip"><div class="m-tabs__body">
+        <div class="rte">{{ item.description }}</div>
+      </div></div>
+    </div>
+  </div>
+  {%- endif -%}
+</div>
+<noscript><style>.m-tabs__panel { grid-template-rows: 1fr !important; visibility: visible !important; } .m-tabs__body { opacity: 1 !important; }</style></noscript>
+
+<script>
+  (() => {
+    const tabs = document.currentScript.previousElementSibling.previousElementSibling;
+    const rows = [...tabs.querySelectorAll(':scope > [data-m-tab]')];
+    const DURATION = 250;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let run = 0;
+
+    const set = (row, open) => {
+      row.toggleAttribute('data-open', open);
+      row.querySelector('button').setAttribute('aria-expanded', String(open));
+    };
+    // the lower edge of the header while it sits at the top of the screen (the theme sticks it by its section, so the
+    // position style of the header itself says nothing)
+    const headerBottom = () => {
+      let bottom = 0;
+      document.querySelectorAll('header-component').forEach((el) => {
+        const box = el.getBoundingClientRect();
+        if (box.height && box.top < 8 && box.bottom > bottom) bottom = box.bottom;
+      });
+      return bottom;
+    };
+    const scrollBy = (top, behavior = 'instant') => { if (Math.abs(top) >= 0.5) window.scrollBy({ top, behavior }); };
+
+    // Steers the heading while the panels change height: moving to just under the header when the row opens, staying where
+    // it is when the row closes. A touch or wheel hands the page back to the visitor.
+    const change = (row, open, bring) => {
+      const button = row.querySelector('button');
+      const from = button.getBoundingClientRect().top;
+      const id = ++run;
+      const root = document.documentElement;
+      root.style.overflowAnchor = 'none';
+      rows.forEach((other) => { if (other !== row && open) set(other, false); });
+      set(row, open);
+      const time = still.matches ? 0 : DURATION;
+      let start;
+      let released = false;
+      const release = () => { released = true; };
+      for (const type of ['wheel', 'touchstart']) addEventListener(type, release, { passive: true, once: true });
+      const end = () => {
+        root.style.overflowAnchor = '';
+        for (const type of ['wheel', 'touchstart']) removeEventListener(type, release);
+        if (released || !open) return;
+        // never leave the opened heading under the header (a header that returns on the way up needs a moment)
+        setTimeout(() => {
+          if (id !== run) return;
+          const under = headerBottom() + 8 - button.getBoundingClientRect().top;
+          if (under > 0.5) scrollBy(-under, still.matches ? 'instant' : 'smooth');
+        }, still.matches ? 0 : 60);
+      };
+      const place = (progress) => {
+        if (released) return;
+        const to = bring ? headerBottom() + 8 : from;
+        const eased = 1 - (1 - progress) ** 3;
+        scrollBy(button.getBoundingClientRect().top - (from + (to - from) * eased));
+      };
+      if (!time) {
+        place(1);
+        requestAnimationFrame(() => { place(1); end(); });
+        return;
+      }
+      const frame = (now) => {
+        if (id !== run) return;
+        start ??= now;
+        const passed = now - start;
+        place(Math.min(1, passed / time));
+        // a few frames past the end, until the heights have settled
+        if (passed < time + 80) requestAnimationFrame(frame);
+        else end();
+      };
+      requestAnimationFrame(frame);
+    };
+
+    rows.forEach((row) => {
+      row.querySelector('button').addEventListener('click', () => { const open = !row.hasAttribute('data-open'); change(row, open, open); });
+      row.addEventListener('m-tabs:show', () => change(row, true, true));
+    });
+    const rowOf = (hash) => {
+      const target = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+      return target ? rows.find((row) => row.contains(target)) : undefined;
+    };
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest?.('a[href^="#"]:not([data-m-hint-pill])');
+      const row = link && rowOf(link.getAttribute('href'));
+      if (!row) return;
+      e.preventDefault();
+      change(row, true, true);
+    });
+    addEventListener('load', () => { const row = rowOf(location.hash); if (row) change(row, true, true); });
+  })();
+</script>
+{%- if story != blank -%}
+  {%- if story contains 'data-note-open' -%}
+    {% render 'note-card' %}
+  {%- endif -%}
+  {% render 'moments-scent-hint', anchor: section.id %}
+{%- endif -%}
+
+{% stylesheet %}
+  .m-tabs { inline-size: 100%; border-block-start: 1px solid var(--m-hairline, #E6DDE3); }
+  .m-tabs__row { border-block-end: 1px solid var(--m-hairline, #E6DDE3); }
+  .m-tabs__row > h2 { margin: 0; line-height: 1.35; }
+  /* moments.css sizes every h2 inside main as a section title (36px on desktop): these are row headings (reference 20) */
+  html:root main .m-tabs .m-tabs__row > h2 { font-size: 1.0625rem; }
+
+  .m-tabs__row > h2 > button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    inline-size: 100%;
+    min-block-size: 64px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .m-tabs__row > h2 > button:focus-visible { outline: 2px solid var(--m-berry); outline-offset: 2px; }
+
+  /* plus that turns into a minus: the upright bar rotates onto the flat one */
+  .m-tabs__icon { position: relative; flex: none; inline-size: 14px; block-size: 14px; color: var(--m-plum); }
+  .m-tabs__icon::before, .m-tabs__icon::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 6px;
+    inset-inline: 0;
+    block-size: 1.5px;
+    background: currentColor;
+    transition: transform 250ms ease-out;
+  }
+  .m-tabs__icon::after { transform: rotate(90deg); }
+  .m-tabs__row[data-open] .m-tabs__icon::before { transform: rotate(180deg); }
+  .m-tabs__row[data-open] .m-tabs__icon::after { transform: rotate(180deg); }
+
+  .m-tabs__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 250ms ease-out, visibility 0s 250ms;
+  }
+  .m-tabs__row[data-open] > .m-tabs__panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 250ms ease-out; }
+  .m-tabs__clip { min-block-size: 0; overflow: hidden; }
+  .m-tabs__body { padding-block: 4px 24px; opacity: 0; transition: opacity 200ms ease-out; }
+  .m-tabs__row[data-open] .m-tabs__body { opacity: 1; transition: opacity 250ms ease-out; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m-tabs__panel, .m-tabs__row[data-open] > .m-tabs__panel, .m-tabs__body, .m-tabs__row[data-open] .m-tabs__body, .m-tabs__icon::before, .m-tabs__icon::after { transition: none; }
+  }
+
+  /* the story and understanding panels (owner reference 20) */
+  .m-scent { display: grid; gap: 20px; color: var(--m-plum); }
+  .m-scent__line { margin: 0; line-height: 1.6; }
+  .m-layer h3, .m-block h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: var(--font-body--family); font-size: 0.9375rem; line-height: 1.4; }
+  .m-layer h3 small { font-size: 0.8125rem; font-weight: 400; color: var(--m-text-muted); }
+  .m-layer__dot { inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--m-plum); }
+  .m-layer--top .m-layer__dot { background: #D9B6CC; }
+  .m-layer--heart .m-layer__dot { background: #A85F8C; }
+  .m-block h3 { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--m-text-muted); }
+  html[dir='rtl'] .m-block h3 { letter-spacing: 0; }
+  .m-note-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 14px 8px; margin: 0; padding: 0; list-style: none; }
+  .m-note-tile__in { display: grid; justify-items: center; gap: 6px; inline-size: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 0.8125rem; line-height: 1.35; text-align: center; }
+  button.m-note-tile__in { cursor: pointer; }
+  .m-note-tile__picture { display: grid; place-items: center; flex: none; overflow: hidden; inline-size: 72px; block-size: 72px; border: 1px solid var(--m-hairline, #E6DDE3); border-radius: 50%; background: #fff; font-size: 1.5rem; }
+  .m-note-tile__picture img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  /* no picture yet: the first letter in the brand font on a plum-tint circle (owner 2026-11-29) */
+  .m-note-tile__picture:has(> span) { border-color: #E3D5DE; background: #F4EEF2; }
+  .m-note-tile__picture > span { color: var(--m-plum); font-family: var(--font-heading--family); font-weight: var(--font-heading--weight); font-size: 1.625rem; line-height: 1; }
+  button.m-note-tile__in:hover .m-note-tile__picture { border-color: var(--m-plum); }
+  button.m-note-tile__in:focus-visible { outline: 2px solid var(--m-berry); outline-offset: 2px; }
+  .m-scent__hint { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--m-text-muted); }
+  .m-scent__short { margin: 0; padding: 14px 16px; border-radius: var(--m-radius-box, 12px); background: #F4EEF2; line-height: 1.6; }
+  .m-families { display: grid; margin: 0; padding: 0; list-style: none; }
+  .m-family { display: flex; align-items: center; gap: 14px; padding-block: 10px; border-block-end: 1px solid var(--m-hairline, #E6DDE3); }
+  .m-family .m-note-tile__picture { inline-size: 56px; block-size: 56px; }
+  /* the family pictures have wide margins: zoomed inside the circle (owner 2026-11-29), less where the subject would be cut
+     (the wide silk of musky, the tall smoke of oud, the spoon handle of spicy) */
+  .m-family .m-note-tile__picture img { transform: scale(1.25); }
+  .m-family[data-family='musky'] .m-note-tile__picture img { transform: scale(1.08); }
+  .m-family[data-family='oud'] .m-note-tile__picture img { transform: scale(1.15); }
+  .m-family[data-family='spicy'] .m-note-tile__picture img { transform: scale(1.2); }
+  .m-family__text { display: grid; gap: 2px; line-height: 1.45; }
+  .m-family__text span { font-size: 0.8125rem; color: var(--m-text-muted); }
+  /* season and time boxes. Own class names: .m-tile is the home page's moment tile and gave these its shape. */
+  .m-picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .m-picks--two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-inline-size: 320px; }
+  .m-picks .m-pick { display: grid; justify-items: center; align-content: center; gap: 6px; min-block-size: 84px; margin: 0; padding: 12px 4px; border: 1px solid var(--m-hairline, #E6DDE3); border-radius: var(--m-radius-box, 12px); font-size: 0.8125rem; line-height: 1.4; text-align: center; color: #8F868D; }
+  .m-picks .m-pick--on { border-color: var(--m-plum); background: #F4EEF2; color: var(--m-plum); font-weight: 600; }
+  .m-guide__skin { margin: 0; font-size: 0.8125rem; color: var(--m-text-muted); }
+
+  /* The scent cards were drawn for a full-width section: here they stack in the product column. */
+  .m-tabs .m-guide { inline-size: 100%; max-inline-size: none; margin: 0; padding-inline: 0; padding-block-start: 0; scroll-margin-block-start: 96px; }
+  .m-tabs .m-guide__intro { margin-block: 0 16px; }
+  .m-tabs .m-guide__grid { grid-template-columns: minmax(0, 1fr); }
+  .m-tabs .m-guide__list--notes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moments product tabs",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Moments product tabs" }]
+}
+{% endschema %}

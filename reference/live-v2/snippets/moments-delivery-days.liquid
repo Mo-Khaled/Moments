@@ -1,0 +1,24 @@
+{%- doc -%}
+  The delivery time in business days, from the one theme setting "Delivery time in business days" (for example 2-5).
+  An unreadable value falls back to 2-5. Arabic pages turn the digits into Arabic digits in the browser.
+
+  @param {string} part - min or max.
+
+  @example
+  {%- capture days_min -%}{%- render 'moments-delivery-days', part: 'min' -%}{%- endcapture -%}
+{%- enddoc -%}
+
+{%- liquid
+  assign range = settings.moments_delivery_days | replace: '–', '-' | split: '-'
+  assign low = range[0] | strip | plus: 0
+  assign high = range[1] | strip | plus: 0
+  if low < 1 or high < low
+    assign low = 2
+    assign high = 5
+  endif
+  if part == 'max'
+    echo high
+  else
+    echo low
+  endif
+-%}

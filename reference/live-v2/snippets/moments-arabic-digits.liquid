@@ -1,0 +1,108 @@
+{%- doc -%}
+  Arabic pages show every number in Arabic digits (owner request 2026-10-31: "if I am on Arabic, everything must be
+  in Arabic"): prices, sizes, counts, page numbers, the ticker. Text is converted in the browser, also for content
+  that arrives later (cart drawer, variant prices, filters, pagination), so no template has to know about it.
+  "LE 2,150.00" written by scripts becomes "٢١٥٠ ج.م". Form fields, scripts and styles are left alone.
+  Rendered only on /ar, at the end of <body> so the first paint already has Arabic digits.
+
+  @example
+  {% render 'moments-arabic-digits' %}
+{%- enddoc -%}
+
+{%- if request.locale.iso_code == 'ar' -%}
+  <script>
+    (() => {
+      const DIGITS = '٠١٢٣٤٥٦٧٨٩';
+      const NAMES = '.product-information h1, .product-name, .m-skin-card-name, .breadcrumb-text, .resource-card__title, .cart-items__title, .product-card-gallery__title-placeholder';
+      const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION', 'CODE', 'PRE', 'svg']);
+      // brand names shown on their own (card meta, product page brand line, filters) read in Arabic (owner request 2026-10-31)
+      const BRANDS = {
+        'AFNAN': 'أفنان', 'AJMAL': 'أجمل', 'ALMAS PERFUMES': 'عطور ألماس', 'AMARAH PERFUMES': 'عطور أمارة',
+        'ARABIYAT SUGAR': 'عربيات شوجر', 'ARABIYAT PRESTIGE': 'عربيات بريستيج', 'ARMAF': 'أرماف', 'ASDAF': 'أصداف',
+        'ASSAF': 'عساف', 'AL EZZ FOR OUD': 'العز للعود', 'BANAFA FOR OUD': 'بنافع للعود', 'DKHOON EMIRATES': 'دخون الإمارات',
+        'FAAN': 'فان', 'FRENCH AVENUE': 'فرنش أفينيو', 'GULF ORCHID': 'جلف أوركيد', 'IBRAQ': 'إبراق',
+        'JEAN ANTOINE': 'جان أنطوان', 'KHADLAJ': 'خدلج', 'LATTAFA': 'لطافة', 'LATTAFA PRIDE': 'لطافة برايد',
+        'LAVERNE': 'لافيرن', 'LE BONHEUR': 'لو بونور', 'LE FALCONE': 'لو فالكون', 'MAISON ALHAMBRA': 'ميزون الحمراء',
+        'MAISON ASRAR': 'ميزون أسرار', 'NABEEL PERFUMES': 'عطور نبيل', 'NABEEL': 'نبيل', 'NASEEM': 'نسيم',
+        'RASASI PERFUMES': 'عطور الرصاصي', 'RASASI': 'الرصاصي', 'SAINTE VALERE': 'سانت فاليري', 'ZIMAYA': 'زيمايا',
+      };
+      const brandOf = (text) => BRANDS[text.trim().toUpperCase()];
+      const toArabic = (text) =>
+        brandOf(text) ? text.replace(text.trim(), brandOf(text)) : text
+          // a Latin-written price ("LE 2,150.00") becomes the Arabic form: the number, then the pound sign
+          .replace(/LE\s?(\d[\d,]*)(?:\.(\d\d))?/g, (m, whole, cents) =>
+            whole + (cents && cents !== '00' ? '.' + cents : '') + ' ج.م'
+          )
+          // no thousands separator: "١٨٥٠ ج.م", the separator read as a decimal point (owner 2026-11-09); then the decimal
+          // separator, then the digits themselves
+          .replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
+          .replace(/(\d)\.(?=\d)/g, '$1٫')
+          .replace(/\d/g, (d) => DIGITS[d]);
+
+      const convert = (root) => {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!/\d/.test(node.nodeValue) && !brandOf(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+            // a product name written only in Latin letters ("Anua Heartleaf 77% Soothing Toner") keeps its own digits (2026-12-07)
+            if (!/[\u0600-\u06FF]/.test(node.nodeValue) && /[A-Za-z]/.test(node.nodeValue) && node.parentElement && node.parentElement.closest(NAMES)) return NodeFilter.FILTER_REJECT;
+            for (let el = node.parentElement; el; el = el.parentElement) {
+              if (SKIP.has(el.tagName) || el.isContentEditable) return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          },
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        for (const node of nodes) node.nodeValue = toArabic(node.nodeValue);
+      };
+
+      // field hints ("0", "3,750.00") and the price filter fields read in Arabic too; assets/facets.js turns Arabic
+      // digits back into Western ones before it checks the range or builds the filter link
+      const PRICE_FIELD = 'input.price-facet__input';
+      const arabicPrice = (value) => toArabic(value.replace(/\.00$/, ''));
+      const convertHints = (root) => {
+        const fields = root.querySelectorAll ? root.querySelectorAll('input[placeholder]') : [];
+        for (const field of fields) {
+          if (/\d/.test(field.placeholder)) field.placeholder = arabicPrice(field.placeholder);
+          if (field.matches(PRICE_FIELD) && /\d/.test(field.value)) field.value = arabicPrice(field.value);
+        }
+      };
+      // after the filter has read the field (the theme listens in the bubble phase), show the value in Arabic again
+      document.addEventListener('change', (event) => {
+        const field = event.target;
+        if (field instanceof HTMLInputElement && field.matches(PRICE_FIELD)) {
+          setTimeout(() => {
+            if (/\d/.test(field.value)) field.value = arabicPrice(field.value);
+          });
+        }
+      });
+
+      convert(document.body);
+      convertHints(document.body);
+      new MutationObserver((records) => {
+        for (const record of records) {
+          if (record.type === 'attributes') {
+            // the filter redraw writes the new value and hint back in Western digits
+            convertHints(record.target.parentNode || document.body);
+          } else if (record.type === 'characterData') {
+            if (/\d/.test(record.target.nodeValue) || brandOf(record.target.nodeValue)) convert(record.target.parentNode || document.body);
+          } else {
+            for (const node of record.addedNodes) {
+              if (node.nodeType === Node.TEXT_NODE) convert(node.parentNode || document.body);
+              else if (node.nodeType === Node.ELEMENT_NODE) {
+                convert(node);
+                convertHints(node);
+              }
+            }
+          }
+        }
+      }).observe(document.body, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['value', 'placeholder'],
+      });
+    })();
+  </script>
+{%- endif -%}

@@ -1,0 +1,46 @@
+{% liquid
+ assign ar = false
+ if request.locale.iso_code contains 'ar'
+ assign ar = true
+ endif
+ assign wanted = 'filter.p.m.custom.skin_product_type,filter.p.m.custom.skin_types,filter.p.m.custom.skin_needs,filter.p.vendor,filter.v.availability,filter.v.price' | split: ','
+ assign active_count = 0
+ for f in collection.filters
+ if wanted contains f.param_name
+ assign active_count = active_count | plus: f.active_values.size
+ if f.min_value.value != nil or f.max_value.value != nil
+ assign active_count = active_count | plus: 1
+ endif
+ endif
+ endfor
+%}
+<div class="m-native-skin" data-native-skin>
+<div class="m-native-bar"><span>{{ collection.products_count }} {% if ar %}منتج{% else %}products{% endif %}</span><button type="button" data-native-open="filter">{% if ar %}الفلاتر{% else %}Filters{% endif %}{% if active_count > 0 %} ({{ active_count }}){% endif %}</button><button type="button" data-native-open="sort">{% if ar %}الترتيب{% else %}Sort{% endif %}</button></div>
+<form action="{{ collection.url }}#HomeCollectionResults" method="get" class="m-native-form">
+<header><strong>{% if ar %}الفلاتر والترتيب{% else %}Filter &amp; sort{% endif %}</strong><button type="button" data-native-close aria-label="{% if ar %}إغلاق{% else %}Close{% endif %}">×</button></header>
+<div class="m-native-fields">
+{% for key in wanted %}{% for f in collection.filters %}{% if f.param_name == key %}
+<details data-native-filter><summary>{% case key %}{% when 'filter.p.m.custom.skin_product_type' %}{% if ar %}نوع المنتج{% else %}Product type{% endif %}{% when 'filter.p.m.custom.skin_types' %}{% if ar %}نوع البشرة{% else %}Skin type{% endif %}{% when 'filter.p.m.custom.skin_needs' %}{% if ar %}احتياج البشرة{% else %}Skin concern{% endif %}{% when 'filter.p.vendor' %}{% if ar %}البراند{% else %}Brand{% endif %}{% when 'filter.v.availability' %}{% if ar %}التوفر{% else %}Availability{% endif %}{% else %}{% if ar %}السعر{% else %}Price{% endif %}{% endcase %}{% if f.active_values.size > 0 %} ({{ f.active_values.size }}){% endif %}</summary>
+<div class="m-native-options">
+{% if f.type == 'price_range' %}
+<label>{% if ar %}من{% else %}From{% endif %}<input type="number" min="0" step="0.01" name="{{ f.min_value.param_name }}" value="{% if f.min_value.value != nil %}{{ f.min_value.value | divided_by: 100.0 }}{% endif %}"></label>
+<label>{% if ar %}إلى{% else %}To{% endif %}<input type="number" min="0" step="0.01" name="{{ f.max_value.param_name }}" value="{% if f.max_value.value != nil %}{{ f.max_value.value | divided_by: 100.0 }}{% endif %}"></label>
+{% else %}
+{% if f.values.size > 8 %}<input type="search" data-native-search placeholder="{% if ar %}بحث{% else %}Search options{% endif %}" aria-label="{% if ar %}بحث في الاختيارات{% else %}Search options{% endif %}">{% endif %}
+{% for v in f.values %}<label><input type="checkbox" name="{{ v.param_name }}" value="{{ v.value | escape }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %}><span>{% render 'moments-skin-filter-label', value: v.label, ar: ar %} ({{ v.count }})</span></label>{% endfor %}
+{% endif %}
+</div></details>
+{% endif %}{% endfor %}{% endfor %}
+<label class="m-native-sort">{% if ar %}الترتيب{% else %}Sort by{% endif %}<select name="sort_by">{% assign current_sort = collection.sort_by | default: collection.default_sort_by %}{% for opt in collection.sort_options %}<option value="{{ opt.value }}"{% if opt.value == current_sort %} selected{% endif %}>{{ opt.name | escape }}</option>{% endfor %}</select></label>
+</div><footer><a href="{{ collection.url }}#HomeCollectionResults">{% if ar %}مسح الكل{% else %}Clear all{% endif %}</a><button type="submit">{% if ar %}عرض النتائج{% else %}Apply{% endif %}</button></footer>
+</form>
+{% if active_count > 0 %}<div class="m-native-chips">{% for f in collection.filters %}{% if wanted contains f.param_name %}{% for v in f.active_values %}<a href="{{ v.url_to_remove }}#HomeCollectionResults">{% render 'moments-skin-filter-label', value: v.label, ar: ar %} ×</a>{% endfor %}{% if f.type == 'price_range' %}{% if f.min_value.value != nil or f.max_value.value != nil %}<a href="{{ f.url_to_remove }}#HomeCollectionResults">{% if ar %}السعر{% else %}Price{% endif %} ×</a>{% endif %}{% endif %}{% endif %}{% endfor %}</div>{% endif %}
+</div>
+<script>
+(()=>{const root=document.querySelector('[data-native-skin]');if(!root||root.dataset.ready)return;root.dataset.ready='1';const form=root.querySelector('form');const close=()=>{form.classList.remove('is-open','sort-only');};root.querySelectorAll('[data-native-open]').forEach(b=>b.addEventListener('click',()=>{form.classList.add('is-open');form.classList.toggle('sort-only',b.dataset.nativeOpen==='sort');}));root.querySelector('[data-native-close]').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});for(const search of root.querySelectorAll('[data-native-search]'))search.addEventListener('input',()=>{for(const l of search.parentElement.querySelectorAll('label'))l.hidden=!l.textContent.toLowerCase().includes(search.value.toLowerCase());});})();
+</script>
+{% stylesheet %}
+.m-native-skin{grid-column:1/-1;width:100%;padding:8px var(--page-margin,16px)}.m-native-bar{display:flex;align-items:center;gap:8px}.m-native-bar span{margin-inline-end:auto}.m-native-bar button,.m-native-form button,.m-native-form select,.m-native-form summary,.m-native-form footer a{border:1px solid var(--m-hairline,#ddd);border-radius:8px;padding:10px;min-height:42px;color:inherit;background:transparent;font:inherit}.m-native-form header,.m-native-bar{display:none}.m-native-fields{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.m-native-form details{position:relative}.m-native-form summary{cursor:pointer;list-style:none}.m-native-form summary:after{content:' +';margin-inline-start:8px}.m-native-options{background:rgb(var(--color-background-rgb,255 255 255));padding:12px;display:grid;gap:8px;max-height:280px;overflow:auto}.m-native-options label{display:flex;align-items:center;gap:8px;min-height:30px}.m-native-options label[hidden]{display:none}.m-native-options input[type=number]{width:100px}.m-native-form footer{display:flex;gap:8px;margin-top:8px;align-items:center}.m-native-form footer button{background:var(--m-plum,#422039);color:white}.m-native-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.m-native-chips a{border:1px solid var(--m-hairline,#ddd);padding:5px 10px;border-radius:99px;color:inherit;text-decoration:none;font-size:.8rem}.m-native-sort{display:flex;align-items:center;gap:6px}.m-native-form input[type=checkbox]{accent-color:var(--m-plum,#422039)}
+@media(min-width:750px){.m-native-options{position:absolute;z-index:8;min-width:200px;box-shadow:0 4px 18px #0002;border-radius:8px}.m-native-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.m-native-form footer{margin:0}}
+@media(max-width:749px){.m-native-bar{display:flex}.m-native-form{display:none;position:fixed;inset:auto 0 0;z-index:9999;background:rgb(var(--color-background-rgb,255 255 255));border-radius:18px 18px 0 0;box-shadow:0 0 0 100vmax #0006;max-height:85dvh;padding:16px;flex-direction:column}.m-native-form.is-open{display:flex}.m-native-form header{display:flex;justify-content:space-between;align-items:center}.m-native-fields{display:block;overflow:auto;min-height:0}.m-native-form summary{border:0;border-bottom:1px solid var(--m-hairline,#ddd);min-height:52px}.m-native-form footer button{flex:1}.m-native-sort{display:none}.m-native-form.sort-only details{display:none}.m-native-form.sort-only .m-native-sort{display:flex;margin-block:18px}.m-native-options{max-height:none}.m-native-chips{flex-wrap:nowrap;overflow:auto}.m-native-chips a{white-space:nowrap}}
+{% endstylesheet %}

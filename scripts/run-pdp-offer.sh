@@ -3,7 +3,8 @@
 # staging settings restored afterwards (also when a check fails).
 set -u
 cd "$(dirname "$0")/.."
-STORE=dezrva-2z.myshopify.com; THEME=162401091775
+STORE=dezrva-2z.myshopify.com
+THEME=$(bash scripts/theme-guard.sh) || exit 1   # the unpublished work copy; never the live theme
 T=$(mktemp -d)
 sleep "${1:-0}"
 export MSYS_NO_PATHCONV=1

@@ -1,0 +1,38 @@
+{% liquid
+ assign step = product.metafields.custom.skin_routine_step.value | plus: 0
+ if step == 0
+   assign routine_text = product.metafields.custom.skin_routine.value
+   assign routine_prefix = routine_text | split: '—' | first | strip | downcase
+   case routine_prefix
+     when 'step 1', 'الخطوة 1', 'الخطوة ١'
+       assign step = 1
+     when 'step 2', 'الخطوة 2', 'الخطوة ٢'
+       assign step = 2
+     when 'step 3', 'الخطوة 3', 'الخطوة ٣'
+       assign step = 3
+     when 'step 4', 'الخطوة 4', 'الخطوة ٤'
+       assign step = 4
+     when 'step 5', 'الخطوة 5', 'الخطوة ٥'
+       assign step = 5
+   endcase
+ endif
+ assign ar = false
+ if request.locale.iso_code contains 'ar'
+   assign ar = true
+ endif
+ if ar
+   assign stages = 'تنظيف|تونر|عناية|ترطيب|حماية' | split: '|'
+ else
+   assign stages = 'Cleanse|Tone|Treat|Moisturize|Protect' | split: '|'
+ endif
+%}
+{% if step >= 1 and step <= 5 %}
+<div class="m-skin-step">
+ <h3>{% if ar %}مكانه في روتينك{% else %}Your routine step{% endif %}</h3>
+ <ol role="list">{% for stage in stages %}<li{% if forloop.index == step %} aria-current="step"{% endif %}><span>{{ forloop.index }}</span><small>{{ stage }}</small></li>{% endfor %}</ol>
+ <p>{% if ar %}خطوات الروتين تختلف حسب احتياج بشرتك.{% else %}Not every step is needed in every routine.{% endif %}</p>
+</div>
+{% endif %}
+{% stylesheet %}
+.m-skin-step{padding:12px 0 18px}.m-skin-step h3{font-size:1rem;margin:0 0 12px}.m-skin-step ol{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0;margin:0;gap:4px;position:relative}.m-skin-step li{display:grid;justify-items:center;align-content:start;gap:5px;text-align:center}.m-skin-step li span{border:1px solid var(--m-hairline,#dcd4db);border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font-size:.85rem}.m-skin-step li[aria-current] span{background:var(--m-plum,#422039);color:white;border-color:transparent}.m-skin-step li[aria-current] small{font-weight:600}.m-skin-step li small{font-size:.68rem;overflow-wrap:anywhere}.m-skin-step p{font-size:.75rem;color:var(--m-text-muted);margin:10px 0 0}
+{% endstylesheet %}

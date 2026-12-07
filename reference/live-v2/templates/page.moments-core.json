@@ -1,0 +1,520 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "moments_page": {
+      "type": "moments-shop-by-moment",
+      "blocks": {
+        "tile_night": {
+          "type": "moment",
+          "settings": {
+            "collection": "night-moment",
+            "mark": "night",
+            "label": "Night Out",
+            "label_ar": "ليالي السهر",
+            "card_color": "#eae5ec",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "contain",
+            "artwork_en": "shopify://shop_images/moments-night-en-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-night-out-ar-layali.webp",
+            "moment_description": "For nights you’ll remember.",
+            "moment_description_ar": "لليالي اللي بتفضل في الذاكرة."
+          }
+        },
+        "tile_selfcare": {
+          "type": "moment",
+          "settings": {
+            "collection": "self-care-moment",
+            "mark": "allday",
+            "label": "Skin Care",
+            "label_ar": "سكين كير",
+            "card_color": "#f3ede2",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "contain",
+            "artwork_en": "shopify://shop_images/moments-skn-en-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-skin-care-ar-final.webp",
+            "moment_description": "A little time for yourself.",
+            "moment_description_ar": "وقت صغير لنفسك."
+          }
+        },
+        "tile_love": {
+          "type": "moment",
+          "settings": {
+            "collection": "love-moment",
+            "mark": "love",
+            "label": "Love Moments",
+            "label_ar": "لحظات الحب",
+            "card_color": "#f4e6e8",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "cover",
+            "artwork_en": "shopify://shop_images/moments-lov-en-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-love-ar-final.webp",
+            "moment_description": "For feelings beyond words.",
+            "moment_description_ar": "لمشاعر مش محتاجة كلام."
+          }
+        },
+        "tile_gift": {
+          "type": "moment",
+          "settings": {
+            "collection": "gift-moment",
+            "mark": "gift",
+            "label": "Gifting",
+            "label_ar": "لحظات تهادي",
+            "card_color": "#f4e6e8",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "cover",
+            "artwork_en": "shopify://shop_images/moments-gift-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-gifting-ar-final.webp",
+            "moment_description": "For someone on your mind.",
+            "moment_description_ar": "عشان في حد جه في بالك."
+          }
+        },
+        "tile_home": {
+          "type": "moment",
+          "settings": {
+            "collection": "home-and-ambiance",
+            "mark": "home",
+            "label": "Home Moments",
+            "label_ar": "لحظات للبيت",
+            "card_color": "#f0e9d8",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "cover",
+            "artwork_en": "shopify://shop_images/moments-home-en-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-home-ar-final.webp",
+            "moment_description": "The comfort you love.",
+            "moment_description_ar": "إحساس الراحة اللي بتحبه."
+          }
+        },
+        "tile_luxury": {
+          "type": "moment",
+          "settings": {
+            "collection": "luxury-moment",
+            "mark": "luxury",
+            "label": "Luxury Moments",
+            "label_ar": "لحظة فخامة",
+            "card_color": "#eae3ed",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "cover",
+            "artwork_en": "shopify://shop_images/moments-lux-en-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-luxury-ar-final.webp",
+            "moment_description": "When you want to stand out.",
+            "moment_description_ar": "لما تحب تكون استثنائي."
+          }
+        },
+        "tile_fresh": {
+          "type": "moment",
+          "settings": {
+            "collection": "fresh-moment",
+            "mark": "fresh",
+            "label": "Fresh Moments",
+            "label_ar": "لحظة انتعاش",
+            "card_color": "#e9eee6",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "contain",
+            "artwork_en": "shopify://shop_images/moments-fresh-en-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-fresh-ar-final.webp",
+            "moment_description": "A fresh start, anytime.",
+            "moment_description_ar": "بداية جديدة في أي وقت."
+          }
+        },
+        "tile_daily": {
+          "type": "moment",
+          "settings": {
+            "collection": "winter-moment",
+            "mark": "winter",
+            "label": "Winter Moments",
+            "label_ar": "لحظات شتوية",
+            "card_color": "#eee7dd",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "cover",
+            "artwork_en": "shopify://shop_images/moments-w-en-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-winter-ar-final.webp",
+            "moment_description": "Warmth in the little things.",
+            "moment_description_ar": "دفء التفاصيل الصغيرة."
+          }
+        }
+      },
+      "block_order": [
+        "tile_night",
+        "tile_selfcare",
+        "tile_love",
+        "tile_gift",
+        "tile_home",
+        "tile_luxury",
+        "tile_fresh",
+        "tile_daily"
+      ],
+      "settings": {
+        "desktop_arrows_position": "heading",
+        "desktop_min_card_width": 160,
+        "desktop_carousel_arrows": false,
+        "desktop_mouse_drag": false,
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 12,
+        "m_padding_mobile_bottom": 16,
+        "m_padding_desktop_top": 12,
+        "m_padding_desktop_bottom": 24,
+        "audit_space": 20,
+        "audit_header_gap": 8,
+        "audit_heading_gap": 18,
+        "heading": "",
+        "heading_level": "h2",
+        "text": "",
+        "show_count": false,
+        "card_style": "editorial",
+        "editorial_finish": "tint",
+        "editorial_tint_strength": 15,
+        "mobile_layout": "grid",
+        "desktop_layout": "grid",
+        "mobile_carousel_count": 2.5,
+        "desktop_carousel_count": 7.5,
+        "mobile_card_gap": 12,
+        "desktop_card_gap": 18,
+        "carousel_arrows": false,
+        "mobile_columns": "2",
+        "desktop_columns": "4",
+        "photo_count": false,
+        "show_home_tile": false,
+        "home_mobile_top_padding": 16,
+        "experience_mode": true,
+        "experience_gutter_d": 40,
+        "experience_gutter_m": 16,
+        "experience_max_width": 1440,
+        "experience_caption_color": "#75665F",
+        "experience_caption_size_m": 12,
+        "experience_caption_size_d": 14,
+        "experience_row_gap_m": 24,
+        "experience_row_gap_d": 28
+      }
+    },
+    "brand_intro": {
+      "type": "moments-brand-statement",
+      "settings": {
+        "heading_tag": "h1",
+        "show_symbol": true,
+        "heading": "Every Moment Has a Feeling.",
+        "heading_ar": "لكل لحظة إحساس.",
+        "copy": "Discover what makes yours special.",
+        "copy_ar": "اكتشف إيه اللي بيخلّي لحظتك مميزة.",
+        "bg": "#F3ECE4",
+        "ink": "#3B1E3A",
+        "gutter_d": 40,
+        "gutter_m": 16,
+        "width": 1440,
+        "pad_d": 36,
+        "pad_m": 24,
+        "outer_d": 20,
+        "outer_m": 12,
+        "title_d": 44,
+        "title_m": 28,
+        "radius": 12
+      }
+    },
+    "experience_fragrance": {
+      "type": "moments-fragrance-finder",
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 8,
+        "m_padding_mobile_bottom": 8,
+        "m_padding_desktop_top": 8,
+        "m_padding_desktop_bottom": 8,
+        "audit_bg": "#f3ece4",
+        "audit_ink": "#3b1e3a",
+        "audit_space": 8,
+        "audit_heading": 32,
+        "eyebrow": "FRAGRANCE FINDER",
+        "eyebrow_ar": "اختيار عطرك",
+        "description": "Find a fragrance for your moment, taste and budget.",
+        "description_ar": "اكتشف العطر المناسب للحظتك وذوقك وميزانيتك.",
+        "cta": "Find your fragrance",
+        "cta_ar": "اكتشف عطرك",
+        "heading": "A fragrance for every moment.",
+        "heading_ar": "كل لحظة ليها عطر.",
+        "expanded": false
+      }
+    },
+    "experience_skin": {
+      "type": "moments-skin-finder",
+      "blocks": {
+        "oily": {
+          "type": "skin",
+          "settings": {
+            "value": "oily",
+            "label": "Oily",
+            "label_ar": "بشرة دهنية",
+            "description": "Often feels shiny",
+            "description_ar": "بتلاحظي إن بشرتك بتلمع بسرعة",
+            "image": "shopify://shop_images/moments-skin-oily.jpg",
+            "product": "cosrx-low-ph-good-morning-gel-cleanser"
+          }
+        },
+        "dry": {
+          "type": "skin",
+          "settings": {
+            "value": "dry",
+            "label": "Dry",
+            "label_ar": "بشرة جافة",
+            "description": "Often feels tight or dry",
+            "description_ar": "بشرتك بتتعرض للجفاف وبتحسي بالشد",
+            "image": "shopify://shop_images/moments-skin-dry.jpg",
+            "product": "eva-skin-clinic-hyaluronic-acid-facial-serum-30ml"
+          }
+        },
+        "combination": {
+          "type": "skin",
+          "settings": {
+            "value": "combination",
+            "label": "Combination",
+            "label_ar": "بشرة مختلطة",
+            "description": "Oily in some areas, dry in others",
+            "description_ar": "بتلاحظي دهون في مناطق وجفاف في مناطق تانية",
+            "image": "shopify://shop_images/moments-skin-combination.jpg",
+            "product": "some-by-mi-aha-bha-pha-30-days-miracle-toner"
+          }
+        },
+        "normal": {
+          "type": "skin",
+          "settings": {
+            "value": "normal",
+            "label": "Normal",
+            "label_ar": "بشرة عادية",
+            "description": "Generally balanced",
+            "description_ar": "بتحسي إن بشرتك متوازنة في أغلب الأوقات",
+            "image": "shopify://shop_images/moments-skin-normal.jpg",
+            "product": "beauty-of-joseon-relief-sun-rice-probiotics-spf50"
+          }
+        }
+      },
+      "block_order": [
+        "oily",
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 10,
+        "m_padding_mobile_bottom": 10,
+        "m_padding_desktop_top": 10,
+        "m_padding_desktop_bottom": 10,
+        "audit_space": 10,
+        "audit_title": 46,
+        "audit_panel_mobile": 20,
+        "show_subtitle": false,
+        "eyebrow": "A Moment for Your Skin",
+        "eyebrow_ar": "لحظة لبشرتك",
+        "heading": "What’s your skin type?",
+        "heading_ar": "إيه نوع بشرتك؟",
+        "subtitle": "Find care that fits your skin.",
+        "subtitle_ar": "اكتشفي العناية المناسبة لبشرتك.",
+        "cta": "Explore your skincare",
+        "cta_ar": "اكتشفي روتين بشرتك",
+        "sensitive": "My skin is sensitive",
+        "sensitive_ar": "بشرتي حساسة",
+        "all": "Shop all",
+        "all_ar": "تصفحي الكل",
+        "bg": "#f1e8dd",
+        "ink": "#3b1e3a",
+        "collection": "self-care-moment"
+      }
+    },
+    "brand_close": {
+      "type": "moments-brand-statement",
+      "settings": {
+        "heading_tag": "h2",
+        "show_symbol": true,
+        "heading": "Make It Their Moment.",
+        "heading_ar": "خليها لحظة ليهم.",
+        "copy": "Some moments are better shared.",
+        "copy_ar": "في لحظات بتبقى أحلى لما نشاركها.",
+        "cta": "Explore Gifts",
+        "cta_ar": "اكتشف الهدايا",
+        "link": "shopify://collections/gift-moment",
+        "bg": "#E9CFC8",
+        "ink": "#3B1E3A",
+        "button_bg": "#3B1E3A",
+        "button_ink": "#FCFCFA",
+        "gutter_d": 40,
+        "gutter_m": 16,
+        "width": 1440,
+        "pad_d": 40,
+        "pad_m": 28,
+        "outer_d": 24,
+        "outer_m": 16,
+        "title_d": 38,
+        "title_m": 26,
+        "radius": 12
+      }
+    },
+    "discovery_heading": {
+      "type": "moments-brand-statement",
+      "settings": {
+        "heading_tag": "h2",
+        "plain_heading": true,
+        "show_symbol": false,
+        "heading": "Make It Personal.",
+        "heading_ar": "على ذوقك.",
+        "copy": "Find what feels right for you.",
+        "copy_ar": "اكتشف اللي يناسبك.",
+        "ink": "#3B1E3A",
+        "gutter_d": 40,
+        "gutter_m": 16,
+        "width": 1440,
+        "pad_d": 16,
+        "pad_m": 16,
+        "outer_d": 8,
+        "outer_m": 4,
+        "title_d": 32,
+        "title_m": 24,
+        "radius": 0
+      }
+    },
+    "loved_picks": {
+      "type": "moments-loved-picks",
+      "blocks": {
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_PwfG44": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "square",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_CJDMCG": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "split_name": true,
+                "show_moment": true,
+                "show_brand": true,
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_8AfW8a": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_PwfG44",
+            "product_title_CJDMCG",
+            "price_8AfW8a"
+          ]
+        }
+      },
+      "settings": {
+        "heading": "Loved in Every Moment.",
+        "heading_ar": "اختيارات لكل لحظة.",
+        "copy": "Discover our picks for your moment.",
+        "copy_ar": "اكتشف ترشيحاتنا للحظتك.",
+        "view_all": "Explore this moment",
+        "view_all_ar": "اكتشف اللحظة",
+        "empty": "Explore the collection for more choices.",
+        "empty_ar": "اكتشف المزيد من الاختيارات في المجموعة.",
+        "limit": 4,
+        "columns_d": "4",
+        "columns_m": "2",
+        "gutter_d": 40,
+        "gutter_m": 16,
+        "max_width": 1440,
+        "gap_d": 16,
+        "gap_m": 12,
+        "pad_d": 24,
+        "pad_m": 18,
+        "title_d": 32,
+        "title_m": 26,
+        "ink": "#3B1E3A",
+        "active_text": "#FCFCFA",
+        "border": "#C9B9C5",
+        "show_sold_out": true
+      }
+    }
+  },
+  "order": [
+    "brand_intro",
+    "moments_page",
+    "loved_picks",
+    "discovery_heading",
+    "experience_fragrance",
+    "experience_skin",
+    "brand_close"
+  ]
+}

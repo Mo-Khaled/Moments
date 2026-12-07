@@ -1,0 +1,65 @@
+{% liquid
+ assign p = closest.product
+ assign ar = false
+ if request.locale.iso_code == 'ar'
+   assign ar = true
+ endif
+ case block.settings.kind
+   when 'home'
+     assign keys = 'home_use,how_to_use,precautions' | split: ','
+     if ar
+       assign labels = 'أماكن الاستخدام|طريقة الاستخدام|الاحتياطات' | split: '|'
+     else
+       assign labels = 'Perfect for|How to use|Precautions' | split: '|'
+     endif
+   when 'skincare'
+     assign keys = 'skin_key_ingredients,how_to_use,skin_routine,precautions,ingredients' | split: ','
+     if ar
+       assign labels = 'المكونات الرئيسية|طريقة الاستخدام|الروتين|الاحتياطات|المكونات الكاملة' | split: '|'
+     else
+       assign labels = 'Key ingredients|How to use|Your routine|Precautions|Full ingredients' | split: '|'
+     endif
+   when 'gift'
+     assign keys = 'set_contents,gift_packaging' | split: ','
+     if ar
+       assign labels = 'محتويات المجموعة|التغليف' | split: '|'
+     else
+       assign labels = 'What’s inside|Gift packaging' | split: '|'
+     endif
+ endcase
+%}
+<div class="m-category-details" {{ block.shopify_attributes }}>
+ {% if block.settings.kind == "skincare" %}{% render "moments-skincare-step", product: p %}{% endif %}
+ {% for key in keys %}
+   {% assign field = p.metafields.custom[key] %}
+   {% if field.value != blank %}
+     {%- if key == 'ingredients' -%}
+       {%- comment -%} 2026-12-07 (owner): the full ingredient list was one long paragraph. It is now one item per ingredient,
+       in the order on the pack. Arabic pages show the metafield's Arabic translation (separated by "،"). {%- endcomment -%}
+       {%- assign ing_text = field.value | strip | newline_to_br | strip_newlines | replace: '<br />', ', ' -%}
+       {%- assign ing_last = ing_text | slice: -1 -%}
+       {%- if ing_last == '.' -%}{%- assign ing_cut = ing_text.size | minus: 1 -%}{%- assign ing_text = ing_text | slice: 0, ing_cut -%}{%- endif -%}
+       {%- assign ing_list = ing_text | replace: '، ', ', ' | replace: '،', ', ' | split: ', ' -%}
+       <details><summary>{{ labels[forloop.index0] }}<span aria-hidden="true">+</span></summary><div class="m-ingredients">
+         <p class="m-ingredients__note">{% if ar %}بنفس الترتيب المكتوب على العبوة.{% else %}In the order printed on the pack.{% endif %}</p>
+         <ul class="m-ingredients__list" role="list">
+           {%- for item in ing_list -%}{%- assign item_s = item | strip -%}{%- if item_s != blank -%}<li>{{ item_s | escape }}</li>{%- endif -%}{%- endfor -%}
+         </ul>
+       </div></details>
+     {%- else -%}
+     <details><summary>{{ labels[forloop.index0] }}<span aria-hidden="true">+</span></summary><div class="rte">{{ field.value | escape | newline_to_br }}</div></details>
+     {%- endif -%}
+   {% endif %}
+ {% endfor %}
+ {% if p.description != blank %}
+   <details open><summary>{% if ar %}تفاصيل المنتج{% else %}Product details{% endif %}<span aria-hidden="true">+</span></summary><div class="rte">{{ p.description }}</div></details>
+ {% endif %}
+</div>
+{% stylesheet %}
+.m-category-details{width:100%}.m-category-details details{border-bottom:1px solid var(--m-hairline,#e6dde3)}.m-category-details summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;cursor:pointer;list-style:none;color:var(--m-plum);font-weight:600}.m-category-details summary::-webkit-details-marker{display:none}.m-category-details details[open] summary span{transform:rotate(45deg)}.m-category-details .rte{padding-bottom:16px;font-size:.9rem;line-height:1.65}
+.m-ingredients{padding-bottom:18px}.m-ingredients__note{margin:0 0 10px;font-size:.8rem;color:#75665f}.m-ingredients__list{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.m-ingredients__list li{padding:5px 11px;border:1px solid var(--m-hairline,#e6dde3);border-radius:999px;background:#FCFAF7;font-size:.82rem;line-height:1.4;color:var(--m-plum,#3B1E3A)}
+{% endstylesheet %}
+{% schema %}
+{"name":"Category product details","tag":null,"settings":[{"type":"select","id":"kind","label":"Product category","options":[{"value":"home","label":"Home fragrance"},{"value":"skincare","label":"Skincare"},{"value":"gift","label":"Gift set"}],"default":"home"}],"presets":[{"name":"Category product details"}]}
+{% endschema %}
+

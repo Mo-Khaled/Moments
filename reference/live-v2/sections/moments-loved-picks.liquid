@@ -1,0 +1,133 @@
+{%- liquid
+  assign ar = false
+  if request.locale.iso_code == 'ar'
+    assign ar = true
+  endif
+  assign heading = section.settings.heading
+  assign copy = section.settings.copy
+  assign view_all = section.settings.view_all
+  assign empty = section.settings.empty
+  if ar
+    assign heading = section.settings.heading_ar
+    assign copy = section.settings.copy_ar
+    assign view_all = section.settings.view_all_ar
+    assign empty = section.settings.empty_ar
+  endif
+  assign moment_keys = 'night,skin,love,gift,home,luxury,fresh,winter' | split: ','
+  assign moment_handles = 'night-moment,self-care-moment,love-moment,gift-moment,home-and-ambiance,luxury-moment,fresh-moment,winter-moment' | split: ','
+  assign moment_labels = 'Night Out,Skin Care,Love,Gifting,Home,Luxury,Fresh,Winter' | split: ','
+  assign moment_labels_ar = 'ليالي السهر,سكين كير,لحظات الحب,لحظات تهادي,لحظات للبيت,لحظة فخامة,لحظة انتعاش,لحظات شتوية' | split: ','
+  assign first_key = blank
+  for key in moment_keys
+      assign moment_collection = collections[moment_handles[forloop.index0]]
+    if moment_collection != blank
+      assign first_key = key
+      break
+    endif
+  endfor
+-%}
+<moment-picks class="m-wrap m-moment-picks" aria-labelledby="picks-heading-{{ section.id }}" style="--pick-ink:{{ section.settings.ink }};--pick-active:{{ section.settings.active_text }};--pick-border:{{ section.settings.border }};--pick-gutter-d:{{ section.settings.gutter_d }}px;--pick-gutter-m:{{ section.settings.gutter_m }}px;--pick-width:{{ section.settings.max_width }}px;--pick-cols-d:{{ section.settings.columns_d }};--pick-cols-m:{{ section.settings.columns_m }};--pick-gap-d:{{ section.settings.gap_d }}px;--pick-gap-m:{{ section.settings.gap_m }}px;--pick-pad-d:{{ section.settings.pad_d }}px;--pick-pad-m:{{ section.settings.pad_m }}px;--pick-title-d:{{ section.settings.title_d }}px;--pick-title-m:{{ section.settings.title_m }}px">
+  <header class="m-moment-picks__head">
+    <h2 id="picks-heading-{{ section.id }}">{{ heading | escape }}</h2>
+    {% if copy != blank %}<p>{{ copy | escape }}</p>{% endif %}
+  </header>
+  <nav class="m-moment-picks__tabs" aria-label="{{ heading | escape }}">
+    {% for key in moment_keys %}
+      {% liquid
+          assign moment_collection = collections[moment_handles[forloop.index0]]
+      %}
+      {% if moment_collection != blank %}
+        {% assign label = moment_labels[forloop.index0] %}
+        {% if ar %}{% assign label = moment_labels_ar[forloop.index0] %}{% endif %}
+        <a href="{{ moment_collection.url }}" data-pick-key="{{ key }}" {% if key == first_key %}aria-current="true"{% endif %}>{{ label | escape }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+  {% for key in moment_keys %}
+      {% liquid
+          assign moment_collection = collections[moment_handles[forloop.index0]]
+      %}
+    {% if moment_collection != blank %}
+      {% liquid
+        assign picks_id = 'picks_' | append: key
+        assign source = section.settings[picks_id]
+        if source == blank
+          assign source = moment_collection.products
+        endif
+        assign available = source | where: 'available', true
+        if section.settings.show_sold_out
+          assign sold_out = source | where: 'available', false
+          assign available = available | concat: sold_out
+        endif
+      %}
+      {% capture panel %}
+        {% if available.size > 0 %}
+          <ul class="m-moment-picks__grid" role="list">
+            {% for product in available limit: section.settings.limit %}
+              <li class="resource-list__item">
+                {% # theme-check-disable UniqueStaticBlockId %}
+                {% content_for 'block', type: '_product-card', id: 'static-product-card', closest.product: product, from_collection: moment_collection %}
+                {% # theme-check-enable UniqueStaticBlockId %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="m-moment-picks__empty">{{ empty | escape }}</p>
+        {% endif %}
+        <div class="m-moment-picks__more"><a href="{{ moment_collection.url }}">{{ view_all | escape }} <span aria-hidden="true">↗</span></a></div>
+      {% endcapture %}
+      {% if key == first_key %}<div class="m-moment-picks__panel" data-pick-panel>{{ panel }}</div>{% endif %}
+      <template data-pick-template="{{ key }}">{{ panel }}</template>
+    {% endif %}
+  {% endfor %}
+  <span class="visually-hidden" aria-live="polite" aria-atomic="true" data-pick-status></span>
+{% if first_key == blank %}<p class="m-moment-picks__empty">{{ empty | escape }}</p>{% endif %}
+</moment-picks>
+{% stylesheet %}
+.m-moment-picks.m-wrap{display:block;max-inline-size:calc(var(--pick-width) + 2 * var(--pick-gutter-d));padding-inline:var(--pick-gutter-d);padding-block:var(--pick-pad-d);color:var(--pick-ink)}
+.m-moment-picks__head{display:grid;gap:6px;margin-block-end:16px}
+.m-moment-picks__head h2{font-size:var(--pick-title-d);line-height:1.25;font-weight:650;color:inherit;margin:0;text-wrap:balance}
+.m-moment-picks__head p{margin:0;line-height:1.5;color:var(--m-text-muted);font-size:14px}
+.m-moment-picks__tabs{display:flex;gap:8px;flex-wrap:wrap;margin-block-end:18px}
+.m-moment-picks__tabs a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:1px solid var(--pick-border);border-radius:999px;white-space:nowrap;text-decoration:none;color:var(--pick-ink);font-size:14px;font-weight:500}
+.m-moment-picks__tabs a[aria-current="true"]{background:var(--pick-ink);border-color:var(--pick-ink);color:var(--pick-active)}
+.m-moment-picks__tabs a:focus-visible,.m-moment-picks__more a:focus-visible{outline:2px solid var(--pick-ink);outline-offset:3px}
+.m-moment-picks__grid{display:grid;grid-template-columns:repeat(var(--pick-cols-d),minmax(0,1fr));gap:var(--pick-gap-d);list-style:none;margin:0;padding:0}
+.m-moment-picks__grid>li{min-width:0;display:flex;flex-direction:column}
+.m-moment-picks__grid product-card{height:100%}
+.m-moment-picks__more{display:flex;justify-content:center;margin-block-start:20px}
+.m-moment-picks__more a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 24px;border:1px solid var(--pick-ink);border-radius:6px;color:var(--pick-ink);font-size:14px;font-weight:600;text-decoration:none}
+.m-moment-picks__empty{padding:20px 0;text-align:center}
+@media(max-width:749px){.m-moment-picks.m-wrap{padding-inline:var(--pick-gutter-m);padding-block:var(--pick-pad-m)}.m-moment-picks__head h2{font-size:var(--pick-title-m)}.m-moment-picks__tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:4px 3px 7px;margin-inline:-3px;margin-block-end:12px}.m-moment-picks__tabs a{flex:0 0 auto;padding-inline:14px;font-size:13px}.m-moment-picks__grid{grid-template-columns:repeat(var(--pick-cols-m),minmax(0,1fr));gap:var(--pick-gap-m)}.m-moment-picks__more{margin-block-start:14px}}
+{% endstylesheet %}
+{% javascript %}
+if (!customElements.get('moment-picks')) {
+  customElements.define('moment-picks', class extends HTMLElement {
+    connectedCallback() {
+      this.addEventListener('click', this.onClick);
+    }
+    disconnectedCallback() {
+      this.removeEventListener('click', this.onClick);
+    }
+    onClick = (event) => {
+      const link = event.target.closest('[data-pick-key]');
+      if (!link || !this.contains(link) || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const panel = this.querySelector('[data-pick-panel]');
+      const source = Array.from(this.querySelectorAll('template[data-pick-template]')).find(t => t.dataset.pickTemplate === link.dataset.pickKey);
+      if (!panel || !source) return;
+      event.preventDefault();
+      if (link.getAttribute('aria-current') === 'true') return;
+      this.querySelectorAll('[data-pick-key]').forEach(a => a.removeAttribute('aria-current'));
+      link.setAttribute('aria-current', 'true');
+      panel.replaceChildren(source.content.cloneNode(true));
+      const status = this.querySelector('[data-pick-status]');
+      if (status) status.textContent = link.textContent.trim();
+      document.dispatchEvent(new CustomEvent('moments:carousels'));
+    }
+  });
+}
+{% endjavascript %}
+{% schema %}
+{"name":"Loved in every moment","settings":[{"type":"checkbox","id":"show_sold_out","label":"Show sold-out products","default":false,"info":"Show unavailable products after available products. Purchasing remains disabled for sold-out items."},{"type":"text","id":"heading","label":"English heading","default":"Loved in Every Moment."},{"type":"text","id":"heading_ar","label":"Arabic heading","default":"اختيارات لكل لحظة."},{"type":"text","id":"copy","label":"English description","default":"Discover our picks for your moment."},{"type":"text","id":"copy_ar","label":"Arabic description","default":"اكتشف ترشيحاتنا للحظتك."},{"type":"text","id":"view_all","label":"English collection link","default":"Explore this moment"},{"type":"text","id":"view_all_ar","label":"Arabic collection link","default":"اكتشف اللحظة"},{"type":"text","id":"empty","label":"English empty message","default":"Explore the collection for more choices."},{"type":"text","id":"empty_ar","label":"Arabic empty message","default":"اكتشف المزيد من الاختيارات في المجموعة."},{"type":"range","id":"limit","label":"Products per moment","min":2,"max":8,"step":2,"default":4},{"type":"select","id":"columns_d","label":"Desktop columns","options":[{"value":"3","label":"3"},{"value":"4","label":"4"},{"value":"5","label":"5"},{"value":"6","label":"6"}],"default":"4"},{"type":"select","id":"columns_m","label":"Mobile columns","options":[{"value":"2","label":"2"},{"value":"3","label":"3"}],"default":"2"},{"type":"range","id":"gutter_d","label":"Desktop side margin","min":16,"max":100,"step":4,"default":40,"unit":"px"},{"type":"range","id":"gutter_m","label":"Mobile side margin","min":8,"max":32,"step":2,"default":16,"unit":"px"},{"type":"range","id":"max_width","label":"Maximum content width","min":800,"max":1800,"step":40,"default":1440,"unit":"px"},{"type":"range","id":"gap_d","label":"Desktop card gap","min":8,"max":32,"step":2,"default":16,"unit":"px"},{"type":"range","id":"gap_m","label":"Mobile card gap","min":6,"max":24,"step":2,"default":12,"unit":"px"},{"type":"range","id":"pad_d","label":"Desktop vertical spacing","min":8,"max":80,"step":4,"default":24,"unit":"px"},{"type":"range","id":"pad_m","label":"Mobile vertical spacing","min":8,"max":48,"step":2,"default":18,"unit":"px"},{"type":"range","id":"title_d","label":"Desktop heading size","min":24,"max":48,"step":2,"default":32,"unit":"px"},{"type":"range","id":"title_m","label":"Mobile heading size","min":20,"max":36,"step":2,"default":26,"unit":"px"},{"type":"color","id":"ink","label":"Heading and active tab","default":"#3B1E3A"},{"type":"color","id":"active_text","label":"Active tab text","default":"#FCFCFA"},{"type":"color","id":"border","label":"Tab border","default":"#C9B9C5"},{"type":"header","content":"Night Out"},{"type":"product_list","id":"picks_night","label":"Night Out — manual product picks (optional)","limit":8},{"type":"header","content":"Skin Care"},{"type":"product_list","id":"picks_skin","label":"Skin Care — manual product picks (optional)","limit":8},{"type":"header","content":"Love"},{"type":"product_list","id":"picks_love","label":"Love — manual product picks (optional)","limit":8},{"type":"header","content":"Gifting"},{"type":"product_list","id":"picks_gift","label":"Gifting — manual product picks (optional)","limit":8},{"type":"header","content":"Home"},{"type":"product_list","id":"picks_home","label":"Home — manual product picks (optional)","limit":8},{"type":"header","content":"Luxury"},{"type":"product_list","id":"picks_luxury","label":"Luxury — manual product picks (optional)","limit":8},{"type":"header","content":"Fresh"},{"type":"product_list","id":"picks_fresh","label":"Fresh — manual product picks (optional)","limit":8},{"type":"header","content":"Winter"},{"type":"product_list","id":"picks_winter","label":"Winter — manual product picks (optional)","limit":8}],"blocks":[{"type":"@theme"},{"type":"@app"}],"presets":[{"name":"Loved in every moment"}]}
+{% endschema %}
+

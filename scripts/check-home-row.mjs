@@ -4,7 +4,7 @@ const b = await chromium.launch({ channel: 'chrome', headless: true });
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
 await ctx.route(/kaspersky-labs|shopifysvc|monorail/, (r) => r.abort());
 const p = await ctx.newPage();
-for (const [name, query] of [['staging', '?pb=0&preview_theme_id=162401091775'], ['live', '?pb=0&preview_theme_id=162553200831']]) {
+for (const [name, query] of [['staging', '?pb=0&preview_theme_id=162986098879'], ['live', '?pb=0&preview_theme_id=162553200831']]) {
   await p.waitForTimeout(10000);
   const r = await p.goto(`https://momentseg.com/${query}`, { waitUntil: 'load', timeout: 60000 });
   if (r.status() !== 200) { console.log(name, 'STOP', r.status()); break; }

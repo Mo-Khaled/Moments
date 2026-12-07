@@ -1,0 +1,305 @@
+{%- doc -%}
+  Renders a sticky "Add to cart" bar that appears once the main buy
+  button scrolls out of view, so the customer can always add to cart
+  without scrolling back up.
+
+  @param {object} product - The current product.
+{%- enddoc -%}
+
+{%- liquid
+  assign product = product | default: closest.product
+  assign current_variant = product.selected_or_first_available_variant
+
+-%}
+
+{%- if product != blank -%}
+  <div class="sticky-atc" data-sticky-atc data-product-url="{{ product.url | append: '.js' }}" data-money-format="{{ shop.money_format | escape }}" data-add-text="{{ 'products.product.add_to_cart' | t | escape }}" data-sold-out="{{ 'content.product_badge_sold_out' | t | escape }}" hidden>
+    <p class="sticky-atc__notice" data-sticky-notice role="alert" hidden></p>
+    <a href="{{ product.url }}" class="sticky-atc__product">
+      {%- if product.featured_media -%}
+        <img
+          src="{{ product.featured_media | image_url: width: 120 }}"
+          alt="{{ product.featured_media.alt | escape }}"
+          width="44"
+          height="44"
+          loading="lazy"
+          class="sticky-atc__image"
+        >
+      {%- endif -%}
+      <span class="sticky-atc__info">
+        <span class="sticky-atc__title">{%- render 'product-name', product: product, plain: true -%}</span>
+        <span class="sticky-atc__price" data-sticky-atc-price>{{ current_variant.price | money }}</span>
+        {%- liquid
+          assign show_stock = false
+          if current_variant.inventory_management == 'shopify' and current_variant.inventory_quantity <= 5 and current_variant.inventory_quantity > 0
+            assign show_stock = true
+          endif
+        -%}
+        {%- capture count_html -%}<span data-sticky-atc-stock-count>{{ current_variant.inventory_quantity }}</span>{%- endcapture -%}
+        <span
+          class="sticky-atc__stock"
+          data-sticky-atc-stock
+          {%- unless show_stock %} hidden{% endunless %}
+        >
+          {{- 'moments_pdp.only_left' | t: count: '__N__' | replace: '__N__', count_html -}}
+        </span>
+      </span>
+    </a>
+    <button
+      type="button"
+      class="button sticky-atc__button"
+      data-sticky-atc-add
+      data-product-url="{{ product.url | append: '.js' }}"
+      {%- unless current_variant.available %} disabled{% endunless %}
+    >
+      {%- unless current_variant.available -%}
+        {{ 'content.product_badge_sold_out' | t }}
+      {%- else -%}
+        {{ 'products.product.add_to_cart' | t }}
+      {%- endunless -%}
+    </button>
+  </div>
+
+  <script>
+    (() => {
+      // One cart action for both buttons: the main Shopify product form owns
+      // variant, quantity, line properties, gift add-ons and validation.
+      if (window.__momentsStickySync) return;
+      window.__momentsStickySync = true;
+      const bar = document.querySelector('[data-sticky-atc]');
+      const sticky = bar?.querySelector('[data-sticky-atc-add]');
+      const price = bar?.querySelector('[data-sticky-atc-price]');
+      const stock = bar?.querySelector('[data-sticky-atc-stock]');
+      const count = bar?.querySelector('[data-sticky-atc-stock-count]');
+      const notice = bar?.querySelector('[data-sticky-notice]');
+      const form = () => document.querySelector('product-form-component[data-product-id]');
+      if (!bar || !sticky || !form()) return;
+      const variantField = () => form()?.querySelector('input[name="id"]');
+      const mainButton = () => form()?.querySelector('.add-to-cart-button');
+      if (!variantField()) return;
+      const defaultLabel = bar.dataset.addText || sticky.textContent.trim();
+      const soldOutLabel = bar.dataset.soldOut || defaultLabel;
+      const moneyFormat = bar.dataset.moneyFormat || 'EGP';
+      const formatMoney = cents => {
+        const n = Number(cents) / 100;
+        const decimal = moneyFormat.includes('no_decimals') ? 0 : 2;
+        const number = n.toLocaleString('en-US', { minimumFractionDigits: decimal, maximumFractionDigits: decimal });
+        return moneyFormat.indexOf(String.fromCharCode(123,123)) !== -1 ? moneyFormat.replace(/\{\{\s*(\w+)\s*\}\}/, number) : number + ' EGP';
+      };
+      let variants = null;
+      let lastPrice = null;
+      let shown = false;
+      let noticeTimer;
+      const showError = text => { if (!notice || !text) return; clearTimeout(noticeTimer); notice.textContent = String(text); notice.hidden = false; noticeTimer = setTimeout(() => { notice.hidden = true; }, 6500); };
+      const getQuantity = () => Math.max(1, Number(form()?.querySelector('input[name="quantity"]')?.value) || 1);
+      const getVariant = () => variants?.find(v => String(v.id) === String(variantField()?.value));
+      const update = () => {
+        const v = getVariant();
+        const current = mainButton() || form();
+        if (typeof observed !== 'undefined' && current && current !== observed) { if (observed) io.unobserve(observed); io.observe(current); observed = current; }
+        const main = mainButton();
+        const isBundle = !!document.querySelector('[data-m-choice] input[value="bundle"]:checked');
+        const available = v ? v.available : !main?.disabled;
+        const disabled = !available || !!main?.disabled && !isBundle;
+        if (sticky.disabled !== disabled) sticky.disabled = disabled;
+        const label = !available ? soldOutLabel : isBundle ? (document.querySelector('[data-m-choice]')?.dataset.build || defaultLabel) : defaultLabel;
+        if (sticky.textContent !== label) sticky.textContent = label;
+        if (v && price) {
+          const quantity = getQuantity();
+          const choice = document.querySelector('[data-m-choice]');
+          const each = quantity >= 3 && choice?.dataset.discounted ? Number(choice.dataset.discounted) : v.price;
+          const addon = Number(document.querySelector('[data-m-addon]:checked')?.dataset.price) || 0;
+          const basePrice = each * quantity + addon;
+          if (isBundle && price) {
+            const bundleEach = Number(choice?.dataset.discounted) || v.price;
+            const bundleLabel = formatMoney(bundleEach) + (document.documentElement.lang.startsWith('ar') ? ' / زجاجة ضمن الباقة' : ' / bottle in bundle');
+            if (price.textContent !== bundleLabel) price.textContent = bundleLabel;
+            lastPrice = null;
+          }
+          if (!isBundle && lastPrice !== basePrice) {
+            price.textContent = formatMoney(basePrice);
+            lastPrice = basePrice;
+          }
+          if (stock && count) {
+            const low = v.inventory_management === 'shopify' && v.inventory_quantity > 0 && v.inventory_quantity <= 5;
+            if (stock.hidden !== !low) stock.hidden = !low;
+            if (low && count.textContent !== String(v.inventory_quantity)) count.textContent = v.inventory_quantity;
+          }
+        }
+      };
+      sticky.addEventListener('click', event => {
+        const main = mainButton();
+        if (!main || sticky.disabled || main.disabled) {
+          event.preventDefault();
+          return;
+        }
+        // Reuse the existing form instead of issuing a separate, quantity=1
+        // /cart/add.js request. Product form communicates successes and errors.
+        main.click();
+        setTimeout(() => { const error = form()?.querySelector('.product-form-text__error:not(.hidden)'); if (error) showError(error.textContent.trim()); }, 100);
+        update();
+      });
+      const io = new IntersectionObserver(entries => {
+        bar.classList.toggle('is-away', entries[0]?.isIntersecting || false);
+        if (!shown) {
+          shown = true;
+          bar.hidden = false;
+          document.dispatchEvent(new CustomEvent('moments:bar'));
+        }
+      });
+      let observed = mainButton() || form();
+      if (observed) io.observe(observed);
+      fetch(bar.dataset.productUrl, { credentials: 'same-origin' })
+        .then(r => { if (!r.ok) throw new Error('variant data unavailable'); return r.json(); })
+        .then(data => { variants = data.variants || []; update(); })
+        .catch(() => { update(); });
+      document.addEventListener('input', event => { if (form()?.contains(event.target)) update(); });
+      document.addEventListener('change', event => { if (form()?.contains(event.target) || event.target.closest?.('[data-m-choice], [data-m-addon]')) setTimeout(update, 0); });
+      document.addEventListener('variant:update', () => setTimeout(update, 100));
+      document.addEventListener('quantity-selector:update', update);
+      document.addEventListener('cart:update', update);
+      document.addEventListener('cart:error', event => { if (form()?.contains(event.target)) showError(event.detail?.data?.message || event.detail?.data?.description); });
+      document.addEventListener('cart:update', event => { if (form()?.contains(event.target) && event.detail?.data?.source === 'product-form-component' && !event.detail?.data?.didError && notice) { notice.hidden = true; clearTimeout(noticeTimer); } });
+      window.addEventListener('pageshow', update);
+      let updateQueued = false;
+      const scheduleUpdate = () => {
+        if (updateQueued) return;
+        updateQueued = true;
+        requestAnimationFrame(() => { updateQueued = false; update(); });
+      };
+      const details = form()?.closest('.product-details') || form()?.parentElement;
+      if (details) new MutationObserver(scheduleUpdate).observe(details, { childList:true, subtree:true, attributes:true, attributeFilter:['disabled','value'] });
+      update();
+    })();
+  </script>
+{%- endif -%}
+
+  {% stylesheet %}
+    .sticky-atc__notice {position:absolute;inset-inline:12px;bottom:calc(100% + 8px);margin:0;padding:12px 16px;border:1px solid var(--m-plum);border-radius:10px;background:var(--m-pearl);color:var(--m-plum);font-size:0.875rem;line-height:1.4;box-shadow:0 6px 20px #0002;}
+    .sticky-atc__notice[hidden]{display:none;}
+    .sticky-atc {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: var(--layer-raised, 200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      background: var(--m-pearl);
+      border-top: 1px solid rgb(59 30 58 / 0.08);
+      box-shadow: 0 -6px 16px -12px rgb(59 30 58 / 0.18);
+      transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s;
+    }
+
+    .sticky-atc.is-away {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(100%);
+      transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s 0.2s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sticky-atc,
+      .sticky-atc.is-away {
+        transition: none;
+      }
+    }
+
+    .sticky-atc[hidden] {
+      display: none;
+    }
+
+    .sticky-atc__product {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .sticky-atc__image {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      max-width: 44px;
+      max-height: 44px;
+      object-fit: cover;
+      border-radius: var(--m-radius-box, 12px);
+      flex-shrink: 0;
+    }
+
+    .sticky-atc__info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .sticky-atc__title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--m-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sticky-atc__price {
+      font-size: 0.8rem;
+      color: var(--m-text);
+      opacity: 0.75;
+    }
+
+    .sticky-atc__stock {
+      display: inline-block;
+      margin-inline-start: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--m-error, #B3261E);
+    }
+
+    .sticky-atc__stock[hidden] {
+      display: none;
+    }
+
+    .sticky-atc__button {
+      flex: 0 0 auto;
+      padding: 10px 20px;
+      border-radius: 999px;
+      min-block-size: 44px;
+      background: var(--m-action);
+      color: var(--m-action-text);
+      border: none;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .sticky-atc__button:hover {
+      background: var(--m-berry-600);
+    }
+
+    .sticky-atc__button:disabled {
+      opacity: 0.6;
+    }
+
+    @media screen and (min-width: 750px) {
+      .sticky-atc {
+        padding: 14px 32px;
+      }
+
+      .sticky-atc__title {
+        font-size: 0.95rem;
+      }
+
+      .sticky-atc__price {
+        font-size: 0.85rem;
+      }
+    }
+  {% endstylesheet %}

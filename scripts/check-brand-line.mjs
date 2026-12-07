@@ -1,7 +1,7 @@
 // What a product page shows as the brand, in Arabic, on staging and on live (two loads).
 import { chromium, devices } from 'playwright-core';
 const b = await chromium.launch({ channel: 'chrome', headless: true });
-for (const [name, theme] of [['staging', '162401091775'], ['live', '162553200831']]) {
+for (const [name, theme] of [['staging', '162986098879'], ['live', '162553200831']]) {
   const ctx = await b.newContext(devices['iPhone 13']);
   const p = await ctx.newPage();
   await p.waitForTimeout(10000);

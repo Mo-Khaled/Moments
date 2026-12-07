@@ -1,0 +1,90 @@
+[
+ {
+  "handle": "nuha-vanilla-pearl-85ml",
+  "status": "ACTIVE",
+  "owner": "gid://shopify/Product/15386465632447",
+  "key": "base_notes_1",
+  "metafield": "gid://shopify/Metafield/191247540486335",
+  "en": "Vanilla",
+  "en_new": "Vanilla",
+  "ar": "🍦 فانيليا",
+  "ar_new": "فانيليا"
+ },
+ {
+  "handle": "nuha-vanilla-pearl-85ml",
+  "status": "ACTIVE",
+  "owner": "gid://shopify/Product/15386465632447",
+  "key": "base_notes_2",
+  "metafield": "gid://shopify/Metafield/191247540519103",
+  "en": "Caramel",
+  "en_new": "Caramel",
+  "ar": "🍮 كراميل",
+  "ar_new": "كراميل"
+ },
+ {
+  "handle": "nuha-vanilla-pearl-85ml",
+  "status": "ACTIVE",
+  "owner": "gid://shopify/Product/15386465632447",
+  "key": "base_notes_3",
+  "metafield": "gid://shopify/Metafield/191247540551871",
+  "en": "Moss",
+  "en_new": "Moss",
+  "ar": "🌿 الطحلب",
+  "ar_new": "الطحلب"
+ },
+ {
+  "handle": "nuha-vanilla-pearl-85ml",
+  "status": "ACTIVE",
+  "owner": "gid://shopify/Product/15386465632447",
+  "key": "heart_notes_1",
+  "metafield": "gid://shopify/Metafield/191247540388031",
+  "en": "Cashmere",
+  "en_new": "Cashmere",
+  "ar": "🧶 كشمير",
+  "ar_new": "كشمير"
+ },
+ {
+  "handle": "nuha-vanilla-pearl-85ml",
+  "status": "ACTIVE",
+  "owner": "gid://shopify/Product/15386465632447",
+  "key": "heart_notes_2",
+  "metafield": "gid://shopify/Metafield/191247540420799",
+  "en": "Raspberry",
+  "en_new": "Raspberry",
+  "ar": "🍇 توت العليق",
+  "ar_new": "توت العليق"
+ },
+ {
+  "handle": "nuha-vanilla-pearl-85ml",
+  "status": "ACTIVE",
+  "owner": "gid://shopify/Product/15386465632447",
+  "key": "heart_notes_3",
+  "metafield": "gid://shopify/Metafield/191247540453567",
+  "en": "Magnolia",
+  "en_new": "Magnolia",
+  "ar": "🌺 ماغنوليا",
+  "ar_new": "ماغنوليا"
+ },
+ {
+  "handle": "nuha-vanilla-pearl-85ml",
+  "status": "ACTIVE",
+  "owner": "gid://shopify/Product/15386465632447",
+  "key": "top_notes_2",
+  "metafield": "gid://shopify/Metafield/191247540322495",
+  "en": "Blackcurrant",
+  "en_new": "Blackcurrant",
+  "ar": "🫐 الكشمش الأسود",
+  "ar_new": "الكشمش الأسود"
+ },
+ {
+  "handle": "nuha-vanilla-pearl-85ml",
+  "status": "ACTIVE",
+  "owner": "gid://shopify/Product/15386465632447",
+  "key": "top_notes_3",
+  "metafield": "gid://shopify/Metafield/191247540355263",
+  "en": "Freesia",
+  "en_new": "Freesia",
+  "ar": "🌸 فريزيا",
+  "ar_new": "فريزيا"
+ }
+]

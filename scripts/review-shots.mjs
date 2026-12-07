@@ -4,7 +4,7 @@
 // usage: node scripts/review-shots.mjs [theme id]
 import { chromium, devices } from 'playwright-core';
 import fs from 'node:fs';
-const THEME = process.argv[2] || '162401091775';
+const THEME = process.argv[2] || '162986098879';
 const OUT = 'docs/review-shots';
 fs.mkdirSync(OUT, { recursive: true });
 const PAGES = [

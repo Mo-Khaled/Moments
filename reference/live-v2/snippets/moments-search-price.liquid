@@ -1,0 +1,26 @@
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign current_price = variant.price
+  assign old_price = variant.compare_at_price
+  assign current_display = current_price | money_without_currency
+  assign old_display = old_price | money_without_currency
+  assign current_remainder = current_price | modulo: 100
+  assign old_remainder = old_price | modulo: 100
+  if current_remainder == 0
+    assign current_display = current_display | remove: '.00'
+  endif
+  if old_remainder == 0
+    assign old_display = old_display | remove: '.00'
+  endif
+  assign currency = cart.currency.iso_code | default: localization.country.currency.iso_code
+-%}
+<div class="m-search-price">
+  <span class="price">
+    {% if currency == 'EGP' %}
+      {% if request.locale.iso_code == 'ar' %}{{ current_display }} ج.م{% else %}EGP {{ current_display }}{% endif %}
+    {% else %}{{ current_price | money_with_currency }}{% endif %}
+  </span>
+  {% if old_price > current_price %}
+    <s class="compare-at-price"><span class="visually-hidden">{{ 'content.price_regular' | t }}</span>{{ old_display }}</s>
+  {% endif %}
+</div>

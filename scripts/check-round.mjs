@@ -3,7 +3,7 @@
 // at a 429. usage: node scripts/check-round.mjs [theme id]
 import { chromium, devices } from 'playwright-core';
 import fs from 'node:fs';
-const THEME = process.argv[2] || '162401091775';
+const THEME = process.argv[2] || '162986098879';
 const OUT = 'docs/review-shots/round2';
 fs.mkdirSync(OUT, { recursive: true });
 const PHONE = { ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 };
