@@ -260,32 +260,11 @@
                     </ul>
                   {% endif %}
 
+                  {%- comment -%} owner 2026-12-07: two prices with two strikes read as confusing; the unit price is a plain
+                  "EGP 2,250 each" under the name, the line total with its old price stays on the side {%- endcomment -%}
                   <div class="m-unitprice"{% if item.quantity < 2 %} hidden{% endif %}>
-                    {% if item.original_price != item.final_price %}
-                      <span class="visually-hidden">{{ 'content.price_sale' | t }}</span>
-                      <span>{% render "moments-cart-money", cents: item.final_price %}</span>
-                      <span class="visually-hidden">{{ 'content.price_regular' | t }}</span>
-                      <s class="compare-at-price">
-                        {% if item.variant.compare_at_price > item.original_price %}
-                          {% render "moments-cart-money", cents: item.variant.compare_at_price %}
-                        {% else %}
-                          {% render "moments-cart-money", cents: item.original_price %}
-                        {% endif %}
-                      </s>
-                    {% else %}
-                      {% if item.variant.compare_at_price > item.original_price %}
-                        <span class="visually-hidden">{{ 'content.price_sale' | t }}</span>
-                      {% else %}
-                        <span class="visually-hidden">{{ 'content.price' | t }}</span>
-                      {% endif %}
-
-                      <span>{% render "moments-cart-money", cents: item.original_price %}</span>
-
-                      {% if item.variant.compare_at_price > item.original_price %}
-                        <span class="visually-hidden">{{ 'content.price_regular' | t }}</span>
-                        <s class="compare-at-price">{% render "moments-cart-money", cents: item.variant.compare_at_price %}</s>
-                      {% endif %}
-                    {% endif %}
+                    <bdi>{% render "moments-cart-money", cents: item.final_price %}</bdi>
+                    {% if request.locale.iso_code == 'ar' %}للقطعة{% else %}each{% endif %}
                   </div>
                 </td>
                 <td
