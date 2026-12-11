@@ -554,6 +554,23 @@
     @container (min-width:{{ m_fit }}px) {#shopify-section-{{ section.id }} [data-desktop-layout="carousel"] [data-moments-rail] {--moment-layout-count:{{ n }};}}
     {%- endfor %}
   }
+  {%- comment -%} Phones and tablets the same way (owner 2026-12-12), cards at least 140px (2 on phones, 3 on tablets), with the arrows on {%- endcomment -%}
+  {%- liquid
+    assign p_min = 140
+    assign p_gap = section.settings.mobile_card_gap | default: 9
+    assign p_max = section.settings.mobile_carousel_count | default: 2.5 | ceil
+    if tile_count > 1 and tile_count < p_max
+      assign p_max = tile_count
+    endif
+  -%}
+  @media(max-width:989px){
+    #shopify-section-{{ section.id }} [data-mobile-layout="carousel"] > .m-wrap {container-type:inline-size;}
+    #shopify-section-{{ section.id }} [data-mobile-layout="carousel"] [data-moments-rail] {--moment-layout-count:1;}
+    {%- for n in (2..p_max) -%}
+      {%- assign p_fit = p_min | plus: p_gap | times: n | minus: p_gap %}
+    @container (min-width:{{ p_fit }}px) {#shopify-section-{{ section.id }} [data-mobile-layout="carousel"] [data-moments-rail] {--moment-layout-count:{{ n }};}}
+    {%- endfor %}
+  }
 {% endstyle %}
 {% javascript %}
   (() => {
