@@ -10,360 +10,434 @@
 {
   "sections": {
     "moments_hero": {
+      "name": "Hero — Campaign Slides",
       "type": "moments-hero",
       "blocks": {
         "slide_allday": {
           "type": "slide",
+          "name": "WINTER",
+          "disabled": true,
           "settings": {
+            "mobile_focal_x": 50,
+            "mobile_focal_y": 50,
             "moment": "winter",
             "from_hour": 5,
             "to_hour": 18,
-            "poster": "shopify://shop_images/hero-winter-desktop-3840.jpg",
             "text_scrim": true,
-            "poster_mobile": "shopify://shop_images/Snake-wrapped_perfume_bottle.png",
             "subject_side": "center",
+            "desktop_focal_y": 50,
             "poster_fit": "fill",
             "packshot_alt": "",
             "tint": "moment",
             "headline": "",
             "subline": "",
+            "primary_label_ar": "",
             "primary_label": "",
             "primary_url": "/collections/winter-moment",
             "secondary_label": "",
-            "secondary_url": "/pages/moments"
-          },
-          "name": "WINTER"
-        },
-        "slide_gift": {
-          "type": "slide",
-          "settings": {
-            "moment": "gift",
-            "from_hour": 0,
-            "to_hour": 0,
-            "poster": "shopify://shop_images/moments-art-of-gifting.png",
-            "text_scrim": false,
-            "poster_mobile": "shopify://shop_images/A_Tender_Gift_on_the_Couch.png",
-            "subject_side": "right",
-            "poster_fit": "fill",
-            "packshot_alt": "",
-            "tint": "moment",
-            "headline": "",
-            "subline": "",
-            "primary_label": "",
-            "primary_url": "/collections/gift-moment",
-            "secondary_label": "",
-            "secondary_url": "/pages/moments"
-          },
-          "name": "GIFT"
+            "secondary_url": "/pages/moments",
+            "card_bg": "",
+            "card_ink": ""
+          }
         },
         "slide_love": {
           "type": "slide",
+          "name": "LOVE",
+          "disabled": true,
           "settings": {
+            "mobile_focal_x": 50,
+            "mobile_focal_y": 50,
             "moment": "love",
             "from_hour": 0,
             "to_hour": 0,
-            "poster": "shopify://shop_images/Gemini_Generated_Image_zfrgzbzfrgzbzfrg_3.jpg",
             "text_scrim": true,
-            "poster_mobile": "shopify://shop_images/Gemini_Generated_Image_zfrgzbzfrgzbzfrg_3.jpg",
+            "poster_mobile": "shopify://shop_images/MOMENTS_Mobile_Guide_6513e6ba-3118-4afc-b4d1-8de34ffe74f8.png",
             "subject_side": "right",
+            "desktop_focal_y": 50,
             "poster_fit": "fill",
             "packshot_alt": "",
             "tint": "moment",
             "headline": "",
             "subline": "",
+            "primary_label_ar": "",
             "primary_label": "",
             "primary_url": "/collections/love-moment",
             "secondary_label": "",
-            "secondary_url": "/pages/moments"
-          },
-          "name": "LOVE"
+            "secondary_url": "/pages/moments",
+            "card_bg": "",
+            "card_ink": ""
+          }
         },
-        "slide_night": {
+        "slide_gift": {
           "type": "slide",
+          "name": "GIFT",
           "settings": {
-            "moment": "night",
-            "from_hour": 18,
-            "to_hour": 5,
-            "poster": "shopify://shop_images/9pm-en.png",
-            "poster_ar": "shopify://shop_images/9pm-ar.png",
+            "mobile_focal_x": 50,
+            "mobile_focal_y": 50,
+            "moment": "gift",
+            "from_hour": 0,
+            "to_hour": 0,
             "text_scrim": false,
-            "poster_mobile": "shopify://shop_images/mob2.png",
+            "poster_mobile": "shopify://shop_images/MOMENTS_Mobile_Guide_c7478d65-7f36-4542-a14c-eed015324120.png",
             "subject_side": "right",
+            "desktop_focal_y": 20,
             "poster_fit": "fill",
             "packshot_alt": "",
             "tint": "moment",
             "headline": "",
             "subline": "",
+            "primary_label_ar": "",
+            "primary_label": "",
+            "primary_url": "/collections/gift-moment",
+            "secondary_label": "",
+            "secondary_url": "/pages/moments",
+            "card_bg": "",
+            "card_ink": ""
+          }
+        },
+        "slide_night": {
+          "type": "slide",
+          "name": "NIGHT",
+          "settings": {
+            "mobile_focal_x": 50,
+            "mobile_focal_y": 50,
+            "moment": "night",
+            "from_hour": 18,
+            "to_hour": 5,
+            "text_scrim": false,
+            "poster_mobile": "shopify://shop_images/MOMENTS_Mobile_Guid2e.png",
+            "subject_side": "right",
+            "desktop_focal_y": 25,
+            "poster_fit": "fill",
+            "packshot_alt": "",
+            "tint": "moment",
+            "headline": "",
+            "subline": "",
+            "primary_label_ar": "",
             "primary_label": "",
             "primary_url": "/collections/night-moment",
             "secondary_label": "",
-            "secondary_url": "/pages/moments"
-          },
-          "name": "NIGHT"
+            "secondary_url": "/pages/moments",
+            "card_bg": "",
+            "card_ink": ""
+          }
         },
         "slide_fresh": {
           "type": "slide",
+          "disabled": true,
           "settings": {
+            "mobile_focal_x": 50,
+            "mobile_focal_y": 50,
             "moment": "fresh",
             "from_hour": 0,
             "to_hour": 0,
             "text_scrim": true,
             "subject_side": "right",
+            "desktop_focal_y": 50,
             "poster_fit": "fit",
             "packshot_alt": "",
             "tint": "moment",
             "headline": "",
             "subline": "",
+            "primary_label_ar": "",
             "primary_label": "",
             "primary_url": "/collections/fresh-moment",
             "secondary_label": "",
-            "secondary_url": "/pages/moments"
+            "secondary_url": "/pages/moments",
+            "card_bg": "",
+            "card_ink": ""
           }
         },
         "slide_daily": {
           "type": "slide",
           "settings": {
+            "mobile_focal_x": 50,
+            "mobile_focal_y": 50,
             "moment": "allday",
             "from_hour": 0,
             "to_hour": 0,
             "text_scrim": true,
+            "poster_mobile": "shopify://shop_images/MOMENTS_Mobile_Guide_2cfd9d92-531b-4a2c-9deb-2a5eab53ad67.png",
             "subject_side": "right",
+            "desktop_focal_y": 50,
             "poster_fit": "fit",
             "packshot_alt": "",
             "tint": "moment",
             "headline": "",
             "subline": "",
+            "primary_label_ar": "",
             "primary_label": "",
             "primary_url": "/collections/self-care-moment",
             "secondary_label": "",
-            "secondary_url": "/pages/moments"
+            "secondary_url": "/pages/moments",
+            "card_bg": "",
+            "card_ink": ""
+          }
+        },
+        "slide_home": {
+          "type": "slide",
+          "name": "HOME",
+          "disabled": true,
+          "settings": {
+            "mobile_focal_x": 50,
+            "mobile_focal_y": 50,
+            "moment": "home",
+            "from_hour": 0,
+            "to_hour": 0,
+            "text_scrim": false,
+            "poster_mobile": "shopify://shop_images/MOMENTS_Mobile_Guide.png",
+            "subject_side": "right",
+            "desktop_focal_y": 50,
+            "poster_fit": "fill",
+            "packshot_alt": "",
+            "tint": "moment",
+            "headline": "",
+            "subline": "",
+            "primary_label_ar": "",
+            "primary_label": "",
+            "primary_url": "/collections/home-and-ambiance",
+            "secondary_label": "",
+            "secondary_url": "",
+            "card_bg": "",
+            "card_ink": ""
           }
         }
       },
       "block_order": [
+        "slide_allday",
         "slide_love",
         "slide_gift",
         "slide_night",
-        "slide_allday",
         "slide_fresh",
-        "slide_daily"
+        "slide_daily",
+        "slide_home"
       ],
       "settings": {
+        "desktop_width_mode": "fluid",
+        "align_desktop_content": true,
+        "desktop_frame": "contained",
+        "desktop_max_width": 1200,
+        "desktop_side_margin": 100,
+        "desktop_ratio": "auto",
+        "mobile_frame": "contained",
+        "mobile_side_margin": 16,
+        "mobile_ratio": "1",
+        "hero_frame_radius": 6,
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 8,
+        "m_padding_mobile_bottom": 16,
+        "m_padding_desktop_top": 16,
+        "m_padding_desktop_bottom": 24,
+        "desktop_height": 480,
+        "mobile_height": 350,
         "override": "auto",
         "scrim_strength": 74,
-        "autoplay_seconds": 6
-      }
-    },
-    "moments_brands": {
-      "type": "moments-brand-marquee",
-      "blocks": {
-        "brand_afnan": {
-          "type": "brand",
-          "settings": {
-            "collection": "afnan"
-          }
-        },
-        "brand_khadlaj": {
-          "type": "brand",
-          "settings": {
-            "collection": "khadlaj"
-          }
-        },
-        "brand_lattafa": {
-          "type": "brand",
-          "settings": {
-            "collection": "lattafa"
-          }
-        },
-        "brand_faan": {
-          "type": "brand",
-          "settings": {
-            "collection": "faan"
-          }
-        },
-        "brand_assaf": {
-          "type": "brand",
-          "settings": {
-            "collection": "assaf"
-          }
-        },
-        "brand_rasasi_perfumes": {
-          "type": "brand",
-          "settings": {
-            "collection": "rasasi-perfumes"
-          }
-        },
-        "brand_laverne": {
-          "type": "brand",
-          "settings": {
-            "collection": "laverne"
-          }
-        },
-        "brand_nabeel_perfumes": {
-          "type": "brand",
-          "settings": {
-            "collection": "nabeel-perfumes"
-          }
-        },
-        "brand_ibraq": {
-          "type": "brand",
-          "settings": {
-            "collection": "ibraq"
-          }
-        },
-        "brand_le_falcone": {
-          "type": "brand",
-          "settings": {
-            "collection": "le-falcone"
-          }
-        },
-        "brand_lattafa_pride": {
-          "type": "brand",
-          "settings": {
-            "collection": "lattafa-pride"
-          }
-        },
-        "brand_armaf": {
-          "type": "brand",
-          "settings": {
-            "collection": "armaf"
-          }
-        },
-        "brand_zimaya": {
-          "type": "brand",
-          "settings": {
-            "collection": "zimaya"
-          }
-        },
-        "brand_dkhoon_emirates": {
-          "type": "brand",
-          "settings": {
-            "collection": "dkhoon-emirates"
-          }
-        }
-      },
-      "block_order": [
-        "brand_afnan",
-        "brand_khadlaj",
-        "brand_lattafa",
-        "brand_faan",
-        "brand_assaf",
-        "brand_rasasi_perfumes",
-        "brand_laverne",
-        "brand_nabeel_perfumes",
-        "brand_ibraq",
-        "brand_le_falcone",
-        "brand_lattafa_pride",
-        "brand_armaf",
-        "brand_zimaya",
-        "brand_dkhoon_emirates"
-      ],
-      "settings": {
-        "speed": 40
+        "autoplay_seconds": 6,
+        "desktop_layout": "original",
+        "mobile_layout": "editorial",
+        "card_radius": 12,
+        "card_gap": 12,
+        "card_image_mobile": 260,
+        "card_image_desktop": 260,
+        "demo_posters": true
       }
     },
     "moments_shop": {
+      "name": "Shop by Moment",
       "type": "moments-shop-by-moment",
       "blocks": {
-        "tile_fresh": {
-          "type": "moment",
-          "settings": {
-            "collection": "fresh-moment",
-            "mark": "fresh",
-            "label": "Fresh Moments",
-            "label_ar": "لحظات فريش"
-          }
-        },
-        "tile_daily": {
-          "type": "moment",
-          "settings": {
-            "collection": "winter-moment",
-            "mark": "winter",
-            "label": "Winter Moments",
-            "label_ar": "لحظات الشتاء"
-          }
-        },
-        "tile_love": {
-          "type": "moment",
-          "settings": {
-            "collection": "love-moment",
-            "mark": "love",
-            "label": "Love Moments",
-            "label_ar": "لحظات حب"
-          }
-        },
         "tile_night": {
           "type": "moment",
           "settings": {
+            "moment_description": "",
+            "moment_description_ar": "",
             "collection": "night-moment",
             "mark": "night",
-            "label": "Night Moments",
-            "label_ar": "لحظات سهر"
-          }
-        },
-        "tile_gift": {
-          "type": "moment",
-          "settings": {
-            "collection": "gift-moment",
-            "mark": "gift",
-            "label": "Gift Moments",
-            "label_ar": "لحظات تهادي"
+            "label": "Night Out",
+            "label_ar": "ليالي السهر",
+            "card_color": "#eae5ec",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "contain",
+            "artwork_en": "shopify://shop_images/moments-night-en-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-night-out-ar-layali.webp"
           }
         },
         "tile_selfcare": {
           "type": "moment",
           "settings": {
+            "moment_description": "",
+            "moment_description_ar": "",
             "collection": "self-care-moment",
             "mark": "allday",
-            "label": "Self-Care Moments",
-            "label_ar": "لحظات لنفسك"
+            "label": "Skin Care",
+            "label_ar": "سكين كير",
+            "card_color": "#f3ede2",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "contain",
+            "artwork_en": "shopify://shop_images/moments-skn-en-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-skin-care-ar-final.webp"
+          }
+        },
+        "tile_love": {
+          "type": "moment",
+          "settings": {
+            "moment_description": "",
+            "moment_description_ar": "",
+            "collection": "love-moment",
+            "mark": "love",
+            "label": "Love Moments",
+            "label_ar": "لحظات الحب",
+            "card_color": "#f4e6e8",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "cover",
+            "artwork_en": "shopify://shop_images/moments-lov-en-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-love-ar-final.webp"
+          }
+        },
+        "tile_gift": {
+          "type": "moment",
+          "settings": {
+            "moment_description": "",
+            "moment_description_ar": "",
+            "collection": "gift-moment",
+            "mark": "gift",
+            "label": "Gifting",
+            "label_ar": "لحظات تهادي",
+            "card_color": "#f4e6e8",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "cover",
+            "artwork_en": "shopify://shop_images/moments-gift-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-gifting-ar-final.webp"
+          }
+        },
+        "tile_home": {
+          "type": "moment",
+          "settings": {
+            "moment_description": "",
+            "moment_description_ar": "",
+            "collection": "home-and-ambiance",
+            "mark": "home",
+            "label": "Home Moments",
+            "label_ar": "لحظات للبيت",
+            "card_color": "#f0e9d8",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "cover",
+            "artwork_en": "shopify://shop_images/moments-home-en-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-home-ar-final.webp"
           }
         },
         "tile_luxury": {
           "type": "moment",
           "settings": {
+            "moment_description": "",
+            "moment_description_ar": "",
             "collection": "luxury-moment",
-            "mark": "luxury"
+            "mark": "luxury",
+            "label": "Luxury Moments",
+            "label_ar": "لحظة فخامة",
+            "card_color": "#eae3ed",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "cover",
+            "artwork_en": "shopify://shop_images/moments-lux-en-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-luxury-ar-final.webp"
           }
         },
-        "tile_daylong": {
+        "tile_fresh": {
           "type": "moment",
           "settings": {
-            "collection": "all-day-moment",
-            "mark": "daylong"
+            "moment_description": "",
+            "moment_description_ar": "",
+            "collection": "fresh-moment",
+            "mark": "fresh",
+            "label": "Fresh Moments",
+            "label_ar": "لحظة انتعاش",
+            "card_color": "#e9eee6",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "contain",
+            "artwork_en": "shopify://shop_images/moments-fresh-en-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-fresh-ar-final.webp"
+          }
+        },
+        "tile_daily": {
+          "type": "moment",
+          "settings": {
+            "moment_description": "",
+            "moment_description_ar": "",
+            "collection": "winter-moment",
+            "mark": "winter",
+            "label": "Winter Moments",
+            "label_ar": "لحظات شتوية",
+            "card_color": "#eee7dd",
+            "editorial_bg_override": "",
+            "editorial_ink_override": "",
+            "image_fit": "cover",
+            "artwork_en": "shopify://shop_images/moments-w-en-dec02.png",
+            "artwork_ar": "shopify://shop_images/moments-winter-ar-final.webp"
           }
         }
       },
       "block_order": [
+        "tile_night",
+        "tile_selfcare",
         "tile_love",
         "tile_gift",
-        "tile_night",
-        "tile_daily",
-        "tile_fresh",
-        "tile_selfcare",
+        "tile_home",
         "tile_luxury",
-        "tile_daylong"
+        "tile_fresh",
+        "tile_daily"
       ],
       "settings": {
+        "experience_caption_color": "#75665f",
+        "experience_caption_size_m": 12,
+        "experience_caption_size_d": 14,
+        "experience_row_gap_m": 24,
+        "experience_row_gap_d": 28,
+        "experience_mode": false,
+        "experience_gutter_d": 40,
+        "experience_gutter_m": 16,
+        "experience_max_width": 1440,
+        "desktop_arrows_position": "heading",
+        "desktop_min_card_width": 160,
+        "desktop_carousel_arrows": true,
+        "desktop_mouse_drag": true,
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 10,
+        "m_padding_mobile_bottom": 10,
+        "m_padding_desktop_top": 30,
+        "m_padding_desktop_bottom": 30,
+        "audit_space": 30,
+        "audit_header_gap": 8,
+        "audit_heading_gap": 0,
         "heading": "",
         "heading_level": "h2",
         "text": "",
-        "show_count": false
-      }
-    },
-    "gift_strip": {
-      "type": "gift-finder",
-      "disabled": true,
-      "settings": {
-        "layout": "strip",
-        "heading": "",
-        "intro": "",
-        "results_page": "",
-        "collection": "",
-        "max_picks": 3
+        "show_count": false,
+        "card_style": "editorial",
+        "editorial_finish": "tint",
+        "editorial_tint_strength": 15,
+        "mobile_layout": "carousel",
+        "desktop_layout": "carousel",
+        "mobile_carousel_count": 2.5,
+        "desktop_carousel_count": 7.5,
+        "mobile_card_gap": 9,
+        "desktop_card_gap": 14,
+        "carousel_arrows": false,
+        "mobile_columns": "3",
+        "desktop_columns": "8",
+        "photo_count": false,
+        "show_home_tile": false,
+        "home_mobile_top_padding": 16
       }
     },
     "product_list_CYd9gQ": {
+      "name": "Our Picks — Best Sellers",
       "type": "product-list",
       "blocks": {
         "static-header": {
@@ -404,7 +478,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h2>Most loved.</h2>",
+                "text": "<h2>Our Picks.</h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -539,18 +613,1277 @@
           ]
         }
       },
-      "name": "t:names.products_grid",
       "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 10,
+        "m_padding_mobile_bottom": 10,
+        "m_padding_desktop_top": 30,
+        "m_padding_desktop_bottom": 30,
         "source": "picked",
         "sort": "default",
         "collection": "best-sellers",
         "layout_type": "carousel",
         "carousel_on_mobile": true,
         "max_products": 10,
-        "columns": 3,
+        "columns": 5,
+        "mobile_columns": "2",
+        "mobile_card_size": "44cqw",
+        "columns_gap": 12,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 16,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 30,
+        "padding-block-end": 30,
+        "home_tablet_columns": 3,
+        "home_mobile_columns": "2",
+        "home_card_radius": 8,
+        "home_card_padding": 10,
+        "home_card_ratio": "1"
+      }
+    },
+    "home_self_care": {
+      "name": "Skin Finder",
+      "type": "moments-skin-finder",
+      "blocks": {
+        "oily": {
+          "type": "skin",
+          "settings": {
+            "value": "oily",
+            "label": "Oily",
+            "label_ar": "بشرة دهنية",
+            "description": "Often feels shiny",
+            "description_ar": "بتلاحظي إن بشرتك بتلمع بسرعة",
+            "image": "shopify://shop_images/moments-skin-oily.jpg",
+            "product": "cosrx-low-ph-good-morning-gel-cleanser"
+          }
+        },
+        "dry": {
+          "type": "skin",
+          "settings": {
+            "value": "dry",
+            "label": "Dry",
+            "label_ar": "بشرة جافة",
+            "description": "Often feels tight or dry",
+            "description_ar": "بشرتك بتتعرض للجفاف وبتحسي بالشد",
+            "image": "shopify://shop_images/moments-skin-dry.jpg",
+            "product": "eva-skin-clinic-hyaluronic-acid-facial-serum-30ml"
+          }
+        },
+        "combination": {
+          "type": "skin",
+          "settings": {
+            "value": "combination",
+            "label": "Combination",
+            "label_ar": "بشرة مختلطة",
+            "description": "Oily in some areas, dry in others",
+            "description_ar": "بتلاحظي دهون في مناطق وجفاف في مناطق تانية",
+            "image": "shopify://shop_images/moments-skin-combination.jpg",
+            "product": "some-by-mi-aha-bha-pha-30-days-miracle-toner"
+          }
+        },
+        "normal": {
+          "type": "skin",
+          "settings": {
+            "value": "normal",
+            "label": "Normal",
+            "label_ar": "بشرة عادية",
+            "description": "Generally balanced",
+            "description_ar": "بتحسي إن بشرتك متوازنة في أغلب الأوقات",
+            "image": "shopify://shop_images/moments-skin-normal.jpg",
+            "product": "beauty-of-joseon-relief-sun-rice-probiotics-spf50"
+          }
+        }
+      },
+      "block_order": [
+        "oily",
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 10,
+        "m_padding_mobile_bottom": 10,
+        "m_padding_desktop_top": 30,
+        "m_padding_desktop_bottom": 30,
+        "audit_space": 30,
+        "audit_title": 46,
+        "audit_panel_mobile": 20,
+        "show_subtitle": false,
+        "eyebrow": "A Moment for Your Skin",
+        "eyebrow_ar": "لحظة لبشرتك",
+        "heading": "What’s your skin type?",
+        "heading_ar": "إيه نوع بشرتك؟",
+        "subtitle": "Find care that fits your skin.",
+        "subtitle_ar": "اكتشفي العناية المناسبة لبشرتك.",
+        "cta": "Explore your skincare",
+        "cta_ar": "اكتشفي روتين بشرتك",
+        "sensitive": "My skin is sensitive",
+        "sensitive_ar": "بشرتي حساسة",
+        "all": "Shop all",
+        "all_ar": "تصفحي الكل",
+        "bg": "#f1e8dd",
+        "ink": "#3b1e3a",
+        "collection": "self-care-moment"
+      }
+    },
+    "moments_gift": {
+      "name": "Gift Moments",
+      "type": "moments-category-banner",
+      "settings": {
+        "banner_max_width": 1200,
+        "banner_desktop_ratio": "2",
+        "banner_mobile_ratio": "1.7777778",
+        "banner_desktop_focus": 35,
+        "banner_mobile_focus": 35,
+        "banner_radius": 6,
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 10,
+        "m_padding_mobile_bottom": 10,
+        "m_padding_desktop_top": 24,
+        "m_padding_desktop_bottom": 24,
+        "audit_space": 28,
+        "audit_title": 46,
+        "audit_mobile_title": 30,
+        "tone": "gift",
+        "image_mobile": "shopify://shop_images/MOMENTS_Mobile_Guide_c7478d65-7f36-4542-a14c-eed015324120.png",
+        "eyebrow": "Gift Moments",
+        "eyebrow_ar": "لحظات تهادي",
+        "heading": "Someone on your mind?",
+        "heading_ar": "في حد جه في بالك؟",
+        "subheading": "You don’t need an occasion to make them smile.",
+        "subheading_ar": "مش لازم تستنى مناسبة عشان تفرّحه.",
+        "cta": "Explore Gifts",
+        "cta_ar": "اكتشف الهدايا",
+        "link": "/collections/gift-moment",
+        "secondary_label": "",
+        "secondary_label_ar": "",
+        "secondary_link": "",
+        "show_eyebrow": false
+      }
+    },
+    "moments_brands": {
+      "name": "Shop by Brand — Logo Carousel",
+      "type": "moments-brand-marquee",
+      "blocks": {
+        "brand_afnan": {
+          "type": "brand",
+          "settings": {
+            "collection": "afnan"
+          }
+        },
+        "brand_khadlaj": {
+          "type": "brand",
+          "settings": {
+            "collection": "khadlaj"
+          }
+        },
+        "brand_lattafa": {
+          "type": "brand",
+          "settings": {
+            "collection": "lattafa"
+          }
+        },
+        "brand_faan": {
+          "type": "brand",
+          "settings": {
+            "collection": "faan"
+          }
+        },
+        "brand_assaf": {
+          "type": "brand",
+          "settings": {
+            "collection": "assaf"
+          }
+        },
+        "brand_rasasi_perfumes": {
+          "type": "brand",
+          "settings": {
+            "collection": "rasasi-perfumes"
+          }
+        },
+        "brand_laverne": {
+          "type": "brand",
+          "settings": {
+            "collection": "laverne"
+          }
+        },
+        "brand_nabeel_perfumes": {
+          "type": "brand",
+          "settings": {
+            "collection": "nabeel-perfumes"
+          }
+        },
+        "brand_ibraq": {
+          "type": "brand",
+          "settings": {
+            "collection": "ibraq"
+          }
+        },
+        "brand_le_falcone": {
+          "type": "brand",
+          "settings": {
+            "collection": "le-falcone"
+          }
+        },
+        "brand_lattafa_pride": {
+          "type": "brand",
+          "settings": {
+            "collection": "lattafa-pride"
+          }
+        },
+        "brand_armaf": {
+          "type": "brand",
+          "settings": {
+            "collection": "armaf"
+          }
+        },
+        "brand_zimaya": {
+          "type": "brand",
+          "settings": {
+            "collection": "zimaya"
+          }
+        },
+        "brand_dkhoon_emirates": {
+          "type": "brand",
+          "settings": {
+            "collection": "dkhoon-emirates"
+          }
+        }
+      },
+      "block_order": [
+        "brand_afnan",
+        "brand_khadlaj",
+        "brand_lattafa",
+        "brand_faan",
+        "brand_assaf",
+        "brand_rasasi_perfumes",
+        "brand_laverne",
+        "brand_nabeel_perfumes",
+        "brand_ibraq",
+        "brand_le_falcone",
+        "brand_lattafa_pride",
+        "brand_armaf",
+        "brand_zimaya",
+        "brand_dkhoon_emirates"
+      ],
+      "disabled": true,
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 20,
+        "m_padding_mobile_bottom": 20,
+        "m_padding_desktop_top": 28,
+        "m_padding_desktop_bottom": 28,
+        "audit_background": "",
+        "audit_desktop_padding": 0,
+        "audit_mobile_padding": 0,
+        "speed": 40
+      }
+    },
+    "home_new_arrivals": {
+      "name": "New Arrivals",
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_b8Vr6F": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h2>New Arrivals.</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h2",
+                "font": "var(--font-body--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_79zR43": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_b8Vr6F",
+            "product_list_button_79zR43"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_PwfG44": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "square",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_CJDMCG": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "split_name": true,
+                "show_moment": true,
+                "show_brand": true,
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_8AfW8a": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_PwfG44",
+            "product_title_CJDMCG",
+            "price_8AfW8a"
+          ]
+        }
+      },
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 10,
+        "m_padding_mobile_bottom": 10,
+        "m_padding_desktop_top": 30,
+        "m_padding_desktop_bottom": 30,
+        "source": "picked",
+        "sort": "default",
+        "collection": "new-arrivals",
+        "layout_type": "carousel",
+        "carousel_on_mobile": true,
+        "max_products": 8,
+        "columns": 5,
+        "mobile_columns": "2",
+        "mobile_card_size": "44cqw",
+        "columns_gap": 12,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 16,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 30,
+        "padding-block-end": 30,
+        "home_tablet_columns": 3,
+        "home_mobile_columns": "2",
+        "home_card_radius": 8,
+        "home_card_padding": 10,
+        "home_card_ratio": "1"
+      }
+    },
+    "home_moments": {
+      "name": "Home Moments — Home Fragrance",
+      "type": "moments-home",
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 10,
+        "m_padding_mobile_bottom": 10,
+        "m_padding_desktop_top": 30,
+        "m_padding_desktop_bottom": 30,
+        "audit_pad_desktop": 30,
+        "audit_pad_mobile": 30,
+        "audit_title_size": 37,
+        "audit_gap": 18,
+        "heading": "A scent that feels like home.",
+        "heading_ar": "بيتك ريحته حلوة.",
+        "description": "Little details, a warmer feeling in every corner.",
+        "description_ar": "تفاصيل صغيرة، وإحساس أجمل في كل ركن.",
+        "bukhoor": "insence",
+        "bukhoor_image": "shopify://shop_images/Luxurious_Oud_Still_Life_with_Incense.png",
+        "air": "air-fresheners-1",
+        "air_image": "shopify://shop_images/Elegant_Qissa_Air_Freshener_Still_Life.png",
+        "home": "home-and-ambiance",
+        "eyebrow": "Home Moments",
+        "eyebrow_ar": "لحظات للبيت",
+        "bukhoor_label": "Bukhoor",
+        "bukhoor_label_ar": "البخور",
+        "air_label": "Air Fresheners",
+        "air_label_ar": "معطرات الجو",
+        "cta": "Explore Home Moments",
+        "cta_ar": "اكتشف لحظات البيت",
+        "bukhoor_link": "",
+        "air_link": "",
+        "show_cta": false,
+        "desktop_image_height": 330,
+        "label_bg": "#eee7dd",
+        "label_ink": "#3b1e3a",
+        "heading_alignment": "center",
+        "show_intro": false,
+        "show_card_arrows": false,
+        "editorial_cards": true,
+        "wordmark_width": 65,
+        "overlay_padding": 12
+      }
+    },
+    "home_gender": {
+      "name": "Shop by Gender",
+      "type": "moments-discovery",
+      "blocks": {
+        "men": {
+          "type": "tile",
+          "settings": {
+            "title": "For him",
+            "title_ar": "رجالي",
+            "body": "",
+            "body_ar": "",
+            "link": "",
+            "collection": "scent-men",
+            "asset": "",
+            "bg": "#e9eee6",
+            "symbol": "men"
+          }
+        },
+        "women": {
+          "type": "tile",
+          "settings": {
+            "title": "For her",
+            "title_ar": "حريمي",
+            "body": "",
+            "body_ar": "",
+            "link": "",
+            "collection": "scent-women",
+            "asset": "",
+            "bg": "#f4e6e8",
+            "symbol": "women"
+          }
+        },
+        "unisex": {
+          "type": "tile",
+          "settings": {
+            "title": "Unisex",
+            "title_ar": "للجنسين",
+            "body": "",
+            "body_ar": "",
+            "link": "",
+            "collection": "scent-unisex",
+            "asset": "",
+            "bg": "#eee7dd",
+            "symbol": "unisex"
+          }
+        }
+      },
+      "block_order": [
+        "men",
+        "women",
+        "unisex"
+      ],
+      "disabled": true,
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 12,
+        "m_padding_mobile_bottom": 12,
+        "m_padding_desktop_top": 12,
+        "m_padding_desktop_bottom": 12,
+        "heading": "Shop By Gender.",
+        "heading_ar": "تسوّق حسب النوع.",
+        "text": "",
+        "text_ar": "",
+        "link": "",
+        "cta": "",
+        "cta_ar": "",
+        "bg": "#fcfcfa",
+        "spacing": 12,
+        "layout": "tiles",
+        "show_heading": true
+      }
+    },
+    "fragrance_finder": {
+      "name": "Fragrance Finder",
+      "type": "moments-fragrance-finder",
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 8,
+        "m_padding_mobile_bottom": 8,
+        "m_padding_desktop_top": 12,
+        "m_padding_desktop_bottom": 12,
+        "audit_bg": "#f3ece4",
+        "audit_ink": "#3b1e3a",
+        "audit_space": 12,
+        "audit_heading": 32,
+        "eyebrow": "FRAGRANCE FINDER",
+        "eyebrow_ar": "اختيار عطرك",
+        "description": "Find a fragrance for your moment, taste and budget.",
+        "description_ar": "اكتشف العطر المناسب للحظتك وذوقك وميزانيتك.",
+        "cta": "Find your fragrance",
+        "cta_ar": "اكتشف عطرك",
+        "heading": "A fragrance for every moment.",
+        "heading_ar": "كل لحظة ليها عطر.",
+        "expanded": false
+      }
+    },
+    "home_reviews": {
+      "name": "Customer Reviews",
+      "type": "moments-home-reviews",
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 24,
+        "m_padding_mobile_bottom": 24,
+        "m_padding_desktop_top": 24,
+        "m_padding_desktop_bottom": 24,
+        "heading": "From our customers",
+        "heading_ar": "آراء عملائنا",
+        "review_limit": 6,
+        "audit_space": 24,
+        "audit_gap": 12,
+        "audit_card_bg": "#f8f4ed"
+      }
+    },
+    "selected_by_moments": {
+      "name": "Moments Picks — Luxury",
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_b8Vr6F": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h2>Moments Picks</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h2",
+                "font": "var(--font-body--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_79zR43": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_b8Vr6F",
+            "product_list_button_79zR43"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_PwfG44": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "square",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_CJDMCG": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "split_name": true,
+                "show_moment": true,
+                "show_brand": true,
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_8AfW8a": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_PwfG44",
+            "product_title_CJDMCG",
+            "price_8AfW8a"
+          ]
+        }
+      },
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 10,
+        "m_padding_mobile_bottom": 10,
+        "m_padding_desktop_top": 30,
+        "m_padding_desktop_bottom": 30,
+        "source": "picked",
+        "sort": "default",
+        "collection": "luxury-moment",
+        "layout_type": "carousel",
+        "carousel_on_mobile": true,
+        "max_products": 8,
+        "columns": 5,
+        "mobile_columns": "2",
+        "mobile_card_size": "44cqw",
+        "columns_gap": 12,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 16,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 30,
+        "padding-block-end": 30,
+        "home_tablet_columns": 3,
+        "home_mobile_columns": "2",
+        "home_card_radius": 8,
+        "home_card_padding": 10,
+        "home_card_ratio": "1"
+      }
+    },
+    "moments_all_products": {
+      "name": "Explore All Products",
+      "type": "moments-all-products-cta",
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 12,
+        "m_padding_mobile_bottom": 12,
+        "m_padding_desktop_top": 12,
+        "m_padding_desktop_bottom": 12,
+        "heading": "Everything, in one place.",
+        "heading_ar": "كل اللي بتحبه، في مكان واحد.",
+        "text": "Fragrance, skincare, home scents and thoughtful gifts. Explore the full collection.",
+        "text_ar": "عطور، عناية بالبشرة، روائح للبيت وهدايا. اكتشف كل اختيارات لحظات.",
+        "button": "Explore all products",
+        "button_ar": "تسوق كل المنتجات",
+        "link": "",
+        "bg": "#f3ecef",
+        "space": 22
+      }
+    },
+    "home_trust": {
+      "name": "Trust — Shopping Benefits",
+      "type": "moments-discovery",
+      "blocks": {
+        "original": {
+          "type": "tile",
+          "settings": {
+            "title": "100% original",
+            "title_ar": "أصلية 100%",
+            "body": "Original, sealed products",
+            "body_ar": "منتجات أصلية ومغلقة",
+            "link": "",
+            "collection": "",
+            "asset": "",
+            "bg": "#f3ede2",
+            "symbol": "shield"
+          }
+        },
+        "shipping": {
+          "type": "tile",
+          "settings": {
+            "title": "Delivery across Egypt",
+            "title_ar": "توصيل لكل مصر",
+            "body": "Delivered to your door",
+            "body_ar": "لحد باب بيتك",
+            "link": "",
+            "collection": "",
+            "asset": "",
+            "bg": "#f3ede2",
+            "symbol": "truck"
+          }
+        },
+        "cod": {
+          "type": "tile",
+          "settings": {
+            "title": "Cash on delivery",
+            "title_ar": "الدفع عند الاستلام",
+            "body": "Pay when you receive your order",
+            "body_ar": "ادفع عند استلام طلبك",
+            "link": "",
+            "collection": "",
+            "asset": "",
+            "bg": "#f3ede2",
+            "symbol": "card"
+          }
+        }
+      },
+      "block_order": [
+        "original",
+        "shipping",
+        "cod"
+      ],
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 12,
+        "m_padding_mobile_bottom": 12,
+        "m_padding_desktop_top": 12,
+        "m_padding_desktop_bottom": 12,
+        "heading": "Shop with confidence.",
+        "heading_ar": "تسوّق بثقة.",
+        "text": "",
+        "text_ar": "",
+        "link": "",
+        "cta": "",
+        "cta_ar": "",
+        "bg": "#f8f4ed",
+        "spacing": 12,
+        "layout": "trust",
+        "show_heading": false
+      }
+    },
+    "home_bundle": {
+      "name": "Make Your Bundle",
+      "type": "moments-discovery",
+      "disabled": true,
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 12,
+        "m_padding_mobile_bottom": 12,
+        "m_padding_desktop_top": 12,
+        "m_padding_desktop_bottom": 12,
+        "heading": "Make Your Bundle.",
+        "heading_ar": "كوّن باقتك.",
+        "text": "Your favourite fragrances, together.",
+        "text_ar": "عطورك المفضلة في باقة واحدة.",
+        "link": "/pages/make-a-bundle",
+        "cta": "Build your bundle",
+        "cta_ar": "كوّن باقتك",
+        "bg": "#fcfcfa",
+        "spacing": 12,
+        "layout": "banner",
+        "show_heading": true
+      }
+    },
+    "home_notes": {
+      "name": "Shop by Notes",
+      "type": "moments-discovery",
+      "blocks": {
+        "vanilla": {
+          "type": "tile",
+          "settings": {
+            "title": "Vanilla",
+            "title_ar": "فانيليا",
+            "body": "",
+            "body_ar": "",
+            "link": "",
+            "collection": "note-vanilla",
+            "asset": "",
+            "bg": "#f3ede2",
+            "symbol": "none"
+          }
+        },
+        "musk": {
+          "type": "tile",
+          "settings": {
+            "title": "Musk",
+            "title_ar": "مسك",
+            "body": "",
+            "body_ar": "",
+            "link": "",
+            "collection": "note-musk",
+            "asset": "",
+            "bg": "#f3ede2",
+            "symbol": "none"
+          }
+        },
+        "oud": {
+          "type": "tile",
+          "settings": {
+            "title": "Oud",
+            "title_ar": "عود",
+            "body": "",
+            "body_ar": "",
+            "link": "",
+            "collection": "note-oud",
+            "asset": "",
+            "bg": "#eee7dd",
+            "symbol": "none"
+          }
+        },
+        "rose": {
+          "type": "tile",
+          "settings": {
+            "title": "Rose",
+            "title_ar": "ورد",
+            "body": "",
+            "body_ar": "",
+            "link": "",
+            "collection": "note-rose",
+            "asset": "",
+            "bg": "#f4e6e8",
+            "symbol": "none"
+          }
+        },
+        "amber": {
+          "type": "tile",
+          "settings": {
+            "title": "Amber",
+            "title_ar": "عنبر",
+            "body": "",
+            "body_ar": "",
+            "link": "",
+            "collection": "note-amber",
+            "asset": "",
+            "bg": "#eee7dd",
+            "symbol": "none"
+          }
+        },
+        "citrus": {
+          "type": "tile",
+          "settings": {
+            "title": "Citrus",
+            "title_ar": "حمضيات",
+            "body": "",
+            "body_ar": "",
+            "link": "",
+            "collection": "scent-citrus",
+            "asset": "",
+            "bg": "#e9eee6",
+            "symbol": "none"
+          }
+        }
+      },
+      "block_order": [
+        "vanilla",
+        "musk",
+        "oud",
+        "rose",
+        "amber",
+        "citrus"
+      ],
+      "disabled": true,
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 12,
+        "m_padding_mobile_bottom": 12,
+        "m_padding_desktop_top": 12,
+        "m_padding_desktop_bottom": 12,
+        "heading": "Shop By Notes.",
+        "heading_ar": "تسوّق حسب النوتات.",
+        "text": "",
+        "text_ar": "",
+        "link": "/pages/notes",
+        "cta": "All notes",
+        "cta_ar": "كل النوتات",
+        "bg": "#fcfcfa",
+        "spacing": 12,
+        "layout": "notes",
+        "show_heading": true
+      }
+    },
+    "home_luxury": {
+      "name": "Luxury Moments — Extra Product Row",
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_b8Vr6F": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h2>Luxury selection.</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h2",
+                "font": "var(--font-body--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_79zR43": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_b8Vr6F",
+            "product_list_button_79zR43"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_PwfG44": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "square",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_CJDMCG": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "split_name": true,
+                "show_moment": true,
+                "show_brand": true,
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_8AfW8a": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_PwfG44",
+            "product_title_CJDMCG",
+            "price_8AfW8a"
+          ]
+        }
+      },
+      "disabled": true,
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 28,
+        "m_padding_mobile_bottom": 28,
+        "m_padding_desktop_top": 28,
+        "m_padding_desktop_bottom": 28,
+        "source": "picked",
+        "sort": "default",
+        "collection": "luxury-moment",
+        "layout_type": "carousel",
+        "carousel_on_mobile": true,
+        "max_products": 8,
+        "columns": 5,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
-        "columns_gap": 8,
+        "columns_gap": 12,
         "rows_gap": 24,
         "icons_style": "arrow",
         "icons_shape": "none",
@@ -558,44 +1891,107 @@
         "horizontal_alignment": "flex-start",
         "gap": 28,
         "color_scheme": "scheme-1",
-        "padding-block-start": 72,
-        "padding-block-end": 72
+        "padding-block-start": 28,
+        "padding-block-end": 28,
+        "home_tablet_columns": 3,
+        "home_mobile_columns": "2",
+        "home_card_radius": 8,
+        "home_card_padding": 10,
+        "home_card_ratio": "1"
       }
     },
-    "moments_gift": {
-      "type": "moments-gift-block",
+    "home_recent": {
+      "name": "Recently Viewed",
+      "type": "moments-recently-viewed",
+      "disabled": true,
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 24,
+        "m_padding_mobile_bottom": 24,
+        "m_padding_desktop_top": 24,
+        "m_padding_desktop_bottom": 24
+      }
+    },
+    "quick_categories": {
+      "name": "Quick Categories",
+      "type": "moments-quick-categories",
       "blocks": {
-        "set_1": {
-          "type": "gift_set",
+        "perfumes": {
+          "type": "category",
           "settings": {
-            "product": "khamrah-gift-set"
+            "title": "Perfumes",
+            "title_ar": "العطور",
+            "link": "/pages/perfumes",
+            "icon": "perfumes"
           }
         },
-        "set_2": {
-          "type": "gift_set",
+        "gifts": {
+          "type": "category",
           "settings": {
-            "product": "fakhar-man-gift-set"
+            "title": "Gifts",
+            "title_ar": "الهدايا",
+            "link": "/collections/gift-moment",
+            "icon": "gifts"
           }
         },
-        "set_3": {
-          "type": "gift_set",
+        "home": {
+          "type": "category",
           "settings": {
-            "product": "yara-candy-gift-set"
+            "title": "Home",
+            "title_ar": "البيت",
+            "link": "/collections/home-and-ambiance",
+            "icon": "home"
+          }
+        },
+        "skin": {
+          "type": "category",
+          "settings": {
+            "title": "Skincare",
+            "title_ar": "العناية بالبشرة",
+            "link": "/collections/self-care-moment",
+            "icon": "skin"
           }
         }
       },
       "block_order": [
-        "set_1",
-        "set_2",
-        "set_3"
+        "perfumes",
+        "gifts",
+        "home",
+        "skin"
       ],
+      "disabled": true,
       "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 24,
+        "m_padding_mobile_bottom": 24,
+        "m_padding_desktop_top": 24,
+        "m_padding_desktop_bottom": 24,
+        "audit_space": 16,
+        "audit_gap": 8,
+        "audit_icon_bg": "#eee7dd",
+        "audit_icon_ink": "#542747"
+      }
+    },
+    "gift_strip": {
+      "name": "Gift Finder — Strip",
+      "type": "gift-finder",
+      "disabled": true,
+      "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 24,
+        "m_padding_mobile_bottom": 24,
+        "m_padding_desktop_top": 24,
+        "m_padding_desktop_bottom": 24,
+        "layout": "strip",
         "heading": "",
-        "text": "",
-        "collection": "gift-moment"
+        "intro": "",
+        "results_page": "",
+        "collection": "",
+        "max_picks": 3
       }
     },
     "moments_story": {
+      "name": "Moments Story",
       "type": "moments-story",
       "blocks": {
         "row_fresh": {
@@ -651,161 +2047,50 @@
             "label": "Self-Care Moments",
             "label_ar": "لحظات لنفسك"
           }
-        },
-        "row_luxury": {
-          "type": "moment",
-          "settings": {
-            "collection": "luxury-moment",
-            "mark": "luxury"
-          }
-        },
-        "row_daylong": {
-          "type": "moment",
-          "settings": {
-            "collection": "all-day-moment",
-            "mark": "daylong"
-          }
         }
       },
       "block_order": [
-        "row_love",
-        "row_gift",
-        "row_night",
-        "row_daily",
         "row_fresh",
-        "row_selfcare",
-        "row_luxury",
-        "row_daylong"
+        "row_daily",
+        "row_love",
+        "row_night",
+        "row_gift",
+        "row_selfcare"
       ],
+      "disabled": true,
       "settings": {
+        "m_padding_enabled": true,
+        "m_padding_mobile_top": 24,
+        "m_padding_mobile_bottom": 24,
+        "m_padding_desktop_top": 24,
+        "m_padding_desktop_bottom": 24,
         "heading": "",
         "text": "",
         "link_url": "/pages/moments"
-      }
-    },
-    "section_xCc7xR": {
-      "type": "section",
-      "blocks": {
-        "text_yX4M3d": {
-          "type": "text",
-          "name": "t:names.heading",
-          "settings": {
-            "text": "<h2>Skin Moments, coming soon.</h2>",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "center",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "var(--color-foreground)",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "text_nxjANA": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Our skincare collection is on its way. Be the first to know.</p>",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "center",
-            "type_preset": "paragraph",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "var(--color-foreground)",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "email_signup_UarjTK": {
-          "type": "email-signup",
-          "settings": {
-            "width": "custom",
-            "custom_width": 50,
-            "inherit_color_scheme": true,
-            "color_scheme": "",
-            "heading": "",
-            "heading_preset": "h3",
-            "border_style": "all",
-            "border_width": 1,
-            "border_radius": 100,
-            "input_type_preset": "paragraph",
-            "style_class": "button-unstyled",
-            "display_type": "text",
-            "label": "Sign up",
-            "integrated_button": true,
-            "button_type_preset": "paragraph",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "text_yX4M3d",
-        "text_nxjANA",
-        "email_signup_UarjTK"
-      ],
-      "name": "t:names.email_signup",
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 16,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "color_scheme": "scheme-3",
-        "background_media": "none",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_radius": 0,
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "padding-block-start": 64,
-        "padding-block-end": 64
       }
     }
   },
   "order": [
     "moments_hero",
-    "moments_brands",
+    "home_trust",
     "moments_shop",
-    "gift_strip",
     "product_list_CYd9gQ",
+    "home_self_care",
+    "home_new_arrivals",
     "moments_gift",
-    "moments_story",
-    "section_xCc7xR"
+    "moments_brands",
+    "home_moments",
+    "home_gender",
+    "fragrance_finder",
+    "home_reviews",
+    "selected_by_moments",
+    "moments_all_products",
+    "home_bundle",
+    "home_notes",
+    "home_luxury",
+    "home_recent",
+    "quick_categories",
+    "gift_strip",
+    "moments_story"
   ]
 }
