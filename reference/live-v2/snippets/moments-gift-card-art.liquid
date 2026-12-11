@@ -1,0 +1,64 @@
+{%- comment -%}
+  One free gift card design (2026-12-11), drawn as the app draws it (apps/mobile src/features/cart/GiftCardArt.tsx):
+  the card standing in its open envelope, square, sized by its container. Each card carries its words in Arabic and
+  English, as the printed card does; the plain MOMENTS card carries only the mark.
+  {% render 'moments-gift-card-art', design: 'love' %}
+{%- endcomment -%}
+{%- liquid
+  assign d = design | default: 'classic'
+  case d
+    when 'birthday'
+      assign ar_words = 'عيد ميلاد سعيد'
+      assign en_words = 'Happy Birthday'
+      assign marks = 'star,mark,star'
+    when 'love'
+      assign ar_words = 'مع حبي'
+      assign en_words = 'With Love'
+      assign marks = 'heart,heart,heart'
+    when 'thanks'
+      assign ar_words = 'شكرًا لك'
+      assign en_words = 'Thank You'
+      assign marks = 'flower,leaf,flower'
+    when 'congrats'
+      assign ar_words = 'تهانينا'
+      assign en_words = 'Congratulations'
+      assign marks = 'mark,star,mark'
+    when 'baby'
+      assign ar_words = 'أهلًا بالمولود الجديد'
+      assign en_words = 'Welcome, Little One'
+      assign marks = 'star,moon,star'
+    when 'wellness'
+      assign ar_words = 'تمنياتي بالشفاء'
+      assign en_words = 'Get Well Soon'
+      assign marks = 'leaf,sun,leaf'
+    else
+      assign d = 'classic'
+      assign ar_words = ''
+      assign en_words = ''
+      assign marks = ''
+  endcase
+  assign mark_list = marks | split: ','
+-%}
+<span class="m-gc-art m-gc-art--{{ d }}" aria-hidden="true">
+  <span class="m-gc-art__flap"></span>
+  <span class="m-gc-art__card">
+    {%- if d == 'classic' -%}
+      <span class="m-gc-art__mark m-gc-art__mark--top">{{- 'moments-mark.svg' | inline_asset_content -}}</span>
+    {%- else -%}
+      <span class="m-gc-art__ar" lang="ar" dir="rtl">{{ ar_words }}</span>
+      <span class="m-gc-art__en" lang="en" dir="ltr">{{ en_words }}</span>
+      <span class="m-gc-art__marks">
+        {%- for m in mark_list -%}
+          <span class="m-gc-art__m{% if forloop.index == 2 %} m-gc-art__m--big{% endif %}">
+            {%- if m == 'mark' -%}
+              {{- 'moments-mark.svg' | inline_asset_content -}}
+            {%- else -%}
+              {%- render 'moments-gift-card-icon', name: m -%}
+            {%- endif -%}
+          </span>
+        {%- endfor -%}
+      </span>
+    {%- endif -%}
+  </span>
+  <span class="m-gc-art__pocket"></span>
+</span>

@@ -85,9 +85,6 @@
               {% render 'cart-bubble' %}
             </h2>
 
-            {%- comment -%} MOMENTS: a direct way to the full cart page from the drawer (owner request 2026-10-30) {%- endcomment -%}
-            <a class="cart-drawer__view-cart" href="{{ routes.cart_url }}">{{ 'cart_page.toast_view' | t }}</a>
-
             <button
               ref="closeButton"
               on:click="cart-drawer-component/close"
@@ -115,7 +112,11 @@
               class="cart-drawer__summary"
             >
               {% render 'cart-summary', compact_drawer: true %}
-              <button type="button" class="m-cart-continue" on:click="cart-drawer-component/close">{{ 'actions.continue_shopping' | t }}</button>
+              {%- comment -%} MOMENTS: the way to the full cart page (owner request 2026-10-30) sits with Continue shopping under Check out, not alone in the header {%- endcomment -%}
+              <div class="m-cart-links">
+                <a class="m-cart-links__item" href="{{ routes.cart_url }}">{{ 'cart_page.toast_view' | t }}</a>
+                <button type="button" class="m-cart-continue m-cart-links__item" on:click="cart-drawer-component/close">{{ 'actions.continue_shopping' | t }}</button>
+              </div>
             </div>
           </div>
         {%- endif -%}
@@ -181,5 +182,37 @@
     position: sticky;
     bottom: 0;
     z-index: 1;
+  }
+
+  /* View cart and Continue shopping: two equal text links side by side, a thin line between them */
+  html:root:root:root:root .m-cart-links {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  html:root:root:root:root .m-cart-links .m-cart-links__item {
+    flex: 1 1 0;
+    width: auto;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    color: #3b1e3a;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    text-underline-offset: 3px;
+  }
+
+  html:root:root:root:root .m-cart-links .m-cart-links__item + .m-cart-links__item {
+    border-inline-start: 1px solid #e6ded8;
+  }
+
+  html:root:root:root:root .m-cart-links .m-cart-links__item:hover {
+    text-decoration: underline;
   }
 {% endstylesheet %}
