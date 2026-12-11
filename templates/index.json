@@ -428,7 +428,7 @@
         "desktop_carousel_count": 7.5,
         "mobile_card_gap": 9,
         "desktop_card_gap": 14,
-        "carousel_arrows": false,
+        "carousel_arrows": true,
         "mobile_columns": "3",
         "desktop_columns": "8",
         "photo_count": false,
