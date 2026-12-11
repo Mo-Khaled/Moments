@@ -1,0 +1,657 @@
+{%- comment -%}
+  Free gift card on the order (owner 2026-12-07; reshaped 2026-12-11 after the owner's reference, as in the app):
+  a section "Gift card & message" marked Free, two dashed tiles (the card picked, and the message or "Tap here to add a
+  message") and Personalise card. Personalise opens a dialog (a bottom sheet on phones, a centred window on desktop) with
+  two tabs: Choose your card (7 free designs) and Add a message (To, the message with the characters and lines left,
+  suggested messages, From, and a web link printed on the card as a QR code). Preview shows the front and the inside.
+  Saved as the cart's attributes (/cart/update.js), so they reach the order's Additional details. The app writes the
+  same keys and values (apps/mobile src/lib/data/giftCard.ts): "Gift card to", "Gift card message", "Gift card from",
+  "Gift card design" (the words on the card, e.g. "With Love | مع حبي") and "Gift card link".
+  The cart page and the cart drawer each render this snippet; the script keeps one dialog and paints every copy.
+{%- endcomment -%}
+{%- liquid
+  assign ar = false
+  if request.locale.iso_code == 'ar'
+    assign ar = true
+  endif
+  assign g_to = cart.attributes['Gift card to'] | default: ''
+  assign g_msg = cart.attributes['Gift card message'] | default: ''
+  assign g_from = cart.attributes['Gift card from'] | default: ''
+  assign g_link = cart.attributes['Gift card link'] | default: ''
+  assign g_design_raw = cart.attributes['Gift card design'] | default: ''
+
+  comment
+    Ids and the order labels, in the app's order (GIFT_CARD_DESIGNS, GIFT_CARD_DESIGN_LABELS); labels hold "|", so "~" splits them
+  endcomment
+  assign design_ids = 'classic,birthday,love,thanks,congrats,baby,wellness' | split: ','
+  assign design_labels = 'Classic MOMENTS card (plain) | بطاقة MOMENTS الكلاسيكية~Happy Birthday | عيد ميلاد سعيد~With Love | مع حبي~Thank You | شكرًا لك~Congratulations | تهانينا~Welcome, Little One | أهلًا بالمولود الجديد~Get Well Soon | تمنياتي بالشفاء' | split: '~'
+  assign design_ar = 'بطاقة MOMENTS~عيد ميلاد سعيد~مع حبي~شكرًا لك~تهانينا~أهلًا بالمولود الجديد~تمنياتي بالشفاء' | split: '~'
+  assign design_en = 'MOMENTS card~Happy Birthday~With Love~Thank You~Congratulations~Welcome, Little One~Get Well Soon' | split: '~'
+  assign g_design = ''
+  for id in design_ids
+    if g_design_raw == id or g_design_raw == design_labels[forloop.index0]
+      assign g_design = id
+    endif
+  endfor
+
+  assign has_words = false
+  if g_to != blank or g_msg != blank or g_from != blank or g_link != blank
+    assign has_words = true
+  endif
+  assign has_card = has_words
+  if g_design != blank
+    assign has_card = true
+  endif
+  assign shown_design = g_design | default: 'classic'
+
+  if ar
+    assign t_section = 'بطاقة الإهداء والرسالة'
+    assign t_free = 'مجانية'
+    assign t_tile_hint = 'اضغط هنا لإضافة رسالة'
+    assign t_personalise = 'خصّص البطاقة'
+    assign t_edit = 'عدّل البطاقة'
+    assign t_remove = 'أزل البطاقة'
+    assign t_tab_card = 'اختر بطاقتك'
+    assign t_tab_msg = 'أضف رسالة'
+    assign t_close = 'إغلاق'
+    assign t_to_label = 'إلى:'
+    assign t_from_label = 'من:'
+    assign t_to_hint = 'اسم المُهدى إليه (اختياري)'
+    assign t_from_hint = 'اسمك (اختياري)'
+    assign t_msg_hint = 'اكتب رسالتك هنا'
+    assign t_not_sure = 'لا تعرف ماذا تكتب؟'
+    assign t_try = 'جرّب رسالة مقترحة'
+    assign t_link_add = 'أرفق رابطًا'
+    assign t_link_hint = 'الصق رابطًا: أغنية أو فيديو أو ألبوم صور'
+    assign t_link_remove = 'احذف الرابط'
+    assign t_by_hand = 'يكتب فريقنا رسالتك على البطاقة بخط اليد.'
+    assign t_preview = 'معاينة'
+    assign t_front = 'واجهة البطاقة'
+    assign t_inside = 'داخل البطاقة'
+    assign t_save_continue = 'احفظ وتابع'
+    assign t_save = 'احفظ الرسالة والبطاقة'
+    assign suggestions = 'عيد ميلاد سعيد! أتمنى لك عامًا جميلًا مثلك.|شكرًا لك على كل شيء.|تهانينا بهذه اللحظة الجميلة.|أفكر فيك دائمًا.|مع كل حبي.|لأنك تستحق شيئًا مميزًا.' | split: '|'
+    assign names = design_ar
+  else
+    assign t_section = 'Gift card & message'
+    assign t_free = 'Free'
+    assign t_tile_hint = 'Tap here to add a message'
+    assign t_personalise = 'Personalise card'
+    assign t_edit = 'Edit card'
+    assign t_remove = 'Remove card'
+    assign t_tab_card = 'Choose your card'
+    assign t_tab_msg = 'Add a message'
+    assign t_close = 'Close'
+    assign t_to_label = 'To:'
+    assign t_from_label = 'From:'
+    assign t_to_hint = "Recipient's name (optional)"
+    assign t_from_hint = 'Your name (optional)'
+    assign t_msg_hint = 'Type your message here'
+    assign t_not_sure = 'Not sure what to say?'
+    assign t_try = 'Try a suggested message'
+    assign t_link_add = 'Attach a web link'
+    assign t_link_hint = 'Paste a link: a song, a video, an album'
+    assign t_link_remove = 'Remove the link'
+    assign t_by_hand = 'Our team writes your message on the card by hand.'
+    assign t_preview = 'Preview'
+    assign t_front = 'The front of the card'
+    assign t_inside = 'Inside the card'
+    assign t_save_continue = 'Save & continue'
+    assign t_save = 'Save card'
+    assign suggestions = 'Happy birthday! Wishing you a year as lovely as you are.|Thank you for everything.|Congratulations on this beautiful moment.|Thinking of you, always.|With all my love.|Just because you deserve something special.' | split: '|'
+    assign names = design_en
+  endif
+-%}
+<div class="m-gc" data-m-gc>
+  <script type="application/json" data-m-gc-state>
+    {"to": {{ g_to | json }}, "message": {{ g_msg | json }}, "from": {{ g_from | json }}, "design": {{ g_design | json }}, "link": {{ g_link | json }}}
+  </script>
+  <div class="m-gc__head">
+    <h3 class="m-gc__title">{{ t_section }}</h3>
+    <span class="m-gc__free">{{ t_free }}</span>
+  </div>
+  <div class="m-gc__tiles">
+    <button type="button" class="m-gc__tile" data-m-gc-open="card" aria-label="{{ t_tab_card }}">
+      <span class="m-gc__tile-art" data-m-gc-tile-art>{% render 'moments-gift-card-art', design: shown_design %}</span>
+    </button>
+    <button type="button" class="m-gc__tile m-gc__tile--note" data-m-gc-open="message" aria-label="{{ t_tab_msg }}">
+      <span class="m-gc__empty" data-m-gc-empty{% if has_words %} hidden{% endif %}>
+        <span class="m-gc__icon m-gc__icon--big">{% render 'moments-gift-card-icon', name: 'edit' %}</span>
+        <span>{{ t_tile_hint }}</span>
+      </span>
+      <span class="m-gc__note" data-m-gc-note{% unless has_words %} hidden{% endunless %}>
+        <span class="m-gc__note-edit m-gc__icon">{% render 'moments-gift-card-icon', name: 'edit' %}</span>
+        <span class="m-gc__note-to" data-m-gc-note-to>{% if g_to != blank %}{% if ar %}إلى {% else %}To {% endif %}{{ g_to }}{% endif %}</span>
+        <span class="m-gc__note-msg" data-m-gc-note-msg>{{ g_msg }}</span>
+        <span class="m-gc__note-from" data-m-gc-note-from>{% if g_from != blank %}{% if ar %}من {% else %}From {% endif %}{{ g_from }}{% endif %}</span>
+        <span class="m-gc__note-link" data-m-gc-note-link>{% if g_link != blank %}{% if ar %}الرابط{% else %}Link{% endif %}: {{ g_link | split: '://' | last | split: '/' | first | remove_first: 'www.' }}{% endif %}</span>
+      </span>
+    </button>
+  </div>
+  <button type="button" class="button button-secondary m-gc__personalise" data-m-gc-open="auto">
+    <span data-m-gc-label-new{% if has_card %} hidden{% endif %}>{{ t_personalise }}</span>
+    <span data-m-gc-label-edit{% unless has_card %} hidden{% endunless %}>{{ t_edit }}</span>
+  </button>
+  <button type="button" class="m-gc__remove" data-m-gc-remove{% unless has_card %} hidden{% endunless %}>{{ t_remove }}</button>
+
+  {%- comment -%} The dialog: the script moves the first one to <body> and drops the copies {%- endcomment -%}
+  <dialog class="m-gc-dialog" data-m-gc-dialog aria-label="{{ t_section }}" dir="{% if ar %}rtl{% else %}ltr{% endif %}">
+    <script type="application/json" data-m-gc-text>
+      {
+        "lang": {{ request.locale.iso_code | json }},
+        "toLine": {% if ar %}"إلى {name}"{% else %}"To {name}"{% endif %},
+        "fromLine": {% if ar %}"من {name}"{% else %}"From {name}"{% endif %},
+        "linkLine": {% if ar %}"الرابط: {host}"{% else %}"Link: {host}"{% endif %},
+        "qrLine": {% if ar %}"رمز QR إلى {host}"{% else %}"QR code to {host}"{% endif %},
+        "left": {% if ar %}"الأحرف المتبقية: {chars}، والأسطر المتبقية: {lines}"{% else %}"{chars} characters left · {lines} lines left"{% endif %},
+        "linkNote": {% if ar %}"نطبع الرابط على البطاقة رمز QR يمسحه المُهدى إليه."{% else %}"We print the link on the card as a QR code to scan."{% endif %},
+        "linkBad": {% if ar %}"لا يبدو هذا رابطًا صحيحًا. راجعه أو احذفه."{% else %}"This doesn’t look like a web link. Check it, or remove it."{% endif %},
+        "tryOn": {{ t_try | json }},
+        "tryOff": {% if ar %}"أخفِ الرسائل المقترحة"{% else %}"Hide suggestions"{% endif %},
+        "preview": {{ t_preview | json }},
+        "backToEdit": {% if ar %}"العودة إلى التعديل"{% else %}"Back to edit"{% endif %},
+        "empty": {% if ar %}"ستظهر رسالتك هنا."{% else %}"Your message will appear here."{% endif %},
+        "saveFailed": {% if ar %}"تعذّر حفظ البطاقة. تأكد من الاتصال وحاول مرة أخرى."{% else %}"We couldn’t save the card. Check your connection and try again."{% endif %}
+      }
+    </script>
+    <div class="m-gc-dialog__sheet">
+      <div class="m-gc-dialog__head">
+        <h2 class="m-gc-dialog__title">{{ t_section }}</h2>
+        <button type="button" class="m-gc-dialog__close" data-m-gc-close aria-label="{{ t_close }}">{% render 'moments-gift-card-icon', name: 'close' %}</button>
+      </div>
+      <div class="m-gc-dialog__tabs" role="tablist" data-m-gc-tabs>
+        <button type="button" role="tab" class="m-gc-dialog__tab" data-m-gc-tab="card" aria-selected="true">{{ t_tab_card }}</button>
+        <button type="button" role="tab" class="m-gc-dialog__tab" data-m-gc-tab="message" aria-selected="false">{{ t_tab_msg }}</button>
+      </div>
+      <div class="m-gc-dialog__body" data-m-gc-body>
+        <div class="m-gc-grid" role="radiogroup" aria-label="{{ t_tab_card }}" data-m-gc-panel="card">
+          {%- for id in design_ids -%}
+            <button type="button" role="radio" aria-checked="false" class="m-gc-grid__item" data-m-gc-design="{{ id }}" aria-label="{{ names[forloop.index0] }}">
+              <span class="m-gc-grid__frame">
+                {% render 'moments-gift-card-art', design: id %}
+                <span class="m-gc-grid__radio"></span>
+              </span>
+              <span class="m-gc-grid__meta">
+                <span class="m-gc-grid__name">{{ names[forloop.index0] }}</span>
+                <span class="m-gc__free">{{ t_free }}</span>
+              </span>
+            </button>
+          {%- endfor -%}
+        </div>
+
+        <div class="m-gc-msg" data-m-gc-panel="message" hidden>
+          <span class="m-gc-msg__ornament">{{- 'moments-mark.svg' | inline_asset_content -}}</span>
+          <label class="m-gc-box m-gc-box--inline">
+            <span class="m-gc-box__label">{{ t_to_label }}</span>
+            <input type="text" maxlength="60" data-m-gc-field="to" placeholder="{{ t_to_hint }}" autocomplete="off">
+          </label>
+          <div class="m-gc-box m-gc-box--message">
+            <textarea maxlength="250" data-m-gc-field="message" placeholder="{{ t_msg_hint }}" aria-label="{{ t_msg_hint }}"></textarea>
+            <span class="m-gc-msg__left" aria-live="polite" data-m-gc-left></span>
+          </div>
+          <div class="m-gc-msg__help">
+            <span class="m-gc-msg__help-start"><span class="m-gc__icon">{% render 'moments-gift-card-icon', name: 'help' %}</span>{{ t_not_sure }}</span>
+            <button type="button" class="m-gc-link" data-m-gc-suggest-toggle aria-expanded="false">{{ t_try }}</button>
+          </div>
+          <div class="m-gc-msg__suggestions" data-m-gc-suggestions hidden>
+            {%- for s in suggestions -%}
+              <button type="button" class="m-gc-msg__suggestion" data-m-gc-suggest>{{ s }}</button>
+            {%- endfor -%}
+          </div>
+          <label class="m-gc-box m-gc-box--inline">
+            <span class="m-gc-box__label">{{ t_from_label }}</span>
+            <input type="text" maxlength="60" data-m-gc-field="from" placeholder="{{ t_from_hint }}" autocomplete="off">
+          </label>
+          <button type="button" class="m-gc-link m-gc-link--center" data-m-gc-link-open>
+            <span class="m-gc__icon">{% render 'moments-gift-card-icon', name: 'globe' %}</span>{{ t_link_add }}
+          </button>
+          <div class="m-gc-msg__linkblock" data-m-gc-link-block hidden>
+            <div class="m-gc-box m-gc-box--inline" data-m-gc-link-box>
+              <span class="m-gc__icon">{% render 'moments-gift-card-icon', name: 'globe' %}</span>
+              <input type="url" inputmode="url" dir="ltr" maxlength="500" data-m-gc-field="link" placeholder="{{ t_link_hint }}" aria-label="{{ t_link_add }}" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <button type="button" class="m-gc-msg__unlink" data-m-gc-link-remove aria-label="{{ t_link_remove }}">{% render 'moments-gift-card-icon', name: 'close' %}</button>
+            </div>
+            <p class="m-gc-msg__linknote" aria-live="polite" data-m-gc-link-note></p>
+          </div>
+          <p class="m-gc-msg__byhand">{{ t_by_hand }}</p>
+        </div>
+
+        <div class="m-gc-preview" data-m-gc-panel="preview" hidden>
+          <p class="m-gc-preview__label">{{ t_front }}</p>
+          <div class="m-gc-preview__art" data-m-gc-preview-art></div>
+          <p class="m-gc-preview__label">{{ t_inside }}</p>
+          <div class="m-gc-preview__inside">
+            <span class="m-gc-preview__mark">{{- 'moments-mark.svg' | inline_asset_content -}}</span>
+            <p class="m-gc-preview__name" data-m-gc-preview-to></p>
+            <p class="m-gc-preview__message" data-m-gc-preview-msg></p>
+            <p class="m-gc-preview__name" data-m-gc-preview-from></p>
+            <p class="m-gc-preview__empty" data-m-gc-preview-empty></p>
+            <p class="m-gc-preview__qr" data-m-gc-preview-qr hidden><span class="m-gc__icon">{% render 'moments-gift-card-icon', name: 'globe' %}</span><span data-m-gc-preview-qr-text></span></p>
+          </div>
+        </div>
+      </div>
+      <p class="m-gc-dialog__error" role="alert" data-m-gc-error hidden></p>
+      <div class="m-gc-dialog__foot">
+        <button type="button" class="button button-secondary" data-m-gc-preview>{{ t_preview }}</button>
+        <button type="button" class="button" data-m-gc-save>
+          <span data-m-gc-save-continue>{{ t_save_continue }}</span>
+          <span data-m-gc-save-all hidden>{{ t_save }}</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+{%- comment -%} Render scope is per call, so the style and script come with each copy; the script runs once {%- endcomment -%}
+<style>
+  .m-gc { --m-gc-plum: #3B1E3A; --m-gc-berry: #9E385D; --m-gc-tint: #F4EEF2; --m-gc-line: #D6CDD2; --m-gc-muted: #75665F; display: grid; gap: 14px; padding-block: 16px; margin-block: 8px; border-block: 1px solid rgb(59 30 58 / 0.12); }
+  .m-gc__head { display: flex; align-items: center; gap: 12px; }
+  .m-gc__title { flex: 1; margin: 0; font-family: var(--font-heading--family, inherit); font-size: 1.35em; line-height: 1.25; color: var(--m-gc-plum); }
+  .m-gc__free { color: var(--m-gc-berry, #9E385D); font-weight: 600; font-size: 0.9em; white-space: nowrap; }
+  .m-gc__tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .m-gc__tile { position: relative; aspect-ratio: 1; padding: 6px; border: 1px dashed #A98A9C; border-radius: 6px; background: transparent; cursor: pointer; color: var(--m-gc-plum); font: inherit; overflow: hidden; text-align: start; }
+  .m-gc__tile:focus-visible, .m-gc-grid__item:focus-visible, .m-gc-dialog__tab:focus-visible { outline: 2px solid var(--m-gc-plum); outline-offset: 2px; }
+  .m-gc__tile-art { display: block; width: 100%; height: 100%; border-radius: 4px; overflow: hidden; }
+  .m-gc__tile--note { background: var(--m-gc-tint); container-type: inline-size; }
+  .m-gc__empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 12px; text-align: center; font-size: 0.85em; color: var(--m-gc-muted); }
+  .m-gc__empty[hidden], .m-gc__note[hidden] { display: none; }
+  .m-gc__note { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 4px 6px; font-size: 0.85em; line-height: 1.7; overflow: hidden; }
+  .m-gc__note > * { flex: none; }
+  .m-gc__note-edit { align-self: flex-end; }
+  .m-gc__note-to { font-weight: 600; }
+  .m-gc__note-msg { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  /* a small tile (phones, the drawer, the desktop summary) keeps two lines of the message, so names and link stay whole */
+  @container (max-width: 220px) { .m-gc__note-msg { -webkit-line-clamp: 2; } .m-gc__note { font-size: 0.8em; } }
+  .m-gc__note-from, .m-gc__note-link { color: var(--m-gc-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-gc__note-to:empty, .m-gc__note-msg:empty, .m-gc__note-from:empty, .m-gc__note-link:empty { display: none; }
+  .m-gc__icon { display: inline-flex; width: 20px; height: 20px; flex: none; }
+  .m-gc__icon svg { width: 100%; height: 100%; }
+  .m-gc__icon--big { width: 36px; height: 36px; color: var(--m-gc-plum); }
+  .m-gc__personalise { width: 100%; }
+  .m-gc__remove { justify-self: center; min-height: 36px; padding: 0 14px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: var(--m-gc-muted); font: inherit; font-size: 0.85em; font-weight: 600; cursor: pointer; }
+  .m-gc__remove[hidden] { display: none; }
+
+  /* the card art: square, sized by its box (container units) */
+  .m-gc-art { container-type: inline-size; position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden; background: #E9CFC8; }
+  .m-gc-art__flap { position: absolute; top: 6cqw; left: 15cqw; width: 70cqw; height: 70cqw; border-radius: 50%; background: #DCB9B0; }
+  .m-gc-art__card { position: absolute; top: 14cqw; left: 18cqw; width: 64cqw; height: 64cqw; padding: 6cqw; box-sizing: border-box; border-radius: 3cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqw; transform: rotate(-4deg); box-shadow: 0 3px 6px rgb(37 18 36 / 0.18); text-align: center; }
+  .m-gc-art__pocket { position: absolute; left: 0; right: 0; bottom: 0; height: 26cqw; background: #E6DED8; opacity: 0.9; }
+  .m-gc-art__ar { font-family: var(--font-heading--family, inherit); font-size: 7.2cqw; line-height: 1.5; font-weight: 700; }
+  .m-gc-art__en { font-family: var(--font-heading--family, inherit); font-size: 4.4cqw; line-height: 1.35; opacity: 0.85; white-space: nowrap; }
+  .m-gc-art__marks { display: flex; align-items: center; gap: 3cqw; margin-top: 3cqw; }
+  .m-gc-art__m { display: inline-flex; width: 7cqw; height: 7cqw; }
+  .m-gc-art__m--big { width: 10cqw; height: 10cqw; }
+  .m-gc-art__m svg, .m-gc-art__mark svg { width: 100%; height: 100%; }
+  .m-gc-art__mark--top { position: absolute; top: 7cqw; width: 11cqw; height: 11cqw; color: #C9A45C; }
+  .m-gc-art--classic .m-gc-art__card { background: #FFFDFB; }
+  .m-gc-art--birthday .m-gc-art__card { background: #a44d8e; color: #FCFCFA; }
+  .m-gc-art--love .m-gc-art__card { background: #921f3f; color: #FCFCFA; }
+  .m-gc-art--thanks .m-gc-art__card { background: #e6c77c; color: #3B1E3A; }
+  .m-gc-art--congrats .m-gc-art__card { background: #3e1f3d; color: #FCFCFA; }
+  .m-gc-art--baby .m-gc-art__card { background: #2266a4; color: #FCFCFA; }
+  .m-gc-art--wellness .m-gc-art__card { background: #1a763f; color: #FCFCFA; }
+  .m-gc-art .m-gc-art__marks { color: #E9CFC8; }
+  .m-gc-art--thanks .m-gc-art__marks { color: #8A2F52; }
+  .m-gc-art--congrats .m-gc-art__marks { color: #C9A45C; }
+
+  /* the dialog: a bottom sheet on phones, a centred window from 750 px */
+  .m-gc-dialog { --m-gc-plum: #3B1E3A; --m-gc-berry: #9E385D; --m-gc-tint: #F4EEF2; --m-gc-line: #D6CDD2; --m-gc-muted: #75665F; padding: 0; border: 0; color: var(--m-gc-plum); background: #FCFCFA; font-family: var(--font-body--family, inherit); max-width: none; max-height: none; }
+  .m-gc-dialog::backdrop { background: rgb(37 18 36 / 0.45); }
+  .m-gc-dialog[open] { display: flex; }
+  .m-gc-dialog__sheet { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+  .m-gc-dialog__head { display: flex; align-items: center; gap: 12px; padding: 16px 20px 12px; border-bottom: 1px solid #E7E1E4; }
+  .m-gc-dialog__title { flex: 1; margin: 0; font-family: var(--font-heading--family, inherit); font-size: 1.5rem; line-height: 1.25; }
+  .m-gc-dialog__close { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--m-gc-line); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; padding: 10px; }
+  .m-gc-dialog__close svg { width: 22px; height: 22px; }
+  .m-gc-dialog__tabs { display: flex; border-bottom: 1px solid #E7E1E4; }
+  .m-gc-dialog__tab { flex: 1; min-height: 48px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--m-gc-muted); font: inherit; font-size: 0.95rem; cursor: pointer; }
+  .m-gc-dialog__tab[aria-selected="true"] { color: var(--m-gc-plum); font-weight: 600; border-bottom-color: var(--m-gc-plum); }
+  .m-gc-dialog__body { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 16px 20px 20px; }
+  .m-gc-dialog__body [hidden] { display: none !important; }
+  .m-gc-dialog__foot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid #E7E1E4; box-shadow: 0 -4px 10px rgb(37 18 36 / 0.06); }
+  .m-gc-dialog__foot .button { width: 100%; min-height: 48px; padding-inline: 8px; white-space: nowrap; }
+  .m-gc-dialog__foot [hidden] { display: none; }
+  .m-gc-dialog__error { margin: 0; padding: 8px 20px 0; color: #B3261E; font-size: 0.85rem; }
+  .m-gc-dialog__error[hidden] { display: none; }
+
+  .m-gc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .m-gc-grid__item { display: grid; gap: 8px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+  .m-gc-grid__frame { position: relative; display: block; border: 2px solid transparent; border-radius: 6px; overflow: hidden; }
+  .m-gc-grid__item[aria-checked="true"] .m-gc-grid__frame { border-color: var(--m-gc-plum); }
+  .m-gc-grid__radio { position: absolute; bottom: 8px; inset-inline-end: 8px; width: 24px; height: 24px; box-sizing: border-box; border: 2px solid var(--m-gc-line); border-radius: 50%; background: #fff; }
+  .m-gc-grid__item[aria-checked="true"] .m-gc-grid__radio { border-color: var(--m-gc-plum); box-shadow: inset 0 0 0 4px #fff; background: var(--m-gc-plum); }
+  .m-gc-grid__meta { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; }
+  .m-gc-grid__name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .m-gc-msg { display: grid; gap: 14px; margin: -16px -20px -20px; padding: 20px; background: var(--m-gc-tint); }
+  .m-gc-msg__ornament { justify-self: center; width: 40px; height: 40px; color: #9C6B8A; }
+  .m-gc-msg__ornament svg { width: 100%; height: 100%; }
+  .m-gc-box { border: 1px solid var(--m-gc-line); border-radius: 6px; background: #FCFCFA; }
+  .m-gc-box--inline { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 14px; }
+  .m-gc-box--inline input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: inherit; padding: 12px 0; }
+  .m-gc-box__label { font-weight: 600; white-space: nowrap; }
+  .m-gc-box--message { display: grid; gap: 6px; padding: 12px 14px 10px; }
+  .m-gc-box--message textarea { min-height: 132px; resize: none; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; line-height: 1.6; color: inherit; padding: 0; }
+  .m-gc-box:focus-within { border-color: var(--m-gc-plum); }
+  .m-gc-box--bad { border-color: #B3261E; }
+  .m-gc-msg__left { justify-self: end; font-size: 0.75rem; color: var(--m-gc-muted); }
+  .m-gc-msg__help { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.85rem; }
+  .m-gc-msg__help-start { display: inline-flex; align-items: center; gap: 8px; }
+  .m-gc-link { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: var(--m-gc-plum); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+  .m-gc-link .m-gc__icon { width: 16px; height: 16px; }
+  .m-gc-link--center { justify-self: center; }
+  .m-gc-msg__suggestions { display: grid; gap: 8px; }
+  .m-gc-msg__suggestion { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 14px; border: 1px solid var(--m-gc-line); border-radius: 6px; background: #FCFCFA; color: inherit; font: inherit; font-size: 0.85rem; text-align: start; cursor: pointer; }
+  .m-gc-msg__suggestion[aria-pressed="true"] { border-color: var(--m-gc-plum); }
+  .m-gc-msg__linkblock { display: grid; gap: 6px; }
+  .m-gc-msg__unlink { display: grid; place-items: center; width: 32px; height: 32px; padding: 7px; border: 0; background: transparent; color: var(--m-gc-muted); cursor: pointer; flex: none; }
+  .m-gc-msg__unlink svg { width: 18px; height: 18px; }
+  .m-gc-msg__linknote, .m-gc-msg__byhand { margin: 0; font-size: 0.75rem; color: var(--m-gc-muted); }
+  .m-gc-msg__linknote--bad { color: #B3261E; }
+  .m-gc-msg__byhand { text-align: center; }
+
+  .m-gc-preview { display: grid; gap: 10px; }
+  .m-gc-preview__label { margin: 0; font-size: 0.85rem; color: var(--m-gc-muted); }
+  .m-gc-preview__art { width: min(78%, 320px); justify-self: center; border-radius: 6px; overflow: hidden; }
+  .m-gc-preview__inside { display: grid; justify-items: center; align-content: center; gap: 14px; min-height: 220px; padding: 24px; border: 1px solid #DDD5D7; border-radius: 6px; background: #FFFDFB; text-align: center; font-family: var(--font-heading--family, inherit); }
+  .m-gc-preview__mark { width: 28px; height: 28px; color: #C9A45C; }
+  .m-gc-preview__mark svg { width: 100%; height: 100%; }
+  .m-gc-preview__inside p { margin: 0; }
+  .m-gc-preview__name { font-size: 1.15rem; }
+  .m-gc-preview__message { font-size: 1.3rem; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+  .m-gc-preview__empty { font-family: var(--font-body--family, inherit); font-size: 0.85rem; color: var(--m-gc-muted); }
+  .m-gc-preview__inside p:empty { display: none; }
+  .m-gc-preview__qr { display: flex; align-items: center; gap: 8px; justify-self: stretch; padding: 8px 12px; border: 1px dashed var(--m-gc-line); border-radius: 6px; font-family: var(--font-body--family, inherit); font-size: 0.75rem; color: var(--m-gc-muted); }
+  .m-gc-preview__qr[hidden] { display: none; }
+
+  @media (max-width: 749px) {
+    .m-gc-dialog { width: 100%; height: 92dvh; margin: auto 0 0; border-radius: 16px 16px 0 0; }
+    .m-gc-dialog[open] { animation: m-gc-up 0.22s ease-out; }
+  }
+  @media (min-width: 750px) {
+    .m-gc-dialog { width: min(760px, 92vw); height: min(86vh, 900px); margin: auto; border-radius: 12px; }
+    .m-gc-dialog__title { font-size: 1.75rem; }
+    .m-gc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 16px; }
+    .m-gc-dialog__foot { display: flex; justify-content: flex-end; }
+    .m-gc-dialog__foot .button { width: auto; min-width: 200px; }
+  }
+  @keyframes m-gc-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .m-gc-dialog[open] { animation: none; } }
+</style>
+<script>
+  (() => {
+    if (window.__momentsGiftCard2) return;
+    window.__momentsGiftCard2 = true;
+    const KEYS = { to: 'Gift card to', message: 'Gift card message', from: 'Gift card from', design: 'Gift card design', link: 'Gift card link' };
+    const LABELS = {
+      classic: 'Classic MOMENTS card (plain) | بطاقة MOMENTS الكلاسيكية',
+      birthday: 'Happy Birthday | عيد ميلاد سعيد',
+      love: 'With Love | مع حبي',
+      thanks: 'Thank You | شكرًا لك',
+      congrats: 'Congratulations | تهانينا',
+      baby: 'Welcome, Little One | أهلًا بالمولود الجديد',
+      wellness: 'Get Well Soon | تمنياتي بالشفاء',
+    };
+    const MESSAGE_MAX = 250;
+    const LINES_MAX = 6;
+    const EMPTY = { to: '', message: '', from: '', design: '', link: '' };
+
+    // the same rules as the app (src/lib/data/giftCard.ts)
+    const linesUsed = (m) => (m ? m.split('\n').reduce((n, line) => n + Math.max(1, Math.ceil(line.length / 42)), 0) : 0);
+    const cleanLink = (value) => {
+      const raw = (value || '').trim();
+      if (!raw || raw.length > 500 || /\s/.test(raw)) return null;
+      try {
+        const url = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
+        return /^https?:$/.test(url.protocol) && /\.[a-z]{2,}$/i.test(url.hostname) ? url.toString() : null;
+      } catch (e) {
+        return null;
+      }
+    };
+    const hostOf = (link) => {
+      try { return new URL(link).hostname.replace(/^www\./, ''); } catch (e) { return link; }
+    };
+    const words = (c) => !!(c.to || c.message || c.from || c.link);
+
+    let state = null;
+    const readState = () => {
+      const el = document.querySelector('[data-m-gc-state]');
+      try { return Object.assign({}, EMPTY, JSON.parse(el ? el.textContent : '{}')); } catch (e) { return Object.assign({}, EMPTY); }
+    };
+
+    // one dialog, at the end of <body>, outside the cart drawer (which the theme re-renders)
+    const dialog = () => {
+      let d = document.querySelector('body > dialog[data-m-gc-dialog]');
+      if (!d) {
+        d = document.querySelector('dialog[data-m-gc-dialog]');
+        if (!d) return null;
+        document.body.appendChild(d);
+      }
+      document.querySelectorAll('dialog[data-m-gc-dialog]').forEach((other) => { if (other !== d) other.remove(); });
+      return d;
+    };
+    let T = {};
+    const fmt = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+    const num = (n) => (T.lang === 'ar' ? n.toLocaleString('ar-EG') : String(n));
+
+    const artFor = (d, design) => {
+      const item = d.querySelector('[data-m-gc-design="' + (design || 'classic') + '"] .m-gc-art');
+      return item ? item.cloneNode(true) : null;
+    };
+
+    // the tiles and buttons in every copy (cart page and drawer)
+    const paint = () => {
+      const d = dialog();
+      document.querySelectorAll('[data-m-gc]').forEach((root) => {
+        const art = d && artFor(d, state.design);
+        const slot = root.querySelector('[data-m-gc-tile-art]');
+        if (art && slot) slot.replaceChildren(art);
+        const has = words(state);
+        root.querySelector('[data-m-gc-empty]').hidden = has;
+        root.querySelector('[data-m-gc-note]').hidden = !has;
+        root.querySelector('[data-m-gc-note-to]').textContent = state.to ? fmt(T.toLine || '{name}', { name: state.to }) : '';
+        root.querySelector('[data-m-gc-note-msg]').textContent = state.message;
+        root.querySelector('[data-m-gc-note-from]').textContent = state.from ? fmt(T.fromLine || '{name}', { name: state.from }) : '';
+        root.querySelector('[data-m-gc-note-link]').textContent = state.link ? fmt(T.linkLine || '{host}', { host: hostOf(state.link) }) : '';
+        const card = has || !!state.design;
+        root.querySelector('[data-m-gc-label-new]').hidden = card;
+        root.querySelector('[data-m-gc-label-edit]').hidden = !card;
+        root.querySelector('[data-m-gc-remove]').hidden = !card;
+      });
+    };
+
+    const save = async (card) => {
+      const keep = words(card) || (card.design && card.design !== 'classic');
+      const attributes = {};
+      Object.keys(KEYS).forEach((k) => { attributes[KEYS[k]] = ''; });
+      if (keep) {
+        attributes[KEYS.to] = card.to.trim().slice(0, 60);
+        attributes[KEYS.message] = card.message.trim().slice(0, MESSAGE_MAX);
+        attributes[KEYS.from] = card.from.trim().slice(0, 60);
+        attributes[KEYS.design] = LABELS[card.design || 'classic'];
+        attributes[KEYS.link] = cleanLink(card.link) || '';
+      }
+      // the root address works for every language (the local theme preview answers 404 to /ar/cart/update.js)
+      const r = await fetch('/cart/update.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ attributes }),
+      });
+      if (!r.ok) throw new Error('cart/update ' + r.status);
+      state = keep
+        ? { to: attributes[KEYS.to], message: attributes[KEYS.message], from: attributes[KEYS.from], design: card.design || 'classic', link: attributes[KEYS.link] }
+        : Object.assign({}, EMPTY);
+      paint();
+    };
+
+    // ---- the dialog ----
+    let draft = null;
+    let tab = 'card';
+    let previewing = false;
+
+    const q = (d, sel) => d.querySelector(sel);
+    const show = (d) => {
+      q(d, '[data-m-gc-panel="card"]').hidden = previewing || tab !== 'card';
+      q(d, '[data-m-gc-panel="message"]').hidden = previewing || tab !== 'message';
+      q(d, '[data-m-gc-panel="preview"]').hidden = !previewing;
+      q(d, '[data-m-gc-tabs]').hidden = previewing;
+      d.querySelectorAll('[data-m-gc-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mGcTab === tab)));
+      d.querySelectorAll('[data-m-gc-design]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mGcDesign === (draft.design || 'classic'))));
+      q(d, '[data-m-gc-preview]').textContent = previewing ? T.backToEdit : T.preview;
+      q(d, '[data-m-gc-save-continue]').hidden = previewing || tab !== 'card';
+      q(d, '[data-m-gc-save-all]').hidden = !(previewing || tab !== 'card');
+      if (previewing) {
+        const slot = q(d, '[data-m-gc-preview-art]');
+        const art = artFor(d, draft.design);
+        if (art) slot.replaceChildren(art);
+        q(d, '[data-m-gc-preview-to]').textContent = draft.to.trim() ? fmt(T.toLine, { name: draft.to.trim() }) : '';
+        q(d, '[data-m-gc-preview-msg]').textContent = draft.message.trim();
+        q(d, '[data-m-gc-preview-from]').textContent = draft.from.trim() ? fmt(T.fromLine, { name: draft.from.trim() }) : '';
+        q(d, '[data-m-gc-preview-empty]').textContent = draft.to.trim() || draft.message.trim() || draft.from.trim() ? '' : T.empty;
+        const link = cleanLink(draft.link);
+        q(d, '[data-m-gc-preview-qr]').hidden = !link;
+        q(d, '[data-m-gc-preview-qr-text]').textContent = link ? fmt(T.qrLine, { host: hostOf(link) }) : '';
+      }
+      q(d, '[data-m-gc-body]').scrollTop = 0;
+    };
+    const counters = (d) => {
+      const left = MESSAGE_MAX - draft.message.length;
+      const lines = Math.max(0, LINES_MAX - linesUsed(draft.message));
+      q(d, '[data-m-gc-left]').textContent = fmt(T.left, { chars: num(left), lines: num(lines) });
+      d.querySelectorAll('[data-m-gc-suggest]').forEach((b) => b.setAttribute('aria-pressed', String(b.textContent.trim() === draft.message.trim())));
+    };
+    const linkState = (d) => {
+      const text = (draft.link || '').trim();
+      const bad = !!text && !cleanLink(text);
+      q(d, '[data-m-gc-link-box]').classList.toggle('m-gc-box--bad', bad);
+      const note = q(d, '[data-m-gc-link-note]');
+      note.textContent = bad ? T.linkBad : T.linkNote;
+      note.classList.toggle('m-gc-msg__linknote--bad', bad);
+      return bad;
+    };
+    const setLinkOpen = (d, open) => {
+      q(d, '[data-m-gc-link-block]').hidden = !open;
+      q(d, '[data-m-gc-link-open]').hidden = open;
+    };
+    const fill = (d) => {
+      d.querySelectorAll('[data-m-gc-field]').forEach((el) => { el.value = draft[el.dataset.mGcField] || ''; });
+      setLinkOpen(d, !!draft.link);
+      q(d, '[data-m-gc-suggestions]').hidden = true;
+      const toggle = q(d, '[data-m-gc-suggest-toggle]');
+      toggle.textContent = T.tryOn;
+      toggle.setAttribute('aria-expanded', 'false');
+      q(d, '[data-m-gc-error]').hidden = true;
+      counters(d);
+      linkState(d);
+    };
+    const open = (which) => {
+      const d = dialog();
+      if (!d) return;
+      loadText(d);
+      if (!state) state = readState();
+      draft = Object.assign({}, state, { design: state.design || 'classic' });
+      tab = which === 'auto' ? (words(state) || state.design ? 'message' : 'card') : which;
+      previewing = false;
+      fill(d);
+      show(d);
+      if (!d.open) d.showModal();
+    };
+    const close = () => {
+      const d = dialog();
+      if (d && d.open) d.close();
+    };
+
+    document.addEventListener('click', async (e) => {
+      const t = e.target.closest ? e.target : null;
+      if (!t) return;
+      const opener = t.closest('[data-m-gc-open]');
+      if (opener) return open(opener.dataset.mGcOpen);
+      const remove = t.closest('[data-m-gc-remove]');
+      if (remove) {
+        if (!state) state = readState();
+        remove.disabled = true;
+        try { await save(Object.assign({}, EMPTY)); } catch (err) {} finally { remove.disabled = false; }
+        return;
+      }
+      const d = t.closest('dialog[data-m-gc-dialog]');
+      if (!d) return;
+      if (t === d) return close(); // a click on the backdrop
+      if (t.closest('[data-m-gc-close]')) return close();
+      const tabBtn = t.closest('[data-m-gc-tab]');
+      if (tabBtn) { tab = tabBtn.dataset.mGcTab; return show(d); }
+      const pick = t.closest('[data-m-gc-design]');
+      if (pick) { draft.design = pick.dataset.mGcDesign; return show(d); }
+      if (t.closest('[data-m-gc-suggest-toggle]')) {
+        const list = q(d, '[data-m-gc-suggestions]');
+        list.hidden = !list.hidden;
+        const toggle = q(d, '[data-m-gc-suggest-toggle]');
+        toggle.textContent = list.hidden ? T.tryOn : T.tryOff;
+        toggle.setAttribute('aria-expanded', String(!list.hidden));
+        return;
+      }
+      const suggestion = t.closest('[data-m-gc-suggest]');
+      if (suggestion) {
+        draft.message = suggestion.textContent.trim();
+        q(d, '[data-m-gc-field="message"]').value = draft.message;
+        q(d, '[data-m-gc-suggestions]').hidden = true;
+        q(d, '[data-m-gc-suggest-toggle]').textContent = T.tryOn;
+        return counters(d);
+      }
+      if (t.closest('[data-m-gc-link-open]')) { setLinkOpen(d, true); return q(d, '[data-m-gc-field="link"]').focus(); }
+      if (t.closest('[data-m-gc-link-remove]')) {
+        draft.link = '';
+        q(d, '[data-m-gc-field="link"]').value = '';
+        linkState(d);
+        return setLinkOpen(d, false);
+      }
+      if (t.closest('[data-m-gc-preview]')) { previewing = !previewing; return show(d); }
+      const saveBtn = t.closest('[data-m-gc-save]');
+      if (saveBtn) {
+        if (linkState(d)) { previewing = false; tab = 'message'; show(d); setLinkOpen(d, true); return q(d, '[data-m-gc-field="link"]').focus(); }
+        const andClose = previewing || tab !== 'card';
+        saveBtn.disabled = true;
+        q(d, '[data-m-gc-error]').hidden = true;
+        try {
+          await save(draft);
+          if (andClose) close();
+          else { tab = 'message'; previewing = false; show(d); }
+        } catch (err) {
+          const error = q(d, '[data-m-gc-error]');
+          error.textContent = T.saveFailed;
+          error.hidden = false;
+        } finally {
+          saveBtn.disabled = false;
+        }
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      const el = e.target;
+      if (!el.dataset || !el.dataset.mGcField || !draft) return;
+      const d = el.closest('dialog[data-m-gc-dialog]');
+      const key = el.dataset.mGcField;
+      if (key === 'message' && linesUsed(el.value) > LINES_MAX && el.value.length > draft.message.length) {
+        el.value = draft.message; // the card has no room for another line
+        return;
+      }
+      draft[key] = el.value;
+      if (key === 'message') counters(d);
+      if (key === 'link') linkState(d);
+    });
+
+    // the theme re-renders the cart (drawer and page) after changes: read the card again from the new markup
+    const loadText = (d) => { try { T = JSON.parse(q(d, '[data-m-gc-text]').textContent); } catch (e) { T = {}; } };
+    const refresh = () => {
+      state = readState();
+      const d = dialog();
+      if (d) loadText(d);
+      paint();
+    };
+    document.addEventListener('cart:update', () => setTimeout(refresh, 0));
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refresh);
+    else refresh();
+    new MutationObserver((list) => {
+      if (list.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && (n.matches('[data-m-gc]') || n.querySelector('[data-m-gc]'))))) refresh();
+    }).observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
