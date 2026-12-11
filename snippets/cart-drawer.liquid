@@ -109,13 +109,13 @@
               class="cart-drawer__items"
             >
               {% render 'cart-products' %}
-              {% render 'moments-cart-suggest' %}
             </scroll-hint>
 
             <div
               class="cart-drawer__summary"
             >
-              {% render 'cart-summary' %}
+              {% render 'cart-summary', compact_drawer: true %}
+              <button type="button" class="m-cart-continue" on:click="cart-drawer-component/close">{{ 'actions.continue_shopping' | t }}</button>
             </div>
           </div>
         {%- endif -%}
