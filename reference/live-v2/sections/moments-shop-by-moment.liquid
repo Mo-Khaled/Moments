@@ -533,6 +533,27 @@
     #shopify-section-{{ section.id }} .m-moments--experience .m-moment-caption {font-size:{{ section.settings.experience_caption_size_d }}px;padding:12px 6px 6px;}
   }
   {% endif %}
+  {%- comment -%}
+    MOMENTS (owner 2026-12-12: no half card at the edge): the desktop carousel shows only whole cards. The row counts how
+    many cards of at least the minimum width fit, up to "Desktop carousel — cards visible" rounded up and the number of
+    tiles; the arrows scroll the rest.
+  {%- endcomment -%}
+  {%- liquid
+    assign m_min = section.settings.desktop_min_card_width | default: 160
+    assign m_gap = section.settings.desktop_card_gap | default: 14
+    assign m_max = section.settings.desktop_carousel_count | default: 5 | ceil
+    if tile_count > 1 and tile_count < m_max
+      assign m_max = tile_count
+    endif
+  -%}
+  @media(min-width:990px){
+    #shopify-section-{{ section.id }} [data-desktop-layout="carousel"] > .m-wrap {container-type:inline-size;}
+    #shopify-section-{{ section.id }} [data-desktop-layout="carousel"] [data-moments-rail] {--moment-layout-count:2;}
+    {%- for n in (3..m_max) -%}
+      {%- assign m_fit = m_min | plus: m_gap | times: n | minus: m_gap %}
+    @container (min-width:{{ m_fit }}px) {#shopify-section-{{ section.id }} [data-desktop-layout="carousel"] [data-moments-rail] {--moment-layout-count:{{ n }};}}
+    {%- endfor %}
+  }
 {% endstyle %}
 {% javascript %}
   (() => {
