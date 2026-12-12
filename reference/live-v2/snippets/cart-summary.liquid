@@ -2,10 +2,11 @@
   Renders the cart summary totals.
 
   @param {string} [accelerated_checkout_buttons_layout] - { 'vertical' } Forced layout of the additional checkout buttons, instead of relying on platform's layout.
+  @param {boolean} [compact_drawer] - The cart drawer: free shipping and the gift card are rendered by snippets/cart-drawer.liquid, above this summary.
 {%- enddoc -%}
 
 <div class="cart__summary-totals">
-  {% render 'moments-free-shipping-bar' %}
+  {%- unless compact_drawer -%}{% render 'moments-free-shipping-bar' %}{%- endunless -%}
 
 {%- unless cart.empty? -%}
   {%- liquid
@@ -106,7 +107,7 @@
     {%- endif -%}
   </div>
 
-  {%- render 'moments-cart-gift-card' -%}
+  {%- unless compact_drawer -%}{%- render 'moments-cart-gift-card' -%}{%- endunless -%}
 
   {% assign show_cart_discount = false %}
   {% if settings.show_add_discount_code and compact_drawer != true %}{% assign show_cart_discount = true %}{% endif %}

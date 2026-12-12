@@ -6,34 +6,10 @@
 
 {%- liquid
   assign item = closest.product
-  assign season_words = ''
-  assign time_words = ''
   assign families = ''
   assign family_count = 0
   for tag in item.tags
-    if tag contains 'season:' or tag contains 'time:'
-      assign slug = tag | split: ':' | last | strip | handleize
-      case slug
-        when 'spring', 'summer', 'autumn', 'winter'
-          assign key = 'moments_scent.' | append: slug
-          assign label = key | t
-          assign season_words = season_words | append: label | append: '|'
-        when 'day', 'night'
-          assign key = 'moments_scent.' | append: slug
-          assign label = key | t
-          assign time_words = time_words | append: label | append: '|'
-        when 'day-night'
-          assign day_label = 'moments_scent.day' | t
-          assign night_label = 'moments_scent.night' | t
-          assign time_words = time_words | append: day_label | append: '|' | append: night_label | append: '|'
-        else
-          assign key = 'scent.value.' | append: slug
-          assign label = key | t
-          unless label contains 'ranslation missing'
-            assign season_words = season_words | append: label | append: '|'
-          endunless
-      endcase
-    elsif tag contains 'family:' and family_count < 3
+    if tag contains 'family:' and family_count < 3
       assign value = tag | remove_first: 'family:' | strip
       assign slug = value | handleize
       assign key = 'scent.family.' | append: slug | append: '.name'
@@ -45,29 +21,53 @@
       assign family_count = family_count | plus: 1
     endif
   endfor
-  assign best = season_words | append: time_words | split: '|' | join: ' · '
-  assign best_icon = ''
-  assign icon_order = 'season:spring,season:summer,season:autumn,season:winter,season:all-year,time:day,time:night,time:day-night' | split: ','
-  for wanted in icon_order
+  comment
+    When to wear: the seasons, then the times, always in the same order. Each has its own colour (m-wear--<key>).
+  endcomment
+  assign wear = ''
+  assign wear_order = 'season:spring,season:summer,season:autumn,season:winter,season:all-year,time:day,time:night' | split: ','
+  for wanted in wear_order
+    assign kind = wanted | split: ':' | first
+    assign key = wanted | split: ':' | last
     for tag in item.tags
-      assign kind = tag | split: ':' | first | strip | downcase
+      assign tag_kind = tag | split: ':' | first | strip | downcase
       assign slug = tag | split: ':' | last | strip | handleize
-      assign found = kind | append: ':' | append: slug
-      if found == wanted and best_icon == blank
-        assign best_icon = slug | replace: 'all-year', 'summer' | replace: 'day-night', 'day'
+      if tag_kind == kind
+        if slug == key or kind == 'time' and slug == 'day-night'
+          unless wear contains key
+            assign wear = wear | append: key | append: ','
+          endunless
+        endif
       endif
     endfor
   endfor
+  assign wear = wear | split: ','
   assign families = families | split: '|' | join: ' · '
 -%}
 
 <ul class="m-benefits" role="list" {{ block.shopify_attributes }}>
-  {%- if best != blank -%}
+  {%- if wear.size > 0 -%}
     <li class="m-fact m-fact--link">
       <button type="button" class="m-fact__go" data-m-explain>
-        {%- render 'moments-season-icon', name: best_icon -%}
+        <span class="m-wear__icons">
+          {%- for key in wear -%}
+            {%- assign icon = key | replace: 'all-year', 'summer' -%}
+            <span class="m-wear__icon m-wear--{{ key }}">{%- render 'moments-season-icon', name: icon -%}</span>
+          {%- endfor -%}
+        </span>
         <span class="m-fact__label">{{ 'moments_pdp.best_for' | t }}</span>
-        <strong class="m-fact__value">{{ best }}</strong>
+        <strong class="m-fact__value">
+          {%- for key in wear -%}
+            {%- liquid
+              assign label_key = 'moments_scent.' | append: key
+              if key == 'all-year'
+                assign label_key = 'scent.value.all-year'
+              endif
+            -%}
+            {%- unless forloop.first %} · {% endunless -%}
+            <span class="m-wear__word m-wear--{{ key }}">{{ label_key | t }}</span>
+          {%- endfor -%}
+        </strong>
       </button>
     </li>
   {%- endif -%}
@@ -143,6 +143,19 @@
   .m-fact svg { flex: none; inline-size: 22px; block-size: 22px; margin-block-end: 2px; }
   .m-fact__label { font-size: 0.75rem; color: var(--m-text-muted); }
   .m-fact__value { font-size: 0.8125rem; font-weight: 600; }
+
+  /* when to wear, in colour (owner 2026-12-12): blue winter, violet night, amber summer, gold day, green spring, rust autumn.
+     The ink is at least 4.5:1 on the page and on its own tint. */
+  .m-wear--spring, .m-wear--all-year { --m-wear: #1A763F; --m-wear-soft: #D8EFDD; }
+  .m-wear--summer { --m-wear: #A34B00; --m-wear-soft: #FFE6C7; }
+  .m-wear--autumn { --m-wear: #8A3B1E; --m-wear-soft: #FBD9CB; }
+  .m-wear--winter { --m-wear: #1F5F99; --m-wear-soft: #D7EAFF; }
+  .m-wear--day { --m-wear: #765A00; --m-wear-soft: #FBEBB0; }
+  .m-wear--night { --m-wear: #5F4589; --m-wear-soft: #EBE3FC; }
+  .m-wear__icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-block: -2px 0; }
+  .m-wear__icon { display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 50%; background: var(--m-wear-soft); color: var(--m-wear); }
+  .m-fact .m-wear__icon svg { inline-size: 18px; block-size: 18px; margin: 0; }
+  .m-benefits li.m-fact .m-wear__word { color: var(--m-wear); white-space: nowrap; }
 
   /* Arabic text runs at one weight (moments.css); these values are bold on the owner's request */
   html[lang='ar'] body .m-benefits li.m-fact strong.m-fact__value { font-weight: 600 !important; }

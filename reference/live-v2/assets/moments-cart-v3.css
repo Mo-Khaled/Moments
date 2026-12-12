@@ -63,7 +63,12 @@ html:root:root:root:root :is(.cart-drawer__dialog,.cart-page) .cart-items__quant
 /* V3.1: restore visible packshots and keep the checkout summary within the viewport. */
 html:root:root:root:root .cart-drawer__dialog:not(.cart-drawer--empty) .cart-drawer__content{overflow:hidden;min-height:0}
 html:root:root:root:root .cart-drawer__dialog:not(.cart-drawer--empty) .cart-drawer__items{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px}
-html:root:root:root:root .cart-drawer__summary{flex:0 0 auto;max-height:60dvh;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:6px}
+/* the total and Check out never scroll (owner 2026-12-12): free shipping above, the bottles and the gift card scroll between */
+html:root:root:root:root .m-cart-ship{flex:none;padding:10px 12px;border-bottom:1px solid #E6DED8}
+html:root:root:root:root .m-cart-ship:empty{display:none}
+html:root:root:root:root .cart-drawer__items>*{flex:none}
+html:root:root:root:root .cart-drawer__items .m-gc{margin-block:0 4px;border-block-end:0}
+html:root:root:root:root .cart-drawer__summary{flex:0 0 auto;overflow:visible;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:6px}
 html:root:root:root:root :is(.cart-drawer__dialog,.cart-page) .cart-items__media-container{display:block;position:relative;aspect-ratio:4/5;isolation:isolate}
 html:root:root:root:root :is(.cart-drawer__dialog,.cart-page) .cart-items__media-container img.cart-items__media-image{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;mix-blend-mode:normal;opacity:1;visibility:visible}
 html:root:root:root:root .cart-drawer__view-cart{border:0!important;box-shadow:none!important;border-radius:6px!important}
@@ -79,6 +84,11 @@ html:root:root:root:root .cart-drawer__dialog:not(.cart-drawer--empty) .cart-dra
 html:root:root:root:root .cart-drawer__items .cart-items__table-row:not([hidden]){grid-template-columns:64px minmax(0,1fr)}
 html:root:root:root:root .cart-drawer__items .cart-items__quantity .quantity-selector{width:110px;min-width:110px}
 html:root:root:root:root .cart-drawer__items .cart-items__quantity .quantity-selector input{width:22px}
+}
+/* a very short window (a phone on its side) has no room for fixed parts: the whole drawer scrolls */
+@media(max-height:480px){
+html:root:root:root:root .cart-drawer__dialog:not(.cart-drawer--empty) .cart-drawer__content{overflow-y:auto}
+html:root:root:root:root .cart-drawer__dialog:not(.cart-drawer--empty) .cart-drawer__items{flex:none;overflow:visible}
 }
 
 /* V3.2: visible discount entry on the full cart page only. */

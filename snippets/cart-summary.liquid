@@ -2,22 +2,11 @@
   Renders the cart summary totals.
 
   @param {string} [accelerated_checkout_buttons_layout] - { 'vertical' } Forced layout of the additional checkout buttons, instead of relying on platform's layout.
+  @param {boolean} [compact_drawer] - The cart drawer: free shipping and the gift card are rendered by snippets/cart-drawer.liquid, above this summary.
 {%- enddoc -%}
 
 <div class="cart__summary-totals">
-  {%- comment -%} the shipping fee while the cart is under the free-shipping amount (owner 2026-11-30: no surprise at checkout) {%- endcomment -%}
-  {%- liquid
-    assign free_from = settings.moments_free_shipping | times: 100
-    assign ship_due = settings.moments_shipping_fee | times: 100
-    if cart.empty? or free_from > 0 and cart.total_price >= free_from
-      assign ship_due = 0
-    endif
-    assign pay_total = cart.total_price | plus: ship_due
-  -%}
-  {% render 'moments-free-shipping-bar' %}
-  {%- if template.name == 'cart' -%}{%- comment -%} in the drawer the suggestions sit under the items {%- endcomment -%}
-    <div class="m-suggest-page">{% render 'moments-cart-suggest' %}</div>
-  {%- endif -%}
+  {%- unless compact_drawer -%}{% render 'moments-free-shipping-bar' %}{%- endunless -%}
 
 {%- unless cart.empty? -%}
   {%- liquid
@@ -56,7 +45,7 @@
         endif
       -%}
       {%- if s_count < 3 -%}{%- continue -%}{%- endif -%}
-      <li><span>{{ 'moments_cart.bundle_title' | t: count: s_count, n: s_n }}</span><span><bdi>{{ s_final | money }}</bdi></span></li>
+      <li><span>{{ 'moments_cart.bundle_title' | t: count: s_count, n: s_n }}</span><span><bdi>{% render "moments-cart-money", cents: s_final %}</bdi></span></li>
     {%- endfor -%}
     {%- for item in cart.items -%}
       {%- liquid
@@ -74,15 +63,15 @@
         endif
       -%}
       {%- unless in_bundle -%}
-        <li><span>{%- render 'product-name', product: item.product, plain: true -%}{%- if item.quantity > 1 %} × {{ item.quantity }}{%- endif -%}</span><span><bdi>{{ item.final_line_price | money }}</bdi></span></li>
+        <li><span>{%- render 'product-name', product: item.product, plain: true -%}{%- if item.quantity > 1 %} × {{ item.quantity }}{%- endif -%}</span><span><bdi>{% render "moments-cart-money", cents: item.final_line_price %}</bdi></span></li>
       {%- endunless -%}
     {%- endfor -%}
     <li class="m-sumlines__ship">
       <span>{{ 'moments_cart.shipping' | t }}</span>
-      {%- if ship_due == 0 -%}
+      {%- if ship_cents > 0 and cart.total_price >= ship_cents -%}
         <span class="m-sumlines__free">{{ 'moments_cart.ship_free' | t }}</span>
       {%- else -%}
-        <span><bdi>{{ ship_due | money }}</bdi></span>
+        <span class="m-sumlines__later">{{ 'moments_cart.ship_later' | t }}</span>
       {%- endif -%}
     </li>
   </ul>
@@ -93,7 +82,7 @@
       <span class="cart__summary-item cart__original-total">
         <span class="cart__original-total-label">{{ 'content.cart_subtotal' | t }}</span>
         <span class="cart__original-total-value cart-secondary-typography">
-          {{- cart.original_total_price | money -}}
+          {% render "moments-cart-money", cents: cart.original_total_price %}
         </span>
       </span>
       <div class="cart__summary-discounts">
@@ -109,7 +98,7 @@
                 {{ discount.title | escape }}
               </span>
               <span class="cart__discount-value cart-secondary-typography"
-                >-{{ discount.total_allocated_amount | money -}}
+                >-{% render "moments-cart-money", cents: discount.total_allocated_amount %}
               </span>
             </li>
           {%- endfor -%}
@@ -118,34 +107,47 @@
     {%- endif -%}
   </div>
 
-  {% if settings.show_cart_note or settings.show_add_discount_code %}
+  {%- unless compact_drawer -%}{%- render 'moments-cart-gift-card' -%}{%- endunless -%}
+
+  {% assign show_cart_discount = false %}
+  {% if settings.show_add_discount_code and compact_drawer != true %}{% assign show_cart_discount = true %}{% endif %}
+  {% if settings.show_cart_note or show_cart_discount %}
     <div class="cart-actions">
       {% if settings.show_cart_note %}
         {% render 'cart-note' %}
       {% endif %}
-      {% if settings.show_cart_note and settings.show_add_discount_code %}
+      {% if settings.show_cart_note and show_cart_discount %}
         <div class="cart-actions__divider"></div>
       {% endif %}
-      {% if settings.show_add_discount_code %}
+      {% if show_cart_discount %}
         {% render 'cart-discount', section_id: section.id %}
       {% endif %}
     </div>
   {% endif %}
 
-  {%- unless cart.empty? -%}
-    <div class="cart__summary-item m-shipline">
-      <span>{{ 'moments_cart.shipping' | t }}</span>
-      <span><bdi>{% if ship_due == 0 %}{{ 'moments_cart.ship_free' | t }}{% else %}{{ ship_due | money }}{% endif %}</bdi></span>
-    </div>
-  {%- endunless -%}
   {%- liquid
     if settings.currency_code_enabled_cart_total
-      assign total_price = pay_total | money_with_currency
+      assign total_price = cart.total_price | money_with_currency
     else
-      assign total_price = pay_total | money
+      assign total_price = cart.total_price | money
     endif
   -%}
 
+  {% capture total_price %}{% render "moments-cart-money", cents: cart.total_price %}{% endcapture %}
+  {% liquid
+    assign reference_total = 0
+    for item in cart.items
+      assign reference_line = item.original_line_price
+      if item.variant.compare_at_price > item.original_price
+        assign reference_line = item.variant.compare_at_price | times: item.quantity
+      endif
+      assign reference_total = reference_total | plus: reference_line
+    endfor
+    assign savings_total = reference_total | minus: cart.total_price
+  %}
+  {% if savings_total > 0 %}
+    <div class="m-cart-saving-row"><span>{% if request.locale.iso_code == 'ar' %}إجمالي التوفير{% else %}Total savings{% endif %}</span><strong>{% render 'moments-cart-money', cents: savings_total %}</strong></div>
+  {% endif %}
   <div class="cart__total-container">
     <span
       class="cart__summary-item cart__total"
@@ -170,7 +172,7 @@
       </span>
     {% endif %}
     <div class="cart__summary-item tax-note cart-primary-typography">
-      {{ 'moments_cart.tax_note' | t }}
+      {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
     </div>
   </div>
 </div>
@@ -197,7 +199,7 @@
     {{ 'content.checkout' | t }}
   </button>
 
-  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons %}
+  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons and compact_drawer != true %}
     <div
       class="
         additional-checkout-buttons
@@ -222,7 +224,7 @@
   <div class="m-cart-bar">
     <div class="m-cart-bar__total">
       <span>{{ 'content.cart_estimated_total' | t }}</span>
-      <strong>{{ pay_total | money }}</strong>
+      <strong>{% render "moments-cart-money", cents: cart.total_price %}</strong>
     </div>
     <button type="submit" name="checkout" form="cart-form" class="button m-cart-bar__button">{{ 'content.checkout' | t }}</button>
   </div>

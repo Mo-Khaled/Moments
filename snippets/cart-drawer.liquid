@@ -102,10 +102,13 @@
             aria-label="{{ 'accessibility.cart' | t }}"
             style="--header-height: 60px;"
           >
+            {%- comment -%} MOMENTS (owner 2026-12-12): free shipping stays on top and the total with Check out stays at the bottom; only the bottles and the gift card between them scroll, when they do not fit {%- endcomment -%}
+            <div class="m-cart-ship">{% render 'moments-free-shipping-bar' %}</div>
             <scroll-hint
               class="cart-drawer__items"
             >
               {% render 'cart-products' %}
+              {%- render 'moments-cart-gift-card' -%}
             </scroll-hint>
 
             <div

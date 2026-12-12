@@ -41,6 +41,7 @@
   data-money="{{ shop.money_format | escape }}"
   data-min="{{ min_items }}"
   data-max="{{ max_items }}"
+  data-enable-purchase="{{ section.settings.enable_purchase }}"
   data-threshold="{{ settings.moments_free_shipping | times: 100 }}"
   data-tiers="{{ section.settings.tiers_enabled }}"
   data-perks="{%- if section.settings.tiers_enabled -%}{{ section.settings.tier1_count }}|{{ tier1_label | escape }}~{{ section.settings.tier2_count }}|{{ section.settings.tier2_label | escape }}{%- endif -%}"
@@ -83,6 +84,7 @@
 
         <aside class="m-bundle__summary" data-m-summary>
           <p class="m-bundle__count" data-m-count>0</p>
+          <div class="m-bundle__quantities" data-m-quantities aria-live="polite"></div>
           <p class="m-bundle__subtotal"><span>{{ 'bundle.subtotal' | t }}</span> <strong data-m-subtotal>0</strong></p>
           <p class="m-bundle__saving" data-m-saving hidden></p>
           <p class="m-bundle__hint" data-m-hint></p>
@@ -180,22 +182,40 @@
     margin-block-start: 28px;
   }
 
+  /* The arrows have their own place and never cover a bottle (owner 2026-12-12): at the two ends of the row, or under it on
+     phones. The row shows whole slots only: --m-slots of them, by the room there is. */
   .m-bundle__slots-wrap {
-    position: relative;
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 'row row' 'prev next';
+    gap: 12px;
     min-inline-size: 0;
   }
 
   .m-bundle__slots {
-    display: flex;
+    --m-slots: 2;
+    grid-area: row;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--m-slots) - 1) * 12px) / var(--m-slots));
     gap: 12px;
+    min-inline-size: 0;
     margin: 0;
     padding: 4px;
     list-style: none;
     overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: var(--m-gutter, 16px);
-    scrollbar-width: thin;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4px;
+    scrollbar-width: none;
   }
+
+  .m-bundle__slots::-webkit-scrollbar { display: none; }
+
+  @container (min-width: 440px) { .m-bundle__slots { --m-slots: 3; } }
+  @container (min-width: 600px) { .m-bundle__slots { --m-slots: 4; } }
+  @container (min-width: 780px) { .m-bundle__slots { --m-slots: 5; } }
+  @container (min-width: 960px) { .m-bundle__slots { --m-slots: 6; } }
 
   .m-bundle__slots:focus-visible {
     outline: 2px solid var(--m-plum);
@@ -204,8 +224,7 @@
 
   .m-slot {
     position: relative;
-    flex: none;
-    inline-size: 132px;
+    min-inline-size: 0;
     aspect-ratio: 3 / 4;
     scroll-snap-align: start;
     display: grid;
@@ -248,6 +267,17 @@
     color: var(--m-text);
   }
 
+  .m-slot__link {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .m-slot__link:focus-visible {
+    outline: 2px solid var(--m-berry);
+    outline-offset: 2px;
+  }
+
   .m-slot--filled img {
     inline-size: 100%;
     block-size: 100%;
@@ -276,12 +306,9 @@
   }
 
   .m-bundle__nav {
-    position: absolute;
-    inset-block-start: 50%;
-    z-index: 2;
-    inline-size: 40px;
-    block-size: 40px;
-    margin-block-start: -20px;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
     border: 1px solid var(--m-plum);
     border-radius: 9999px;
     background: var(--m-pearl);
@@ -291,12 +318,32 @@
     cursor: pointer;
   }
 
+  .m-bundle__nav:focus-visible {
+    outline: 2px solid var(--m-plum);
+    outline-offset: 2px;
+  }
+
+  .m-bundle__nav[disabled] {
+    opacity: 0.35;
+    cursor: default;
+  }
+
   .m-bundle__nav--prev {
-    inset-inline-start: -8px;
+    grid-area: prev;
+    justify-self: end;
   }
 
   .m-bundle__nav--next {
-    inset-inline-end: -8px;
+    grid-area: next;
+    justify-self: start;
+  }
+
+  @media screen and (min-width: 750px) {
+    .m-bundle__slots-wrap {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: 'prev row next';
+      align-items: center;
+    }
   }
 
   .m-bundle__nav--prev .m-chevron {
@@ -556,6 +603,16 @@
       transition: none;
     }
   }
+.m-bundle__quantities{display:grid;gap:7px;margin:9px 0}
+.m-bundle__qty-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;min-width:0}
+.m-bundle__qty-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.m-bundle__qty-title{display:block;padding-block:12px;color:inherit;text-decoration:underline;text-decoration-color:#3B1E3A59;text-underline-offset:3px}
+.m-bundle__qty-title:hover{text-decoration-color:currentColor}
+.m-bundle__qty-title:focus-visible{outline:2px solid #3B1E3A;outline-offset:-2px;border-radius:4px}
+.m-bundle__qty-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.m-bundle__qty-tools button{display:grid;place-items:center;inline-size:32px;block-size:32px;border:1px solid #3B1E3A40;border-radius:6px;background:#FFFDFB;color:#3B1E3A;font-size:18px}
+.m-bundle__qty-tools button:focus-visible{outline:2px solid #3B1E3A;outline-offset:2px}
+.m-bundle__qty-tools button:disabled{opacity:.4;cursor:default}
 {% endstylesheet %}
 
 {% javascript %}
@@ -571,6 +628,7 @@
       const KEY = 'moments-bundle-v1';
       const min = Number(root.dataset.min) || 3;
       const max = Number(root.dataset.max) || 12;
+      const purchaseEnabled = root.dataset.enablePurchase === 'true';
       const threshold = Number(root.dataset.threshold) || 0;
       const tiersOn = root.dataset.tiers === 'true';
       const perks = {};
@@ -592,6 +650,10 @@
       try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.items)) { items = s.items; id = s.id || ''; loose = s.loose || null; } } catch (e) { /* storage unavailable: this visit only */ }
       const newId = () => Math.random().toString(36).slice(2, 8).toUpperCase();
       if (!id) id = newId();
+      // Language root ('/' or '/ar/'): keeps every request, link and redirect in the visitor's language.
+      const localeRoot = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+      const lang = document.documentElement.lang;
+      const productUrl = (item) => localeRoot + 'products/' + encodeURIComponent(item.handle) + '?variant=' + item.variantId;
       const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ id, items, loose })); } catch (e) { /* ignore */ } };
       const say = (msg) => { $('[data-m-status]').textContent = ''; setTimeout(() => { $('[data-m-status]').textContent = msg; }, 30); };
       const showError = (msg) => { const el = $('[data-m-error]'); el.textContent = msg || ''; el.hidden = !msg; };
@@ -608,7 +670,8 @@
           li.className = 'm-slot' + (it ? ' m-slot--filled' : '');
           const num = document.createElement('span'); num.className = 'm-slot__num'; num.textContent = n; li.appendChild(num);
           if (it) {
-            const img = document.createElement('img'); img.src = it.image; img.alt = it.title; img.loading = 'lazy'; li.appendChild(img);
+            const img = document.createElement('img'); img.src = it.image; img.alt = it.title; img.loading = 'lazy';
+            const link = document.createElement('a'); link.className = 'm-slot__link'; link.href = productUrl(it); link.appendChild(img); li.appendChild(link);
             const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'm-slot__remove'; rm.textContent = '×';
             rm.setAttribute('aria-label', T('tRemove', { __T__: it.title }));
             rm.addEventListener('click', () => { items.splice(n - 1, 1); save(); render(); say(T('tRemoved', { __T__: it.title })); });
@@ -622,6 +685,22 @@
           slotsEl.appendChild(li);
         }
         // summary
+        // Group duplicate bottles into clear quantity controls while retaining the original slot layout.
+        const quantities = $('[data-m-quantities]');
+        quantities.replaceChildren();
+        const groups = new Map();
+        items.forEach((item) => { const key = String(item.variantId); if (!groups.has(key)) groups.set(key, {item, qty:0}); groups.get(key).qty++; });
+        groups.forEach(({item,qty}) => {
+          const row = document.createElement('div'); row.className = 'm-bundle__qty-row';
+          const title = document.createElement('a'); title.className = 'm-bundle__qty-title'; title.href = productUrl(item); title.textContent = item.title;
+          const tools = document.createElement('span'); tools.className = 'm-bundle__qty-tools';
+          const minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '−'; minus.setAttribute('aria-label', (document.documentElement.lang.startsWith('ar') ? 'قلل كمية ' : 'Decrease quantity of ') + item.title);
+          minus.addEventListener('click', () => { const idx = items.findLastIndex(x => String(x.variantId) === String(item.variantId)); if (idx > -1) { items.splice(idx,1);save();render(); } });
+          const number = document.createElement('span'); number.textContent = String(qty); number.setAttribute('aria-label', String(qty));
+          const plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+'; plus.disabled = items.length >= max; plus.setAttribute('aria-label', (document.documentElement.lang.startsWith('ar') ? 'زوّد كمية ' : 'Increase quantity of ') + item.title);
+          plus.addEventListener('click', () => { if (items.length >= max) return; items.push({...item});save();render(); });
+          tools.append(minus,number,plus);row.append(title,tools);quantities.appendChild(row);
+        });
         $('[data-m-count]').textContent = T('tItems', { __C__: count });
         $('[data-m-subtotal]').textContent = money(subtotal);
         const need = Math.max(0, min - count);
@@ -635,17 +714,27 @@
         const saving = $('[data-m-saving]');
         if (tiersOn && confirmed && tierPercent > 0 && count >= min) { saving.hidden = false; saving.textContent = T('tSaving', { __A__: money(Math.round(subtotal * tierPercent / 100)) }); } else { saving.hidden = true; }
         const ok = count >= min;
-        $('[data-m-checkout]').disabled = !ok;
+        $('[data-m-checkout]').disabled = !purchaseEnabled || !ok;
         const bar = $('[data-m-bar]');
         bar.hidden = count === 0;
         $('[data-m-bar-text]').textContent = T('tItems', { __C__: count }) + ' · ' + money(subtotal);
-        $('[data-m-bar-checkout]').disabled = !ok;
+        $('[data-m-bar-checkout]').disabled = !purchaseEnabled || !ok;
       };
 
       // ---- slots scrolling (arrows and keyboard)
       const sign = () => (getComputedStyle(root).direction === 'rtl' ? -1 : 1);
-      $('[data-m-next]').addEventListener('click', () => slotsEl.scrollBy({ left: sign() * 280, behavior: 'smooth' }));
-      $('[data-m-prev]').addEventListener('click', () => slotsEl.scrollBy({ left: -sign() * 280, behavior: 'smooth' }));
+      // One press moves by the slots on show; an arrow with nothing more on its side is switched off.
+      const rowStep = () => slotsEl.clientWidth - 8 + 12; // minus the row's padding, plus one gap
+      const arrows = () => {
+        const at = Math.abs(slotsEl.scrollLeft);
+        $('[data-m-prev]').disabled = at < 4;
+        $('[data-m-next]').disabled = at > slotsEl.scrollWidth - slotsEl.clientWidth - 4;
+      };
+      $('[data-m-next]').addEventListener('click', () => slotsEl.scrollBy({ left: sign() * rowStep(), behavior: 'smooth' }));
+      $('[data-m-prev]').addEventListener('click', () => slotsEl.scrollBy({ left: -sign() * rowStep(), behavior: 'smooth' }));
+      slotsEl.addEventListener('scroll', arrows, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(arrows).observe(slotsEl);
+      new MutationObserver(arrows).observe(slotsEl, { childList: true });
       slotsEl.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') { e.preventDefault(); slotsEl.scrollBy({ left: 140, behavior: 'smooth' }); }
         if (e.key === 'ArrowLeft') { e.preventDefault(); slotsEl.scrollBy({ left: -140, behavior: 'smooth' }); }
@@ -660,8 +749,6 @@
       let query = '';
       let loading = false;
       let more = false;
-      // Language root ('/' or '/ar/'): keeps every request and redirect in the visitor's language.
-      const localeRoot = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
       const buildUrl = (p) => {
         const base = query ? localeRoot + 'search?q=' + encodeURIComponent(query) + '&type=product' : source;
         const sep = base.includes('?') ? '&' : '?';
@@ -728,13 +815,13 @@
           if (!v) { btn.textContent = labels.sold; return; }
           let img = (v.featured_image && v.featured_image.src) || p.featured_image || (p.images && p.images[0]) || '';
           if (img) img += (img.includes('?') ? '&' : '?') + 'width=240';
-          items.push({ handle: p.handle, title: p.title, vendor: p.vendor, variantId: v.id, price: v.price, image: img });
+          items.push({ lang, handle: p.handle, title: p.title, vendor: p.vendor, variantId: v.id, price: v.price, image: img });
           save(); render(); say(T('tAdded', { __T__: p.title }));
           btn.disabled = false;
         } catch (err) { showError(labels.error); btn.disabled = false; }
       });
       const checkout = async (btn) => {
-        if (items.length < min) return;
+        if (!purchaseEnabled || items.length < min) return;
         showError(''); btn.disabled = true;
         if (editingId) {
           // editing a bundle from the cart: take the old lines of that bundle out first, so the new picks replace them
@@ -783,6 +870,21 @@
         new IntersectionObserver((entries) => { root.dataset.summaryVisible = entries.some((en) => en.isIntersecting) ? 'true' : 'false'; const bar = $('[data-m-bar]'); bar.style.display = root.dataset.summaryVisible === 'true' ? 'none' : ''; }).observe($('[data-m-summary]'));
       }
 
+      // Picks keep the name of the language they were added in: after a language switch, read the names again in this one.
+      const translatePicks = async () => {
+        const handles = [...new Set(items.filter((i) => i.lang !== lang).map((i) => i.handle))];
+        if (!handles.length) return;
+        await Promise.all(handles.map(async (handle) => {
+          try {
+            const res = await fetch(localeRoot + 'products/' + encodeURIComponent(handle) + '.js');
+            if (!res.ok) return;
+            const pr = await res.json();
+            items.forEach((i) => { if (i.handle === handle) { i.title = pr.title; i.vendor = pr.vendor; i.lang = lang; } });
+          } catch (err) { /* offline: the saved name stays, and the next visit tries again */ }
+        }));
+        save(); render();
+      };
+
       // Edit bundle from the cart: /pages/make-a-bundle?edit=<id>&p=handle~variantId~qty,... loads those picks into the builder.
       // ?again=<id>&p=... is the same for a bundle that fell below 3: its bottles are loose lines in the cart by now.
       (async () => {
@@ -799,7 +901,7 @@
             if (!v) return;
             let img = (v.featured_image && v.featured_image.src) || pr.featured_image || (pr.images && pr.images[0]) || '';
             if (img) img += (img.includes('?') ? '&' : '?') + 'width=240';
-            items = [{ handle: pr.handle, title: pr.title, vendor: pr.vendor, variantId: v.id, price: v.price, image: img }, ...items.filter((i) => i.variantId !== v.id)].slice(0, max);
+            items = [{ lang, handle: pr.handle, title: pr.title, vendor: pr.vendor, variantId: v.id, price: v.price, image: img }, ...items.filter((i) => i.variantId !== v.id)].slice(0, max);
             save(); render(); history.replaceState(null, '', location.pathname);
             return;
           }
@@ -819,7 +921,7 @@
             if (!v) continue;
             let img = (v.featured_image && v.featured_image.src) || pr.featured_image || (pr.images && pr.images[0]) || '';
             if (img) img += (img.includes('?') ? '&' : '?') + 'width=240';
-            for (let n = 0; n < (Number(qty) || 1); n++) next.push({ handle: pr.handle, title: pr.title, vendor: pr.vendor, variantId: v.id, price: v.price, image: img });
+            for (let n = 0; n < (Number(qty) || 1); n++) next.push({ lang, handle: pr.handle, title: pr.title, vendor: pr.vendor, variantId: v.id, price: v.price, image: img });
           }
           if (next.length) {
             items = next;
@@ -831,6 +933,7 @@
         } catch (err) { /* keep the saved picks */ }
       })();
       render();
+      translatePicks();
       load(true);
     })();
   }
@@ -843,6 +946,7 @@
   "settings": [
     { "type": "range", "id": "min_items", "label": "Minimum bottles", "min": 2, "max": 6, "step": 1, "default": 3 },
     { "type": "range", "id": "max_items", "label": "Maximum bottles", "min": 6, "max": 24, "step": 1, "default": 12 },
+    { "type": "checkbox", "id": "enable_purchase", "label": "Enable bundle purchase after commercial and fulfillment approval", "default": false },
     { "type": "header", "content": "Tiers (default off)" },
     { "type": "paragraph", "content": "Off: no discount wording anywhere. On: the labels show. A saving amount only shows when the discount mechanism is confirmed. A bundle-only discount needs a bundle app or a custom discount function; an ordinary automatic discount applies to every cart." },
     { "type": "checkbox", "id": "tiers_enabled", "label": "Show tiers", "default": false },
